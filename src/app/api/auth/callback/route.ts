@@ -38,7 +38,7 @@ export async function GET(request: Request) {
         : "/onboarding"
       : shop
         ? "/dashboard"
-        : "/";
+        : "/index";
 
   const dest = safeNext(requestedNext, fallbackDest);
   return NextResponse.redirect(new URL(dest, request.url));

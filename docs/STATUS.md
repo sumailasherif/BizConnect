@@ -69,6 +69,7 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 
 ### Landing and Google button (29 Nov)
 - The site root `/` opens the landing page `business.html` first (rewrite in `next.config.ts`).
+- Flow: `/` (landing) → `/auth` (sign in / sign up; Back and logo go to the landing) → customer `/index` (Home) or business `/onboarding` → `/dashboard`. Server redirects in `src/app/api/auth/*` match this.
 - The "Continue with Google" button uses the lime brand style; Google's own "G" stays in full colour.
 - Still to do: the Google Cloud consent screen shows the raw Supabase host. Set the app name, logo, home, privacy and terms (Bazar domain) under OAuth consent screen → Branding, then submit for verification. Custom Supabase domain is optional (paid).
 

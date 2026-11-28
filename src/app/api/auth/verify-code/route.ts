@@ -30,12 +30,12 @@ export async function POST(request: Request) {
   }
 
   // "Forgot?" flow: the code signed the person in; now they set a new password.
-  if (body.purpose === "reset") return ok({ recovery: true, hasShop: false, next: "/" });
+  if (body.purpose === "reset") return ok({ recovery: true, hasShop: false, next: "/index" });
 
   // Sign-up form's "Full name or Business name" goes on the profile.
   const fullName = typeof body.fullName === "string" ? body.fullName.trim().slice(0, 100) : "";
   if (fullName) await supabase.from("profiles").update({ full_name: fullName }).eq("id", data.user.id);
 
   const { data: shop } = await supabase.from("shops").select("slug").eq("owner_id", data.user.id).maybeSingle();
-  return ok({ next: safeNext(body.next, shop ? "/dashboard" : "/"), hasShop: Boolean(shop) });
+  return ok({ next: safeNext(body.next, shop ? "/dashboard" : "/index"), hasShop: Boolean(shop) });
 }

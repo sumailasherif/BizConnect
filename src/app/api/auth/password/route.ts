@@ -57,7 +57,7 @@ export async function POST(request: Request) {
           : "/onboarding"
         : shop
           ? "/dashboard"
-          : "/";
+          : "/index";
 
     return ok({
       next: safeNext(body.next, defaultDest),
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
         .update({ full_name: fullName })
         .eq("id", data.user.id);
     }
-    const defaultDest = role === "business" ? "/onboarding" : "/";
+    const defaultDest = role === "business" ? "/onboarding" : "/index";
     return ok({
       needsVerification: false,
       next: safeNext(body.next, defaultDest),

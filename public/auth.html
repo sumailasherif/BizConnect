@@ -384,7 +384,7 @@
 
   <!-- TOP BAR -->
   <header class="auth-header">
-    <a href="index.html" class="auth-logo" data-text="bar.logo">bazar</a>
+    <a href="business.html" class="auth-logo" data-text="bar.logo">bazar</a>
 
     <div class="auth-top-right" id="authTopRight">
       <div class="lang-wrap" id="langWrap">
@@ -406,7 +406,7 @@
           </button>
         </div>
       </div>
-      <a href="index.html" class="auth-back" data-text="bar.back">← Back</a>
+      <a href="business.html" class="auth-back" data-text="bar.back">← Back</a>
     </div>
   </header>
 
@@ -842,7 +842,7 @@
       }
 
       try { localStorage.setItem("bazar-role", userRole); } catch (err) {}
-      window.location.href = res.next || (userRole === "business" ? "/onboarding" : "/");
+      window.location.href = res.next || (userRole === "business" ? "/onboarding" : "/index");
     }
 
     async function resendCode() {
@@ -872,7 +872,7 @@
       try { localStorage.setItem("bazar-role", userRole); } catch (e) {}
       var next = params.get("next") ? res.next
         : userRole === "business" ? (res.hasShop ? "/dashboard" : "/onboarding")
-        : (res.hasShop ? "/dashboard" : "/");
+        : (res.hasShop ? "/dashboard" : "/index");
       window.location.href = next;
     }
 
@@ -895,7 +895,7 @@
         err.classList.remove("hidden");
         return;
       }
-      window.location.href = userRole === "business" ? "/dashboard" : "/";
+      window.location.href = userRole === "business" ? "/dashboard" : "/index";
     }
 
     /* ───── CIRCULAR FLAG LANGUAGE SWITCHER ───── */
