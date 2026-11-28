@@ -4,7 +4,8 @@ import type { NextConfig } from "next";
  * The screens are plain HTML files in /public (designed one by one).
  * Next.js serves them as they are, and adds the backend under /api.
  */
-const SCREENS = "auth|business|dashboard|index|map|preview|resell|onboarding";
+// index is not listed: it is served from home.html (see the rewrites below).
+const SCREENS = "auth|business|dashboard|map|preview|resell|onboarding";
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -16,6 +17,10 @@ const nextConfig: NextConfig = {
     return [
       // The site opens on the Bazar landing page (business.html) first.
       { source: "/", destination: "/business.html" },
+      // The buyer Home lives in home.html. Vercel would serve a root
+      // index.html before any rewrite, so the file is not named index.html.
+      { source: "/index", destination: "/home.html" },
+      { source: "/index.html", destination: "/home.html" },
       // Short addresses: /map -> /map.html, /resell -> /resell.html …
       { source: `/:screen(${SCREENS})`, destination: "/:screen.html" },
     ];
