@@ -52,7 +52,7 @@ export function StorefrontActions({
       setJustAdded(title);
       setTimeout(() => setJustAdded((prev) => (prev === title ? null : prev)), 1300);
     } catch {
-      router.push("/?drawer=orders");
+      router.push("/index.html?drawer=orders");
     }
   }
 
@@ -82,7 +82,7 @@ export function StorefrontActions({
       {/* Action Bar */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <a
-          href={`/?drawer=messages&shop=${encodeURIComponent(shopName)}`}
+          href={`/index.html?drawer=messages&shop=${encodeURIComponent(shopName)}`}
           className="btn btn-lime"
           style={{ flex: "1 1 180px", minBlockSize: 44 }}
         >
@@ -130,7 +130,7 @@ export function StorefrontActions({
           <h2 className="t-h2">
             {bookable ? "Services & Appointment Slots" : "Shop Catalogue"}
           </h2>
-          <a href="/?drawer=orders" className="more">
+          <a href="/index.html?drawer=orders" className="more">
             Open Cart &amp; Delivery ↗
           </a>
         </div>

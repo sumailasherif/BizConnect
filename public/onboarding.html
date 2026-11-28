@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
-  <script>try{var _t=localStorage.getItem("bazar-theme");if(_t==="dark"||_t==="light"){document.documentElement.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;}}catch(e){}</script>
+  <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
   <title>Bazar — Create your shop</title>
   <link rel="stylesheet" href="brand.css">

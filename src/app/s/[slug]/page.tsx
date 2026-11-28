@@ -131,13 +131,13 @@ export default async function PublicShopPage({
             bazar
           </a>
           <nav className="top-nav" aria-label="Primary">
-            <a href="/">Home</a>
+            <a href="/index.html">Home</a>
             <a href="/map">Map</a>
             <a href="/resell">Resell</a>
-            <a href="/?drawer=orders">Orders</a>
+            <a href="/index.html?drawer=orders">Orders</a>
           </nav>
           <div className="right">
-            <a className="icon-btn" href="/?drawer=messages" aria-label="Messages">
+            <a className="icon-btn" href="/index.html?drawer=messages" aria-label="Messages">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -150,7 +150,7 @@ export default async function PublicShopPage({
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
               </svg>
             </a>
-            <a className="icon-btn" href="/?drawer=orders" aria-label="Cart">
+            <a className="icon-btn" href="/index.html?drawer=orders" aria-label="Cart">
               <span className="cnt-badge" id="sharedCartBadge">
                 2
               </span>
@@ -176,7 +176,7 @@ export default async function PublicShopPage({
         {/* Back Breadcrumb */}
         <div style={{ marginBottom: 12 }}>
           <a
-            href="/"
+            href="/index.html"
             style={{
               fontSize: "0.8125rem",
               fontWeight: 600,
@@ -343,7 +343,7 @@ export default async function PublicShopPage({
 
       {/* Mobile / Tablet Bottom Tab Bar */}
       <nav className="tab-bar t-caption" aria-label="Bottom">
-        <a href="/">
+        <a href="/index.html">
           <span className="pill">
             <svg
               aria-hidden="true"
@@ -392,7 +392,7 @@ export default async function PublicShopPage({
           </span>
           <span>Resell</span>
         </a>
-        <a href="/?drawer=orders">
+        <a href="/index.html?drawer=orders">
           <span className="pill">
             <svg
               aria-hidden="true"

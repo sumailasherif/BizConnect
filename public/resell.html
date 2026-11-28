@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
-  <script>try{var _t=localStorage.getItem("bazar-theme");if(_t==="dark"||_t==="light"){document.documentElement.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;}}catch(e){}</script>
+  <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#0e0e0c">
   <title>Bazar — Resell Marketplace &amp; Escrow</title>
   <link rel="stylesheet" href="brand.css">
@@ -20,11 +20,11 @@
       display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch;
     }
     .fab-banner {
-      position: relative; border-radius: 28px; overflow: hidden; min-height: 310px;
+      position: relative; border-radius: 28px; overflow: hidden; min-height: 344px;
       background:
         radial-gradient(circle at 58% 38%, rgba(212, 245, 60, 0.45) 0%, rgba(73, 97, 0, 0.24) 40%, rgba(14, 14, 12, 0.94) 84%),
         var(--black);
-      color: var(--card); padding: 20px 24px 22px;
+      color: var(--card); padding: 20px 24px 20px;
       display: flex; flex-direction: column; justify-content: space-between;
       touch-action: pan-y; user-select: none;
     }
@@ -34,7 +34,7 @@
 
     /* Multi-layered Choreographed Fade + Swipe Carousel */
     .resell-slides {
-      position: relative; z-index: 3; flex: 1; min-height: 210px; margin-top: 12px;
+      position: relative; z-index: 3; flex: 1; min-height: 272px; margin-top: 10px;
       overflow: hidden;
     }
     .r-slide {
@@ -84,15 +84,15 @@
     }
     .r-copy h2 {
       font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.375rem); font-weight: 800; line-height: 1.06;
-      letter-spacing: -0.035em; color: var(--card);
+      letter-spacing: -0.035em; color: #f6f3ea;
     }
     .r-copy h2 em { font-style: normal; color: var(--lime); }
     .r-copy p { font-size: 13.5px; color: #d6d0c2; line-height: 1.45; }
     .r-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
     .r-pills span {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: 999px; background: rgba(251, 248, 241, 0.1);
-      border: 1px solid rgba(251, 248, 241, 0.18); font-size: 11.5px; font-weight: 600; color: var(--card);
+      padding: 6px 12px; border-radius: 999px; background: rgba(251, 248, 241, 0.12);
+      border: 1px solid rgba(251, 248, 241, 0.22); font-size: 11.5px; font-weight: 600; color: #f6f3ea;
     }
     .r-pills svg { width: 14px; height: 14px; color: var(--lime); flex: none; }
 
@@ -121,7 +121,98 @@
     .r-vis-card img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
     .r-vis-card--dark {
       background: linear-gradient(155deg, #1b1e11 0%, #0e0e0c 100%);
-      border: 1px solid rgba(212, 245, 60, 0.38); color: var(--card); text-align: center;
+      border: 1px solid rgba(212, 245, 60, 0.38); color: #f6f3ea; text-align: center;
+    }
+
+    /* Full iPhone Pro Mockup with Animated iOS Messages (Slide 3) */
+    .iphone-pro {
+      position: relative; z-index: 2;
+      width: 146px; height: 268px;
+      border-radius: 28px; padding: 5px;
+      background: linear-gradient(145deg, #4b4d46 0%, #1c1d19 45%, #373932 100%);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      transform: translateX(28px) rotate(3deg) scale(0.94);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+      flex: none;
+    }
+    .r-slide.active .iphone-pro { transform: translateX(0) rotate(-1.5deg) scale(1); }
+    .iphone-pro::before {
+      content: ""; position: absolute; right: -2px; top: 68px; width: 2px; height: 30px;
+      background: #4b4d46; border-radius: 0 2px 2px 0;
+    }
+    .iphone-screen {
+      width: 100%; height: 100%; border-radius: 23px;
+      background: #0c0e0d; color: #f6f3ea; overflow: hidden;
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ios-status {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px 3px; font-size: 7.5px; font-weight: 700; color: #f6f3ea;
+      position: relative;
+    }
+    .ios-island {
+      width: 42px; height: 11px; border-radius: 999px; background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ios-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 3px 8px 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .ios-contact { display: flex; align-items: center; gap: 5px; }
+    .ios-av {
+      width: 18px; height: 18px; border-radius: 999px;
+      background: var(--lime); color: #0e0e0c;
+      display: grid; place-items: center; font-size: 8.5px; font-weight: 800;
+    }
+    .ios-name b { display: block; font-size: 8px; line-height: 1.1; color: #f6f3ea; }
+    .ios-name span { display: block; font-size: 6.5px; color: var(--lime); font-weight: 600; }
+    .ios-thread {
+      flex: 1; padding: 7px 7px 4px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
+      overflow: hidden;
+    }
+    .mc-row { display: flex; flex-direction: column; gap: 1.5px; opacity: 0; transform: translateY(8px) scale(0.95); }
+    .mc-row--me { align-items: flex-end; }
+    .r-slide.active .mc-row {
+      animation: mcPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .r-slide.active .mc-row-1 { animation-delay: 0.25s; }
+    .r-slide.active .mc-row-2 { animation-delay: 1.55s; }
+    .r-slide.active .mc-row-3 { animation-delay: 2.85s; }
+    @keyframes mcPopIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mc-bub {
+      max-width: 88%; padding: 5px 7px; border-radius: 11px 11px 11px 3px;
+      background: #232724; color: #eef3ef; font-size: 7.6px; line-height: 1.28;
+    }
+    .mc-bub--me {
+      border-radius: 11px 11px 3px 11px;
+      background: var(--lime); color: #0e0e0c; font-weight: 600;
+    }
+    .mc-time { font-size: 6px; opacity: 0.65; padding: 0 3px; }
+    .ios-composer {
+      margin: 3px 6px 5px; padding: 3px 3px 3px 8px; border-radius: 999px;
+      background: #1b1e1c; border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 7.2px; color: #9aa39d;
+    }
+    .ios-send {
+      width: 15px; height: 15px; border-radius: 999px;
+      background: var(--lime); color: #0e0e0c;
+      display: grid; place-items: center; font-size: 8px; font-weight: 900;
+    }
+    .ios-home-bar {
+      width: 44px; height: 3px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45); margin: 0 auto 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mc-row { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .iphone-pro { transition: none !important; transform: none !important; }
     }
 
     /* Animated Progress Indicators along bottom of Hero Banner */
@@ -667,7 +758,7 @@
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </button>
           <div class="pop-menu" id="profileMenu">
-            <a href="auth.html">My Profile</a>
+            <a href="account.html">Account &amp; Settings</a>
             <a href="index.html?filter=saved#pickedProducts">Saved Items</a>
             <a href="index.html?drawer=orders">My Orders &amp; Cart</a>
             <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); switchView('escrow');">My Resell &amp; Escrow</button>
@@ -686,7 +777,6 @@
         <div class="fab-top-bar">
           <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime);">bazar® Resell · Mauritius</span>
           <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" id="resellPauseBtn" onclick="toggleResellPause()" style="padding:5px 10px;border-radius:999px;background:rgba(251,248,241,0.1);border:1px solid rgba(251,248,241,0.2);color:#e2dcd0;font-size:11px;font-weight:600;">Pause</button>
             <div class="view-tabs" role="tablist">
               <button type="button" id="v-browse" class="on" onclick="switchView('browse')">Browse</button>
               <button type="button" id="v-escrow" onclick="switchView('escrow')">My Escrow <span class="cnt">1</span></button>
@@ -746,9 +836,45 @@
                 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice Note</span>
               </div>
             </div>
-            <div class="r-visual">
-              <div class="r-vis-back" aria-hidden="true"></div>
-              <div class="r-vis-card"><img src="photos/resell-headphones.jpg" alt="Direct call and voice interaction"></div>
+            <div class="r-visual" style="height:auto;">
+              <div class="iphone-pro" aria-label="iPhone Pro live seller messaging preview">
+                <div class="iphone-screen">
+                  <div class="ios-status" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="ios-island"></span>
+                    <span>5G</span>
+                  </div>
+                  <div class="ios-nav">
+                    <div class="ios-contact">
+                      <span class="ios-av">A</span>
+                      <div class="ios-name">
+                        <b>Ayaan · Verified</b>
+                        <span>● Active now</span>
+                      </div>
+                    </div>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                  </div>
+                  <div class="ios-thread">
+                    <div class="mc-row mc-row-1">
+                      <div class="mc-bub">Still available! Mint condition, box included.</div>
+                      <span class="mc-time">09:52</span>
+                    </div>
+                    <div class="mc-row mc-row--me mc-row-2">
+                      <div class="mc-bub mc-bub--me">Meet at Caudan with Bazar Escrow?</div>
+                      <span class="mc-time">Delivered</span>
+                    </div>
+                    <div class="mc-row mc-row-3">
+                      <div class="mc-bub">Yes! Held safely until handover ✓</div>
+                      <span class="mc-time">09:53</span>
+                    </div>
+                  </div>
+                  <div class="ios-composer" aria-hidden="true">
+                    <span>iMessage…</span>
+                    <span class="ios-send">↑</span>
+                  </div>
+                  <div class="ios-home-bar" aria-hidden="true"></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1744,15 +1870,7 @@
     (function initResellBanner() {
       var slides = document.querySelectorAll("#resellSlides .r-slide");
       var banner = document.getElementById("resellBanner");
-      var cur = 0, tmr = null, startX = null, bannerPaused = false;
-
-      window.toggleResellPause = function () {
-        bannerPaused = !bannerPaused;
-        var b = document.getElementById("resellPauseBtn");
-        if (b) b.textContent = bannerPaused ? "Play" : "Pause";
-        if (bannerPaused) clearInterval(tmr);
-        else resetTimer();
-      };
+      var cur = 0, tmr = null, startX = null;
 
       window.goResellSlide = function (next) {
         if (!slides.length) return;
@@ -1768,7 +1886,9 @@
 
       function resetTimer() {
         clearInterval(tmr);
-        if (bannerPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // No auto-play when the device or Account → Preferences asks for less motion.
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.getAttribute("data-motion") === "reduce") return;
         tmr = setInterval(function () { window.goResellSlide(cur + 1); }, 5200);
       }
 

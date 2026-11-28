@@ -489,3 +489,56 @@ button:active:not(:disabled) { transform: scale(0.97); }
     min-block-size: 40px;
   }
 }
+
+/* ───────────────────────── THEME VARIANTS (Account → Preferences) ─────────────────────────
+   Four brand themes, all lime + black + cream, with different contrast and mixes:
+     Cream          data-theme="light"                          (default light)
+     Night          data-theme="dark"                           (default dark)
+     Lime           data-theme="light" + data-palette="lime"     lime-tinted canvas, bolder accents
+     High contrast  data-theme="dark"  + data-palette="contrast" near-black, brightest text, lime outlines
+   Lime builds on light and High contrast builds on dark, so each page's own dark-mode rules still apply. */
+:root[data-theme="light"][data-palette="lime"] {
+  --cream: #eef4cf;        /* lime-tinted canvas */
+  --card: #fafcef;
+  --surface-2: #e2ebb8;
+  --line: #cbd894;
+  --muted: #4a5230;        /* 8.2:1 on card */
+  --black: #0e0e0c;
+  --black-2: #262621;
+  --lime-ink: #3d5200;     /* 7.9:1 on canvas */
+  --focus-ring: #3d5200;
+  --scrollbar-track: #e2ebb8;
+  --scrollbar-thumb: #6f7b3c;
+}
+:root[data-theme="dark"][data-palette="contrast"] {
+  --cream: #050505;        /* near-black canvas */
+  --card: #0e0e0c;
+  --surface-2: #1a1c15;
+  --line: #75862f;         /* lime outline, 4.4:1 on card */
+  --muted: #e2dccb;        /* 13.9:1 on card */
+  --black: #fbf8f1;        /* brightest text (no pure white) */
+  --black-2: #f6f3ea;
+  --lime-ink: #d4f53c;
+  --focus-ring: #d4f53c;
+  --scrollbar-track: #0e0e0c;
+  --scrollbar-thumb: #a8bd3a;
+}
+:root[data-palette="contrast"] :where(a, button, input, select, textarea):focus-visible {
+  outline-width: 3px !important;
+}
+
+/* Reduce motion (Account → Preferences): calms every animation on every screen. */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Profile picture inside the round account button (all screens) */
+.profile-btn img, .profile-av img {
+  width: 100%; height: 100%; border-radius: 999px; object-fit: cover; display: block;
+}
+.profile-btn:has(img) { padding: 0; overflow: hidden; }

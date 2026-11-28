@@ -24,7 +24,7 @@ export default function NotFound() {
         businesses on the marketplace, or create your own free shop.
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", marginTop: 6 }}>
-        <a href="/" className="btn btn-black">
+        <a href="/index.html" className="btn btn-black">
           Browse Marketplace
         </a>
         <a href="/onboarding" className="btn btn-lime">

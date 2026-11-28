@@ -11,7 +11,30 @@
  */
 (function () {
   var THEME_KEY = "bazar-theme";
+  var PALETTE_KEY = "bazar-palette";   // "lime" (on light) or "contrast" (on dark)
+  var MOTION_KEY = "bazar-motion";     // "reduce" calms animations everywhere
+  var AVATAR_KEY = "bazar-avatar";     // preview-mode profile picture (signed out)
   var CART_KEY = "bazar-cart";
+
+  // The four brand themes offered in Account → Preferences.
+  var VARIANTS = {
+    cream:    { theme: "light", palette: null },
+    night:    { theme: "dark",  palette: null },
+    lime:     { theme: "light", palette: "lime" },
+    contrast: { theme: "dark",  palette: "contrast" }
+  };
+  var THEME_COLORS = { cream: "#f4f0e6", night: "#10120e", lime: "#eef4cf", contrast: "#050505" };
+
+  function readKey(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function writeKey(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch {} }
+
+  /** Palette only counts when it matches its base (lime needs light, contrast needs dark). */
+  function paletteFor(resolved) {
+    var p = readKey(PALETTE_KEY);
+    if (p === "lime" && resolved === "light") return "lime";
+    if (p === "contrast" && resolved === "dark") return "contrast";
+    return null;
+  }
 
   function ensureMeta(name, defaultContent) {
     var meta = document.querySelector('meta[name="' + name + '"]');
@@ -44,8 +67,12 @@
     document.documentElement.setAttribute("data-theme", resolved);
     meta.content = storedOrNull ? storedOrNull : "light dark";
 
+    var palette = paletteFor(resolved);
+    if (palette) document.documentElement.setAttribute("data-palette", palette);
+    else document.documentElement.removeAttribute("data-palette");
+
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = resolved === "dark" ? "#10120e" : "#f4f0e6";
+    if (themeColor) themeColor.content = THEME_COLORS[palette || (resolved === "dark" ? "night" : "cream")];
 
     var btn = document.getElementById("themeToggleBtn");
     if (btn) {
@@ -61,13 +88,52 @@
     document.querySelectorAll("iframe").forEach(function (frame) {
       try {
         if (frame.contentDocument && frame.contentDocument.documentElement) {
-          frame.contentDocument.documentElement.setAttribute("data-theme", resolved);
+          var fr = frame.contentDocument.documentElement;
+          fr.setAttribute("data-theme", resolved);
+          if (palette) fr.setAttribute("data-palette", palette); else fr.removeAttribute("data-palette");
         }
       } catch {}
     });
 
-    window.dispatchEvent(new CustomEvent("bazar-theme-change", { detail: { theme: resolved } }));
+    window.dispatchEvent(new CustomEvent("bazar-theme-change", { detail: { theme: resolved, palette: palette, variant: currentVariant() } }));
   }
+
+  /** Which of the four themes is showing now ("cream", "night", "lime", "contrast"). */
+  function currentVariant() {
+    var resolved = currentResolvedTheme();
+    return paletteFor(resolved) || (resolved === "dark" ? "night" : "cream");
+  }
+
+  /** True when the person has never picked a theme (it follows the device). */
+  function followsDevice() {
+    var t = readKey(THEME_KEY);
+    return t !== "dark" && t !== "light";
+  }
+
+  /** Pick one of the four themes, or "system" to follow the device again. */
+  function setThemeVariant(name) {
+    if (name === "system") {
+      writeKey(THEME_KEY, null);
+      writeKey(PALETTE_KEY, null);
+      applyTheme(null);
+      return;
+    }
+    var v = VARIANTS[name];
+    if (!v) return;
+    writeKey(THEME_KEY, v.theme);
+    writeKey(PALETTE_KEY, v.palette);
+    applyTheme(v.theme);
+  }
+
+  function applyMotion() {
+    if (readKey(MOTION_KEY) === "reduce") document.documentElement.setAttribute("data-motion", "reduce");
+    else document.documentElement.removeAttribute("data-motion");
+  }
+  function setReduceMotion(on) {
+    writeKey(MOTION_KEY, on ? "reduce" : null);
+    applyMotion();
+  }
+  applyMotion();
 
   var initialStored = null;
   try {
@@ -84,6 +150,7 @@
   tBtn.onclick = function () {
     var next = currentResolvedTheme() === "dark" ? "light" : "dark";
     var sys = systemPrefersDark() ? "dark" : "light";
+    writeKey(PALETTE_KEY, null); // the quick sun/moon switch goes back to plain Cream / Night
     try {
       if (next === sys) localStorage.removeItem(THEME_KEY);
       else localStorage.setItem(THEME_KEY, next);
@@ -102,7 +169,12 @@
   applyTheme(initialStored);
 
   window.addEventListener("storage", function (ev) {
-    if (ev.key === THEME_KEY) applyTheme(ev.newValue === "dark" || ev.newValue === "light" ? ev.newValue : null);
+    if (ev.key === THEME_KEY || ev.key === PALETTE_KEY) {
+      var t = readKey(THEME_KEY);
+      applyTheme(t === "dark" || t === "light" ? t : null);
+    }
+    if (ev.key === MOTION_KEY) applyMotion();
+    if (ev.key === AVATAR_KEY) paintLocalAvatar();
     if (ev.key === CART_KEY) syncSharedCartBadge();
   });
   if (window.matchMedia) {
@@ -154,18 +226,48 @@
   }
   syncSharedCartBadge();
 
-  /* ───── Shared Auth-State Sync for Buyer Profile Menus (#profileMenu) ───── */
+  /* ───── Shared Account Menu (#profileMenu): profile picture, clickable Account header ───── */
+  function safeImg(url) {
+    return typeof url === "string" &&
+      /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(url) &&
+      !/["'<>\s]/.test(url) ? url : "";
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, ""); }
+  function initialsOf(name) {
+    return String(name || "").trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+  }
+  function paintAvatar(btn, url, fallbackText) {
+    if (!btn) return;
+    if (btn.__bazarOrig == null) btn.__bazarOrig = btn.innerHTML;
+    var src = safeImg(url);
+    if (src) btn.innerHTML = '<img alt="" src="' + src + '">';
+    else if (fallbackText) btn.textContent = fallbackText;
+    else btn.innerHTML = btn.__bazarOrig;
+  }
+
+  var signedInMe = null;
+  /** Signed out (preview mode): show the picture saved on this device, if any. */
+  function paintLocalAvatar() {
+    if (signedInMe) return;
+    var local = readKey(AVATAR_KEY);
+    document.querySelectorAll(".profile-btn").forEach(function (b) { paintAvatar(b, local, ""); });
+  }
+  paintLocalAvatar();
+
   var profileMenu = document.getElementById("profileMenu");
   if (profileMenu) {
     fetch("/api/me")
       .then(function (r) { return r.json(); })
       .then(function (me) {
         if (!me || !me.signedIn) return;
+        signedInMe = me;
+        var email = (me.user && me.user.email) || me.email || "";
         var btn = profileMenu.parentElement && profileMenu.parentElement.querySelector(".profile-btn");
-        var displayName = (me.profile && me.profile.full_name) || (me.shop && me.shop.name) || me.email || "Account";
+        var displayName = (me.profile && me.profile.full_name) || (me.shop && me.shop.name) || email || "My account";
+        var initials = initialsOf(displayName);
+        var avatar = safeImg(me.profile && me.profile.avatar_url);
         if (btn) {
-          var initials = displayName.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
-          if (initials) btn.textContent = initials;
+          paintAvatar(btn, avatar, initials);
           btn.setAttribute("aria-label", "Account menu (" + displayName + ")");
         }
         var extra = "";
@@ -176,17 +278,21 @@
           extra += '<a href="/onboarding">Open a Shop on Bazar</a>';
         }
         profileMenu.innerHTML =
-          '<div style="padding:8px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px;">' +
-            '<b style="display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-              displayName.replace(/[<>&"]/g, "") +
-            '</b>' +
-            '<span style="font-size:11px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-              (me.email || "").replace(/[<>&"]/g, "") +
+          // The header is a real link: tap your name to manage your account.
+          '<a href="/account" style="gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);border-radius:10px 10px 4px 4px;margin-bottom:4px;">' +
+            '<span style="width:36px;height:36px;border-radius:999px;background:var(--black);color:var(--lime);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;overflow:hidden;">' +
+              (avatar ? '<img alt="" src="' + avatar + '" style="width:100%;height:100%;object-fit:cover;">' : esc(initials)) +
             '</span>' +
-          '</div>' +
+            '<span style="min-width:0;display:block;">' +
+              '<b style="display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(displayName) + '</b>' +
+              '<span style="font-size:11px;font-weight:500;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(email) + '</span>' +
+              '<span style="font-size:11px;font-weight:700;color:var(--lime-ink);display:block;">Manage account →</span>' +
+            '</span>' +
+          '</a>' +
+          '<a href="/account">Account &amp; Settings</a>' +
           extra +
-          '<a href="/?filter=saved#pickedProducts">Saved Items</a>' +
-          '<a href="/?drawer=orders">My Orders &amp; Cart</a>' +
+          '<a href="/index.html?filter=saved#pickedProducts">Saved Items</a>' +
+          '<a href="/index.html?drawer=orders">My Orders &amp; Cart</a>' +
           '<a href="/resell?view=escrow">My Resell &amp; Escrow</a>' +
           '<div class="pop-sep"></div>' +
           '<button type="button" id="sharedSignOutBtn" style="color:#b83232;">Sign out</button>';
@@ -205,6 +311,16 @@
   window.BazarShell = {
     currentTheme: currentResolvedTheme,
     applyTheme: applyTheme,
+    currentVariant: currentVariant,
+    followsDevice: followsDevice,
+    setThemeVariant: setThemeVariant,
+    reduceMotion: function () { return readKey(MOTION_KEY) === "reduce"; },
+    setReduceMotion: setReduceMotion,
+    localAvatar: function () { return safeImg(readKey(AVATAR_KEY)); },
+    setLocalAvatar: function (dataUrl) { writeKey(AVATAR_KEY, safeImg(dataUrl) || null); paintLocalAvatar(); },
+    paintAvatar: function (url, name) {
+      document.querySelectorAll(".profile-btn").forEach(function (b) { paintAvatar(b, url, initialsOf(name)); });
+    },
     syncCartBadge: syncSharedCartBadge
   };
 

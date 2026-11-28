@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
-  <script>try{var _t=localStorage.getItem("bazar-theme");if(_t==="dark"||_t==="light"){document.documentElement.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;}}catch(e){}</script>
+  <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#0e0e0c">
   <title>Bazar — Every Mauritian business, one intelligent app</title>
   <link rel="stylesheet" href="brand.css">
@@ -705,48 +705,58 @@
       padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
 
-    /* ───── 7. LEMON-GREEN BRANDED FOOTER WITH ASCII ANIMATION ───── */
+    /* ───── 7. LEMON-GREEN BRANDED FOOTER WITH BACKGROUND ASCII ANIMATION ───── */
     footer.bz-footer {
       position: relative;
       background:
-        radial-gradient(64% 48% at 50% 0%, rgba(212, 245, 60, 0.12), transparent 72%),
-        #0e0e0c;
+        radial-gradient(70% 55% at 50% 0%, rgba(212, 245, 60, 0.08), transparent 70%),
+        #0b0c09;
       color: #f6f3ea;
       border-top: 2px solid var(--lime);
-      padding: 52px 0 32px;
+      padding: 64px 0 36px;
       overflow: hidden;
     }
-    .foot-ascii-box {
-      background: #14170f;
-      border: 1px solid rgba(212, 245, 60, 0.24);
-      border-radius: 18px;
-      padding: 14px 18px 16px;
-      margin-bottom: 40px;
-      box-shadow: inset 0 1px 0 rgba(212, 245, 60, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-    .foot-ascii-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px dashed rgba(212, 245, 60, 0.2);
+    .foot-ascii-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      padding: 12px 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #c8d2a2;
+      font-size: clamp(0.68rem, 0.9vw, 0.84rem);
+      line-height: 1.35;
+      color: rgba(212, 245, 60, 0.14);
+      white-space: pre;
+      overflow: hidden;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: 0.06em;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.55) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.55) 100%);
     }
-    .foot-ascii-status {
+    .foot-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .foot-status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-width: 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 245, 60, 0.08);
+      border: 1px solid rgba(212, 245, 60, 0.24);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 18px;
     }
     .foot-ascii-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: var(--lime);
       box-shadow: 0 0 8px rgba(212, 245, 60, 0.75);
@@ -761,25 +771,12 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.82); }
     }
-    .foot-ascii-canvas {
-      margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: clamp(0.62rem, 1.05vw, 0.8rem);
-      line-height: 1.28;
-      color: var(--lime);
-      text-shadow: 0 0 12px rgba(212, 245, 60, 0.26);
-      white-space: pre;
-      overflow: hidden;
-      text-align: center;
-      user-select: none;
-      letter-spacing: 0.02em;
-    }
     .foot-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 36px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid rgba(212, 245, 60, 0.16);
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(212, 245, 60, 0.14);
     }
     .foot-brand .brand-mark .logo {
       background: var(--lime);
@@ -1492,21 +1489,16 @@
     </div>
   </section>
 
-  <!-- 7. LEMON-GREEN BRANDED FOOTER WITH ASCII ANIMATION -->
-  <footer class="bz-footer">
-    <div class="wrap">
-      <div class="foot-ascii-box" id="footAsciiBox">
-        <div class="foot-ascii-bar">
-          <span class="foot-ascii-status">
-            <span class="foot-ascii-dot" aria-hidden="true"></span>
-            <span>BAZAR.MU // LIVE ISLAND MARKETPLACE</span>
-          </span>
-        </div>
-        <pre class="foot-ascii-canvas" id="footAsciiCanvas" aria-hidden="true"></pre>
-      </div>
-
+  <!-- 7. LEMON-GREEN BRANDED FOOTER WITH BACKGROUND ASCII ANIMATION -->
+  <footer class="bz-footer" id="bzFooter">
+    <pre class="foot-ascii-bg" id="footAsciiCanvas" aria-hidden="true"></pre>
+    <div class="wrap foot-inner">
       <div class="foot-grid">
         <div class="foot-brand">
+          <div class="foot-status-pill">
+            <span class="foot-ascii-dot" aria-hidden="true"></span>
+            <span>Bazar Mauritius · Live</span>
+          </div>
           <a href="index.html" class="brand-mark">
             <span class="logo">bazar</span>
             <span class="sub">Mauritius</span>
@@ -1797,11 +1789,11 @@
       revealEls.forEach(function (el) { io.observe(el); });
     }
 
-    // 3. Lemon-Green Branded Footer ASCII Wave & Signal Animation
+    // 3. Low-Contrast Lemon-Green Background ASCII Wave Animation
     (function initFooterAscii() {
       var canvas = document.getElementById("footAsciiCanvas");
-      var box = document.getElementById("footAsciiBox");
-      if (!canvas || !box) return;
+      var footer = document.getElementById("bzFooter");
+      if (!canvas || !footer) return;
 
       var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var inView = true;
@@ -1815,70 +1807,49 @@
         "██╔══██╗██╔══██║ ███╔╝  ██╔══██║██╔══██╗",
         "██████╔╝██║  ██║███████╗██║  ██║██║  ██║"
       ];
-      var COMPACT_MARK = [
-        "╔════════════════════════════════════╗",
-        "║ ◈  B A Z A R · M A U R I T I U S ◈ ║",
-        "╚════════════════════════════════════╝"
-      ];
-      var WAVE_GLYPHS = [" ", "·", ":", "~", "░", "▒", "▓", "▒", "░", "~", ":", "·"];
-      var SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-      var TOWNS = "PORT LOUIS  ·  CUREPIPE  ·  GRAND BAIE  ·  MAHEBOURG  ·  ROSE HILL  ·  QUATRE BORNES  ·  MRA VAT & ESCROW READY";
+      var WAVE_GLYPHS = [" ", " ", ".", "·", ":", "~", "░", "~", ":", "·", ".", " "];
 
-      function getCols() {
-        var w = box.clientWidth || 720;
-        if (w < 480) return 40;
-        if (w < 720) return 56;
-        if (w < 1024) return 72;
-        return 84;
+      function getGridSize() {
+        var w = footer.clientWidth || 1200;
+        var h = footer.clientHeight || 360;
+        var cols = Math.max(44, Math.min(130, Math.floor(w / 11)));
+        var rows = Math.max(12, Math.min(26, Math.floor(h / 18)));
+        return { cols: cols, rows: rows };
       }
 
       function waveChar(col, row, phase) {
-        var v = Math.sin(col * 0.22 - phase + row * 0.7) + Math.cos(col * 0.11 + phase * 0.6 - row * 0.4);
+        var v = Math.sin(col * 0.16 - phase + row * 0.48) + Math.cos(col * 0.08 + phase * 0.55 - row * 0.32);
         var norm = (v + 2) / 4;
         var idx = Math.min(WAVE_GLYPHS.length - 1, Math.max(0, Math.floor(norm * WAVE_GLYPHS.length)));
         return WAVE_GLYPHS[idx];
       }
 
       function renderFrame(step) {
-        var cols = getCols();
-        var phase = step * 0.24;
-        var compact = cols < 54;
-        var art = compact ? COMPACT_MARK : WORDMARK;
+        var size = getGridSize();
+        var cols = size.cols;
+        var rows = size.rows;
+        var phase = step * 0.16;
+        var markTop = Math.max(2, Math.floor((rows - WORDMARK.length) / 2));
         var lines = [];
 
-        // Top ambient wave rail
-        var topWave = "";
-        for (var c = 0; c < cols; c++) topWave += waveChar(c, 0, phase);
-        lines.push(topWave);
+        for (var r = 0; r < rows; r++) {
+          var rowStr = "";
+          var wmIdx = r - markTop;
+          var hasMark = cols >= 56 && wmIdx >= 0 && wmIdx < WORDMARK.length;
+          var core = hasMark ? WORDMARK[wmIdx] : "";
+          var leftStart = hasMark ? Math.floor((cols - core.length) / 2) : -1;
+          var rightStart = hasMark ? leftStart + core.length : -1;
 
-        // Centerpiece BAZAR wordmark flanked by animated lemon-green signal waves
-        for (var r = 0; r < art.length; r++) {
-          var core = art[r];
-          if (core.length >= cols) {
-            lines.push(core.slice(0, cols));
-            continue;
+          for (var c = 0; c < cols; c++) {
+            if (hasMark && c >= leftStart && c < rightStart) {
+              var ch = core.charAt(c - leftStart);
+              rowStr += ch === " " ? waveChar(c, r, phase) : ch;
+            } else {
+              rowStr += waveChar(c, r, phase);
+            }
           }
-          var totalPad = cols - core.length;
-          var leftPad = Math.floor(totalPad / 2);
-          var rightPad = totalPad - leftPad;
-          var leftStr = "";
-          var rightStr = "";
-          for (var l = 0; l < leftPad; l++) {
-            leftStr += l >= leftPad - 2 ? " " : waveChar(l, r + 1, phase);
-          }
-          for (var k = 0; k < rightPad; k++) {
-            rightStr += k < 2 ? " " : waveChar(leftPad + core.length + k, r + 1, phase);
-          }
-          lines.push(leftStr + core + rightStr);
+          lines.push(rowStr);
         }
-
-        // Bottom live island ticker rail
-        var spin = SPINNER[step % SPINNER.length];
-        var marqueeSrc = "   " + TOWNS + "   ";
-        var innerW = Math.max(18, cols - 6);
-        var offset = step % marqueeSrc.length;
-        var scrolled = (marqueeSrc + marqueeSrc).slice(offset, offset + innerW);
-        lines.push("[" + spin + "] " + scrolled + " [" + spin + "]");
 
         canvas.textContent = lines.join("\n");
       }
@@ -1889,7 +1860,7 @@
           timerId = setInterval(function () {
             tick += 1;
             renderFrame(tick);
-          }, 115);
+          }, 135);
         } else if (!shouldRun && timerId) {
           clearInterval(timerId);
           timerId = null;
@@ -1901,7 +1872,7 @@
           inView = Boolean(entries[0] && entries[0].isIntersecting);
           syncState();
         }, { threshold: 0.05 });
-        asciiIo.observe(box);
+        asciiIo.observe(footer);
       }
 
       window.addEventListener("resize", function () {
