@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      // Buyers open straight on the app Home.
-      { source: "/", destination: "/index.html" },
+      // The site opens on the Bazar landing page (business.html) first.
+      { source: "/", destination: "/business.html" },
       // Short addresses: /map -> /map.html, /resell -> /resell.html …
       { source: `/:screen(${SCREENS})`, destination: "/:screen.html" },
     ];
