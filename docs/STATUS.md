@@ -67,6 +67,11 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - **Google:** `GET|POST /api/auth/google` starts it, `GET /api/auth/callback` finishes it.
   Needs Google turned on in Supabase (see below).
 
+### Landing and Google button (29 Nov)
+- The site root `/` opens the landing page `business.html` first (rewrite in `next.config.ts`).
+- The "Continue with Google" button uses the lime brand style; Google's own "G" stays in full colour.
+- Still to do: the Google Cloud consent screen shows the raw Supabase host. Set the app name, logo, home, privacy and terms (Bazar domain) under OAuth consent screen → Branding, then submit for verification. Custom Supabase domain is optional (paid).
+
 ### Next
 1. Fill `.env`: publishable key, secret key, Resend key. Then test each method for real.
 2. Turn on Google in Supabase: Authentication → Providers → Google, with the Google OAuth client ID and secret; add `http://localhost:3000/api/auth/callback` under URL Configuration → Redirect URLs.
