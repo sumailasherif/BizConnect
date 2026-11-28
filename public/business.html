@@ -19,7 +19,7 @@
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-beams, .hero-aura, .hero-wave i, .orbit-ring, .marquee-track, .scan-frame::after, .wave-bars { animation: none !important; }
+      .hero-beams, .hero-aura, .hero-wave i, .orbit-ring, .scan-frame::after, .wave-bars { animation: none !important; }
       .reveal, .phone-frame, .receipt-stage .receipt-paper, .bd-fill, .profit-line { transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
 
@@ -393,26 +393,6 @@
     .trust-rot { display: block; min-height: 1.4em; transition: opacity .35s ease, transform .35s ease; }
     .trust-rot.out { opacity: 0; transform: translateY(6px); }
 
-    /* Auto-scrolling Mauritius SME Marquee right below hero */
-    .marquee-bar {
-      background: var(--card); border-bottom: 1px solid var(--line);
-      overflow: hidden; padding: 14px 0;
-    }
-    .marquee-track {
-      display: flex; align-items: center; gap: 40px; width: max-content;
-      animation: mqScroll 24s linear infinite;
-    }
-    .marquee-track span {
-      font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 10px;
-    }
-    .marquee-track span::before {
-      content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--lime-ink);
-    }
-    @keyframes mqScroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
     @media (min-width: 768px) {
       .orbit-stage { height: 270px; margin-top: 44px; }
       .orbit-card { width: 196px; height: 210px; top: -105px; left: -98px; }
@@ -1168,14 +1148,6 @@
     <!-- Kinetic Vertical-Bar Equalizer Waveform -->
     <div class="hero-wave" id="heroWave" aria-hidden="true"></div>
   </section>
-
-  <!-- MAURITIUS BUSINESSES MARQUEE STRIP -->
-  <div class="marquee-bar" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Caudan Waterfront</span><span>Dodo Café Boutique</span><span>Chelsea's Cup N Cake</span><span>Le Fournil Bakery</span><span>Bookcourt Port Louis</span><span>Grand Baie</span><span>Curepipe</span><span>Bagatelle</span><span>Mahébourg</span>
-      <span>Caudan Waterfront</span><span>Dodo Café Boutique</span><span>Chelsea's Cup N Cake</span><span>Le Fournil Bakery</span><span>Bookcourt Port Louis</span><span>Grand Baie</span><span>Curepipe</span><span>Bagatelle</span><span>Mahébourg</span>
-    </div>
-  </div>
 
   <!-- 3. SNEAK PEEK 3-PHONE SHOWCASE (Ondira-inspired) -->
   <section class="sneak-band" aria-label="App sneak peek">
