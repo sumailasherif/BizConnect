@@ -239,12 +239,12 @@
     dialog {
       border: 1px solid var(--line); border-radius: 20px; padding: 0;
       background: var(--card); color: var(--black);
-      width: min(92vw, 440px); max-height: 85svh;
+      width: min(92vw, 440px); max-height: 85dvh;
       box-shadow: 0 24px 60px rgba(14, 14, 12, 0.35);
     }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgba(14, 14, 12, 0.55); backdrop-filter: blur(3px); }
-    dialog.side-ai { margin: auto 12px 12px auto; height: min(84svh, 620px); display: flex; flex-direction: column; }
+    dialog.side-ai { margin: auto 12px 12px auto; height: min(84dvh, 620px); display: flex; flex-direction: column; }
     dialog.side-ai:not([open]) { display: none; }
     .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--cream); border-bottom: 1px solid var(--line); }
     .dlg-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
@@ -320,7 +320,7 @@
       .kpi-row { grid-template-columns: repeat(4, 1fr); }
       .bento-upper { grid-template-columns: 2fr 1fr; }
       .bento-lower { grid-template-columns: 1.75fr 1fr; }
-      dialog.side-ai { margin: 16px 16px 16px auto; height: calc(100svh - 32px); max-height: none; width: 400px; }
+      dialog.side-ai { margin: 16px 16px 16px auto; height: calc(100dvh - 32px); max-height: none; width: 400px; }
     }
 
     /* ───── LAPTOP (1280px+) ───── */

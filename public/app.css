@@ -4,8 +4,10 @@
 /* ───── APP BAR (top) ───── */
 .app-bar {
   position: sticky; top: 0; z-index: 20;
-  min-height: calc(var(--top-bar) + env(safe-area-inset-top));
-  padding-top: env(safe-area-inset-top);
+  min-height: calc(var(--top-bar) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: color-mix(in oklab, var(--cream) 88%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -46,8 +48,10 @@
 main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom)); }
 .tab-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  min-height: calc(var(--tab-bar) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  min-height: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: color-mix(in oklab, var(--card) 92%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);

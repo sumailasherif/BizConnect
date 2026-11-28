@@ -46,7 +46,7 @@
     /* ───── MAP AREA: fills the space between the top bar and the tab bar ───── */
     main.map-main {
       position: relative; padding: 0;
-      height: calc(100svh - var(--top-bar) - var(--tab-bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      height: calc(100dvh - var(--top-bar) - var(--tab-bar) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       min-height: 420px;
     }
     #map { position: absolute; inset: 0; background: var(--cream); }
@@ -163,7 +163,12 @@
     .maplibregl-ctrl-attrib { font-size: 10px; }
     .maplibregl-ctrl-group { border-radius: 12px !important; overflow: hidden; }
 
-    /* ───── LAPTOP: card + nearby list sit in a left panel ───── */
+    /* ───── TABLET: keep place card compact instead of stretching full width ───── */
+    @media (min-width: 48em) and (max-width: 79.99em) {
+      .place { max-width: 440px; }
+    }
+
+    /* ───── DESKTOP / LAPTOP: card + nearby list sit in a left panel ───── */
     @media (min-width: 80em) {
       .map-bottom {
         top: 108px; bottom: 16px; right: auto; width: 360px;

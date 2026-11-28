@@ -220,8 +220,8 @@
     /* ───── 2. FULL-BLEED DARK CATALIS × AURACORE HERO (Centered + 3D Curved Orbit Carousel) ───── */
     .hero-wrap {
       position: relative; background: var(--black); color: var(--card);
-      min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
-      padding-top: calc(96px + env(safe-area-inset-top)); padding-bottom: 72px;
+      min-height: min(100dvh, 920px); display: flex; flex-direction: column; justify-content: center;
+      padding-top: calc(96px + env(safe-area-inset-top, 0px)); padding-bottom: 72px;
       overflow: hidden;
     }
     /* Halftone dot-matrix dither */
@@ -725,28 +725,163 @@
       padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
 
-    /* ───── 7. STRUCTURED MULTI-COLUMN HAIRLINE FOOTER (Auracore style) ───── */
-    footer {
-      background: var(--card); border-top: 1px solid var(--line);
-      padding: 48px 0 28px;
+    /* ───── 7. LEMON-GREEN BRANDED FOOTER WITH ASCII ANIMATION ───── */
+    footer.bz-footer {
+      position: relative;
+      background:
+        radial-gradient(64% 48% at 50% 0%, rgba(212, 245, 60, 0.12), transparent 72%),
+        #0e0e0c;
+      color: #f6f3ea;
+      border-top: 2px solid var(--lime);
+      padding: 52px 0 32px;
+      overflow: hidden;
+    }
+    .foot-ascii-box {
+      background: #14170f;
+      border: 1px solid rgba(212, 245, 60, 0.24);
+      border-radius: 18px;
+      padding: 14px 18px 16px;
+      margin-bottom: 40px;
+      box-shadow: inset 0 1px 0 rgba(212, 245, 60, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .foot-ascii-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(212, 245, 60, 0.2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c8d2a2;
+    }
+    .foot-ascii-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .foot-ascii-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--lime);
+      box-shadow: 0 0 8px rgba(212, 245, 60, 0.75);
+      flex: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .foot-ascii-dot {
+        animation: footDotPulse 2.4s ease-in-out infinite;
+      }
+    }
+    @keyframes footDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .foot-ascii-canvas {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(0.62rem, 1.05vw, 0.8rem);
+      line-height: 1.28;
+      color: var(--lime);
+      text-shadow: 0 0 12px rgba(212, 245, 60, 0.26);
+      white-space: pre;
+      overflow: hidden;
+      text-align: center;
+      user-select: none;
+      letter-spacing: 0.02em;
     }
     .foot-grid {
-      display: grid; grid-template-columns: 1fr; gap: 32px;
-      padding-bottom: 36px; border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(212, 245, 60, 0.16);
     }
-    .foot-brand p { margin: 12px 0 18px; color: var(--muted); max-width: 280px; }
+    .foot-brand .brand-mark .logo {
+      background: var(--lime);
+      color: #0e0e0c;
+    }
+    .foot-brand .brand-mark .sub {
+      color: var(--lime);
+    }
+    .foot-brand p {
+      margin: 14px 0 22px;
+      color: #cbc5b5;
+      max-width: 300px;
+      line-height: 1.55;
+    }
+    .foot-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #0e0e0c;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .foot-cta:hover {
+      box-shadow: 0 8px 24px rgba(212, 245, 60, 0.28);
+      transform: translateY(-1px);
+    }
     .foot-col h4 {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--muted); margin: 0 0 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin: 0 0 16px;
     }
-    .foot-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .foot-col a { font-size: 14px; font-weight: 500; color: var(--black-2); }
-    .foot-col a:hover { color: var(--lime-ink); }
+    .foot-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .foot-col a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #e9e4d7;
+      transition: color 0.18s ease;
+    }
+    .foot-col a:hover {
+      color: var(--lime);
+    }
     .foot-bottom {
-      padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; font-size: 12px; color: var(--muted);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: #a9a495;
     }
-    .foot-legal { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .foot-legal a {
+      color: #cbc5b5;
+      transition: color 0.18s ease;
+    }
+    .foot-legal a:hover {
+      color: var(--lime);
+    }
 
     /* ───── SCROLL-TRIGGERED & MICRO ANIMATIONS (GPU-composited) ───── */
     .reveal {
@@ -825,7 +960,7 @@
       .sys-grid { grid-template-columns: repeat(3, 1fr); }
       .suite-grid { grid-template-columns: 0.95fr 1.15fr; gap: 28px; }
       .photo-strip { grid-template-columns: 1.4fr 1fr; }
-      .foot-grid { grid-template-columns: 1.5fr repeat(2, 1fr); }
+      .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
     }
 
     /* ───── LAPTOP (1280px+) ───── */
@@ -834,23 +969,13 @@
       .hero-wrap { padding-top: 110px; padding-bottom: 52px; }
       .assist-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; }
       .foot-grid {
-        grid-template-columns: 1.6fr repeat(3, 1fr); gap: 0;
+        grid-template-columns: 1.6fr 1fr 1fr; gap: 0;
       }
-      .foot-brand, .foot-col { padding: 0 28px; border-left: 1px solid var(--line); }
+      .foot-brand, .foot-col { padding: 0 36px; border-left: 1px solid rgba(212, 245, 60, 0.16); }
       .foot-brand { padding-left: 0; border-left: 0; }
     }
 
     /* ───── DARK MODE CONTRAST & MOTION POLISH FOR LANDING PAGE ───── */
-    .orbit-ring.paused, .marquee-track.paused, .hero-wave.paused i, .hero-beams.paused {
-      animation-play-state: paused !important;
-    }
-    .motion-pause-btn {
-      margin-top: 6px; padding: 4px 12px; border-radius: 999px;
-      background: rgba(251, 248, 241, 0.08); border: 1px solid rgba(251, 248, 241, 0.22);
-      color: #dfd9c8; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
-    }
-    .motion-pause-btn:hover { border-color: var(--lime); color: var(--lime); }
-
     :root[data-theme="dark"] .pill-nav {
       background: rgba(25, 28, 22, 0.92);
       border-color: rgba(212, 245, 60, 0.22);
@@ -1012,21 +1137,8 @@
     <div class="hero-trust">
       <span class="trust-rot" id="trustRot" aria-live="polite">Trusted by Mauritian SMEs &amp; shoppers across the island</span>
       <span class="hero-stars" aria-label="5 out of 5 stars">★★★★★</span>
-      <button type="button" class="motion-pause-btn" id="orbitPauseBtn" onclick="toggleHeroMotion()">Pause showcase</button>
     </div>
     <script>
-      function toggleHeroMotion() {
-        var ring = document.getElementById("orbitRing");
-        var mq = document.querySelector(".marquee-track");
-        var wave = document.getElementById("heroWave");
-        var beams = document.querySelector(".hero-beams");
-        var btn = document.getElementById("orbitPauseBtn");
-        var paused = ring.classList.toggle("paused");
-        if (mq) mq.classList.toggle("paused", paused);
-        if (wave) wave.classList.toggle("paused", paused);
-        if (beams) beams.classList.toggle("paused", paused);
-        btn.textContent = paused ? "Play showcase" : "Pause showcase";
-      }
       // Rotating trust line: one message per thing Bazar does. Add a line here when we add a feature
       // (and its translation row in i18n.js).
       (function () {
@@ -1408,52 +1520,52 @@
     </div>
   </section>
 
-  <!-- 7. STRUCTURED MULTI-COLUMN FOOTER -->
-  <footer>
+  <!-- 7. LEMON-GREEN BRANDED FOOTER WITH ASCII ANIMATION -->
+  <footer class="bz-footer">
     <div class="wrap">
+      <div class="foot-ascii-box" id="footAsciiBox">
+        <div class="foot-ascii-bar">
+          <span class="foot-ascii-status">
+            <span class="foot-ascii-dot" aria-hidden="true"></span>
+            <span>BAZAR.MU // LIVE ISLAND MARKETPLACE</span>
+          </span>
+        </div>
+        <pre class="foot-ascii-canvas" id="footAsciiCanvas" aria-hidden="true"></pre>
+      </div>
+
       <div class="foot-grid">
         <div class="foot-brand">
           <a href="index.html" class="brand-mark">
             <span class="logo">bazar</span>
             <span class="sub">Mauritius</span>
           </a>
-          <p class="t-body">Ready to shop local or grow your Mauritian business with AI?</p>
-          <a href="auth.html" class="ed-btn ed-btn--black"><span class="sq">+</span> Get Started</a>
+          <p class="t-body">Local shops, smart invoicing, and safe resell across Mauritius.</p>
+          <a href="auth.html?role=business&mode=signup" class="foot-cta">Open Free Shop <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="foot-col">
-          <h4>Product</h4>
+          <h4>Marketplace</h4>
           <ul>
-            <li><a href="index.html">Marketplace Home</a></li>
-            <li><a href="#system">Discover Near Me</a></li>
-            <li><a href="#assist">Bazar Assist AI</a></li>
+            <li><a href="index.html">Explore Shops</a></li>
+            <li><a href="map.html">Live Shop Map</a></li>
             <li><a href="resell.html">Resell &amp; Escrow</a></li>
+            <li><a href="#assist">Bazar Assist AI</a></li>
           </ul>
         </div>
 
         <div class="foot-col">
-          <h4>For Business</h4>
+          <h4>For Merchants</h4>
           <ul>
-            <li><a href="auth.html">Open Your Shop</a></li>
+            <li><a href="onboarding.html">Open Your Shop</a></li>
+            <li><a href="dashboard.html">Seller Dashboard</a></li>
             <li><a href="#insights">Smart Invoicing</a></li>
-            <li><a href="#insights">Camera Scan</a></li>
-            <li><a href="#insights">Business Analytics</a></li>
-          </ul>
-        </div>
-
-        <div class="foot-col">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="index.html">Port Louis</a></li>
-            <li><a href="index.html">Curepipe &amp; Plaines Wilhems</a></li>
-            <li><a href="index.html">Grand Baie</a></li>
-            <li><a href="index.html">Mahébourg</a></li>
+            <li><a href="#system">How It Works</a></li>
           </ul>
         </div>
       </div>
 
       <div class="foot-bottom">
-        <span>© 2026 Bazar Mauritius. All rights reserved.</span>
+        <span>© 2026 Bazar Mauritius · Built for local shops across the island.</span>
         <div class="foot-legal">
           <a href="#privacy" onclick="openInfoModal('privacy'); return false;">Privacy Policy</a>
           <a href="#terms" onclick="openInfoModal('terms'); return false;">Terms of Use</a>
@@ -1712,6 +1824,121 @@
       }, { threshold: 0.18 });
       revealEls.forEach(function (el) { io.observe(el); });
     }
+
+    // 3. Lemon-Green Branded Footer ASCII Wave & Signal Animation
+    (function initFooterAscii() {
+      var canvas = document.getElementById("footAsciiCanvas");
+      var box = document.getElementById("footAsciiBox");
+      if (!canvas || !box) return;
+
+      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var inView = true;
+      var tick = 0;
+      var timerId = null;
+
+      var WORDMARK = [
+        "██████╗  █████╗ ███████╗ █████╗ ██████╗ ",
+        "██╔══██╗██╔══██╗╚══███╔╝██╔══██╗██╔══██╗",
+        "██████╔╝███████║  ███╔╝ ███████║██████╔╝",
+        "██╔══██╗██╔══██║ ███╔╝  ██╔══██║██╔══██╗",
+        "██████╔╝██║  ██║███████╗██║  ██║██║  ██║"
+      ];
+      var COMPACT_MARK = [
+        "╔════════════════════════════════════╗",
+        "║ ◈  B A Z A R · M A U R I T I U S ◈ ║",
+        "╚════════════════════════════════════╝"
+      ];
+      var WAVE_GLYPHS = [" ", "·", ":", "~", "░", "▒", "▓", "▒", "░", "~", ":", "·"];
+      var SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+      var TOWNS = "PORT LOUIS  ·  CUREPIPE  ·  GRAND BAIE  ·  MAHEBOURG  ·  ROSE HILL  ·  QUATRE BORNES  ·  MRA VAT & ESCROW READY";
+
+      function getCols() {
+        var w = box.clientWidth || 720;
+        if (w < 480) return 40;
+        if (w < 720) return 56;
+        if (w < 1024) return 72;
+        return 84;
+      }
+
+      function waveChar(col, row, phase) {
+        var v = Math.sin(col * 0.22 - phase + row * 0.7) + Math.cos(col * 0.11 + phase * 0.6 - row * 0.4);
+        var norm = (v + 2) / 4;
+        var idx = Math.min(WAVE_GLYPHS.length - 1, Math.max(0, Math.floor(norm * WAVE_GLYPHS.length)));
+        return WAVE_GLYPHS[idx];
+      }
+
+      function renderFrame(step) {
+        var cols = getCols();
+        var phase = step * 0.24;
+        var compact = cols < 54;
+        var art = compact ? COMPACT_MARK : WORDMARK;
+        var lines = [];
+
+        // Top ambient wave rail
+        var topWave = "";
+        for (var c = 0; c < cols; c++) topWave += waveChar(c, 0, phase);
+        lines.push(topWave);
+
+        // Centerpiece BAZAR wordmark flanked by animated lemon-green signal waves
+        for (var r = 0; r < art.length; r++) {
+          var core = art[r];
+          if (core.length >= cols) {
+            lines.push(core.slice(0, cols));
+            continue;
+          }
+          var totalPad = cols - core.length;
+          var leftPad = Math.floor(totalPad / 2);
+          var rightPad = totalPad - leftPad;
+          var leftStr = "";
+          var rightStr = "";
+          for (var l = 0; l < leftPad; l++) {
+            leftStr += l >= leftPad - 2 ? " " : waveChar(l, r + 1, phase);
+          }
+          for (var k = 0; k < rightPad; k++) {
+            rightStr += k < 2 ? " " : waveChar(leftPad + core.length + k, r + 1, phase);
+          }
+          lines.push(leftStr + core + rightStr);
+        }
+
+        // Bottom live island ticker rail
+        var spin = SPINNER[step % SPINNER.length];
+        var marqueeSrc = "   " + TOWNS + "   ";
+        var innerW = Math.max(18, cols - 6);
+        var offset = step % marqueeSrc.length;
+        var scrolled = (marqueeSrc + marqueeSrc).slice(offset, offset + innerW);
+        lines.push("[" + spin + "] " + scrolled + " [" + spin + "]");
+
+        canvas.textContent = lines.join("\n");
+      }
+
+      function syncState() {
+        var shouldRun = !prefersReduced && inView;
+        if (shouldRun && !timerId) {
+          timerId = setInterval(function () {
+            tick += 1;
+            renderFrame(tick);
+          }, 115);
+        } else if (!shouldRun && timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      if ("IntersectionObserver" in window) {
+        var asciiIo = new IntersectionObserver(function (entries) {
+          inView = Boolean(entries[0] && entries[0].isIntersecting);
+          syncState();
+        }, { threshold: 0.05 });
+        asciiIo.observe(box);
+      }
+
+      window.addEventListener("resize", function () {
+        renderFrame(tick);
+      });
+
+      renderFrame(0);
+      syncState();
+    })();
   </script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>

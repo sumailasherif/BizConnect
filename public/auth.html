@@ -13,7 +13,7 @@
     body {
       background: var(--cream);
       color: var(--black);
-      min-height: 100svh;
+      min-height: 100dvh;
       position: relative;
       overflow-x: hidden;
       display: flex;
@@ -208,7 +208,12 @@
       animation: cardSpringIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     @media (min-width: 48em) {
+      .auth-header, .auth-main { max-width: 520px; }
       .auth-card-dark { padding: 32px; }
+    }
+    @media (min-width: 80em) {
+      .auth-header, .auth-main { max-width: 540px; }
+      .auth-main { padding-bottom: 48px; }
     }
     :root[data-theme="dark"] .auth-card-dark {
       background: #171a13;
