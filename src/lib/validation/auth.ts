@@ -10,7 +10,8 @@ export const emailSchema = z
 export const otpSchema = z
   .string()
   .trim()
-  .regex(/^\d{6}$/, { message: "codeFormat" });
+  // Supabase decides the length (project setting), so accept 6 to 8 digits.
+  .regex(/^\d{6,8}$/, { message: "codeFormat" });
 
 export const passwordSchema = z
   .string()

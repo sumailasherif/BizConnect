@@ -57,6 +57,7 @@
 ---
 
 ## 4. Latest Changes Completed (2026-11-29)
+- **Email sign-in codes (2026-11-30)**: `otpSchema` and `auth.html` accept 6 to 8 digits (the Supabase project sends 8); wording no longer says "6-digit". Resend still needs a verified domain to email anyone but the account owner.
 1. **Clean Light App Landing Page Reconciliation (`public/business.html`)**:
    - Designed clean light retail-app hero (`#ffffff` + `#f3f4f6`) with seamless studio shopper cutout (`public/photos/hero-shopper-light.jpg`) and reconciled all full-depth landing sections (*Rotating Trust Bar, Trending Categories Bento, 3-Phone Sneak Peek, Editorial Statement, `/01 /02 /03` System Cards, Dual-Mode Bazar Assist, Mauritius Storefront Gallery, CTA, and 3-Column Footer + Legal/NPCC Modal*).
    - Replaced the old thermal supermarket receipt with an **Animated A4 PDF Print Business Breakdown** (`#pdfPrintStage`) showing Gross Sales, Camera-Scanned OCR Expenses, Net Profit Margin, Channel Breakdown bars, and MRA 15% Output vs Input VAT (`Nov 2026` / `Oct 2026` / `Q4 Summary` + `↻ Replay PDF Print`).

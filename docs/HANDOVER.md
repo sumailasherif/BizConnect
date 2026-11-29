@@ -24,6 +24,8 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
+- Email codes: Bazar now accepts 6 to 8 digits (Supabase was sending 8). Not
+  tried end to end. Resend needs a verified domain to reach other people.
 - Landing page phone layout and touch swipe fixes; build passes, not tried on a
   phone.
 - Landing page (`business.html`) reworked again; build passes, not reviewed in a

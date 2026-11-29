@@ -8,7 +8,7 @@ export type ResendOtpPayload = {
 };
 
 /**
- * Sends a branded Bazar 6-digit verification / sign-in code via Resend REST API
+ * Sends a branded Bazar verification / sign-in code via Resend REST API
  * when RESEND_API_KEY is configured in environment variables.
  */
 export async function sendResendOtpEmail({
@@ -40,7 +40,7 @@ export async function sendResendOtpEmail({
       <span style="display:inline-block;background:#d4f53c;color:#0e0e0c;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">bazar</span>
     </div>
     <p style="margin:0 0 10px;font-size:15px;font-weight:600;">
-      ${mode === "signup" ? "Welcome to Bazar! Enter this 6-digit code to verify your email:" : "Enter this 6-digit code to sign in to Bazar:"}
+      ${mode === "signup" ? "Welcome to Bazar! Enter this code to verify your email:" : "Enter this code to sign in to Bazar:"}
     </p>
     <div style="background:#0e0e0c;color:#d4f53c;font-size:32px;font-weight:800;letter-spacing:8px;text-align:center;padding:16px 20px;border-radius:14px;margin:14px 0 18px;">
       ${code}

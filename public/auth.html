@@ -481,7 +481,7 @@
       <!-- Method Switcher: Password vs 6-Digit Email Code -->
       <div class="method-row">
         <span class="method-hint" id="methodHint">Sign in with email &amp; password</span>
-        <button type="button" id="methodToggleBtn" onclick="toggleAuthMethod()" class="link-lime">Use 6-digit code →</button>
+        <button type="button" id="methodToggleBtn" onclick="toggleAuthMethod()" class="link-lime">Use email code →</button>
       </div>
 
       <!-- Form -->
@@ -528,20 +528,20 @@
         </button>
       </form>
 
-      <!-- 6-Digit Email Verification Box -->
+      <!-- Email Verification Box (6 to 8 digit code) -->
       <div id="otpBox" class="otp-box hidden" aria-live="polite">
         <div class="otp-top">
-          <b id="otpMsg">Check your email · 6-digit code sent</b>
-          <span class="otp-pill">6-Digit Code</span>
+          <b id="otpMsg">Check your email · code sent</b>
+          <span class="otp-pill">Email Code</span>
         </div>
-        <p class="otp-sub">Enter the 6-digit verification code sent to <span id="otpEmail" style="font-weight:700;color:var(--lime);"></span>.</p>
+        <p class="otp-sub">Enter the verification code sent to <span id="otpEmail" style="font-weight:700;color:var(--lime);"></span>.</p>
         <div class="otp-row">
-          <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="6-digit code"
+          <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" aria-label="Email code"
             onkeydown="if (event.key === 'Enter') finishAuth()" class="otp-input">
           <button type="button" id="verifyBtn" onclick="finishAuth()" class="otp-verify-btn">Verify →</button>
         </div>
         <p id="otpErr" class="otp-err hidden" role="alert"></p>
-        <button type="button" onclick="resendCode()" class="otp-resend">Send a new 6-digit code</button>
+        <button type="button" onclick="resendCode()" class="otp-resend">Send a new code</button>
       </div>
 
       <!-- NEW PASSWORD (after a Forgot? code is checked) -->
@@ -630,7 +630,7 @@
     layoutCube();
     resetAutoSwipe();
 
-    /* ───── AUTHENTICATION ENGINE: Email+Password, 6-digit OTP, & Google OAuth ───── */
+    /* ───── AUTHENTICATION ENGINE: Email+Password, Email OTP, & Google OAuth ───── */
     var authMode = "login";
     var authMethod = "password";
     var userRole = "customer";
@@ -640,10 +640,10 @@
     var AUTH_ERRORS = {
       emailFormat: "Please enter a valid email address.",
       passwordShort: "Password must be at least 6 characters.",
-      badCredentials: "Incorrect email or password. Try again or send a 6-digit code.",
-      emailUnconfirmed: "Please verify your email with the 6-digit code sent to you.",
+      badCredentials: "Incorrect email or password. Try again or send a code.",
+      emailUnconfirmed: "Please verify your email with the code sent to you.",
       userExists: "An account with this email already exists. Switch to Login.",
-      codeFormat: "Please enter all 6 digits of your code.",
+      codeFormat: "Please enter your full code.",
       codeWrong: "That code is invalid or expired. Request a new code below.",
       tooManyRequests: "Too many attempts. Please wait a minute and try again.",
       googleNotEnabled: "Google sign-in isn't enabled yet — use your email above or continue in preview mode below.",
@@ -659,12 +659,12 @@
       var isOtp = authMethod === "otp";
       document.getElementById("f-password").classList.toggle("hidden", isOtp);
       document.getElementById("password").required = !isOtp;
-      document.getElementById("methodToggleBtn").textContent = isOtp ? "Use password instead →" : "Use 6-digit code →";
+      document.getElementById("methodToggleBtn").textContent = isOtp ? "Use password instead →" : "Use email code →";
       document.getElementById("methodHint").textContent = isOtp
-        ? "Passwordless 6-digit email code"
+        ? "Passwordless email code"
         : (isSignup ? "Create account + email verification" : "Sign in with email & password");
       document.getElementById("submitBtn").textContent = isOtp
-        ? "Send 6-digit code"
+        ? "Send email code"
         : (isSignup ? "Create Account & Verify" : "Login");
     }
 
@@ -776,7 +776,7 @@
       var email = document.getElementById("email").value.trim();
       if (!email) {
         document.getElementById("email").focus();
-        showBanner("Enter your email above first and we'll send a 6-digit recovery code.", false);
+        showBanner("Enter your email above first and we'll send a recovery code.", false);
         return;
       }
       authMethod = "otp";
@@ -787,7 +787,7 @@
     async function sendOtpForEmail(email, purpose) {
       pendingPurpose = purpose || "auth";
       var btn = document.getElementById("submitBtn");
-      busy(btn, true, "Sending 6-digit code…");
+      busy(btn, true, "Sending email code…");
       showBanner("", false);
       var res = await api("/api/auth/send-code", { email: email, lang: currentLang() });
       busy(btn, false);
@@ -804,7 +804,7 @@
     function openOtpVerification(email) {
       pendingEmail = email;
       document.getElementById("otpEmail").textContent = email;
-      document.getElementById("otpMsg").textContent = "Check your email · 6-digit code sent";
+      document.getElementById("otpMsg").textContent = "Check your email · code sent";
       document.getElementById("otpBox").classList.remove("hidden");
       showOtpErr("");
       document.getElementById("otpCode").value = "";
@@ -862,7 +862,7 @@
     async function resendCode() {
       if (!pendingEmail) return;
       var res = await api("/api/auth/send-code", { email: pendingEmail, lang: currentLang() });
-      showOtpErr(res.ok ? "✓ Fresh 6-digit code sent." : (AUTH_ERRORS[res.error] || AUTH_ERRORS.generic));
+      showOtpErr(res.ok ? "✓ Fresh code sent." : (AUTH_ERRORS[res.error] || AUTH_ERRORS.generic));
     }
 
     async function finishAuth() {

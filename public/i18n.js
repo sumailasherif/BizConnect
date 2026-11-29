@@ -92,7 +92,7 @@
   T("Orders & saved items", "Commandes et favoris", "Komann ek favori");
   T("Your cart, orders and favourites.", "Votre panier, vos commandes et favoris.", "Ou pane, ou komann ek favori.");
   T("View", "Voir", "Gete");
-  T("Use email, a 6-digit code or Google.", "Utilisez l'e-mail, un code à 6 chiffres ou Google.", "Servi email, enn kod 6 sif ouswa Google.");
+  T("Use email, a code or Google.", "Utilisez l'e-mail, un code ou Google.", "Servi email, enn kod ouswa Google.");
   T("Signed in", "Connecté", "Konekte");
   T("Sign out", "Se déconnecter", "Dekonekte");
   T("Photo updated", "Photo mise à jour", "Foto finn sanze");
@@ -122,13 +122,13 @@
   T("Buy and resell pre-loved items safely with Bazar Escrow protection.", "Achetez et revendez des articles d'occasion en toute sécurité avec la protection séquestre Bazar.", "Aste ek revann artik dezyem lame an sekirite avek proteksion eskro Bazar.");
   T("Auto-generate MRA invoices, scan receipts with your camera, and track live profit.", "Créez vos factures MRA automatiquement, scannez vos reçus avec la caméra et suivez votre bénéfice en direct.", "Kre faktir MRA otomatikman, scan ou reso avek kamera ek swiv ou profi an direk.");
   T("Continue to Preview Flow →", "Continuer en mode aperçu →", "Kontinie an mod laperci →");
-  T("Enter the 6-digit verification code sent to", "Saisissez le code à 6 chiffres envoyé à", "Met kod 6 sif ki finn avoy lor");
+  T("Enter the verification code sent to", "Saisissez le code envoyé à", "Met kod ki finn avoy lor");
   T("Account role", "Type de compte", "Tip kont");
   T("Password must be at least 6 characters.", "Le mot de passe doit faire au moins 6 caractères.", "Modpas bizin ena omwin 6 karakter.");
-  T("Incorrect email or password. Try again or send a 6-digit code.", "E-mail ou mot de passe incorrect. Réessayez ou demandez un code à 6 chiffres.", "Email ouswa modpas pa bon. Reesey ouswa dimann enn kod 6 sif.");
-  T("Please verify your email with the 6-digit code sent to you.", "Veuillez vérifier votre e-mail avec le code à 6 chiffres reçu.", "Verifie ou email avek kod 6 sif ki ou finn gagne.");
+  T("Incorrect email or password. Try again or send a code.", "E-mail ou mot de passe incorrect. Réessayez ou demandez un code.", "Email ouswa modpas pa bon. Reesey ouswa dimann enn kod.");
+  T("Please verify your email with the code sent to you.", "Veuillez vérifier votre e-mail avec le code reçu.", "Verifie ou email avek kod ki ou finn gagne.");
   T("An account with this email already exists. Switch to Login.", "Un compte existe déjà avec cet e-mail. Passez à la connexion.", "Ena deza enn kont avek sa email-la. Al lor Konekte.");
-  T("Please enter all 6 digits of your code.", "Saisissez les 6 chiffres de votre code.", "Met tou le 6 sif ou kod.");
+  T("Please enter your full code.", "Saisissez votre code complet.", "Met ou kod au complet.");
   T("That code is invalid or expired. Request a new code below.", "Ce code est invalide ou expiré. Demandez-en un nouveau ci-dessous.", "Sa kod-la pa bon ouswa finn expire. Dimann enn nouvo anba.");
   T("Too many attempts. Please wait a minute and try again.", "Trop de tentatives. Patientez une minute puis réessayez.", "Tro boukou tantativ. Atann enn minit apre reesey.");
   T("Google sign-in isn't enabled yet — use your email above or continue in preview mode below.", "La connexion Google n'est pas encore activée — utilisez votre e-mail ci-dessus ou continuez en mode aperçu.", "Koneksion Google pankor aktive — servi ou email lao ouswa kontinie an mod laperci.");
@@ -137,10 +137,10 @@
   T("Session check failed. Please reload the page.", "Échec de la vérification de session. Rechargez la page.", "Verifikasion sesion finn fann. Rasarz paz-la.");
   T("Could not complete request. Please try again.", "La demande n'a pas abouti. Veuillez réessayer.", "Demann-la pa finn pase. Reesey silvouple.");
   T("Server offline or static preview — tap below to continue in preview mode.", "Serveur hors ligne ou aperçu statique — touchez ci-dessous pour continuer en mode aperçu.", "Server offline ouswa laperci statik — tap anba pou kontinie an mod laperci.");
-  T("Enter your email above first and we'll send a 6-digit recovery code.", "Saisissez d'abord votre e-mail ci-dessus, nous enverrons un code de récupération à 6 chiffres.", "Met ou email lao avan, nou pou avoy enn kod rekiperasion 6 sif.");
+  T("Enter your email above first and we'll send a recovery code.", "Saisissez d'abord votre e-mail ci-dessus, nous enverrons un code de récupération.", "Met ou email lao avan, nou pou avoy enn kod rekiperasion.");
   T("Creating account…", "Création du compte…", "Pe kre kont…");
   T("Signing in…", "Connexion…", "Pe konekte…");
-  T("✓ Fresh 6-digit code sent.", "✓ Nouveau code à 6 chiffres envoyé.", "✓ Nouvo kod 6 sif finn avoy.");
+  T("✓ Fresh code sent.", "✓ Nouveau code envoyé.", "✓ Nouvo kod finn avoy.");
   T("Account storage isn't set up yet, so this can't be saved.", "Le stockage des comptes n'est pas encore configuré, impossible d'enregistrer.", "Stokaz kont pankor pare, pa kapav sov sa.");
 
   /* ───────────── Shared ───────────── */
@@ -895,17 +895,17 @@
   T("Continue with Google", "Continuer avec Google", "Kontinye ar Google");
   T("Forgot?", "Mot de passe oublié ?", "Bliye modpas?");
   T("Forgot? Send code", "Oublié ? Recevoir un code", "Bliye? Avoy mwa enn kod");
-  T("Use 6-digit code →", "Utiliser un code à 6 chiffres →", "Servi kod 6 sif →");
+  T("Use email code →", "Utiliser un code →", "Servi kod →");
   T("Use password instead →", "Utiliser un mot de passe →", "Servi modpas plito →");
   T("Sign in with email & password", "Connectez-vous avec e-mail et mot de passe", "Konekte ar email ek modpas");
-  T("Passwordless 6-digit email code", "Code e-mail à 6 chiffres sans mot de passe", "Kod email 6 sif san modpas");
+  T("Passwordless email code", "Code e-mail sans mot de passe", "Kod email san modpas");
   T("Create account + email verification", "Créer un compte + vérification par e-mail", "Kre kont + verifikasion email");
-  T("Send 6-digit code", "Envoyer le code à 6 chiffres", "Avoy kod 6 sif");
-  T("Sending 6-digit code…", "Envoi du code à 6 chiffres…", "Pe avoy kod 6 sif…");
+  T("Send email code", "Envoyer le code", "Avoy kod");
+  T("Sending email code…", "Envoi du code…", "Pe avoy kod…");
   T("Create Account & Verify", "Créer le compte et vérifier", "Kre kont ek verifie");
-  T("Check your email · 6-digit code sent", "Vérifiez vos e-mails · code à 6 chiffres envoyé", "Get ou email · kod 6 sif finn avoye");
-  T("6-Digit Code", "Code 6 chiffres", "Kod 6 sif");
-  T("Send a new 6-digit code", "Renvoyer un code à 6 chiffres", "Avoy enn nouvo kod 6 sif");
+  T("Check your email · code sent", "Vérifiez vos e-mails · code envoyé", "Get ou email · kod finn avoye");
+  T("Email Code", "Code", "Kod");
+  T("Send a new code", "Renvoyer un code", "Avoy enn nouvo kod");
   T("or continue with", "ou continuer avec", "ouswa kontinye ar");
   T("Switch to dark mode", "Passer au mode sombre", "Met mod nwar");
   T("Switch to light mode", "Passer au mode clair", "Met mod kler");
