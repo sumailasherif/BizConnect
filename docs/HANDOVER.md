@@ -1,0 +1,71 @@
+# Bazar handover
+
+_Last updated: 29 Nov 2026, after commit `a8baec0`_
+
+Read this first in a new session. History and detail are in [STATUS.md](STATUS.md);
+the product spec is [spec.md](spec.md).
+
+## Project
+
+- Bazar: a marketplace for Mauritian small businesses (mobile-first PWA).
+- Live: https://npcc-sme-marketplace.vercel.app
+- Repo: `sumailasherif/npcc-sme-marketplace`, branch `main`. **A push to `main`
+  deploys to the live site** (Vercel).
+- Screens are plain HTML in `public/`. APIs and the shop page `/s/[slug]` are
+  Next.js in `src/`. Backend is Supabase.
+- Run: `npm run dev` (http://localhost:3000). Check: `npm run build`.
+- This Next.js version differs from older ones: see `AGENTS.md`.
+
+## Where things stand
+
+`a8baec0` is pushed and Vercel reports the deployment as successful. The build
+passed. **Not tried in a browser:** the live site, cart, checkout, merchant
+orders, the shop owner view signed in, and AI Insights.
+
+Latest work:
+
+- New landing page (`business.html`).
+- Shop page shows the signed-in owner business tools; "See as customer" shows the
+  buyer view.
+- A signed-in shop's dashboard starts from its own records, not sample data.
+- Cart fixes; checkout posts to `/api/orders`; the dashboard reads merchant orders.
+
+## Open problems
+
+1. **Order security (fix first):** see the warning under "Orders and app tabs" in
+   `STATUS.md`. The order code is already deployed.
+2. **Landing page claims:** "55+ verified shops", "4.9 Rated" and real business
+   names. The rule is that real brands appear only as unclaimed listings.
+3. Invoices, scanned bills and dashboard products are saved on one device only.
+4. Products added in the dashboard don't appear on the public shop page.
+5. The Open/Closed switch doesn't change the shop page.
+6. `supabase/setup-orders.sql` is not confirmed as run; without the tables, orders
+   go to a private storage bucket.
+7. French and Kreol need a native-speaker check.
+
+## Suggested next tasks (one session each)
+
+1. Fix order security.
+2. Correct the landing page claims.
+3. Save products to the database and show them on the shop page (plan first).
+4. Test sign-up, shop creation, ordering and the dashboard end to end.
+
+## Rules to follow
+
+- Plan first, get an OK, then build.
+- The database is shared with another app: **don't run `supabase/migrations/`**
+  on it.
+- Never send users to Google Maps or other outside apps.
+- Translate every screen (EN / FR / Kreol).
+- Never commit secrets. An exposed Supabase secret key was replaced; confirm the
+  old one is deleted and Vercel is updated.
+- Commit and push to `main` after each finished task. It deploys live, so build
+  and check for secrets first.
+- More than one session may edit this repo: run `git status` before editing or
+  committing.
+
+## Keeping this file current
+
+Update it at the end of every task and with every commit: date, commit, where
+things stand, open problems and next tasks. Replace old text; history belongs in
+`STATUS.md`.

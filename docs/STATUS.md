@@ -1,6 +1,8 @@
 # Bazar — status
 
-_Last updated: 28 Nov 2026_
+_Last updated: 29 Nov 2026_
+
+**Starting a new session? Read [HANDOVER.md](HANDOVER.md) first.**
 
 ## Where we are
 
@@ -104,7 +106,7 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 ### Owner view and real dashboard (29 Nov)
 - `/s/[slug]`: the signed-in owner sees business navigation, "Go to dashboard" and "See as customer" (`?view=customer`), with no buyer buttons. Not yet checked signed in.
 - `dashboard.html`: a signed-in shop starts from its own empty records, not sample data (checked headless with a stand-in shop). Invoices, bills and products are saved per shop **on that device only**.
-- Still not connected for real shops: online orders, products on the public page, the Open/Closed switch; `insights.html` now reads the signed-in shop's records (not checked in a browser).
+- Still not connected for real shops: products on the public page, the Open/Closed switch. Online orders were wired afterwards (see above, not tested). `insights.html` now reads the signed-in shop's records (not checked in a browser).
 
 ### Sign-in language menu (29 Nov)
 - Fixed: the language menu on `/auth` opened underneath the page (text showed through it and taps missed). The header now stacks above the page.
