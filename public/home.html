@@ -85,25 +85,40 @@
     .chip:hover { border-color: var(--black); }
     .chip.on { background: var(--black); border-color: var(--black); color: var(--lime); }
 
-    /* 3. Categories — Fabrid-inspired studio cards (consistent across all pages) */
+    /* 3. Categories — Full-bleed high-res editorial photo cards (no icons, zero outer whitespace) */
+    .cats-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      overflow: visible; margin: 0; padding: 0;
+    }
     .cat {
-      position: relative; width: 146px; min-height: 176px; padding: 14px 12px 14px;
-      border-radius: 22px; background: var(--card); border: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      text-align: center; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      position: relative; width: 100%; min-height: 178px; padding: 0;
+      border-radius: 20px; background: #141711; border: 2px solid transparent;
+      overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-start;
+      text-align: left; cursor: pointer;
+      transition: transform .24s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s ease, box-shadow .24s ease;
     }
-    .cat:hover { transform: translateY(-3px); border-color: var(--black); box-shadow: 0 12px 26px rgba(14, 14, 12, 0.07); }
-    .cat .cat-go {
-      position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 999px;
-      background: var(--cream); color: var(--black); display: grid; place-items: center;
-      font-size: 13px; font-weight: 700; transition: background .18s, color .18s;
+    .cat:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(14, 14, 12, 0.16); }
+    .cat .ph { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; overflow: hidden; background: #141711; }
+    .cat .ph::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14, 14, 12, 0.04) 22%, rgba(14, 14, 12, 0.45) 62%, rgba(14, 14, 12, 0.86) 100%);
+      pointer-events: none;
     }
-    .cat:hover .cat-go { background: var(--black); color: var(--lime); }
-    .cat .ph { width: 92px; height: 92px; margin-top: 12px; border-radius: 18px; overflow: hidden; background: var(--cream); }
-    .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-    .cat:hover img { transform: scale(1.08); }
-    .cat span.cat-name { margin-top: 10px; font-size: 13.5px; line-height: 1.2; font-weight: 700; color: var(--black); }
-    .cat small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cat:hover img { transform: scale(1.06); }
+    .cat .cat-overlay {
+      position: relative; z-index: 2; padding: 14px 15px; width: 100%;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    }
+    .cat span.cat-name {
+      margin: 0; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.16; font-weight: 800;
+      letter-spacing: -0.02em; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+    }
+    .cat small {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 248, 241, 0.92); color: #0e0e0c;
+      font-size: 11px; font-weight: 700; margin: 0; backdrop-filter: blur(4px);
+    }
 
     /* Service Booking Cards (Salons, Spas & Local Pros) */
     .srv-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -582,7 +597,8 @@
     @media (min-width: 768px) {
       main section { margin-top: 36px; }
       .intro { padding: 24px 56px 24px 24px; }
-      .cat { width: 158px; }
+      .cats-row { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .cat { width: auto; min-height: 204px; }
       .shop { width: 300px; }
       .grid { grid-template-columns: repeat(3, 1fr); gap: 22px 16px; }
     }
@@ -596,8 +612,8 @@
       .search label { height: 58px; }
       .search .filter { width: 58px; height: 58px; }
       .intro.hidden + .search-stack { grid-column: 1 / -1; }
-      .cats-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; overflow: visible; margin: 0; padding: 0; }
-      .cat { width: auto; }
+      .cats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
+      .cat { width: auto; min-height: 224px; }
       .shops-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
       .shop { width: auto; }
       .grid { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
@@ -605,25 +621,14 @@
     }
 
     /* ───── CATEGORY SHOP DIRECTORY GRID, STOREFRONT MODAL, MOTION & DARK MODE ───── */
-    .cat { cursor: pointer; text-align: center; }
+    .cat { cursor: pointer; text-align: left; }
     .cat.on {
-      border-color: var(--lime-ink);
-      background: color-mix(in oklab, var(--lime) 18%, var(--card));
-      box-shadow: 0 12px 26px rgba(14, 14, 12, 0.09);
+      border-color: var(--lime);
+      box-shadow: 0 0 0 2px var(--lime), 0 14px 28px rgba(14, 14, 12, 0.16);
     }
-    .cat.on .cat-go { background: var(--black); color: var(--lime); }
+    .cat.on small { background: var(--lime); color: #0e0e0c; }
     :root[data-theme="dark"] .cat.on {
-      background: #222818 !important;
       border-color: var(--lime) !important;
-      color: var(--black) !important;
-    }
-    :root[data-theme="dark"] .cat.on .cat-go {
-      background: var(--lime) !important;
-      color: #0e0e0c !important;
-    }
-    :root[data-theme="dark"] .cat:hover .cat-go {
-      background: var(--lime);
-      color: #0e0e0c;
     }
 
     .shop-cat-tabs {
@@ -854,16 +859,16 @@
         </div>
         <button type="button" class="more" onclick="selectShopCategory('all', true)" data-text="cats.more">All 55 shops ↓</button>
       </div>
-      <div class="scroller cats-row" id="featuredCatsRow">
-        <button type="button" class="cat" data-cat="services" onclick="selectShopCategory('services', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/shop-phones-4.jpg" alt="Repairs & Services"></div><div><span class="cat-name">Repairs &amp; Services</span><small>Bookable</small></div></button>
-        <button type="button" class="cat" data-cat="travel" onclick="selectShopCategory('travel', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/mu-grand-baie.jpg" alt="Travel & Tours"></div><div><span class="cat-name">Travel &amp; Tours</span><small>Mauritius</small></div></button>
-        <button type="button" class="cat" data-cat="food" onclick="selectShopCategory('food', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-cakes.jpg" alt="Food & Cafés"></div><div><span class="cat-name" data-text="cats.1">Food &amp; Cafés</span><small>10 shops</small></div></button>
-        <button type="button" class="cat" data-cat="phones" onclick="selectShopCategory('phones', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-electronics.jpg" alt="Phones & Tech"></div><div><span class="cat-name" data-text="cats.4">Phones &amp; Tech</span><small>8 shops</small></div></button>
-        <button type="button" class="cat" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-fashion.jpg" alt="Fashion"></div><div><span class="cat-name" data-text="cats.3">Fashion</span><small>6 shops</small></div></button>
-        <button type="button" class="cat" data-cat="salons" onclick="selectShopCategory('salons', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-beauty.jpg" alt="Salons & Spa"></div><div><span class="cat-name" data-text="cats.5">Salons &amp; Spa</span><small>7 salons</small></div></button>
-        <button type="button" class="cat" data-cat="home" onclick="selectShopCategory('home', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home & Living"></div><div><span class="cat-name" data-text="cats.7">Home &amp; Living</span><small>6 shops</small></div></button>
-        <button type="button" class="cat" data-cat="vehicles" onclick="selectShopCategory('vehicles', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-car-rental.jpg" alt="Vehicles"></div><div><span class="cat-name" data-text="cats.8">Vehicles</span><small>7 shops</small></div></button>
-        <button type="button" class="cat" data-cat="kids" onclick="selectShopCategory('kids', true)"><span class="cat-go" aria-hidden="true">↗</span><div class="ph"><img src="photos/cat-kids.jpg" alt="Kids & Family"></div><div><span class="cat-name" data-text="cats.10">Kids &amp; Family</span><small>6 shops</small></div></button>
+      <div class="cats-row" id="featuredCatsRow">
+        <button type="button" class="cat" data-cat="food" onclick="selectShopCategory('food', true)"><div class="ph"><img src="photos/shop-chelseas.jpg" alt="Food & Cakes"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.1">Food &amp; cakes</span><small>10 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="salons" onclick="selectShopCategory('salons', true)"><div class="ph"><img src="photos/cat-beauty.jpg" alt="Beauty & Hair"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.5">Beauty &amp; hair</span><small>7 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="services" onclick="selectShopCategory('services', true)"><div class="ph"><img src="photos/cat-repairs.jpg" alt="Repairs & Installation" onerror="this.src='photos/shop-home-4.jpg'"></div><div class="cat-overlay"><span class="cat-name">Repairs &amp; installation</span><small>3 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><div class="ph"><img src="photos/cat-fashion.jpg" alt="Fashion & Boutiques"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.3">Fashion &amp; boutiques</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="phones" onclick="selectShopCategory('phones', true)"><div class="ph"><img src="photos/cat-electronics.jpg" alt="Phones & Tech"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.4">Phones &amp; tech</span><small>8 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="home" onclick="selectShopCategory('home', true)"><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home & Living"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.7">Home &amp; living</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="travel" onclick="selectShopCategory('travel', true)"><div class="ph"><img src="photos/mu-grand-baie.jpg" alt="Travel & Leisure"></div><div class="cat-overlay"><span class="cat-name">Travel &amp; leisure</span><small>2 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="vehicles" onclick="selectShopCategory('vehicles', true)"><div class="ph"><img src="photos/cat-car-rental.jpg" alt="Vehicles & Rentals"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.8">Vehicles &amp; rentals</span><small>7 businesses</small></div></button>
+        <button type="button" class="cat" data-cat="kids" onclick="selectShopCategory('kids', true)"><div class="ph"><img src="photos/cat-kids.jpg" alt="Kids & Family"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.10">Kids &amp; family</span><small>6 businesses</small></div></button>
       </div>
     </section>
 
