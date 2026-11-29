@@ -355,6 +355,79 @@
     .day-checks label { flex-direction: row !important; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: 12px; cursor: pointer; }
     .day-checks input { width: auto !important; height: auto !important; }
 
+    /* O1–O6 Merchant Suite Additions (Storefront Toggle, AI Insight, Stock Grid, AI/Privacy, Product Modal) */
+    .store-strip {
+      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    @media (min-width: 900px) { .store-strip { grid-template-columns: 1.1fr 1.3fr; } }
+    .status-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .status-dot { width: 10px; height: 10px; border-radius: 999px; background: #16a34a; display: inline-block; margin-right: 6px; box-shadow: 0 0 0 4px rgba(22,163,74,0.18); }
+    .status-dot.closed { background: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,0.18); }
+    .toggle-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--lime); color: var(--black); border: 1px solid var(--lime); cursor: pointer;
+    }
+    .toggle-pill.closed { background: var(--cream); color: #b91c1c; border-color: rgba(185,28,28,0.35); }
+    .ai-insight-card {
+      background: linear-gradient(135deg, #0e0e0c 0%, #1d220d 100%);
+      border: 1px solid var(--black); border-radius: 18px; padding: 14px 18px;
+      color: var(--card); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ai-insight-card small { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.06em; }
+    .ai-insight-card p { font-size: 12.5px; color: #e8e3d5; margin-top: 3px; max-width: 56ch; }
+    .buyer-q-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .buyer-q-reply {
+      background: var(--card); border: 1px solid rgba(73, 97, 0, 0.28); border-radius: 10px;
+      padding: 9px 11px; font-size: 12px; color: var(--black-2); line-height: 1.4;
+    }
+    .prod-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+    }
+    .prod-card {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; position: relative;
+    }
+    .prod-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .prod-thumb {
+      width: 46px; height: 46px; border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+      overflow: hidden; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none;
+    }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .stk-badge { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .stk-ok { background: rgba(212, 245, 60, 0.42); color: var(--lime-ink); }
+    .stk-low { background: #fdf1d6; color: #92400e; border: 1px solid #f6b93b; }
+    .stk-out { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+    .stk-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); margin-top: auto; }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .stepper button { width: 26px; height: 26px; border-radius: 999px; background: var(--cream); color: var(--black); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+    .stepper button:hover { background: var(--black); color: var(--lime); }
+    .stepper b { min-width: 22px; text-align: center; font-size: 12.5px; }
+    .settings-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+    @media (min-width: 860px) { .settings-grid { grid-template-columns: 1.2fr 1fr; } }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .toggle-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .toggle-row b { display: block; font-size: 13px; }
+    .toggle-row span { display: block; font-size: 11.5px; color: var(--muted); }
+    .sw-chk { width: 42px !important; height: 24px !important; accent-color: var(--black); cursor: pointer; flex: none; }
+    .pay-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pay-pill {
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--cream); color: var(--black); border: 1px solid var(--line); cursor: pointer;
+    }
+    .pay-pill.on { background: var(--black); color: var(--lime); border-color: var(--black); }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--cream); border: 1px solid var(--line); color: var(--black); cursor: pointer;
+    }
+    .tag-chip.on { background: var(--lime); border-color: var(--lime); color: var(--black); }
+
     /* ───── TABLET (768px+) ───── */
     @media (min-width: 768px) {
       .dash-head { flex-direction: row; align-items: center; justify-content: space-between; }
@@ -416,6 +489,7 @@
       <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
       <nav class="top-nav">
         <a href="dashboard.html" class="on">Dashboard</a>
+        <a href="insights.html">AI Insights</a>
         <a href="#deliveries">Deliveries</a>
         <a href="#invoices">Invoices</a>
         <a href="#" onclick="openScan(); return false;">Scan</a>
@@ -472,12 +546,35 @@
         <p data-text="dash.sub">Track revenue, auto-invoices, scanned bills, and live orders in one place.</p>
       </div>
       <div class="dash-actions">
+        <button type="button" class="pill-btn pill-btn--lime" onclick="openProductModal()">+ Add Product</button>
         <button type="button" class="pill-btn pill-btn--primary" onclick="openScan()">+ Scan Invoice</button>
-        <button type="button" class="pill-btn pill-btn--lime" onclick="openInvoice()">+ New Invoice</button>
+        <button type="button" class="pill-btn pill-btn--outline" onclick="openInvoice()">+ New Invoice</button>
         <button type="button" class="pill-btn pill-btn--outline" onclick="openStatement()">PDF Statement</button>
-        <button type="button" class="pill-btn pill-btn--outline" onclick="openBizAI()">Ask Business AI</button>
+        <button type="button" class="pill-btn pill-btn--outline" onclick="shareShopFromDash(this)">Share Shop Link</button>
       </div>
     </div>
+
+    <!-- O1: STOREFRONT LIVE STATUS + AI DEMAND INSIGHT STRIP -->
+    <section class="store-strip" aria-label="Storefront status and AI insight">
+      <div class="status-card">
+        <div>
+          <div style="font-size:14px;font-weight:700;display:flex;align-items:center;">
+            <span class="status-dot" id="storeStatusDot"></span>
+            <span id="storeStatusTitle">Storefront is open</span>
+          </div>
+          <span style="font-size:12px;color:var(--muted);" id="storeStatusSub">Accepting Mauritius orders, deliveries &amp; bookings</span>
+        </div>
+        <button type="button" class="toggle-pill" id="storeToggleBtn" onclick="toggleStorefrontOpen()">Open ✓</button>
+      </div>
+
+      <div class="ai-insight-card" id="aiDemandCard">
+        <div>
+          <small>✦ AI Demand Insight</small>
+          <p id="aiDemandText">Monitoring your live Mauritius catalog &amp; stock levels...</p>
+        </div>
+        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Review stock levels →</button>
+      </div>
+    </section>
 
     <!-- ROW 1: 4 EQUAL KPI CARDS -->
     <section class="kpi-row" aria-label="Business KPIs">
@@ -564,6 +661,21 @@
             <div class="card-head">
               <h2>Orders &amp; Customer Enquiries</h2>
               <button type="button" class="mini-pill" onclick="openBizAI()">Draft AI Replies</button>
+            </div>
+            <!-- O2: Incoming Buyer Question with 1-Tap AI Suggested Reply -->
+            <div class="buyer-q-box" id="buyerQuestionBox">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--lime-ink);">Incoming buyer question · Sarah M.</span>
+                <span class="st-pill st-pend" id="buyerQStatus">AI Draft Ready</span>
+              </div>
+              <div style="font-size:12.5px;font-weight:600;">“Hi! Do you have a custom chocolate birthday cake for Friday, and can you deliver to Quatre Bornes?”</div>
+              <div class="buyer-q-reply" id="buyerQDraft">
+                <b>Suggested reply (AI · EN/Kreol):</b> “Bonzour Sarah! Yes, we can bake your custom chocolate birthday cake fresh for Friday (Rs 2,500) with same-day Grabbit delivery to Quatre Bornes. Shall we lock in your order?”
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn pill-btn--lime" style="min-height:34px;padding:0 14px;font-size:12px;" id="sendAiReplyBtn" onclick="sendOneTapAiReply()">Send reply in 1 tap →</button>
+                <button type="button" class="mini-pill" onclick="openBizAI('Unanswered enquiries')">Edit in AI</button>
+              </div>
             </div>
             <div class="order-list">
               <div class="order-row">
@@ -705,6 +817,62 @@
       <div class="order-list" id="apptList"></div>
     </section>
 
+    <!-- ROW 6: O3 — PRODUCTS & LIVE STOCK MANAGER -->
+    <section class="card" style="margin-top:14px;" id="catalog">
+      <div class="card-head" style="flex-wrap:wrap;">
+        <div>
+          <h2>Products &amp; Live Stock</h2>
+          <span style="font-size:12px;color:var(--muted);" id="catalogSummary">Tap − / + to adjust live inventory · Synced with Invoice Builder</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="mini-pill" onclick="exportStockCSV()">Export Stock CSV</button>
+          <button type="button" class="mini-pill" style="background:var(--black);color:var(--lime);border-color:var(--black);" onclick="openProductModal()">+ Add Product</button>
+        </div>
+      </div>
+      <div class="scan-found warn" id="lowStockBanner" style="margin-bottom:12px;display:none;"></div>
+      <div class="prod-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ROW 7: O4 — AI & PRIVACY CONTROLS + ACCEPTED MAURITIUS PAYMENTS -->
+    <section class="settings-grid" id="settings" aria-label="AI privacy and payment settings">
+      <article class="card">
+        <div class="card-head">
+          <h2>AI &amp; Privacy Controls</h2>
+          <span class="mini-pill">Owner controlled</span>
+        </div>
+        <div class="toggle-row">
+          <div><b>AI Demand Forecasts</b><span>Show live low-stock &amp; demand insight banner on dashboard</span></div>
+          <input type="checkbox" class="sw-chk" id="privDemand" checked onchange="saveAiPrivacy()">
+        </div>
+        <div class="toggle-row">
+          <div><b>AI Auto-Reply Drafts</b><span>Generate 1-tap EN/FR/Kreol replies for incoming buyer questions</span></div>
+          <input type="checkbox" class="sw-chk" id="privReplies" checked onchange="saveAiPrivacy()">
+        </div>
+        <div class="toggle-row">
+          <div><b>AI Suggested Search Tags</b><span>Recommend discovery tags when adding new products</span></div>
+          <input type="checkbox" class="sw-chk" id="privTags" checked onchange="saveAiPrivacy()">
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Accepted Payments</h2>
+          <span class="mini-pill">Mauritius</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">Choose the payment options shown on your storefront checkout and official invoices.</p>
+        <div class="pay-pills" id="acceptedPayPills">
+          <button type="button" class="pay-pill on" data-pay="MCB Juice" onclick="toggleAcceptedPay(this)">MCB Juice</button>
+          <button type="button" class="pay-pill on" data-pay="Blink" onclick="toggleAcceptedPay(this)">Blink</button>
+          <button type="button" class="pay-pill on" data-pay="Cash on Delivery" onclick="toggleAcceptedPay(this)">Cash on Delivery</button>
+          <button type="button" class="pay-pill" data-pay="Card" onclick="toggleAcceptedPay(this)">Card</button>
+        </div>
+        <div style="margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn pill-btn--outline" style="min-height:38px;font-size:12px;" onclick="shareShopFromDash(this)">Copy Storefront Link</button>
+          <a href="/s/chelseas" id="settingsPublicLink" class="pill-btn pill-btn--lime" style="min-height:38px;font-size:12px;text-decoration:none;">View Live Shop ↗</a>
+        </div>
+      </article>
+    </section>
+
   </main>
 
   <!-- SAME BOTTOM TAB BAR AS THE REST OF THE APP (No vertical sidebar) -->
@@ -801,7 +969,57 @@
       <label>Note on invoice (optional)<input id="iNotes" placeholder="e.g. Thank you for your order!"></label>
       <div class="dlg-actions">
         <button type="button" class="pill-btn pill-btn--outline" onclick="document.getElementById('invDialog').close()">Cancel</button>
+        <button type="button" class="pill-btn pill-btn--lime" onclick="shareInvoiceOnWhatsApp()">Share on WhatsApp ↗</button>
         <button type="submit" class="pill-btn pill-btn--primary">Save &amp; download PDF</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- O6: ADD / EDIT PRODUCT MODAL (Photo AI Auto-Fill + Suggested Search Tags + Storefront Toggle) -->
+  <dialog id="productDialog" class="wide-dlg" closedby="any" aria-labelledby="prodDlgTitle">
+    <div class="dlg-head">
+      <b id="prodDlgTitle">Add a product</b>
+      <button type="button" onclick="document.getElementById('productDialog').close()" aria-label="Close">✕</button>
+    </div>
+    <form class="dlg-body" onsubmit="saveProduct(event)">
+      <input type="hidden" id="pEditIdx" value="-1">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:14px;background:var(--cream);border:1px solid var(--line);">
+        <div class="prod-thumb" id="pPhotoPreview" style="width:60px;height:60px;border-radius:14px;">📷</div>
+        <div style="flex:1;min-width:180px;">
+          <b style="font-size:13px;display:block;">Add a photo</b>
+          <span style="font-size:11.5px;color:var(--muted);" id="pAiHint">Snap or upload — AI can auto-fill name, price &amp; Mauritius tags</span>
+        </div>
+        <button type="button" class="mini-pill" style="background:var(--black);color:var(--lime);border-color:var(--black);" onclick="pickProductPhoto()">Upload / AI Scan</button>
+      </div>
+
+      <div class="f-grid">
+        <label>Product name<input id="pName" required placeholder="e.g. Signature Fudge Cake"></label>
+        <label>Category
+          <select id="pCat">
+            <option>Cakes</option><option>Cupcakes</option><option>Pastries</option><option>Custom orders</option>
+            <option>Drinks</option><option>Plants</option><option>Services</option><option>Electronics</option><option>Other</option>
+          </select>
+        </label>
+        <label>Price (Rs)<input id="pPrice" type="number" min="0" step="10" required placeholder="950"></label>
+        <label>Stock quantity<input id="pStock" type="number" min="0" step="1" required value="10"></label>
+      </div>
+
+      <div id="pTagsWrap">
+        <div class="f-label">✦ Suggested search tags <span class="muted-tag">tap to add for local discovery</span></div>
+        <div class="tag-chips" id="pTagChips">
+          <button type="button" class="tag-chip on" onclick="this.classList.toggle('on')">made in mauritius</button>
+          <button type="button" class="tag-chip on" onclick="this.classList.toggle('on')">same-day delivery</button>
+          <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">fresh today</button>
+          <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">gift idea</button>
+          <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">custom order</button>
+          <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">mcb juice</button>
+        </div>
+      </div>
+
+      <label class="vat-toggle"><input type="checkbox" id="pVisible" checked> Show on public storefront (/s/your-shop)</label>
+      <div class="dlg-actions">
+        <button type="button" class="pill-btn pill-btn--outline" onclick="document.getElementById('productDialog').close()">Cancel</button>
+        <button type="submit" class="pill-btn pill-btn--lime">Save Product</button>
       </div>
     </form>
   </dialog>
@@ -1660,6 +1878,301 @@
       if (ev.key === BOOKINGS_KEY) { renderBookings(); }
       if (ev.key === BOOKING_CFG_KEY) { updateBookingCfgSummary(); }
     });
+
+    /* ═════════ O1–O6 Merchant Suite Logic (Non-breaking additions) ═════════ */
+    var CATALOG_KEY = "bazar-dash-products-v1";
+    var STORE_OPEN_KEY = "bazar-storefront-open";
+    var PRIVACY_KEY = "bazar-ai-privacy";
+    var PAYMENTS_KEY = "bazar-accepted-payments";
+    var pendingProductImg = "";
+
+    // Upgrade PRODUCTS with stock, visibility, tags & persistence
+    (function initCatalogProducts() {
+      try {
+        var raw = localStorage.getItem(CATALOG_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            PRODUCTS.length = 0;
+            parsed.forEach(function (p) { PRODUCTS.push(p); });
+            return;
+          }
+        }
+      } catch (e) {}
+      var defaults = [
+        { stock: 12, visible: true, img: "photos/prod-cake.jpg", tags: ["fresh today", "same-day delivery"] },
+        { stock: 2, visible: true, img: "photos/prod-croissant.jpg", tags: ["gift idea", "made in mauritius"] },
+        { stock: 4, visible: true, img: "photos/shop-chelseas.jpg", tags: ["custom order"] },
+        { stock: 18, visible: true, img: "photos/prod-samosa.jpg", tags: ["made in mauritius"] },
+        { stock: 0, visible: true, img: "photos/prod-croissant.jpg", tags: ["fresh today"] },
+        { stock: 24, visible: true, img: "photos/prod-coffee.jpg", tags: ["same-day delivery"] }
+      ];
+      PRODUCTS.forEach(function (p, i) {
+        var d = defaults[i] || { stock: 8, visible: true, img: "", tags: [] };
+        if (typeof p.stock !== "number") p.stock = d.stock;
+        if (typeof p.visible !== "boolean") p.visible = d.visible;
+        if (!p.img) p.img = d.img;
+        if (!p.tags) p.tags = d.tags;
+      });
+    })();
+
+    function saveCatalogProducts() {
+      try { localStorage.setItem(CATALOG_KEY, JSON.stringify(PRODUCTS)); } catch (e) {}
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      var grid = document.getElementById("catalogGrid");
+      if (!grid) return;
+      var lowItems = PRODUCTS.filter(function (p) { return (p.stock || 0) <= 3; });
+      var outItems = PRODUCTS.filter(function (p) { return (p.stock || 0) === 0; });
+      var banner = document.getElementById("lowStockBanner");
+      if (banner) {
+        if (lowItems.length) {
+          banner.style.display = "block";
+          banner.innerHTML = "<b>" + lowItems.length + " item" + (lowItems.length > 1 ? "s" : "") + " low or out of stock</b> (" +
+            lowItems.map(function (p) { return p.name + ": " + (p.stock || 0); }).join(" · ") + ") — restock soon so buyers can keep ordering.";
+        } else {
+          banner.style.display = "none";
+        }
+      }
+      var demandText = document.getElementById("aiDemandText");
+      if (demandText) {
+        demandText.textContent = lowItems.length
+          ? ("Local Mauritius demand is up this week — " + lowItems.length + " item(s) running low (" + lowItems[0].name + (outItems.length ? ", " + outItems.length + " out of stock" : "") + "). Restock to avoid missed orders.")
+          : ("All " + PRODUCTS.length + " products are well-stocked and live on your Mauritius storefront.");
+      }
+      var sumEl = document.getElementById("catalogSummary");
+      if (sumEl) {
+        var visibleCnt = PRODUCTS.filter(function (p) { return p.visible !== false; }).length;
+        sumEl.textContent = PRODUCTS.length + " products · " + visibleCnt + " visible on storefront · Tap − / + to adjust live inventory";
+      }
+
+      grid.innerHTML = "";
+      PRODUCTS.forEach(function (p, idx) {
+        var stk = Number(p.stock || 0);
+        var badgeCls = stk === 0 ? "stk-out" : (stk <= 3 ? "stk-low" : "stk-ok");
+        var badgeTxt = stk === 0 ? "Out of stock" : (stk <= 3 ? "Low · " + stk + " left" : "In stock · " + stk);
+        var card = document.createElement("article");
+        card.className = "prod-card";
+        card.innerHTML =
+          '<div class="prod-card-top">' +
+            '<div class="prod-thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : p.name.slice(0, 2).toUpperCase()) + '</div>' +
+            '<span class="stk-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+          '</div>' +
+          '<div>' +
+            '<b style="font-size:13.5px;display:block;line-height:1.25;">' + p.name + '</b>' +
+            '<span style="font-size:11.5px;color:var(--muted);">' + (p.cat || "Shop") + (p.visible === false ? " · Hidden" : "") + '</span>' +
+            '<div style="font-size:14px;font-weight:800;margin-top:4px;">Rs ' + Number(p.price || 0).toLocaleString("en-US") + '</div>' +
+          '</div>' +
+          '<div class="stk-row">' +
+            '<div class="stepper">' +
+              '<button type="button" aria-label="Decrease stock" onclick="adjustStock(' + idx + ', -1)">−</button>' +
+              '<b>' + stk + '</b>' +
+              '<button type="button" aria-label="Increase stock" onclick="adjustStock(' + idx + ', 1)">+</button>' +
+            '</div>' +
+            '<button type="button" class="mini-pill" onclick="openProductModal(' + idx + ')">Edit</button>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    function adjustStock(idx, delta) {
+      if (!PRODUCTS[idx]) return;
+      PRODUCTS[idx].stock = Math.max(0, (Number(PRODUCTS[idx].stock) || 0) + delta);
+      saveCatalogProducts();
+    }
+
+    function openProductModal(editIdx) {
+      var isEdit = typeof editIdx === "number" && PRODUCTS[editIdx];
+      document.getElementById("pEditIdx").value = isEdit ? String(editIdx) : "-1";
+      document.getElementById("prodDlgTitle").textContent = isEdit ? "Edit product" : "Add a product";
+      var p = isEdit ? PRODUCTS[editIdx] : { name: "", cat: "Cakes", price: "", stock: 10, visible: true, img: "", tags: ["made in mauritius", "same-day delivery"] };
+      document.getElementById("pName").value = p.name || "";
+      document.getElementById("pCat").value = p.cat || "Other";
+      document.getElementById("pPrice").value = p.price !== "" ? p.price : "";
+      document.getElementById("pStock").value = p.stock != null ? p.stock : 10;
+      document.getElementById("pVisible").checked = p.visible !== false;
+      pendingProductImg = p.img || "";
+      document.getElementById("pPhotoPreview").innerHTML = pendingProductImg ? '<img src="' + pendingProductImg + '" alt="">' : "📷";
+      document.getElementById("pAiHint").textContent = "Snap or upload — AI can auto-fill name, price & Mauritius tags";
+      var tags = p.tags || [];
+      document.querySelectorAll("#pTagChips .tag-chip").forEach(function (chip) {
+        chip.classList.toggle("on", tags.indexOf(chip.textContent.trim().toLowerCase()) > -1);
+      });
+      var priv = loadAiPrivacy();
+      document.getElementById("pTagsWrap").style.display = priv.tags ? "block" : "none";
+      document.getElementById("productDialog").showModal();
+    }
+
+    function pickProductPhoto() {
+      BazarDocs.pickFiles({ accept: "image/*" }).then(function (files) {
+        if (!files.length) return;
+        var file = files[0];
+        BazarDocs.fileToDataURL(file).then(function (dataUrl) {
+          pendingProductImg = dataUrl;
+          document.getElementById("pPhotoPreview").innerHTML = '<img src="' + dataUrl + '" alt="">';
+          document.getElementById("pAiHint").textContent = "Reading photo with Bazar AI…";
+          fetch("/api/ai/listing", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: dataUrl, fileName: file.name, lang: localStorage.getItem("bazar-lang") || "en" })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res && res.listing) {
+                if (!document.getElementById("pName").value && res.listing.title) document.getElementById("pName").value = res.listing.title;
+                if (!document.getElementById("pPrice").value && (res.listing.priceMur || res.listing.marketAvgMur)) {
+                  document.getElementById("pPrice").value = Math.round(res.listing.priceMur || res.listing.marketAvgMur);
+                }
+                document.getElementById("pAiHint").textContent = "✓ AI filled details from your photo — review and save.";
+              } else {
+                document.getElementById("pAiHint").textContent = "Photo attached! Enter name & price below.";
+              }
+            })
+            .catch(function () {
+              document.getElementById("pAiHint").textContent = "Photo attached! Enter name & price below.";
+            });
+        });
+      });
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      var idx = Number(document.getElementById("pEditIdx").value);
+      var selectedTags = Array.prototype.slice.call(document.querySelectorAll("#pTagChips .tag-chip.on")).map(function (c) { return c.textContent.trim().toLowerCase(); });
+      var item = {
+        name: document.getElementById("pName").value.trim(),
+        cat: document.getElementById("pCat").value,
+        price: Number(document.getElementById("pPrice").value) || 0,
+        stock: Math.max(0, Number(document.getElementById("pStock").value) || 0),
+        visible: document.getElementById("pVisible").checked,
+        img: pendingProductImg,
+        tags: selectedTags
+      };
+      if (idx >= 0 && PRODUCTS[idx]) PRODUCTS[idx] = item;
+      else PRODUCTS.unshift(item);
+      saveCatalogProducts();
+      document.getElementById("productDialog").close();
+    }
+
+    function exportStockCSV() {
+      var rows = [["Product", "Category", "Price (MUR)", "Stock", "Visible", "Tags"]];
+      PRODUCTS.forEach(function (p) {
+        rows.push([p.name, p.cat || "", p.price || 0, p.stock || 0, p.visible !== false ? "Yes" : "No", (p.tags || []).join("; ")]);
+      });
+      var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "bazar-stock-" + iso(new Date()) + ".csv";
+      a.click();
+    }
+
+    // O1: Storefront Open / Closed Toggle + Share Shop Link
+    function renderStorefrontStatus() {
+      var isOpen = true;
+      try { isOpen = localStorage.getItem(STORE_OPEN_KEY) !== "closed"; } catch (e) {}
+      var dot = document.getElementById("storeStatusDot");
+      var title = document.getElementById("storeStatusTitle");
+      var sub = document.getElementById("storeStatusSub");
+      var btn = document.getElementById("storeToggleBtn");
+      if (dot) dot.classList.toggle("closed", !isOpen);
+      if (title) title.textContent = isOpen ? "Storefront is open" : "Storefront is closed";
+      if (sub) sub.textContent = isOpen ? "Accepting Mauritius orders, deliveries & bookings" : "Paused — buyers see 'Closed now' on your storefront";
+      if (btn) { btn.classList.toggle("closed", !isOpen); btn.textContent = isOpen ? "Open ✓" : "Closed"; }
+    }
+    function toggleStorefrontOpen() {
+      var isOpen = true;
+      try { isOpen = localStorage.getItem(STORE_OPEN_KEY) !== "closed"; } catch (e) {}
+      try { localStorage.setItem(STORE_OPEN_KEY, isOpen ? "closed" : "open"); } catch (e) {}
+      renderStorefrontStatus();
+    }
+    function shareShopFromDash(btn) {
+      var linkEl = document.getElementById("viewPublicShopLink");
+      var path = (linkEl && linkEl.getAttribute("href")) || "/s/chelseas";
+      var full = location.origin + path;
+      if (navigator.clipboard) navigator.clipboard.writeText(full).catch(function () {});
+      var orig = btn.textContent;
+      btn.textContent = "Link Copied ✓";
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }
+
+    // O2: 1-Tap AI Reply for Incoming Buyer Question
+    function sendOneTapAiReply() {
+      var draft = "Bonzour Sarah! Yes, we can bake your custom chocolate birthday cake fresh for Friday (Rs 2,500) with same-day Grabbit delivery to Quatre Bornes. Shall we lock in your order?";
+      if (navigator.clipboard) navigator.clipboard.writeText(draft).catch(function () {});
+      var st = document.getElementById("buyerQStatus");
+      var btn = document.getElementById("sendAiReplyBtn");
+      if (st) { st.className = "st-pill st-paid"; st.textContent = "Replied ✓"; }
+      if (btn) { btn.textContent = "Sent & Copied ✓"; }
+    }
+
+    // O4: AI & Privacy Controls + Accepted Payment Methods
+    function loadAiPrivacy() {
+      try {
+        var raw = localStorage.getItem(PRIVACY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { demand: true, replies: true, tags: true };
+    }
+    function applyAiPrivacy() {
+      var p = loadAiPrivacy();
+      var d = document.getElementById("privDemand"), r = document.getElementById("privReplies"), t = document.getElementById("privTags");
+      if (d) d.checked = p.demand !== false;
+      if (r) r.checked = p.replies !== false;
+      if (t) t.checked = p.tags !== false;
+      var card = document.getElementById("aiDemandCard");
+      if (card) card.style.display = p.demand !== false ? "flex" : "none";
+      var qBox = document.getElementById("buyerQuestionBox");
+      if (qBox) qBox.style.display = p.replies !== false ? "flex" : "none";
+    }
+    function saveAiPrivacy() {
+      var p = {
+        demand: document.getElementById("privDemand").checked,
+        replies: document.getElementById("privReplies").checked,
+        tags: document.getElementById("privTags").checked
+      };
+      try { localStorage.setItem(PRIVACY_KEY, JSON.stringify(p)); } catch (e) {}
+      applyAiPrivacy();
+    }
+    function initAcceptedPayments() {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(PAYMENTS_KEY) || "null"); } catch (e) {}
+      if (Array.isArray(saved)) {
+        document.querySelectorAll("#acceptedPayPills .pay-pill").forEach(function (b) {
+          b.classList.toggle("on", saved.indexOf(b.getAttribute("data-pay")) > -1);
+        });
+      }
+    }
+    function toggleAcceptedPay(btn) {
+      btn.classList.toggle("on");
+      var active = Array.prototype.slice.call(document.querySelectorAll("#acceptedPayPills .pay-pill.on")).map(function (b) { return b.getAttribute("data-pay"); });
+      try { localStorage.setItem(PAYMENTS_KEY, JSON.stringify(active)); } catch (e) {}
+    }
+
+    // O5: Share Official Invoice on WhatsApp directly from Invoice Modal
+    function shareInvoiceOnWhatsApp() {
+      var c = calcInvoice();
+      if (!c.items.length) return;
+      var cust = document.getElementById("iCustomer").value.trim() || "Customer";
+      var no = document.getElementById("invNoLabel").textContent || ("#BZ-" + invSeq);
+      var lines = c.items.map(function (it) { return "• " + it.qty + "× " + it.desc + " — Rs " + (it.qty * it.price).toLocaleString("en-US"); }).join("\n");
+      var msg = "Official Invoice " + no + " from " + BUSINESS.name + "\n" +
+        "Customer: " + cust + "\n" + lines + "\n" +
+        (c.vat > 0 ? ("VAT (15%): Rs " + c.vat.toFixed(2) + "\n") : "") +
+        "Total: Rs " + (c.sub + c.vat).toFixed(2) + "\n" +
+        "Payment: " + document.getElementById("iMethod").value + " · Thank you!";
+      var phone = (document.getElementById("iContact").value || "").replace(/\D/g, "");
+      var url = "https://wa.me/" + (phone ? (phone.indexOf("230") === 0 ? phone : "230" + phone) : "") + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Boot O1–O6 merchant modules
+    renderStorefrontStatus();
+    renderCatalog();
+    applyAiPrivacy();
+    initAcceptedPayments();
 
     /* ═════════ Live Dashboard Search, Notifications & Language Menu ═════════ */
     function filterDashboard(query) {

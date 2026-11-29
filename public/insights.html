@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}}catch(e){}</script>
+  <title>Bazar — AI Insights, Glossary &amp; Mauritius Tax Guide</title>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    main { padding-top: 16px; padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 32px); }
+    .ins-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .ins-head p { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 62ch; }
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--card); color: var(--black); cursor: pointer; text-decoration: none;
+    }
+    .pill-btn--primary { background: var(--black); color: var(--lime); border-color: var(--black); }
+    .pill-btn--lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .kpi-box small { font-size: 11.5px; font-weight: 600; color: var(--muted); display: block; }
+    .kpi-box b { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; display: block; margin-top: 4px; }
+
+    .sec-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 22px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .sec-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    .insight-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .insight-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ins-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 8px; justify-content: space-between;
+    }
+    .ins-card.dark { background: linear-gradient(145deg, #0e0e0c 0%, #1d210d 100%); color: var(--card); border-color: var(--black); }
+    .ins-card.dark p { color: #d6d0c2; }
+    .ins-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: rgba(212,245,60,0.35); color: var(--lime-ink); width: fit-content; }
+    .ins-card.dark .ins-tag { background: rgba(212,245,60,0.18); color: var(--lime); }
+    .ins-card h3 { font-size: 15px; font-weight: 700; }
+    .ins-card p { font-size: 12.5px; color: var(--black-2); line-height: 1.45; }
+    .ins-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .mini-btn { padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--cream); border: 1px solid var(--line); color: var(--black); cursor: pointer; }
+    .mini-btn.lime { background: var(--lime); border-color: var(--lime); color: var(--black); }
+
+    .glossary-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .glossary-grid { grid-template-columns: repeat(3, 1fr); } }
+    .gloss-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .gloss-card b { font-size: 14px; }
+    .gloss-card p { font-size: 12px; color: var(--muted); line-height: 1.45; flex: 1; }
+
+    .tax-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .tax-grid { grid-template-columns: 1.25fr 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .tax-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .tax-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tax-pct { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--black); color: var(--lime); white-space: nowrap; }
+    .calc-box { display: flex; flex-direction: column; gap: 10px; }
+    .calc-box input, .calc-box select { height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--cream); font: inherit; font-size: 13.5px; color: var(--black); width: 100%; }
+    .calc-out { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+    .calc-out div { display: flex; justify-content: space-between; }
+
+    dialog.side-ai { border: 1px solid var(--line); border-radius: 20px; padding: 0; background: var(--card); color: var(--black); margin: auto 12px 12px auto; width: min(92vw, 410px); height: min(84dvh, 600px); display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(14,14,12,0.35); }
+    dialog.side-ai:not([open]) { display: none; }
+    dialog::backdrop { background: rgba(14,14,12,0.55); backdrop-filter: blur(3px); }
+    .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--cream); border-bottom: 1px solid var(--line); }
+    .chat-log { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .bubble { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+    .bubble--bot { background: var(--cream); color: var(--black); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .bubble--user { background: var(--black); color: var(--lime); align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+    .chat-form input { flex: 1; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); font: inherit; font-size: 13.5px; }
+    .chat-form button { width: 40px; height: 40px; border-radius: 999px; background: var(--lime); color: var(--black); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a href="dashboard.html" class="logo">bazar</a>
+      <nav class="top-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="insights.html" class="on">AI Insights</a>
+        <a href="dashboard.html#deliveries">Deliveries</a>
+        <a href="dashboard.html#catalog">Products</a>
+      </nav>
+      <div class="right">
+        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="openAiModal()">Ask Business AI</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="ins-head">
+      <div>
+        <h1 class="t-h1">AI Insights &amp; Mauritius Tax Guide</h1>
+        <p>Live advice generated from your shop's numbers, simple business definitions, and Mauritius (MRA) VAT &amp; tax percentages per product.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="dashboard.html" class="pill-btn">← Back to Dashboard</a>
+        <button type="button" class="pill-btn pill-btn--primary" onclick="openAiModal('Give me 3 actionable tips based on my live numbers')">Ask AI for Advice</button>
+      </div>
+    </div>
+
+    <!-- Live Numbers Summary -->
+    <section class="kpi-strip" aria-label="Live numbers">
+      <div class="kpi-box"><small>Monthly Revenue</small><b id="insRev">Rs 0</b></div>
+      <div class="kpi-box"><small>Net Profit &amp; Margin</small><b id="insProf">Rs 0 (0%)</b></div>
+      <div class="kpi-box"><small>Net VAT Due (15%)</small><b id="insVat">Rs 0</b></div>
+      <div class="kpi-box"><small>Overdue Invoices</small><b id="insOverdue">0</b></div>
+    </section>
+
+    <!-- 1. Clickable AI Insights Based on Your Numbers -->
+    <div class="sec-title">
+      <span>Live AI Insights (Click to Dive Deeper)</span>
+      <span class="sec-sub">Calculated from your ledger &amp; stock</span>
+    </div>
+    <section class="insight-grid" id="insightsGrid"></section>
+
+    <!-- 2. Simple Business Glossary -->
+    <div class="sec-title">
+      <span>Simple Business Glossary</span>
+      <span class="sec-sub">Plain-English terms — tap "Ask AI" to learn how it applies to your shop</span>
+    </div>
+    <section class="glossary-grid" id="glossaryGrid"></section>
+
+    <!-- 3. Mauritius Taxes & Per-Product VAT Calculator + MRA Links -->
+    <div class="sec-title">
+      <span>Mauritius Taxes &amp; Per-Product VAT</span>
+      <span class="sec-sub">Percentages &amp; how they are charged per product</span>
+    </div>
+    <section class="tax-grid">
+      <article class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">How VAT &amp; Taxes Apply Per Product (Mauritius)</h3>
+        <div class="tax-row">
+          <div>
+            <b>Standard VAT (Most Goods &amp; Services)</b>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">Charged as 15% on top of the net price (or 15/115 of a VAT-inclusive retail price). Mandatory once annual turnover exceeds Rs 6M.</p>
+          </div>
+          <span class="tax-pct">15%</span>
+        </div>
+        <div class="tax-row">
+          <div>
+            <b>Zero-Rated Essentials &amp; Exports</b>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">Charged at 0% to the customer (e.g. basic foodstuffs, exported goods/services), while you can still claim input VAT on your business bills.</p>
+          </div>
+          <span class="tax-pct">0%</span>
+        </div>
+        <div class="tax-row">
+          <div>
+            <b>Exempt Supplies</b>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">No VAT charged on the product/service (e.g. certain education, medical, or residential rent) and no input VAT claimed.</p>
+          </div>
+          <span class="tax-pct">Exempt</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <a href="https://www.mra.mu/index.php/business/vat" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--lime" style="min-height:36px;font-size:12px;">MRA VAT Updates ↗</a>
+          <a href="https://www.mra.mu/index.php/business" target="_blank" rel="noopener noreferrer" class="pill-btn" style="min-height:36px;font-size:12px;">MRA SME Tax Portal ↗</a>
+        </div>
+      </article>
+
+      <article class="card calc-box">
+        <h3 style="font-size:15px;font-weight:700;">Per-Product VAT Calculator</h3>
+        <label style="font-size:12px;font-weight:600;">Product Selling Price (Rs)
+          <input type="number" id="calcPrice" value="950" min="0" step="10" oninput="runVatCalc()">
+        </label>
+        <label style="font-size:12px;font-weight:600;">How is the price quoted?
+          <select id="calcMode" onchange="runVatCalc()">
+            <option value="incl">VAT-Inclusive (customer pays Rs 950 total)</option>
+            <option value="excl">VAT-Exclusive (15% added on top)</option>
+            <option value="zero">Zero-Rated / Exempt (0% VAT)</option>
+          </select>
+        </label>
+        <div class="calc-out" id="calcOut"></div>
+        <button type="button" class="mini-btn lime" onclick="openAiModal('Explain how 15% MRA VAT is calculated on my Rs ' + document.getElementById('calcPrice').value + ' product')">Ask AI about this calculation →</button>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="insAiDialog" class="side-ai" closedby="any" aria-labelledby="insAiTitle">
+    <div class="dlg-head">
+      <b id="insAiTitle">Bazar Business AI</b>
+      <button type="button" onclick="document.getElementById('insAiDialog').close()" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-log" id="insAiLog">
+      <div class="bubble bubble--bot">Ask me anything about your live numbers, profit margin, or Mauritius VAT rules.</div>
+    </div>
+    <form class="chat-form" onsubmit="submitInsAi(event)">
+      <input type="text" id="insAiInput" placeholder="Ask about your numbers or a term...">
+      <button type="submit">→</button>
+    </form>
+  </dialog>
+
+  <script>
+    function rs(n) { return "Rs " + Math.round(n || 0).toLocaleString("en-US"); }
+    var ledger = [], products = [];
+    try { ledger = JSON.parse(localStorage.getItem("bazar-dash-ledger-v1") || "[]"); } catch (e) {}
+    try { products = JSON.parse(localStorage.getItem("bazar-dash-products-v1") || "[]"); } catch (e) {}
+
+    var now = new Date();
+    var mPrefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    var monthEntries = ledger.filter(function (e) { return (e.date || "").indexOf(mPrefix) === 0; });
+    var sales = monthEntries.filter(function (e) { return e.type === "sale"; });
+    var expenses = monthEntries.filter(function (e) { return e.type === "expense"; });
+    var rev = sales.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+    var exp = expenses.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+    var vatOut = sales.reduce(function (s, e) { return s + (Number(e.vat) || 0); }, 0);
+    var vatIn = expenses.reduce(function (s, e) { return s + (Number(e.vat) || 0); }, 0);
+    var profit = (rev - vatOut) - (exp - vatIn);
+    var margin = rev > 0 ? Math.max(0, Math.round((profit / rev) * 100)) : 0;
+    var vatDue = Math.max(0, vatOut - vatIn);
+    var overdue = ledger.filter(function (e) { return e.type === "sale" && (e.status === "overdue" || e.status === "unpaid"); });
+    var overdueAmt = overdue.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+    var lowStock = products.filter(function (p) { return (p.stock || 0) <= 3; });
+
+    document.getElementById("insRev").textContent = rs(rev);
+    document.getElementById("insProf").textContent = rs(profit) + " (" + margin + "%)";
+    document.getElementById("insVat").textContent = rs(vatDue);
+    document.getElementById("insOverdue").textContent = overdue.length + (overdueAmt ? " (" + rs(overdueAmt) + ")" : "");
+
+    var insights = [
+      {
+        dark: true,
+        tag: "Cashflow & Overdue",
+        title: overdue.length ? (overdue.length + " Overdue Invoice(s) Worth " + rs(overdueAmt)) : "Zero Overdue Invoices",
+        text: overdue.length
+          ? "Chasing these unpaid invoices via MCB Juice can immediately add " + rs(overdueAmt) + " to your working capital."
+          : "All your recorded invoices are paid. Keep offering MCB Juice for instant settlement.",
+        prompt: "Overdue invoices"
+      },
+      {
+        tag: "Profit & Margin",
+        title: "Your Net Margin is " + margin + "%",
+        text: margin >= 40
+          ? "Healthy margin! You keep " + margin + " cents per Rupee after expenses and 15% VAT."
+          : "Your margin is tight (" + margin + "%). Review supplier costs or bundle high-margin items.",
+        prompt: "My profit"
+      },
+      {
+        tag: "MRA VAT (15%)",
+        title: "Estimated Net VAT Due: " + rs(vatDue),
+        text: "You collected " + rs(vatOut) + " in output VAT and saved " + rs(vatIn) + " from scanned expense bills.",
+        prompt: "VAT due?"
+      },
+      {
+        tag: "Inventory Alert",
+        title: lowStock.length ? (lowStock.length + " Product(s) Low or Out of Stock") : "Inventory Levels Healthy",
+        text: lowStock.length
+          ? ("Restock " + lowStock.map(function (p) { return p.name; }).slice(0, 3).join(", ") + " to avoid missed orders.")
+          : "All tracked products have healthy stock levels.",
+        prompt: "How can I manage stock and avoid losing sales?"
+      }
+    ];
+
+    var ig = document.getElementById("insightsGrid");
+    insights.forEach(function (item) {
+      var c = document.createElement("article");
+      c.className = "ins-card" + (item.dark ? " dark" : "");
+      c.innerHTML =
+        '<div><span class="ins-tag">' + item.tag + '</span><h3 style="margin-top:8px;">' + item.title + '</h3><p style="margin-top:4px;">' + item.text + '</p></div>' +
+        '<div class="ins-acts"><button type="button" class="mini-btn lime" onclick="openAiModal(\'' + item.prompt.replace(/'/g, "\\'") + '\')">Dive deeper with AI →</button></div>';
+      ig.appendChild(c);
+    });
+
+    var glossary = [
+      { term: "Gross vs Net Profit", def: "Gross profit is Sales minus direct product cost. Net profit is what you actually keep after rent, electricity, delivery & taxes." },
+      { term: "Output vs Input VAT", def: "Output VAT (15%) is what you charge buyers. Input VAT is what you pay suppliers. You only pay MRA the difference." },
+      { term: "Markup vs Margin", def: "Markup is % added to your cost. Margin is % of the final selling price that is profit. A 50% markup equals a 33% margin." },
+      { term: "Working Capital", def: "Cash available today to buy stock and pay bills. Overdue invoices lock up your working capital." },
+      { term: "Zero-Rated vs Exempt", def: "Zero-rated (0%) lets you claim back VAT on your expenses. Exempt means you cannot claim back VAT on expenses." },
+      { term: "BRN & VAT Reg", def: "Business Registration Number (BRN) identifies your SME in Mauritius. VAT registration is mandatory above Rs 6M annual turnover." }
+    ];
+    var gg = document.getElementById("glossaryGrid");
+    glossary.forEach(function (g) {
+      var c = document.createElement("article");
+      c.className = "gloss-card";
+      c.innerHTML = '<b>' + g.term + '</b><p>' + g.def + '</p><button type="button" class="mini-btn" onclick="openAiModal(\'Explain ' + g.term.replace(/'/g, "\\'") + ' in simple terms for my business\')">Ask AI →</button>';
+      gg.appendChild(c);
+    });
+
+    function runVatCalc() {
+      var p = Number(document.getElementById("calcPrice").value) || 0;
+      var mode = document.getElementById("calcMode").value;
+      var net = p, vat = 0, total = p;
+      if (mode === "incl") { vat = Math.round(p * 15 / 115 * 100) / 100; net = p - vat; total = p; }
+      else if (mode === "excl") { vat = Math.round(p * 15) / 100; net = p; total = p + vat; }
+      document.getElementById("calcOut").innerHTML =
+        '<div><span>Net Product Price</span><b>Rs ' + net.toFixed(2) + '</b></div>' +
+        '<div><span>VAT Charged (' + (mode === "zero" ? "0%" : "15%") + ')</span><b>Rs ' + vat.toFixed(2) + '</b></div>' +
+        '<div style="border-top:1px solid var(--line);padding-top:4px;margin-top:2px;"><span>Customer Pays</span><b>Rs ' + total.toFixed(2) + '</b></div>';
+    }
+    runVatCalc();
+
+    function openAiModal(prompt) {
+      document.getElementById("insAiDialog").showModal();
+      if (prompt) askInsAi(prompt);
+    }
+    function askInsAi(q) {
+      var log = document.getElementById("insAiLog");
+      var u = document.createElement("div"); u.className = "bubble bubble--user"; u.textContent = q;
+      var b = document.createElement("div"); b.className = "bubble bubble--bot"; b.textContent = "Analysing…";
+      log.appendChild(u); log.appendChild(b); log.scrollTop = log.scrollHeight;
+      fetch("/api/ai/business-chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: q,
+          lang: localStorage.getItem("bazar-lang") || "en",
+          business: { name: "Your Shop", place: "Mauritius" },
+          metrics: { revenueMur: Math.round(rev), expensesMur: Math.round(exp), netProfitMur: Math.round(profit), marginPct: margin, vatDueMur: Math.round(vatDue), invoiceCount: sales.length, pendingOrders: 0, awaitingPickup: 0, goalPct: 0 },
+          overdueInvoices: overdue.map(function (e) { return { ref: e.ref, party: e.party, amount: Number(e.amount) || 0 }; }),
+          bookingsCount: 0
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { b.textContent = d.reply || "Here is your live summary."; log.scrollTop = log.scrollHeight; })
+        .catch(function () { b.textContent = "Live summary: Revenue " + rs(rev) + ", Net Profit " + rs(profit) + " (" + margin + "%), VAT Due " + rs(vatDue) + "."; });
+    }
+    function submitInsAi(e) {
+      e.preventDefault();
+      var inp = document.getElementById("insAiInput");
+      var v = inp.value.trim();
+      if (!v) return;
+      askInsAi(v);
+      inp.value = "";
+    }
+  </script>
+</body>
+</html>
