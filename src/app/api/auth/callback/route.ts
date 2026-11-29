@@ -2,9 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { requestOrigin } from "@/lib/api";
 import { safeNext } from "@/lib/auth";
-import { getPublicEnv, hasSupabaseEnv } from "@/lib/env";
+import { getPublicEnv, hasSupabaseEnv, resolveSiteUrl } from "@/lib/env";
 
 type CookieToSet = {
   name: string;
@@ -18,7 +17,7 @@ type CookieToSet = {
  * directly onto the redirect response so Next.js/Vercel never drops them.
  */
 export async function GET(request: Request) {
-  const origin = requestOrigin(request);
+  const origin = resolveSiteUrl();
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const oauthError = url.searchParams.get("error_description") || url.searchParams.get("error");
