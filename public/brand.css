@@ -70,16 +70,16 @@
 /* Follow system dark mode when no manual override is pinned */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cream: #10120e;
-    --card: #191c16;
-    --surface-2: #23271e;
-    --line: #33392c;
-    --muted: #b9b3a3;        /* 8.5:1 contrast on #191c16 */
-    --black: #f6f3ea;        /* 15.2:1 contrast on #191c16 */
-    --black-2: #e2dccb;      /* 12.6:1 contrast on #191c16 */
-    --lime-ink: #d4f53c;     /* 13.8:1 contrast on #191c16 */
+    --cream: #0e100c;
+    --card: #161913;
+    --surface-2: #20251b;
+    --line: #323929;
+    --muted: #c2ccb2;        /* 9.8:1 contrast on #161913 */
+    --black: #f8faf3;        /* 16.8:1 crisp brand-tinted white */
+    --black-2: #e6eedb;      /* 14.2:1 contrast on #161913 */
+    --lime-ink: #d4f53c;     /* 14.4:1 contrast on #161913 */
     --focus-ring: #d4f53c;
-    --scrollbar-track: #191c16;
+    --scrollbar-track: #161913;
     --scrollbar-thumb: #7f8674;
     accent-color: var(--lime);
   }
@@ -89,16 +89,16 @@
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --cream: #10120e;
-  --card: #191c16;
-  --surface-2: #23271e;
-  --line: #33392c;
-  --muted: #b9b3a3;
-  --black: #f6f3ea;
-  --black-2: #e2dccb;
+  --cream: #0e100c;
+  --card: #161913;
+  --surface-2: #20251b;
+  --line: #323929;
+  --muted: #c2ccb2;
+  --black: #f8faf3;
+  --black-2: #e6eedb;
   --lime-ink: #d4f53c;
   --focus-ring: #d4f53c;
-  --scrollbar-track: #191c16;
+  --scrollbar-track: #161913;
   --scrollbar-thumb: #7f8674;
   accent-color: var(--lime);
 }
@@ -417,6 +417,12 @@ button:active:not(:disabled) { transform: scale(0.97); }
 .p3-sheet {
   color-scheme: only light;
   accent-color: #465d00;
+  background: #f9fbf3 !important;
+  color: #0e0e0c !important;
+}
+.receipt-paper b,
+.p2-paper b,
+.p3-sheet h4 {
   color: #0e0e0c !important;
 }
 .receipt-paper .rc-top,
@@ -424,11 +430,11 @@ button:active:not(:disabled) { transform: scale(0.97); }
 .receipt-paper .rc-sub,
 .receipt-paper .rc-note,
 .p3-sheet small {
-  color: #5b564a !important;
+  color: #4b4f42 !important;
 }
 .receipt-paper .rc-row,
 .p3-sheet p {
-  color: #23231f !important;
+  color: #1c1f18 !important;
 }
 
 /* Shared GPU-composited Page Entrance & Scroll-Driven Card Polish */
@@ -542,3 +548,41 @@ button:active:not(:disabled) { transform: scale(0.97); }
   width: 100%; height: 100%; border-radius: 999px; object-fit: cover; display: block;
 }
 .profile-btn:has(img) { padding: 0; overflow: hidden; }
+
+/* "Install the Bazar app" prompt (PWA). Brand black card in every theme. */
+.install-banner {
+  position: fixed; z-index: 95;
+  left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px) + 12px);
+  display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center;
+  padding: 14px 44px 14px 14px; border-radius: 20px;
+  background: #0e0e0c; color: #f6f3ea; border: 1px solid rgba(212, 245, 60, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
+}
+.install-banner.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.install-logo {
+  width: 48px; height: 48px; border-radius: 13px; background: #d4f53c; color: #0e0e0c;
+  display: grid; place-items: center; font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+}
+.install-copy { min-width: 0; }
+.install-copy b { display: block; font-size: 0.9375rem; font-weight: 800; }
+.install-copy span { display: block; font-size: 0.8125rem; color: #cbc5b5; margin-top: 2px; }
+.install-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.install-actions button {
+  flex: 1; min-block-size: 44px; border-radius: 999px; font-size: 0.875rem; font-weight: 700;
+}
+.install-yes { background: #d4f53c; color: #0e0e0c !important; }
+.install-no { background: rgba(246, 243, 234, 0.08); color: #f6f3ea; border: 1px solid rgba(246, 243, 234, 0.22) !important; }
+.install-x {
+  position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 999px;
+  color: #cbc5b5; font-size: 0.9rem; display: grid; place-items: center;
+}
+.install-x:hover { color: #f6f3ea; background: rgba(246, 243, 234, 0.08); }
+@media (min-width: 48em) {
+  .install-banner { left: auto; width: 400px; }
+}
+@media (min-width: 80em) {
+  .install-banner { bottom: 24px; right: 24px; }
+}

@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 
-export type SessionUser = { id: string; email: string | null };
+/** name comes from the sign-in provider (e.g. the Google account name), if any. */
+export type SessionUser = { id: string; email: string | null; name: string | null };
 
 /**
  * The logged-in user, checked against Supabase's signing keys
@@ -14,9 +15,13 @@ export async function getUser(): Promise<SessionUser | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
   if (error || !data?.claims?.sub) return null;
+  const meta = (data.claims.user_metadata ?? {}) as Record<string, unknown>;
+  const rawName = meta.full_name ?? meta.name;
+  const name = typeof rawName === "string" && rawName.trim() ? rawName.trim().slice(0, 100) : null;
   return {
     id: data.claims.sub,
     email: (data.claims.email as string | undefined) ?? null,
+    name,
   };
 }
 

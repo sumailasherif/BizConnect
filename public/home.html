@@ -7,6 +7,14 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Bazar — Home</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
@@ -186,7 +194,7 @@
     .prod:hover img { transform: scale(1.05); }
     .prod .tag {
       position: absolute; bottom: 8px; left: 8px;
-      background: rgba(14, 14, 12, 0.82); color: var(--card); backdrop-filter: blur(4px);
+      background: rgba(14, 14, 12, 0.86); color: #f8faf3; backdrop-filter: blur(4px);
       padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
     }
     .prod .save {
@@ -707,6 +715,10 @@
       border-color: var(--lime);
     }
     :root[data-theme="dark"] #rateSummary { color: #fcd34d !important; }
+    :root[data-theme="dark"] .add-deliv-btn:hover {
+      background: #e2ff5c;
+      color: #0e0e0c;
+    }
     :root[data-theme="dark"] .shop-msg-btn:hover {
       background: var(--lime);
       color: #0e0e0c;
@@ -924,7 +936,7 @@
           <button type="button" class="prod-rating" onclick="openRatings('Artisan butter croissants', '4.9', 112)"><i>★</i> 4.9 (112)</button>
           <div class="price-row"><span class="price" data-text="p.3-price">Rs 280</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Artisan butter croissants', 280, 'photos/prod-croissant.jpg')">+ Add</button></div></div>
 
-        <div class="prod reveal-up"><div class="ph"><img src="photos/resell-iphone.jpg" alt="Refurbished Smartphone 128GB" style="background:#fff;object-fit:contain;padding:12px;"><span class="tag">Warranty</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
+        <div class="prod reveal-up"><div class="ph"><img src="photos/resell-iphone.jpg" alt="Refurbished Smartphone 128GB" style="background:#f4f8eb;object-fit:contain;padding:12px;"><span class="tag">Warranty</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
           <div class="name" data-text="p.4-name">iPhone 13 Pro, 256GB (Certified)</div><div class="shopname" data-text="p.4-shop">St Jean Tech Hub · Quatre Bornes</div>
           <button type="button" class="prod-rating" onclick="openRatings('iPhone 13 Pro Certified', '4.8', 41)"><i>★</i> 4.8 (41)</button>
           <div class="price-row"><span class="price" data-text="p.4-price">Rs 24,500</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'iPhone 13 Pro Certified', 24500, 'photos/resell-iphone.jpg')">+ Add</button></div></div>

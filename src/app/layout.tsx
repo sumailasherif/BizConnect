@@ -8,6 +8,16 @@ export const metadata: Metadata = {
   },
   description:
     "Discover verified Mauritian SMEs, order with island-wide delivery, or open your own shop in 2 minutes.",
+  // Installable app (PWA): same manifest and icons as the HTML screens.
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: { capable: true, title: "Bazar", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -32,7 +42,7 @@ export default function RootLayout({
         <meta name="text-scale" content="scale" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var _t=localStorage.getItem("bazar-theme");if(_t==="dark"||_t==="light"){document.documentElement.setAttribute("data-theme",_t);}}catch(e){}`,
+            __html: `try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}`,
           }}
         />
         {/* eslint-disable-next-line @next/next/no-css-tags */}

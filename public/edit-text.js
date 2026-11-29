@@ -263,7 +263,9 @@
         signedInMe = me;
         var email = (me.user && me.user.email) || me.email || "";
         var btn = profileMenu.parentElement && profileMenu.parentElement.querySelector(".profile-btn");
-        var displayName = (me.profile && me.profile.full_name) || (me.shop && me.shop.name) || email || "My account";
+        // Just the customer's name: profile name, then the Google/sign-in name, then the part before "@".
+        var displayName = (me.profile && me.profile.full_name) || (me.user && me.user.name) ||
+          (me.shop && me.shop.name) || (email ? email.split("@")[0] : "") || "My account";
         var initials = initialsOf(displayName);
         var avatar = safeImg(me.profile && me.profile.avatar_url);
         if (btn) {
@@ -284,8 +286,7 @@
               (avatar ? '<img alt="" src="' + avatar + '" style="width:100%;height:100%;object-fit:cover;">' : esc(initials)) +
             '</span>' +
             '<span style="min-width:0;display:block;">' +
-              '<b style="display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(displayName) + '</b>' +
-              '<span style="font-size:11px;font-weight:500;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(email) + '</span>' +
+              '<b style="display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(displayName) + '</b>' +
               '<span style="font-size:11px;font-weight:700;color:var(--lime-ink);display:block;">Manage account →</span>' +
             '</span>' +
           '</a>' +
@@ -308,7 +309,113 @@
       .catch(function () {});
   }
 
+  /* ───── Installable app (PWA): service worker + "Install Bazar" prompt ─────
+     Android/desktop Chrome & Edge: our own banner, then the browser's install dialog.
+     iPhone/iPad Safari: a short "Share → Add to Home Screen" tip (Safari has no install button).
+     "Not now" hides it for 14 days. Never shown inside the installed app or preview frames. */
+  var INSTALL_DISMISS_KEY = "bazar-install-dismissed";
+  var deferredInstall = null;
+  var isTopWindow = window.self === window.top;
+  var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  function isIosSafari() {
+    var ua = navigator.userAgent || "";
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  }
+  function installSnoozed() {
+    var at = Number(readKey(INSTALL_DISMISS_KEY) || 0);
+    return at && Date.now() - at < 14 * 24 * 60 * 60 * 1000;
+  }
+  function tr(s) { return window.bazarT ? window.bazarT(s) : s; }
+
+  // Service worker: on the live site always; on localhost only with ?pwa=1 (keeps development fresh).
+  try { if (new URLSearchParams(location.search).get("pwa") === "1") localStorage.setItem("bazar-pwa-dev", "1"); } catch {}
+  if ("serviceWorker" in navigator && isTopWindow && (location.protocol === "https:" || (isLocal && readKey("bazar-pwa-dev") === "1"))) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+
+  function hideInstallBanner() {
+    var el = document.getElementById("installBanner");
+    if (!el) return;
+    el.classList.remove("show");
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+  }
+  function snoozeInstall() { writeKey(INSTALL_DISMISS_KEY, String(Date.now())); hideInstallBanner(); }
+
+  function showInstallBanner(mode) {
+    if (!isTopWindow || isStandalone() || document.getElementById("installBanner")) return;
+    var el = document.createElement("div");
+    el.id = "installBanner";
+    el.className = "install-banner";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-labelledby", "installTitle");
+    el.setAttribute("data-editor", "");
+    var body = mode === "ios"
+      ? tr("Tap the Share button, then “Add to Home Screen”.")
+      : tr("Faster shopping, works on a weak connection, opens full screen.");
+    el.innerHTML =
+      '<span class="install-logo" aria-hidden="true">b</span>' +
+      '<span class="install-copy"><b id="installTitle">' + tr("Install the Bazar app") + '</b><span>' + body + '</span></span>' +
+      '<span class="install-actions">' +
+        (mode === "ios"
+          ? '<button type="button" class="install-yes" data-act="ok">' + tr("Got it") + '</button>'
+          : '<button type="button" class="install-yes" data-act="install">' + tr("Install") + '</button>' +
+            '<button type="button" class="install-no" data-act="later">' + tr("Not now") + '</button>') +
+      '</span>' +
+      '<button type="button" class="install-x" data-act="later" aria-label="' + tr("Close") + '">✕</button>';
+    el.addEventListener("click", function (e) {
+      var act = e.target.closest("[data-act]");
+      if (!act) return;
+      var a = act.getAttribute("data-act");
+      if (a === "install") promptInstall();
+      else snoozeInstall();
+    });
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add("show"); });
+  }
+
+  /** Opens the browser's install dialog. Returns a promise of true when installed. */
+  function promptInstall() {
+    if (!deferredInstall) {
+      if (isIosSafari() && !isStandalone()) { showInstallBanner("ios"); }
+      return Promise.resolve(false);
+    }
+    var ev = deferredInstall;
+    deferredInstall = null;
+    hideInstallBanner();
+    ev.prompt();
+    return ev.userChoice.then(function (choice) {
+      if (choice && choice.outcome !== "accepted") writeKey(INSTALL_DISMISS_KEY, String(Date.now()));
+      window.dispatchEvent(new CustomEvent("bazar-install-change"));
+      return !!(choice && choice.outcome === "accepted");
+    }).catch(function () { return false; });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();               // we show our own branded banner instead
+    deferredInstall = e;
+    window.dispatchEvent(new CustomEvent("bazar-install-change"));
+    if (!installSnoozed()) setTimeout(function () { showInstallBanner("prompt"); }, 3500);
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null;
+    hideInstallBanner();
+    window.dispatchEvent(new CustomEvent("bazar-install-change"));
+  });
+  if (isIosSafari() && !isStandalone() && !installSnoozed() && isTopWindow) {
+    setTimeout(function () { showInstallBanner("ios"); }, 4500);
+  }
+
   window.BazarShell = {
+    canInstall: function () { return !!deferredInstall || (isIosSafari() && !isStandalone()); },
+    isInstalled: isStandalone,
+    promptInstall: promptInstall,
     currentTheme: currentResolvedTheme,
     applyTheme: applyTheme,
     currentVariant: currentVariant,

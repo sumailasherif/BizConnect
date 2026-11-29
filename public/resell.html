@@ -7,6 +7,14 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#0e0e0c">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Bazar — Resell Marketplace &amp; Escrow</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
@@ -683,13 +691,17 @@
       background: var(--lime);
       color: #0e0e0c;
     }
+    :root[data-theme="dark"] .r-vis-card:not(.r-vis-card--dark) {
+      background: #f4f8eb;
+      border: 1px solid rgba(212, 245, 60, 0.35);
+    }
     :root[data-theme="dark"] .c-ph {
-      background: #f2efe6;
+      background: #f4f8eb;
       border-radius: 18px;
       padding: 10px;
     }
     :root[data-theme="dark"] .ad-ph {
-      background: #f2efe6;
+      background: #f4f8eb;
     }
     :root[data-theme="dark"] .ad-save {
       background: #191c16;
@@ -910,7 +922,7 @@
           <span>Verified Sellers</span>
         </div>
         <div class="fab-spot" onclick="openDetail(ads[0])">
-          <img src="photos/resell-iphone.jpg" alt="iPhone 13 Pro" style="border-radius:14px;background:#fff;padding:6px;">
+          <img src="photos/resell-iphone.jpg" alt="iPhone 13 Pro" style="border-radius:14px;background:#f4f8eb;padding:6px;">
           <small>iPhone 13 Pro 256GB · Escrow</small>
           <span class="buy-pill">+ Buy Rs 24,500</span>
         </div>
@@ -1016,7 +1028,7 @@
 
       <div class="escrow-card">
         <div class="escrow-item">
-          <img src="photos/resell-iphone.jpg" alt="iPhone 13 Pro" style="background:#fff;object-fit:contain;padding:4px;">
+          <img src="photos/resell-iphone.jpg" alt="iPhone 13 Pro" style="background:#f4f8eb;object-fit:contain;padding:4px;">
           <div>
             <b>iPhone 13, 128GB (Midnight)</b>
             <div style="font-size:12px;color:var(--muted);">Buyer: Kevin R. (ID Verified) · Quatre Bornes</div>

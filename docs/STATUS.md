@@ -74,6 +74,15 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - The "Continue with Google" button uses the lime brand style; Google's own "G" stays in full colour.
 - Still to do: the Google Cloud consent screen shows the raw Supabase host. Set the app name, logo, home, privacy and terms (Bazar domain) under OAuth consent screen → Branding, then submit for verification. Custom Supabase domain is optional (paid).
 
+### Account, themes and installable app (29 Nov)
+- **Account page** `account.html` (`/account`): profile picture (cropped to a square, 320px), name, phone, email; preferences; password, shop link, sign out. Reached from the account menu: the name at the top of the menu and "Account & Settings". No tab of its own in the bottom bar.
+- **Menu header** shows only the customer's name: profile name → Google/sign-in name → part of the email before "@".
+- **APIs:** `POST /api/me/profile` (name, phone, language, remove photo) and `POST /api/me/avatar` (photo into the `shop-media` bucket, `<user id>/avatar-*.jpg`). `/api/me` now also returns `user.name` from the sign-in provider.
+- **Four themes** (all brand colours): Cream (light), Night (dark), Lime (light, lime-tinted), High contrast (dark, near-black, lime outlines). Stored in `bazar-theme` + `bazar-palette`; tokens in `brand.css`. The sun/moon button switches back to plain Cream/Night.
+- **Reduce motion** preference (`bazar-motion`) calms animations on every screen. The Resell banner's Pause button was removed; the banner stops auto-playing when motion is reduced.
+- **Installable app (PWA):** `manifest.webmanifest`, `sw.js` (pages network-first, assets cached, `/api` never cached), icons in `public/icons/`. A branded "Install the Bazar app" banner appears on Android/desktop Chrome and Edge (iPhone: "Share → Add to Home Screen" tip); "Not now" hides it for 14 days. On localhost the service worker only runs with `?pwa=1`.
+- Not checked yet in a real browser: the Account page layout, the install banner, and photo upload while signed in.
+
 ### Next
 1. Fill `.env`: publishable key, secret key, Resend key. Then test each method for real.
 2. Turn on Google in Supabase: Authentication → Providers → Google, with the Google OAuth client ID and secret; add `http://localhost:3000/api/auth/callback` under URL Configuration → Redirect URLs.

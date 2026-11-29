@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  * Next.js serves them as they are, and adds the backend under /api.
  */
 // index is not listed: it is served from home.html (see the rewrites below).
-const SCREENS = "auth|business|dashboard|home|map|preview|resell|onboarding";
+const SCREENS = "account|auth|business|dashboard|home|map|preview|resell|onboarding";
 
 const nextConfig: NextConfig = {
   turbopack: {
