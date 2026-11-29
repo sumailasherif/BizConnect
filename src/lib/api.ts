@@ -22,6 +22,23 @@ export function notConfigured() {
 }
 
 /**
+ * Resolves the external origin seen by the browser (handles Vercel / reverse-proxy headers
+ * so OAuth callbacks and redirects never fall back to localhost or internal hosts).
+ */
+export function requestOrigin(request: Request): string {
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = forwardedHost || request.headers.get("host")?.split(",")[0]?.trim();
+  if (host) {
+    const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])(:|$)/i.test(host);
+    const proto =
+      request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+      (isLocal ? "http" : "https");
+    return `${proto}://${host}`;
+  }
+  return new URL(request.url).origin;
+}
+
+/**
  * Only accept writes (POST) from our own pages. Browsers always send an
  * Origin header on cross-site POSTs, so this blocks other websites from
  * submitting forms on a signed-in user's behalf.
@@ -30,7 +47,11 @@ export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true; // same-origin navigations and server tools
   try {
-    return new URL(origin).host === new URL(request.url).host;
+    const originHost = new URL(origin).host;
+    return (
+      originHost === new URL(requestOrigin(request)).host ||
+      originHost === new URL(request.url).host
+    );
   } catch {
     return false;
   }

@@ -15,13 +15,27 @@ const publicSchema = z.object({
 
 export type PublicEnv = z.infer<typeof publicSchema>;
 
+/** Resolves the public site URL, preferring Vercel's live domain over any localhost default. */
+export function resolveSiteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const isLocalConfigured = !configured || /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(configured);
+  if (process.env.VERCEL === "1" && isLocalConfigured) {
+    const vercelHost =
+      (process.env.VERCEL_ENV === "production" ? process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined) ||
+      process.env.VERCEL_URL ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    if (vercelHost) return `https://${vercelHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  }
+  return (configured || "http://localhost:3000").replace(/\/$/, "");
+}
+
 /** Reads and checks the public settings. Throws a clear error if one is missing. */
 export function getPublicEnv(): PublicEnv {
   const result = publicSchema.safeParse({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+    NEXT_PUBLIC_SITE_URL: resolveSiteUrl(),
   });
   if (!result.success) {
     throw new Error(
