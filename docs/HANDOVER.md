@@ -1,6 +1,6 @@
 # Bazar handover
 
-_Last updated: 29 Nov 2026, after commit `a8baec0`_
+_Last updated: 29 Nov 2026, with the second landing page update (after `6150a55`)_
 
 Read this first in a new session. History and detail are in [STATUS.md](STATUS.md);
 the product spec is [spec.md](spec.md).
@@ -24,7 +24,8 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
-- New landing page (`business.html`).
+- Landing page (`business.html`) reworked again; build passes, not reviewed in a
+  browser.
 - Shop page shows the signed-in owner business tools; "See as customer" shows the
   buyer view.
 - A signed-in shop's dashboard starts from its own records, not sample data.
