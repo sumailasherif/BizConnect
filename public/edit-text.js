@@ -57,12 +57,12 @@
     var stored = null;
     try { stored = localStorage.getItem(THEME_KEY); } catch {}
     if (stored === "dark" || stored === "light") return stored;
-    return systemPrefersDark() ? "dark" : "light";
+    return "light";
   }
 
   function applyTheme(storedOrNull) {
     var meta = ensureMeta("color-scheme", "light dark");
-    var resolved = storedOrNull || (systemPrefersDark() ? "dark" : "light");
+    var resolved = storedOrNull === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", resolved);
     meta.content = storedOrNull ? storedOrNull : "light dark";
 
@@ -185,29 +185,50 @@
   });
 
   if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    var isOutsideDialog = function (event, dialog) {
+      var rect = dialog.getBoundingClientRect();
+      return event.clientX < rect.left || event.clientX > rect.right ||
+             event.clientY < rect.top || event.clientY > rect.bottom;
+    };
     document.querySelectorAll("dialog[closedby='any']").forEach(function (dialog) {
       if (dialog.__bazarClosedByBound) return;
       dialog.__bazarClosedByBound = true;
-      dialog.addEventListener("click", function (event) {
-        if (event.target !== dialog) return;
-        var rect = dialog.getBoundingClientRect();
-        var inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-                     rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
-        if (!inside) dialog.close();
+      var pressedOutside = false;
+      dialog.addEventListener("pointerdown", function (event) {
+        pressedOutside = isOutsideDialog(event, dialog);
+      });
+      dialog.addEventListener("pointerup", function (event) {
+        if (pressedOutside && isOutsideDialog(event, dialog)) dialog.close();
       });
     });
   }
 
   /* ───── Shared Cart Count Badge Sync across screens ───── */
   function syncSharedCartBadge() {
+    try {
+      if (!localStorage.getItem("bazar-cart-v2")) {
+        var legacy = JSON.parse(localStorage.getItem(CART_KEY) || "null");
+        if (
+          Array.isArray(legacy) &&
+          legacy.length === 2 &&
+          !legacy[0].shopSlug &&
+          !legacy[1].shopSlug &&
+          /chocolate fudge cake/i.test(legacy[0].title || "") &&
+          /roasted beans/i.test(legacy[1].title || "")
+        ) {
+          localStorage.removeItem(CART_KEY);
+        }
+        localStorage.setItem("bazar-cart-v2", "1");
+      }
+    } catch {}
     var badge = document.getElementById("sharedCartBadge");
     if (!badge) return;
     try {
       var raw = localStorage.getItem(CART_KEY);
       var list = raw ? JSON.parse(raw) : null;
       var count = Array.isArray(list)
-        ? list.reduce(function (s, it) { return s + (Number(it.qty) || 1); }, 0)
-        : 2;
+        ? list.reduce(function (s, it) { return s + (Number(it && it.qty) || 0); }, 0)
+        : 0;
       badge.textContent = String(count);
       badge.style.display = count > 0 ? "grid" : "none";
     } catch {}

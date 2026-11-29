@@ -95,11 +95,16 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - Added order APIs (`POST|GET /api/orders`, `PATCH /api/orders/[id]`), receipt email, and `supabase/setup-orders.sql` (not confirmed as run; without the tables, orders are saved in a private storage bucket).
 - Added view tabs on Home and Dashboard, and a restyled top bar and bottom dock.
 - Type check and build pass; nothing here is tested in a browser or against the database.
-- ⚠️ Checkout is not finished: the form in `home.html` has no script to send it to `/api/orders`.
+- Checkout in `home.html` sends to `/api/orders` and the dashboard reads merchant orders (not tried in a browser).
 - ⚠️ Fix before real orders: a new shop could take a showcase shop's link and read its buyers' details; prices of items outside the showcase list are taken from the browser.
 
 ### Shop screens (29 Nov)
 - Updated Home, Resell, Dashboard, storefront actions and showcase shop data; added a repairs category photo (not reviewed in a browser).
+
+### Owner view and real dashboard (29 Nov)
+- `/s/[slug]`: the signed-in owner sees business navigation, "Go to dashboard" and "See as customer" (`?view=customer`), with no buyer buttons. Not yet checked signed in.
+- `dashboard.html`: a signed-in shop starts from its own empty records, not sample data (checked headless with a stand-in shop). Invoices, bills and products are saved per shop **on that device only**.
+- Still not connected for real shops: online orders, products on the public page, the Open/Closed switch; `insights.html` now reads the signed-in shop's records (not checked in a browser).
 
 ### Sign-in language menu (29 Nov)
 - Fixed: the language menu on `/auth` opened underneath the page (text showed through it and taps missed). The header now stacks above the page.

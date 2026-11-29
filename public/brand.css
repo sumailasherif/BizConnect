@@ -17,18 +17,18 @@
 :root {
   color-scheme: light dark;
 
-  /* Light-mode Brand Tokens */
+  /* Light-mode Brand Tokens (Bright, clean canvas + high-visibility dark ink) */
   --lime: #d4f53c;          /* brand fill — ALWAYS paired with --on-lime (#0e0e0c) */
   --on-lime: #0e0e0c;       /* fixed dark ink on lime fills (13.8:1 contrast) */
-  --lime-ink: #465d00;      /* accessible olive-green text on cream/card (6.6:1 contrast) */
-  --focus-ring: #465d00;    /* ≥ 3:1 focus outline on light surfaces */
+  --lime-ink: #354b00;      /* crisp high-contrast green text on light surfaces (8.2:1) */
+  --focus-ring: #354b00;    /* ≥ 3:1 focus outline on light surfaces */
   --black: #0e0e0c;         /* primary text in light mode */
-  --black-2: #262621;       /* secondary text in light mode */
-  --cream: #f4f0e6;         /* page canvas */
-  --card: #fbf8f1;          /* elevated card surface */
-  --surface-2: #ece7da;     /* secondary tinted well */
-  --line: #e2dccb;          /* crisp border / divider */
-  --muted: #5f5a4e;         /* readable secondary caption text (6.1:1 on card) */
+  --black-2: #1c1c18;       /* crisp dark secondary text in light mode */
+  --cream: #f9f9f5;         /* bright, airy off-white canvas */
+  --card: #ffffff;          /* pure crisp white card surface */
+  --surface-2: #f0efe8;     /* clean light tinted well */
+  --line: #dcd9ce;          /* visible crisp border / divider */
+  --muted: #3f3d36;         /* high-visibility secondary & caption text (9.6:1 contrast) */
 
   /* Fixed Dark Surface Tokens (for hero/feature cards that stay dark in both themes) */
   --dark-bg: #11130e;
@@ -56,34 +56,18 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Text sizes — relative rem units so OS & browser text scaling work seamlessly */
-  --hero: 2.5rem;      --hero-lh: 1.04;
-  --h1: 1.75rem;       --h1-lh: 1.15;
-  --h2: 1.375rem;      --h2-lh: 1.2;
-  --h3: 1.125rem;      --h3-lh: 1.3;
-  --body-l: 1rem;      --body-l-lh: 1.5;
-  --body: 0.875rem;    --body-lh: 1.45;
-  --label: 0.8125rem;
-  --caption: 0.75rem;
+  /* Text sizes — bumped for clear legibility across phone, tablet & laptop */
+  --hero: 2.5rem;      --hero-lh: 1.05;
+  --h1: 1.8rem;        --h1-lh: 1.15;
+  --h2: 1.425rem;      --h2-lh: 1.2;
+  --h3: 1.15rem;       --h3-lh: 1.3;
+  --body-l: 1.0625rem; --body-l-lh: 1.52;
+  --body: 0.9375rem;   --body-lh: 1.5;
+  --label: 0.85rem;
+  --caption: 0.8125rem;
 }
 
-/* Follow system dark mode when no manual override is pinned */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --cream: #0e100c;
-    --card: #161913;
-    --surface-2: #20251b;
-    --line: #323929;
-    --muted: #c2ccb2;        /* 9.8:1 contrast on #161913 */
-    --black: #f8faf3;        /* 16.8:1 crisp brand-tinted white */
-    --black-2: #e6eedb;      /* 14.2:1 contrast on #161913 */
-    --lime-ink: #d4f53c;     /* 14.4:1 contrast on #161913 */
-    --focus-ring: #d4f53c;
-    --scrollbar-track: #161913;
-    --scrollbar-thumb: #7f8674;
-    accent-color: var(--lime);
-  }
-}
+/* Default to the clean Light theme unless Dark Mode is explicitly selected via [data-theme="dark"] */
 
 /* Explicit Dark Mode Override */
 :root[data-theme="dark"],
@@ -216,15 +200,15 @@ button:active:not(:disabled) { transform: scale(0.97); }
   white-space: nowrap !important;
 }
 
-/* Shared text styles */
-.t-hero { font-size: var(--hero); line-height: var(--hero-lh); font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
-.t-h1   { font-size: var(--h1); line-height: var(--h1-lh); font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
-.t-h2   { font-size: var(--h2); line-height: var(--h2-lh); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-.t-h3   { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: -0.01em; }
-.t-body-l { font-size: var(--body-l); line-height: var(--body-l-lh); }
-.t-body { font-size: var(--body); line-height: var(--body-lh); }
+/* Shared text styles (higher weight & contrast so text never washes out) */
+.t-hero { font-size: var(--hero); line-height: var(--hero-lh); font-weight: 700; letter-spacing: -0.04em; text-wrap: balance; }
+.t-h1   { font-size: var(--h1); line-height: var(--h1-lh); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+.t-h2   { font-size: var(--h2); line-height: var(--h2-lh); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.t-h3   { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 700; letter-spacing: -0.01em; }
+.t-body-l { font-size: var(--body-l); line-height: var(--body-l-lh); font-weight: 500; }
+.t-body { font-size: var(--body); line-height: var(--body-lh); font-weight: 500; }
 .t-label { font-size: var(--label); line-height: 1.25; font-weight: 600; }
-.t-caption { font-size: var(--caption); line-height: 1.3; font-weight: 500; }
+.t-caption { font-size: var(--caption); line-height: 1.35; font-weight: 600; }
 
 /* Shared container */
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }

@@ -1182,36 +1182,119 @@
       return "Rs " + v.toLocaleString("en-US");
     }
 
+    var liveMerchantOrders = [];
+
+    function mapApiOrderToDash(o) {
+      var stMap = {
+        new: "pending",
+        confirmed: "preparing",
+        preparing: "preparing",
+        ready: o.fulfillment_method === "pickup" ? "preparing" : "in_delivery",
+        out_for_delivery: "in_delivery",
+        delivered: "delivered",
+        completed: "delivered",
+        cancelled: "cancelled"
+      };
+      return {
+        id: o.order_no || o.id,
+        dbId: o.id,
+        customer: o.buyer_name || "Customer",
+        phone: o.buyer_phone || "",
+        town: [o.street_address, o.town].filter(Boolean).join(", ") || "Mauritius",
+        fulfillment: o.fulfillment_method || "delivery",
+        tier: o.fulfillment_method === "pickup"
+          ? "Store Pickup (Free)"
+          : (o.delivery_tier === "express" ? "Grabbit Express · 35m" : "Same-Day Island"),
+        payment: o.payment_method === "mcb_juice"
+          ? "MCB Juice"
+          : (o.payment_method === "card_on_delivery" ? "Card (POS)" : "Cash on Delivery"),
+        items: (o.items || []).map(function (it) {
+          return { title: it.title_snapshot || it.title || "Item", qty: Number(it.qty) || 1, price: Number(it.unit_price_mur || it.price) || 0 };
+        }),
+        total: Number(o.total_mur != null ? o.total_mur : o.total) || 0,
+        status: stMap[o.status] || "pending",
+        rider: o.rider_info || "",
+        createdAt: o.created_at || new Date().toISOString()
+      };
+    }
+
+    function loadMerchantOrdersFromApi() {
+      if (!LIVE_SHOP) return;
+      fetch("/api/orders?scope=merchant")
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && Array.isArray(res.orders)) {
+            liveMerchantOrders = res.orders
+              .filter(function (o) { return o.status !== "cancelled"; })
+              .map(mapApiOrderToDash);
+            renderOverviewOrders();
+            renderDeliveries();
+            refreshDashboardMetrics();
+            if (typeof syncDashTabCounts === "function") syncDashTabCounts();
+          }
+        })
+        .catch(function () {});
+    }
+
+    function renderOverviewOrders() {
+      var listEl = document.querySelector("#orders .order-list");
+      if (!listEl || !LIVE_SHOP) return;
+      var ords = getOrders();
+      if (!ords.length) {
+        listEl.innerHTML = emptyNote("No orders yet — new orders placed on your storefront (/s/" + LIVE_SHOP.slug + ") appear here automatically.");
+        return;
+      }
+      listEl.innerHTML = ords.slice(0, 4).map(function (o) {
+        var meta = DELIV_STATUS_META[o.status] || DELIV_STATUS_META.pending;
+        var initials = (o.customer || "CU").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+        var itemsText = (o.items || []).map(function (i) { return (i.qty > 1 ? i.qty + "× " : "") + (i.title || i.desc); }).join(", ");
+        return (
+          '<div class="order-row">' +
+            '<span class="order-av' + (o.status === "delivered" ? " order-av--lime" : "") + '">' + initials + '</span>' +
+            '<div class="order-info">' +
+              '<b>' + o.customer + ' · #' + o.id + '</b>' +
+              '<span>' + itemsText + ' · Rs ' + Number(o.total || 0).toLocaleString("en-US") + '</span>' +
+            '</div>' +
+            '<span class="st-pill ' + meta.pill + '">' + meta.label + '</span>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
     function getOrders() {
-      if (LIVE_SHOP) return []; // online orders are not connected yet
+      if (LIVE_SHOP) return liveMerchantOrders;
       try {
         var raw = localStorage.getItem(ORDERS_KEY);
         if (raw) {
           var parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (Array.isArray(parsed)) {
+            var mockIds = { "ORD-2041": 1, "ORD-2042": 1, "ORD-2043": 1, "ORD-2044": 1 };
+            return parsed.filter(function (o) {
+              return o && !mockIds[o.id] && !(o.customer === "Mauritius Customer" && o.phone === "5 712 3456");
+            });
+          }
         }
       } catch (e) {}
-      var seedOrders = [
-        { id: "ORD-2041", customer: "Kevin R.", phone: "5712 3409", town: "Quatre Bornes", fulfillment: "delivery", tier: "Grabbit Express · 35m", payment: "MCB Juice", items: [{ title: "Gato Box × 3", qty: 3, price: 320 }], total: 1055, status: "in_delivery", rider: "Ashwin (Grabbit #14)", createdAt: new Date(Date.now() - 25 * 60000).toISOString() },
-        { id: "ORD-2042", customer: "Anoushka N.", phone: "5920 1184", town: "Curepipe", fulfillment: "delivery", tier: "Grabbit Express · 35m", payment: "Cash on Delivery", items: [{ title: "Signature Chocolate Fudge Cake", qty: 1, price: 950 }], total: 1045, status: "pending", rider: "", createdAt: new Date(Date.now() - 12 * 60000).toISOString() },
-        { id: "ORD-2043", customer: "Dev P.", phone: "5841 7721", town: "Port Louis", fulfillment: "delivery", tier: "Same-Day Island", payment: "Card", items: [{ title: "Artisan Croissants Box", qty: 2, price: 280 }], total: 620, status: "preparing", rider: "", createdAt: new Date(Date.now() - 45 * 60000).toISOString() },
-        { id: "ORD-2044", customer: "Sarah M.", phone: "5765 9012", town: "Rose Hill", fulfillment: "pickup", tier: "Store Pickup (Free)", payment: "MCB Juice", items: [{ title: "Cupcakes (Box of 6)", qty: 2, price: 480 }], total: 960, status: "preparing", rider: "", createdAt: new Date(Date.now() - 60 * 60000).toISOString() }
-      ];
-      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(seedOrders)); } catch (e) {}
-      return seedOrders;
+      return [];
     }
 
     function saveOrders(list) {
-      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); } catch (e) {}
+      if (LIVE_SHOP) {
+        liveMerchantOrders = list;
+        renderOverviewOrders();
+      } else {
+        try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); } catch (e) {}
+      }
       renderDeliveries();
       refreshDashboardMetrics();
+      if (typeof syncDashTabCounts === "function") syncDashTabCounts();
     }
 
     var DELIV_STATUS_META = {
-      pending: { label: "Awaiting Rider", pill: "st-pend", next: "preparing", nextLabel: "Start Preparing" },
-      preparing: { label: "Preparing", pill: "st-pend", next: "in_delivery", nextLabel: "Assign Grabbit Rider" },
-      in_delivery: { label: "In Delivery", pill: "st-deliv", next: "delivered", nextLabel: "Mark Delivered" },
-      delivered: { label: "Delivered", pill: "st-paid", next: null, nextLabel: "" }
+      pending: { label: "Awaiting Rider", pill: "st-pend", next: "preparing", apiStatus: "preparing", nextLabel: "Start Preparing" },
+      preparing: { label: "Preparing", pill: "st-pend", next: "in_delivery", apiStatus: "out_for_delivery", nextLabel: "Assign Grabbit Rider" },
+      in_delivery: { label: "In Delivery", pill: "st-deliv", next: "delivered", apiStatus: "delivered", nextLabel: "Mark Delivered" },
+      delivered: { label: "Delivered", pill: "st-paid", next: null, apiStatus: null, nextLabel: "" }
     };
 
     function filterDeliveries(mode, btn) {
@@ -1226,7 +1309,8 @@
       if (!ord) return;
       var meta = DELIV_STATUS_META[ord.status] || DELIV_STATUS_META.pending;
       if (!meta.next) return;
-      ord.status = meta.next;
+      var apiNext = (ord.fulfillment === "pickup" && ord.status === "preparing") ? "delivered" : meta.apiStatus;
+      ord.status = (ord.fulfillment === "pickup" && ord.status === "preparing") ? "delivered" : meta.next;
       if (ord.status === "in_delivery" && ord.fulfillment === "delivery" && !ord.rider) {
         ord.rider = "Grabbit Rider #" + (10 + Math.floor(Math.random() * 40));
       }
@@ -1244,6 +1328,16 @@
         }
       }
       saveOrders(list);
+      if (ord.dbId && apiNext) {
+        fetch("/api/orders/" + encodeURIComponent(ord.dbId), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: apiNext,
+            riderInfo: ord.rider || undefined
+          })
+        }).catch(function () {});
+      }
     }
 
     function invoiceFromOrder(orderId) {
@@ -1266,14 +1360,14 @@
         return o.status === activeDelivFilter;
       });
       var sub = document.getElementById("delivSummarySub");
-      if (sub && !LIVE_SHOP) {
+      if (sub) {
         var activeCnt = list.filter(function (o) { return o.status !== "delivered"; }).length;
         var grabbitCnt = list.filter(function (o) { return o.fulfillment === "delivery" && o.status !== "delivered"; }).length;
         sub.textContent = activeCnt + " active orders · " + grabbitCnt + " Mauritius deliveries · Live sync with Storefront";
       }
       box.innerHTML = "";
       if (!filtered.length) {
-        box.innerHTML = emptyNote(LIVE_SHOP ? "No orders yet. Online orders aren't connected to this dashboard yet." : "No orders in this filter yet.");
+        box.innerHTML = emptyNote("No orders in this filter yet. Orders placed from Buyer Home or /s/[slug] appear here automatically.");
         return;
       }
       filtered.forEach(function (o) {
@@ -1509,6 +1603,7 @@
     /** Swap every sample for this shop's own records (kept on this device, per shop). */
     function goLive(shop) {
       LIVE_SHOP = shop;
+      try { localStorage.setItem("bazar-dash-shop", shop.id); } catch (e) {} // read by insights.html
       BUSINESS.brn = ""; BUSINESS.vatNo = "";
       LEDGER_KEY += ":" + shop.id;
       CATALOG_KEY += ":" + shop.id;
@@ -1525,7 +1620,7 @@
 
       var question = document.getElementById("buyerQuestionBox");
       if (question) question.remove();
-      document.querySelector("#orders .order-list").innerHTML = emptyNote("No orders or enquiries yet. Online orders aren't connected to this dashboard yet.");
+      document.querySelector("#orders .order-list").innerHTML = emptyNote("Loading live storefront orders…");
       // Gauge: one arc, filled to the real percentage by refreshDashboardMetrics()
       var arc = document.querySelector(".gauge-paid");
       arc.previousElementSibling.remove();
@@ -1543,9 +1638,10 @@
       renderBookings();
       renderCatalog();
       syncDashTabCounts();
+      loadMerchantOrdersFromApi();
     }
     fetch("/api/me").then(function (r) { return r.json(); }).then(function (me) {
-      if (me.error === "notConfigured") { demoNotice(); dashMain.style.visibility = ""; openTabFromHash(); return; }
+      if (me.error === "notConfigured") { try { localStorage.removeItem("bazar-dash-shop"); } catch (e) {} demoNotice();dashMain.style.visibility = ""; openTabFromHash(); return; }
       if (!me.signedIn) { location.replace("/auth?next=/dashboard&role=business"); return; }
       if (!me.shop) { location.replace("/onboarding"); return; }
       var s = me.shop, place = DISTRICT_NAMES[s.district] || "";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { BookingConfig } from "@/lib/showcase-shops";
 
 interface StorefrontActionsProps {
@@ -23,6 +23,7 @@ interface CartItem {
   qty: number;
   img: string;
   shop?: string;
+  shopSlug?: string;
 }
 
 const MORNING_SLOTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
@@ -92,26 +93,70 @@ export function StorefrontActions({
     return "available";
   }
 
+  useEffect(() => {
+    function syncBadge() {
+      try {
+        if (!localStorage.getItem("bazar-cart-v2")) {
+          const legacy = JSON.parse(localStorage.getItem("bazar-cart") || "null");
+          if (
+            Array.isArray(legacy) &&
+            legacy.length === 2 &&
+            !legacy[0]?.shopSlug &&
+            !legacy[1]?.shopSlug &&
+            /chocolate fudge cake/i.test(legacy[0]?.title || "") &&
+            /roasted beans/i.test(legacy[1]?.title || "")
+          ) {
+            localStorage.removeItem("bazar-cart");
+          }
+          localStorage.setItem("bazar-cart-v2", "1");
+        }
+        const raw = localStorage.getItem("bazar-cart");
+        const list: CartItem[] = raw ? JSON.parse(raw) : [];
+        const count = Array.isArray(list)
+          ? list.reduce((s, x) => s + (Number(x?.qty) || 0), 0)
+          : 0;
+        const badge = document.getElementById("sharedCartBadge");
+        if (badge) {
+          badge.textContent = String(count);
+          badge.style.display = count > 0 ? "grid" : "none";
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    syncBadge();
+    window.addEventListener("storage", syncBadge);
+    return () => window.removeEventListener("storage", syncBadge);
+  }, []);
+
   function addItemToCart(title: string, price: number) {
     try {
       const raw = localStorage.getItem("bazar-cart");
       const current: CartItem[] = raw ? JSON.parse(raw) : [];
       const list = Array.isArray(current) ? current : [];
-      const found = list.find((x) => x.title === title);
-      if (found) found.qty += 1;
-      else list.push({ title, price, qty: 1, img: shopImg, shop: shopName });
+      const found = list.find(
+        (x) => x.title === title && (!x.shopSlug || x.shopSlug === shopSlug),
+      );
+      if (found) {
+        found.qty = Math.min(99, (Number(found.qty) || 1) + 1);
+        found.shop = shopName;
+        found.shopSlug = shopSlug;
+      } else {
+        list.push({ title, price, qty: 1, img: shopImg, shop: shopName, shopSlug });
+      }
       localStorage.setItem("bazar-cart", JSON.stringify(list));
+      localStorage.setItem("bazar-cart-v2", "1");
       window.dispatchEvent(new StorageEvent("storage", { key: "bazar-cart" }));
       const badge = document.getElementById("sharedCartBadge");
       if (badge) {
         const count = list.reduce((s, x) => s + (Number(x.qty) || 1), 0);
         badge.textContent = String(count);
-        badge.style.display = "grid";
+        badge.style.display = count > 0 ? "grid" : "none";
       }
       setJustAdded(title);
       setTimeout(() => setJustAdded((prev) => (prev === title ? null : prev)), 1300);
     } catch {
-      router.push("/index.html?drawer=orders");
+      router.push("/index.html?drawer=cart");
     }
   }
 
@@ -619,9 +664,9 @@ export function StorefrontActions({
               Manage products ↗
             </a>
           ) : (
-          <a href="/index.html?drawer=orders" className="more">
-            Open Cart &amp; Delivery ↗
-          </a>
+            <a href="/index.html?drawer=cart" className="more">
+              Open Cart &amp; Delivery ↗
+            </a>
           )}
         </div>
 

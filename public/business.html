@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
-  <meta name="theme-color" content="#0e0e0c">
+  <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
@@ -14,1882 +14,790 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bazar">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Bazar — Every Mauritian business, one intelligent app</title>
   <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="app.css">
   <style>
-    /* ───── Landing Page Tokens (Auracore-inspired editorial × Bazar brand) ───── */
-    :root {
-      --r-sharp: 4px;
-      --mono-track: 0.12em;
+    /* Neat, noise-free, bright white retail-app surface */
+    :root:not([data-theme="dark"]) {
+      --cream: #ffffff;
+      --card: #ffffff;
+      --surface-2: #f3f4f6;
+      --line: #e5e7eb;
+      --black: #111827;
+      --black-2: #374151;
+      --muted: #4b5563;
     }
+    body { background: var(--cream); color: var(--black); }
+    main { padding-top: 14px; padding-bottom: 96px; }
 
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .hero-beams, .hero-aura, .hero-wave i, .orbit-ring, .scan-frame::after, .wave-bars { animation: none !important; }
-      .reveal, .phone-frame, .receipt-stage .receipt-paper, .bd-fill, .profit-line { transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
-    }
-
-    body { background: var(--cream); color: var(--black); overflow-x: clip; }
-    :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-
-    /* Shared editorial micro-typography */
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 600; letter-spacing: var(--mono-track);
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: ""; width: 7px; height: 7px; background: var(--lime); flex: none;
-    }
-    .eyebrow--dark::before { background: var(--black); }
-
-    /* Sharp Auracore-style rectangular buttons */
-    .ed-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 46px; padding: 0 18px; border-radius: var(--r-sharp);
-      font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-      white-space: nowrap; transition: transform .15s ease, background .15s ease, border-color .15s ease;
-    }
-    .ed-btn:active { transform: translateY(1px); }
-    .ed-btn--lime { background: var(--lime); color: var(--black); padding-left: 8px; }
-    .ed-btn--lime:hover { background: #dff95b; }
-    .ed-btn--lime .sq {
-      width: 30px; height: 30px; border-radius: 2px; background: var(--black); color: var(--lime);
-      display: grid; place-items: center; font-size: 16px; font-weight: 500; line-height: 1;
-    }
-    .ed-btn--outline-light {
-      border: 1px solid rgba(251, 248, 241, 0.35); color: var(--card); background: rgba(251, 248, 241, 0.04);
-    }
-    .ed-btn--outline-light:hover { border-color: var(--lime); color: var(--lime); }
-    .ed-btn--black { background: var(--black); color: var(--card); padding-left: 8px; }
-    .ed-btn--black:hover { background: var(--black-2); }
-    .ed-btn--black .sq {
-      width: 30px; height: 30px; border-radius: 2px; background: var(--lime); color: var(--black);
-      display: grid; place-items: center; font-size: 16px; font-weight: 600; line-height: 1;
-    }
-    .ed-btn--outline-dark {
-      border: 1px solid rgba(14, 14, 12, 0.22); color: var(--black); background: var(--card);
-    }
-    .ed-btn--outline-dark:hover { border-color: var(--black); background: var(--cream); }
-
-    /* ───── 1. PERSISTENT FLOATING NAV (Shrinking on scroll) ───── */
-    .nav-shell {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      padding: calc(14px + env(safe-area-inset-top)) 0 12px;
-      background: linear-gradient(to bottom, rgba(14, 14, 12, 0.88), rgba(14, 14, 12, 0));
-      pointer-events: none;
-      transition: padding 0.25s ease, background 0.25s ease;
-    }
-    .nav-shell.scrolled {
-      padding: calc(8px + env(safe-area-inset-top)) 0 8px;
-      background: linear-gradient(to bottom, rgba(14, 14, 12, 0.45), rgba(14, 14, 12, 0));
-    }
-    .nav-shell.scrolled .pill-nav {
-      box-shadow: 0 12px 32px rgba(14, 14, 12, 0.22);
-      transform: scale(0.97);
-    }
-    .nav-shell .wrap {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      pointer-events: auto;
-    }
-    .brand-mark {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(14, 14, 12, 0.85); backdrop-filter: blur(10px);
-      padding: 6px 12px 6px 6px; border-radius: 8px; border: 1px solid rgba(251, 248, 241, 0.12);
-    }
-    .brand-mark .logo {
-      background: var(--lime); color: var(--black); padding: 4px 10px; border-radius: 5px;
-      font-size: 16px; font-weight: 700; letter-spacing: -0.04em; line-height: 1;
-    }
-    .brand-mark .sub {
-      font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: #cfc7b4; text-transform: uppercase;
-    }
-
-    .pill-nav {
-      display: none; align-items: center; gap: 4px;
-      background: rgba(251, 248, 241, 0.92); backdrop-filter: blur(12px);
-      border: 1px solid rgba(14, 14, 12, 0.08); border-radius: 999px; padding: 5px 6px;
-      box-shadow: 0 8px 24px rgba(14, 14, 12, 0.14);
-    }
-    .pill-nav a {
-      padding: 8px 14px; border-radius: 999px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--black-2); transition: background .15s, color .15s;
-    }
-    .pill-nav a:hover { background: var(--black); color: var(--lime); }
-    .pill-nav a { white-space: nowrap; }
-
-    /* Phone top bar: keep logo, language and Get Started on one tidy line */
-    @media (max-width: 767px) {
-      .nav-shell .wrap { gap: 8px; }
-      .brand-mark { padding: 5px; }
-      .brand-mark .sub { display: none; }
-      .nav-right { gap: 8px; }
-      .nav-cta { min-height: 38px; padding: 0 12px; letter-spacing: 0.06em; }
-    }
-
-    .nav-cta {
-      min-height: 38px; padding: 0 14px; font-size: 11px;
-      background: rgba(14, 14, 12, 0.82); backdrop-filter: blur(8px);
-    }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-
-    /* Circular Flag Language Switcher (EN / FR / Kreol) */
-    .lang-wrap { position: relative; }
+    /* Language switcher in App Bar */
+    .pop-wrap { position: relative; }
     .lang-btn {
-      width: 40px; height: 40px; border-radius: 999px;
-      background: var(--lime); border: 2px solid var(--black);
-      display: grid; place-items: center; padding: 0;
-      box-shadow: 0 4px 12px rgba(14, 14, 12, 0.22);
-      transition: transform .15s ease;
+      height: 38px; padding: 0 12px 0 6px; border-radius: 999px;
+      background: #f3f4f6; border: 1px solid var(--line);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--black);
     }
-    .lang-btn:hover { transform: scale(1.06); }
-    .lang-btn svg { width: 24px; height: 24px; border-radius: 999px; display: block; }
-    .lang-menu {
+    :root[data-theme="dark"] .lang-btn { background: var(--surface-2); }
+    .lang-btn svg { width: 22px; height: 22px; border-radius: 999px; display: block; }
+    .pop-menu {
       position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
-      min-width: 156px; background: var(--card); border: 1px solid var(--line);
-      border-radius: 14px; padding: 6px; box-shadow: 0 14px 32px rgba(14, 14, 12, 0.2);
+      min-width: 176px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 6px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
       display: none; flex-direction: column; gap: 2px;
     }
-    .lang-menu.open { display: flex; }
-    .lang-opt {
-      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; color: var(--black); text-align: left;
+    .pop-menu.open { display: flex; }
+    .pop-menu button {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: var(--black); text-align: left; width: 100%;
     }
-    .lang-opt:hover { background: var(--cream); }
-    .lang-opt.on { background: var(--black); color: var(--lime); }
-    .lang-opt svg { width: 20px; height: 20px; border-radius: 999px; flex: none; }
+    .pop-menu button:hover { background: var(--surface-2); }
+    .pop-menu button.on { background: var(--black); color: var(--lime); }
+    .pop-menu svg { width: 18px; height: 18px; border-radius: 999px; flex: none; }
 
-    /* 3-Phone Sneak Peek Showcase (Ondira-inspired) */
-    .sneak-band {
-      background: var(--lime); color: var(--black);
-      padding: 64px 0 0; overflow: hidden;
-      border-top: 1px solid rgba(14, 14, 12, 0.08);
-      border-bottom: 1px solid rgba(14, 14, 12, 0.12);
-    }
-    .sneak-head { text-align: center; }
-    .sneak-big {
-      font-size: clamp(2.5rem, 1.5rem + 6.5vw, 6.75rem); line-height: 0.94; font-weight: 800;
-      letter-spacing: -0.05em; text-transform: uppercase; color: var(--black);
-    }
-    .sneak-sub { margin: 14px auto 0; max-width: 560px; color: var(--black-2); font-weight: 500; }
-    .phones-row {
-      margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 20px;
-      max-width: 1040px; margin-left: auto; margin-right: auto; align-items: end;
-    }
-    .phone-frame {
-      background: #121210; color: var(--card); border-radius: 34px 34px 0 0;
-      border: 5px solid #2b2b27; border-bottom: 0; padding: 14px 14px 28px;
-      min-height: 360px; display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 -8px 32px rgba(14, 14, 12, 0.18);
-    }
-    .phone-notch {
-      width: 72px; height: 14px; border-radius: 999px; background: #000;
-      margin: 0 auto 6px;
-    }
-    /* Phone 1: Live Insights Ring */
-    .ring-wrap {
-      width: 148px; height: 148px; border-radius: 999px; margin: 14px auto 8px;
-      background: conic-gradient(var(--lime) 0 74%, #2b2b27 74% 100%);
-      display: grid; place-items: center;
-    }
-    .ring-inner {
-      width: 118px; height: 118px; border-radius: 999px; background: #121210;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .ring-inner b { font-size: 24px; font-weight: 700; color: var(--card); letter-spacing: -0.03em; }
-    .ring-inner span { font-size: 11px; color: #a8a294; }
-    .p1-pills { display: flex; justify-content: center; gap: 8px; margin-top: auto; }
-    .p1-pills span {
-      background: #23231f; border: 1px solid #353530; border-radius: 999px;
-      padding: 6px 12px; font-size: 11px; font-weight: 600; color: var(--card);
-    }
-    /* Phone 2: Auto Invoice Paper */
-    .p2-paper {
-      background: #fffdf8; color: var(--black); border-radius: 8px 8px 0 0;
-      padding: 14px 12px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; line-height: 1.5; flex: 1;
-    }
-    .p2-paper .p2-brand { font-weight: 800; letter-spacing: 0.1em; font-size: 12px; }
-    .p2-paper .p2-code { font-size: 14px; font-weight: 700; margin: 8px 0; padding: 6px 0; border-top: 1px dashed #c8c1b0; border-bottom: 1px dashed #c8c1b0; text-align: center; }
-    .p2-row { display: flex; justify-content: space-between; padding: 2px 0; }
-    /* Phone 3: AI Customer & Enquiry Sheet */
-    .p3-sheet {
-      background: #fbf8f1; color: var(--black); border-radius: 10px 10px 0 0;
-      padding: 14px 12px 18px; flex: 1; display: flex; flex-direction: column; gap: 8px;
-    }
-    .p3-sheet small { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
-    .p3-sheet h4 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-    .p3-sheet p { font-size: 11.5px; color: var(--black-2); line-height: 1.45; }
-    .p3-tag { align-self: flex-start; background: var(--lime); color: var(--black); padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
-
-    /* ───── 2. FULL-BLEED DARK CATALIS × AURACORE HERO (Centered + 3D Curved Orbit Carousel) ───── */
-    .hero-wrap {
-      position: relative; background: var(--black); color: var(--card);
-      min-height: min(100dvh, 920px); display: flex; flex-direction: column; justify-content: center;
-      padding-top: calc(96px + env(safe-area-inset-top, 0px)); padding-bottom: 72px;
-      overflow: hidden;
-    }
-    /* Halftone dot-matrix dither */
-    .hero-wrap::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-      background-image: radial-gradient(rgba(251, 248, 241, 0.13) 1px, transparent 1px);
-      background-size: 16px 16px;
-      mask-image: radial-gradient(circle at 50% 42%, black 32%, transparent 82%);
-    }
-    /* Diagonal volumetric light beams */
-    .hero-beams {
-      position: absolute; inset: -25%; pointer-events: none; z-index: 0;
-      background:
-        repeating-linear-gradient(
-          -28deg,
-          transparent 0 72px,
-          rgba(212, 245, 60, 0.06) 72px 118px,
-          transparent 118px 210px
-        );
-      filter: blur(16px);
-      animation: beamSweep 14s ease-in-out infinite alternate;
-    }
-    @keyframes beamSweep {
-      0% { transform: translate(-4%, -2%) rotate(-2deg); opacity: 0.7; }
-      50% { transform: translate(3%, 2%) rotate(1deg); opacity: 1; }
-      100% { transform: translate(-2%, 4%) rotate(-1deg); opacity: 0.8; }
-    }
-    .hero-aura {
-      position: absolute; width: 640px; height: 420px; border-radius: 999px; z-index: 0;
-      background: radial-gradient(circle, rgba(212, 245, 60, 0.25) 0%, rgba(212, 245, 60, 0.06) 48%, transparent 72%);
-      top: 14%; left: 50%; transform: translateX(-50%); pointer-events: none; filter: blur(26px);
-      animation: auraBreathe 7s ease-in-out infinite;
-    }
-    @keyframes auraBreathe {
-      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
-      50% { transform: translateX(-50%) scale(1.16); opacity: 1; }
-    }
-
-    /* Kinetic Vertical-Bar Waveform Curtain along bottom edge */
-    .hero-wave {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 54px; z-index: 1;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 3px;
-      padding: 0 8px; pointer-events: none; opacity: 0.42;
-      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-    }
-    .hero-wave i {
-      flex: 1; display: block; border-radius: 2px 2px 0 0;
-      background: linear-gradient(to top, rgba(212, 245, 60, 0.75), rgba(212, 245, 60, 0.08));
-      height: var(--h, 28%); transform-origin: bottom center;
-      animation: eqWave var(--d, 3.2s) ease-in-out var(--dl, 0s) infinite alternate;
-    }
-    @keyframes eqWave {
-      0% { transform: scaleY(0.35); opacity: 0.55; }
-      50% { transform: scaleY(1); opacity: 1; }
-      100% { transform: scaleY(0.45); opacity: 0.7; }
-    }
-
-    /* Masked line reveal for editorial headline */
-    .line-mask { display: block; overflow: hidden; }
-    .line-mask > span {
-      display: inline-block;
-      animation: lineRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--ld, 0.08s) both;
-    }
-    @keyframes lineRise {
-      from { transform: translateY(108%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Centered Catalis Hero Header */
-    .hero-center {
-      position: relative; z-index: 3; text-align: center;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .hero-center h1 {
-      margin-top: 14px; color: var(--card); max-width: 15ch;
-    }
-    .hero-center h1 em { font-style: normal; color: var(--lime); }
-    .hero-center p {
-      margin-top: 14px; color: #cfc7b4; max-width: 540px;
-      animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-    }
-    .hero-pills {
-      margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-      animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-    }
-    .cat-btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      min-height: 46px; padding: 0 20px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-      transition: transform .15s, background .15s, border-color .15s;
-    }
-    .cat-btn:hover { transform: translateY(-2px); }
-    .cat-btn--ghost {
-      background: rgba(251, 248, 241, 0.08); border: 1px solid rgba(251, 248, 241, 0.25);
-      color: var(--card); backdrop-filter: blur(8px);
-    }
-    .cat-btn--ghost:hover { border-color: var(--lime); color: var(--lime); }
-    .cat-btn--lime {
-      background: var(--lime); color: var(--black); padding-right: 6px;
-      box-shadow: 0 10px 28px rgba(212, 245, 60, 0.28);
-    }
-    .cat-btn--lime .orb {
-      width: 34px; height: 34px; border-radius: 999px; background: var(--black); color: var(--lime);
-      display: grid; place-items: center; font-size: 15px; line-height: 1;
-    }
-
-    @keyframes heroIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ───── 3D CURVED PANORAMIC CAROUSEL RING (Catalis signature) ───── */
-    .orbit-stage {
-      position: relative; z-index: 3; width: 100%; height: 240px;
-      margin-top: 38px; perspective: 1050px; overflow: hidden;
-      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-    }
-    .orbit-ring {
-      position: absolute; top: 50%; left: 50%; width: 0; height: 0;
-      transform-style: preserve-3d;
-      animation: ringSpin 28s linear infinite;
-    }
-    .orbit-stage:hover .orbit-ring { animation-play-state: paused; }
-    @keyframes ringSpin {
-      from { transform: translateZ(var(--ring-neg, -420px)) rotateY(0deg); }
-      to   { transform: translateZ(var(--ring-neg, -420px)) rotateY(-360deg); }
-    }
-    .orbit-card {
-      position: absolute; top: -95px; left: -88px;
-      width: 176px; height: 190px; border-radius: 18px; overflow: hidden;
-      background: var(--card); color: var(--black);
-      border: 1px solid rgba(251, 248, 241, 0.22);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
-      backface-visibility: hidden;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px;
-    }
-    .orbit-card--photo { padding: 0; background: #141412; color: var(--card); }
-    .orbit-card--photo img { width: 100%; height: 100%; object-fit: cover; }
-    .orbit-card--photo::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(14, 14, 12, 0.88) 0%, transparent 58%);
-    }
-    .orbit-card--photo .oc-cap {
-      position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2;
-    }
-    .orbit-card--photo b { display: block; font-size: 13px; font-weight: 700; }
-    .orbit-card--photo span { font-size: 10.5px; color: var(--lime); font-weight: 600; }
-
-    .orbit-card--dark {
-      background: linear-gradient(155deg, #161613 0%, #242910 100%);
-      color: var(--card); border-color: rgba(212, 245, 60, 0.35);
-    }
-    .orbit-card--lime { background: var(--lime); color: var(--black); border-color: #c2e325; }
-
-    .oc-kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65; }
-    .oc-big { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
-    .oc-bars { display: flex; align-items: flex-end; gap: 5px; height: 54px; margin-top: 8px; }
-    .oc-bars i { flex: 1; border-radius: 999px; background: var(--black); display: block; }
-    .oc-bars i.l { background: var(--lime); }
-
-    /* Trust rating under carousel */
-    .hero-trust {
-      position: relative; z-index: 3; margin-top: 22px; text-align: center;
-      font-size: 12px; color: #cfc7b4; display: flex; flex-direction: column; align-items: center; gap: 5px;
-    }
-    .hero-stars { color: var(--lime); letter-spacing: 0.14em; font-size: 14px; }
-    /* Rotating line: cycles through everything Bazar does */
-    .trust-rot { display: block; min-height: 1.4em; transition: opacity .35s ease, transform .35s ease; }
-    .trust-rot.out { opacity: 0; transform: translateY(6px); }
-
-    @media (min-width: 768px) {
-      .orbit-stage { height: 270px; margin-top: 44px; }
-      .orbit-card { width: 196px; height: 210px; top: -105px; left: -98px; }
-    }
-
-    /* ───── 3. VERTICAL-BAR WAVEFORM DIVIDER + STATEMENT ───── */
-    .wave-bars {
-      height: 36px; width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--black) 0 3px,
-        transparent 3px 9px
-      );
-      opacity: 0.16;
-    }
-    .statement {
-      padding: 64px 0 48px; text-align: center;
-    }
-    .statement-lead {
-      font-size: clamp(22px, 3.2vw, 38px); line-height: 1.25; font-weight: 500;
-      letter-spacing: -0.025em; max-width: 820px; margin: 0 auto; color: var(--black-2);
-    }
-    .inline-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 6px;
-      padding: 2px 10px; font-weight: 600; color: var(--black); vertical-align: baseline;
-    }
-    .inline-chip--lime { background: var(--lime); border-color: var(--lime); }
-    .statement-big {
-      margin-top: 28px; font-size: clamp(44px, 9vw, 120px); line-height: 0.94;
-      font-weight: 700; letter-spacing: -0.05em; color: var(--black);
-    }
-    .statement-big span {
-      display: inline-block; background: var(--black); color: var(--lime);
-      padding: 4px 18px 8px; border-radius: 8px;
-    }
-
-    /* ───── 4. THE BAZAR SYSTEM — NUMBERED MODULAR CARDS (/ 01 / 02 / 03) ───── */
-    .system { padding: 40px 0 72px; }
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
-    .section-head h2 { margin-top: 12px; }
-    .section-head p { margin-top: 10px; color: var(--muted); }
-
-    .sys-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .sys-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sharp);
-      padding: 22px; display: flex; flex-direction: column; gap: 18px;
-      box-shadow: 0 10px 28px rgba(14, 14, 12, 0.04);
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .sys-card:hover { transform: translateY(-3px); border-color: rgba(14, 14, 12, 0.3); }
-    .sys-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .sys-idx { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
-    .sys-card h3 { margin-top: 6px; font-size: var(--h3); letter-spacing: -0.02em; }
-    .sys-plus {
-      width: 30px; height: 30px; border-radius: 2px; background: var(--black); color: var(--lime);
-      display: grid; place-items: center; font-size: 16px; font-weight: 600; flex: none;
-    }
-    .sys-visual {
-      border-radius: 6px; overflow: hidden; background: var(--cream);
-      border: 1px solid var(--line); padding: 14px; min-height: 128px;
-      display: flex; flex-direction: column; justify-content: center; gap: 8px;
-    }
-    .sys-rule { height: 1px; background: var(--line); border: 0; margin: 0; }
-    .sys-card p { color: var(--muted); font-size: var(--body); }
-
-    /* Visual snippets inside cards */
-    .radar-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; background: var(--card); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); }
-    .radar-row b { font-weight: 600; }
-    .radar-row span { color: var(--lime-ink); font-weight: 700; font-size: 12px; }
-    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat-box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
-    .stat-box small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .stat-box b { display: block; margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--black); }
-
-    /* ───── 4B. BUSINESS SUITE: AUTO INVOICES, CAMERA SCAN & INSIGHTS ───── */
-    .suite { padding: 24px 0 80px; }
-    .suite-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-
-    /* Thermal receipt preview (inspired by receipt slot mockup) */
-    .receipt-stage {
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-      padding: 24px 18px 20px; display: flex; flex-direction: column; align-items: center;
-      box-shadow: 0 14px 36px rgba(14, 14, 12, 0.06);
-    }
-    .printer-slot {
-      width: 100%; max-width: 310px; height: 22px; border-radius: 999px;
-      background: var(--black); padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: #a8a294;
-    }
-    .receipt-paper {
-      position: relative; width: calc(100% - 28px); max-width: 282px; margin-top: -10px;
-      background: #fffdf8; color: var(--black); padding: 18px 18px 24px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5;
-      box-shadow: 0 12px 28px rgba(14, 14, 12, 0.12);
-      border-left: 1px solid rgba(14, 14, 12, 0.06); border-right: 1px solid rgba(14, 14, 12, 0.06);
-    }
-    .receipt-paper::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
-      background:
-        radial-gradient(circle at 8px 8px, transparent 6px, #fffdf8 6.5px) 0 0 / 16px 8px repeat-x;
-    }
-    .rc-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px dashed #c8c1b0; }
-    .rc-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 8px; font-size: 16px; font-weight: 700; }
-    .rc-row { display: flex; justify-content: space-between; padding: 3px 0; color: var(--black-2); }
-    .rc-row span:first-child { color: var(--muted); }
-    .rc-div { border: 0; border-top: 1px dashed #c8c1b0; margin: 12px 0; }
-    .rc-copy { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
-    .rc-sub { text-align: center; font-size: 10px; color: var(--muted); margin-top: 4px; }
-    .rc-note { margin-top: 10px; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
-    .rc-actions {
-      margin-top: 24px; width: 100%; max-width: 310px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
-    .rc-pill {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      padding: 10px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      background: var(--cream); border: 1px solid var(--line); color: var(--black);
-    }
-    .rc-pill--dark { background: var(--black); border-color: var(--black); color: var(--lime); }
-
-    /* Right column: Camera Scan + Business Breakdown cards */
-    .suite-stack { display: flex; flex-direction: column; gap: 16px; }
-    .suite-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sharp);
-      padding: 22px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .suite-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .suite-tag {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      background: var(--lime); color: var(--black); padding: 4px 10px; border-radius: 4px;
-    }
-    .scan-mock {
-      background: var(--black); color: var(--card); border-radius: 10px; padding: 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      border: 1px solid var(--black-2);
-    }
-    .scan-frame {
-      width: 68px; height: 68px; border-radius: 8px; flex: none; position: relative;
-      background: rgba(212, 245, 60, 0.08); border: 1.5px dashed var(--lime);
-      display: grid; place-items: center; color: var(--lime);
-    }
-    .scan-meta b { display: block; font-size: 14px; color: var(--card); }
-    .scan-meta span { display: block; margin-top: 3px; font-size: 12px; color: #cfc7b4; }
-    .scan-ok {
-      margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 600; color: var(--lime);
-    }
-
-    /* Business Dashboard Breakdown — Colorful KPI Cards + Profit Chart */
-    .bd-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 560px) { .bd-grid { grid-template-columns: 1fr 1.25fr 0.95fr; } }
-    .bd-kpi {
-      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid var(--line); position: relative; overflow: hidden;
-    }
-    .bd-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .bd-kpi-ico {
-      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none;
-    }
-    .bd-kpi small { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .bd-kpi b { display: block; margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
-    .bd-kpi em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 700; }
-
-    /* Colorful Revenue Card (Lime) */
-    .bd-kpi--rev {
-      background: linear-gradient(135deg, #d4f53c 0%, #c1ea22 100%);
-      border-color: #b4dc18; color: var(--black);
-    }
-    .bd-kpi--rev .bd-kpi-ico { background: var(--black); color: var(--lime); }
-    .bd-kpi--rev small { color: rgba(14, 14, 12, 0.72); }
-    .bd-kpi--rev em { background: var(--black); color: var(--lime); padding: 2px 8px; border-radius: 999px; }
-
-    /* Net Profit Card (Dark + Animated Sparkline Chart) */
-    .bd-kpi--profit {
-      background: var(--black); border-color: var(--black-2); color: var(--card);
-    }
-    .bd-kpi--profit .bd-kpi-ico { background: rgba(212, 245, 60, 0.16); color: var(--lime); }
-    .bd-kpi--profit small { color: #a8a294; }
-    .bd-kpi--profit b { color: var(--card); }
-    .bd-kpi--profit em { color: var(--lime); }
-    .profit-chart { width: 100%; height: 36px; margin-top: 8px; display: block; }
-    .profit-line {
-      fill: none; stroke: var(--lime); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 180; stroke-dashoffset: 180;
-      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-    }
-    .suite-card.in-view .profit-line { stroke-dashoffset: 0; }
-
-    /* VAT Due Card (Warm Amber Accent) */
-    .bd-kpi--vat {
-      background: linear-gradient(135deg, #fff4d6 0%, #f9e6b3 100%);
-      border-color: #ead18d; color: var(--black);
-    }
-    .bd-kpi--vat .bd-kpi-ico { background: #0e0e0c; color: #f9e6b3; }
-    .bd-kpi--vat small { color: #6b5620; }
-    .bd-kpi--vat em { color: #6b5620; }
-
-    .bd-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .bd-bar-row { display: grid; grid-template-columns: 112px 1fr auto; gap: 10px; align-items: center; font-size: 12px; font-weight: 500; }
-    .bd-track { height: 9px; border-radius: 999px; background: var(--cream); overflow: hidden; border: 1px solid var(--line); }
-    .bd-fill { height: 100%; background: var(--black); border-radius: 999px; }
-    .bd-fill--lime { background: var(--lime); }
-
-    /* Highlighted Global Marketplace Starter Gallery */
-    .market-gallery-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
-      margin-bottom: 18px;
-    }
-    .market-gallery {
-      display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 64px;
-    }
-    @media (min-width: 640px) { .market-gallery { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .market-gallery { grid-template-columns: repeat(4, 1fr); } }
-    .mg-card {
-      position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3;
-      border: 1px solid var(--line); background: var(--black); display: block;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .mg-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(14, 14, 12, 0.16); }
-    .mg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
-    .mg-card:hover img { transform: scale(1.06); }
-    .mg-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(14, 14, 12, 0.85) 0%, transparent 60%);
-    }
-    .mg-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; color: var(--card); }
-    .mg-cap b { display: block; font-size: 14px; font-weight: 700; }
-    .mg-cap span { font-size: 11px; color: var(--lime); font-weight: 600; }
-
-    /* ───── 5. INTERACTIVE BAZAR ASSIST DEMO (Customer + Business) ───── */
-    .assist-band {
-      background: var(--black); color: var(--card); padding: 64px 0;
-      position: relative; overflow: hidden;
-    }
-    .assist-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
-    .assist-copy h2 { margin-top: 12px; color: var(--card); }
-    .assist-copy p { margin-top: 12px; color: #cfc7b4; max-width: 480px; }
-    .mode-switch {
-      margin-top: 22px; display: inline-flex; background: var(--black-2);
-      border: 1px solid rgba(251, 248, 241, 0.14); border-radius: 6px; padding: 4px; gap: 4px;
-    }
-    .mode-switch button {
-      padding: 10px 16px; border-radius: 4px; font-size: 12px; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase; color: #cfc7b4;
-    }
-    .mode-switch button.on { background: var(--lime); color: var(--black); }
-
-    .assist-box {
-      background: var(--card); color: var(--black); border-radius: 14px;
-      border: 1px solid var(--line); overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .assist-head {
-      display: flex; align-items: center; gap: 10px; padding: 14px 18px;
-      border-bottom: 1px solid var(--line); background: var(--cream);
-    }
-    .assist-avatar {
-      width: 34px; height: 34px; border-radius: 999px; background: var(--black); color: var(--lime);
-      display: grid; place-items: center; flex: none;
-    }
-    .assist-title { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
-    .assist-badge {
-      margin-left: auto; font-size: 11px; font-weight: 600; color: var(--lime-ink);
-      background: rgba(212, 245, 60, 0.35); padding: 3px 9px; border-radius: 999px;
-    }
-    .assist-log {
-      padding: 18px; min-height: 170px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .msg {
-      max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45;
-    }
-    .msg--bot { background: var(--cream); color: var(--black); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg--user { background: var(--black); color: var(--lime); align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 500; }
-    .assist-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
-    .assist-chips button {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--cream); font-size: 12px; font-weight: 500; color: var(--black);
-      transition: background .15s, border-color .15s;
-    }
-    .assist-chips button:hover { background: var(--lime); border-color: var(--lime); }
-    .assist-form {
-      display: flex; align-items: center; gap: 8px; padding: 12px 14px;
-      border-top: 1px solid var(--line); background: var(--card);
-    }
-    .assist-form input {
-      flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--cream);
-      border-radius: 999px; height: 42px; padding: 0 16px; font: inherit; font-size: 14px; color: var(--black);
-    }
-    .assist-form button {
-      width: 42px; height: 42px; border-radius: 999px; background: var(--lime); color: var(--black);
-      display: grid; place-items: center; flex: none;
-    }
-
-    /* ───── 6. MID-LOWER CTA + PHOTO BANNER ───── */
-    .cta-band { padding: 72px 0 56px; text-align: center; }
-    .cta-band h2 { margin-top: 12px; }
-    .cta-band p { margin: 12px auto 0; max-width: 520px; color: var(--muted); }
-    .cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-
-    .photo-strip {
-      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 56px;
-    }
-    .photo-tile {
-      position: relative; border-radius: var(--r-sharp); overflow: hidden; aspect-ratio: 16/9;
-      border: 1px solid var(--line);
-    }
-    .photo-tile img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-tile span {
-      position: absolute; left: 12px; bottom: 12px; background: rgba(14, 14, 12, 0.85); color: var(--lime);
-      padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    }
-
-    /* ───── 7. LEMON-GREEN BRANDED FOOTER WITH BACKGROUND ASCII ANIMATION ───── */
-    footer.bz-footer {
-      position: relative;
-      background:
-        radial-gradient(70% 55% at 50% 0%, rgba(212, 245, 60, 0.08), transparent 70%),
-        #0b0c09;
-      color: #f6f3ea;
-      border-top: 2px solid var(--lime);
-      padding: 64px 0 36px;
-      overflow: hidden;
-    }
-    .foot-ascii-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      margin: 0;
-      padding: 12px 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: clamp(0.68rem, 0.9vw, 0.84rem);
-      line-height: 1.35;
-      color: rgba(212, 245, 60, 0.14);
-      white-space: pre;
-      overflow: hidden;
-      user-select: none;
-      pointer-events: none;
-      letter-spacing: 0.06em;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.55) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.55) 100%);
-    }
-    .foot-inner {
-      position: relative;
-      z-index: 1;
-    }
-    .foot-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(212, 245, 60, 0.08);
-      border: 1px solid rgba(212, 245, 60, 0.24);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 18px;
-    }
-    .foot-ascii-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--lime);
-      box-shadow: 0 0 8px rgba(212, 245, 60, 0.75);
-      flex: none;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .foot-ascii-dot {
-        animation: footDotPulse 2.4s ease-in-out infinite;
-      }
-    }
-    @keyframes footDotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-    .foot-grid {
+    /* ───── 1. NEAT LIGHT RETAIL-APP HERO CARD (Matches Reference Layout, Zero Dark Noise) ───── */
+    .hero-card {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 28px;
+      padding: 26px 24px 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid rgba(212, 245, 60, 0.14);
+      gap: 24px;
+      align-items: end;
+      overflow: hidden;
     }
-    .foot-brand .brand-mark .logo {
-      background: var(--lime);
-      color: #0e0e0c;
-    }
-    .foot-brand .brand-mark .sub {
-      color: var(--lime);
-    }
-    .foot-brand p {
-      margin: 14px 0 22px;
-      color: #cbc5b5;
-      max-width: 300px;
-      line-height: 1.55;
-    }
-    .foot-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      padding: 0 20px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: #0e0e0c;
-      font-size: 0.875rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .foot-cta:hover {
-      box-shadow: 0 8px 24px rgba(212, 245, 60, 0.28);
-      transform: translateY(-1px);
-    }
-    .foot-col h4 {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin: 0 0 16px;
-    }
-    .foot-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    :root[data-theme="dark"] .hero-card { background: #181c15; border-color: var(--line); }
+
+    .hero-left {
+      padding-bottom: 26px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    .foot-col a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.92rem;
+    .hero-title {
+      font-size: clamp(2rem, 1.35rem + 2.5vw, 3.15rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--black);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: #3f6212;
+      background: var(--lime);
+      padding: 0 10px 2px;
+      border-radius: 10px;
+      color: #0e0e0c;
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--black-2);
+      max-width: 52ch;
       font-weight: 500;
-      color: #e9e4d7;
-      transition: color 0.18s ease;
     }
-    .foot-col a:hover {
-      color: var(--lime);
+
+    /* Carousel Slide Dots + Pill Controls inside Hero */
+    .hero-slide-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .foot-bottom {
-      padding-top: 22px;
+    .slide-pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #ffffff; border: 1px solid #e5e7eb; color: #374151; cursor: pointer;
+      transition: all .16s ease;
+    }
+    :root[data-theme="dark"] .slide-pill { background: #22271e; border-color: var(--line); color: var(--black-2); }
+    .slide-pill.on {
+      background: #111827; color: var(--lime); border-color: #111827;
+    }
+
+    /* 2 Neat Side-by-Side Promo Cards inside Hero Left (Exact match to Reference) */
+    .hero-promos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+      max-width: 470px;
+    }
+    @media (max-width: 440px) { .hero-promos { grid-template-columns: 1fr; } }
+    .promo-tile {
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 148px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .promo-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .promo-tile--lime {
+      background: var(--lime);
+      color: #0e0e0c;
+    }
+    .promo-tile--white {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+    }
+    :root[data-theme="dark"] .promo-tile--white { background: #22271e; color: #f8faf3; border-color: var(--line); }
+    .promo-badge {
+      display: inline-block; width: fit-content;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      background: rgba(14, 14, 12, 0.1); color: #0e0e0c;
+    }
+    .promo-tile--white .promo-badge { background: var(--lime); color: #0e0e0c; }
+    .promo-tile b { font-size: 1.05rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; display: block; }
+    .promo-tile small { font-size: 12px; line-height: 1.35; opacity: 0.85; font-weight: 500; display: block; margin-top: 3px; }
+    .promo-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      width: fit-content; padding: 7px 14px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      background: #111827; color: #ffffff; text-decoration: none;
+    }
+    .promo-tile--white .promo-cta { background: #111827; color: var(--lime); }
+
+    /* Hero Right Visual Stage */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 300px;
+    }
+    .hero-person {
+      width: 100%;
+      max-width: 480px;
+      height: 360px;
+      object-fit: cover;
+      object-position: 72% top;
+      border-radius: 22px 22px 0 0;
+      display: block;
+    }
+    .hero-float-pill {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 320px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #111827;
+    }
+    .hero-float-pill b { font-size: 13px; font-weight: 800; display: block; }
+    .hero-float-pill span { font-size: 11.5px; color: #4b5563; font-weight: 600; }
+    .hero-float-tag {
+      padding: 5px 10px; border-radius: 999px; background: var(--lime); color: #0e0e0c;
+      font-size: 11px; font-weight: 800; white-space: nowrap;
+    }
+
+    @media (min-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1.12fr 0.98fr;
+        padding: 34px 38px 0;
+      }
+      .hero-left { padding-bottom: 34px; }
+      .hero-person { height: 470px; max-width: 520px; border-radius: 0; }
+    }
+
+    /* ───── 2. EXPLORE TRENDING CATEGORIES BENTO (Matches Bottom Half of Reference!) ───── */
+    .sec-block { margin-top: 28px; }
+    .bento-cats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      .bento-cats {
+        grid-template-columns: 1fr 1.25fr 1fr;
+        align-items: stretch;
+      }
+    }
+    .bc-tall {
+      position: relative;
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .bc-tall:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1); }
+    .bc-tall img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+      transition: transform .4s ease;
+    }
+    .bc-tall:hover img { transform: scale(1.05); }
+    .bc-tall::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(17,24,39,0.22) 0%, rgba(17,24,39,0.1) 45%, rgba(17,24,39,0.72) 100%);
+    }
+    .bc-tall--lime::after {
+      background: linear-gradient(180deg, rgba(17,24,39,0.15) 0%, rgba(17,24,39,0.08) 45%, rgba(17,24,39,0.68) 100%);
+    }
+    .bc-tags { position: relative; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+    .bc-tag {
+      padding: 5px 12px; border-radius: 999px; background: #ffffff; color: #111827;
+      font-size: 11.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .bc-foot { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .bc-foot b { color: #ffffff; font-size: 1.15rem; font-weight: 800; display: block; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .bc-foot small { color: #f3f4f6; font-size: 12px; font-weight: 600; }
+
+    .bc-mid-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+    .bc-wide {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    :root[data-theme="dark"] .bc-wide { background: var(--card); border-color: var(--line); }
+    .bc-wide:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+    .bc-wide--img-left { grid-template-columns: 132px 1fr; }
+    .bc-wide img {
+      width: 132px; height: 116px; border-radius: 16px; object-fit: cover;
+    }
+    .bc-wide h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; color: var(--black); }
+    .bc-wide p { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; font-weight: 500; }
+    .explore-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; padding: 7px 14px; border-radius: 999px;
+      background: #111827; color: var(--lime); font-size: 12px; font-weight: 700;
+      text-decoration: none; width: fit-content;
+    }
+    .explore-pill--lime { background: var(--lime); color: #0e0e0c; }
+
+    /* ───── 3. CLEAN LIGHT APP FEATURE PANELS (Switched by Button Tabs — Zero Clutter!) ───── */
+    .feat-panel {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 26px;
+      padding: 24px;
+      margin-top: 12px;
+    }
+    :root[data-theme="dark"] .feat-panel { background: #181c15; border-color: var(--line); }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (min-width: 820px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } }
+    .white-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    :root[data-theme="dark"] .white-card { background: var(--card); border-color: var(--line); }
+    .white-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--black); }
+    .white-card p { font-size: 13px; color: var(--muted); line-height: 1.5; font-weight: 500; }
+    .kpi-mini-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-mini { background: #f3f4f6; border-radius: 14px; padding: 12px; }
+    :root[data-theme="dark"] .kpi-mini { background: var(--surface-2); }
+    .kpi-mini small { font-size: 11px; font-weight: 700; color: var(--muted); display: block; }
+    .kpi-mini b { font-size: 1.2rem; font-weight: 800; color: var(--black); display: block; margin-top: 2px; }
+
+    /* Interactive AI Box on Clean White Surface */
+    .ai-demo-wrap {
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 820px) { .ai-demo-wrap { grid-template-columns: 0.95fr 1.05fr; } }
+    .assist-box {
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    :root[data-theme="dark"] .assist-box { background: var(--card); border-color: var(--line); }
+    .assist-head {
+      display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+      border-bottom: 1px solid var(--line); background: #f9fafb;
+    }
+    :root[data-theme="dark"] .assist-head { background: var(--surface-2); }
+    .assist-log { padding: 16px; min-height: 145px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; font-weight: 500; }
+    .msg--bot { background: #f3f4f6; color: #111827; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg--user { background: #111827; color: var(--lime); align-self: flex-end; border-bottom-right-radius: 4px; }
+    .assist-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+    .assist-chips button {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #e5e7eb;
+      background: #f9fafb; font-size: 12px; font-weight: 600; color: #111827;
+    }
+    .assist-chips button:hover { background: var(--lime); border-color: var(--lime); }
+    .assist-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .assist-form input {
+      flex: 1; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #e5e7eb;
+      background: #f9fafb; font: inherit; font-size: 13.5px; color: #111827;
+    }
+    .assist-form button {
+      width: 40px; height: 40px; border-radius: 999px; background: var(--lime); color: #0e0e0c; font-weight: 800; display: grid; place-items: center;
+    }
+
+    /* Clean Light Footer Card (No Black Matrix Noise!) */
+    .light-footer {
+      margin-top: 32px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      padding: 24px 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      font-size: 0.78rem;
-      color: #a9a495;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
     }
-    .foot-legal {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .foot-legal a {
-      color: #cbc5b5;
-      transition: color 0.18s ease;
-    }
-    .foot-legal a:hover {
-      color: var(--lime);
-    }
-
-    /* ───── SCROLL-TRIGGERED & MICRO ANIMATIONS (GPU-composited) ───── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.16s; }
-    .reveal-d3 { transition-delay: 0.24s; }
-
-    /* 3-Phone Fan-Up */
-    .phone-frame {
-      opacity: 0;
-      transform: translateY(44px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .phones-row.in-view .phone-frame { opacity: 1; transform: translateY(0); }
-    .phones-row.in-view .phone-frame:nth-child(2) { transition-delay: 0.05s; }
-    .phones-row.in-view .phone-frame:nth-child(1) { transition-delay: 0.18s; }
-    .phones-row.in-view .phone-frame:nth-child(3) { transition-delay: 0.28s; }
-
-    /* Thermal Receipt Print-Out */
-    .receipt-clip {
-      width: 100%; display: flex; justify-content: center;
-      overflow: hidden; padding-bottom: 14px; margin-top: -10px;
-    }
-    .receipt-stage .receipt-paper {
-      margin-top: 0;
-      transform: translateY(-76%);
-      opacity: 0.25;
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
-    }
-    .receipt-stage.in-view .receipt-paper {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* Camera Laser Scan Sweep */
-    .scan-frame { overflow: hidden; }
-    .scan-frame::after {
-      content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px;
-      background: var(--lime); box-shadow: 0 0 10px var(--lime), 0 0 4px #fff;
-      animation: scanSweep 2.2s ease-in-out infinite;
-    }
-    @keyframes scanSweep {
-      0%, 100% { transform: translateY(0); opacity: 0.9; }
-      50% { transform: translateY(48px); opacity: 1; }
-    }
-
-    /* Business Breakdown Animated Bars */
-    .bd-fill {
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .suite-card.in-view .bd-fill { transform: scaleX(1); }
-    .suite-card.in-view .bd-bar-row:nth-child(2) .bd-fill { transition-delay: 0.12s; }
-    .suite-card.in-view .bd-bar-row:nth-child(3) .bd-fill { transition-delay: 0.24s; }
-
-    /* Kinetic Vertical-Bar Divider Shimmer */
-    .wave-bars {
-      animation: wavePulse 5s ease-in-out infinite;
-    }
-    @keyframes wavePulse {
-      0%, 100% { opacity: 0.14; }
-      50% { opacity: 0.28; }
-    }
-
-    /* ───── TABLET (768px+) ───── */
-    @media (min-width: 768px) {
-      .hero-inner { grid-template-columns: 1.1fr 0.95fr; gap: 44px; }
-      .hero-actions .ed-btn { flex: 0 1 auto; }
-      .phones-row { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-      .sys-grid { grid-template-columns: repeat(3, 1fr); }
-      .suite-grid { grid-template-columns: 0.95fr 1.15fr; gap: 28px; }
-      .photo-strip { grid-template-columns: 1.4fr 1fr; }
-      .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
-    }
-
-    /* ───── LAPTOP (1280px+) ───── */
-    @media (min-width: 1280px) {
-      .pill-nav { display: flex; }   /* section menu on laptop only (tablet is too narrow) */
-      .hero-wrap { padding-top: 110px; padding-bottom: 52px; }
-      .assist-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; }
-      .foot-grid {
-        grid-template-columns: 1.6fr 1fr 1fr; gap: 0;
-      }
-      .foot-brand, .foot-col { padding: 0 36px; border-left: 1px solid rgba(212, 245, 60, 0.16); }
-      .foot-brand { padding-left: 0; border-left: 0; }
-    }
-
-    /* ───── DARK MODE CONTRAST & MOTION POLISH FOR LANDING PAGE ───── */
-    :root[data-theme="dark"] .pill-nav {
-      background: rgba(25, 28, 22, 0.92);
-      border-color: rgba(212, 245, 60, 0.22);
-    }
-    :root[data-theme="dark"] .pill-nav a { color: #f8faf3; }
-    :root[data-theme="dark"] .pill-nav a:hover { background: var(--lime); color: #0e0e0c; }
-    :root[data-theme="dark"] .sneak-big { color: #0e0e0c; }
-    :root[data-theme="dark"] .sneak-sub { color: #23231f; }
-    :root[data-theme="dark"] .statement-big span {
-      background: var(--lime); color: #0e0e0c;
-    }
-    :root[data-theme="dark"] .orbit-card:not(.orbit-card--photo):not(.orbit-card--dark):not(.orbit-card--lime) {
-      background: #1d2118; color: #f6f3ea; border-color: rgba(212, 245, 60, 0.24);
-    }
-    :root[data-theme="dark"] .orbit-card:not(.orbit-card--lime) .oc-bars i:not(.l) {
-      background: #cfc9bc;
-    }
-    :root[data-theme="dark"] .bd-kpi--vat {
-      background: linear-gradient(135deg, #2b220f 0%, #211a0b 100%);
-      border-color: rgba(251, 191, 36, 0.42); color: #fef3c7;
-    }
-    :root[data-theme="dark"] .bd-kpi--vat small,
-    :root[data-theme="dark"] .bd-kpi--vat em { color: #fcd34d; }
-    :root[data-theme="dark"] .bd-kpi--vat .bd-kpi-ico { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
-    :root[data-theme="dark"] .bd-fill:not(.bd-fill--lime) { background: #e2dccb; }
-    :root[data-theme="dark"] .wave-bars {
-      background: repeating-linear-gradient(90deg, rgba(212, 245, 60, 0.5) 0 3px, transparent 3px 9px);
-    }
+    :root[data-theme="dark"] .light-footer { background: #181c15; border-color: var(--line); }
+    .light-footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .light-footer-links a { font-weight: 700; color: var(--black); }
+    .light-footer-links a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-  <!-- 1. FLOATING NAV -->
-  <header class="nav-shell">
+  <!-- SHARED APP BAR WITH SEGMENTED PILL BUTTON TABS (App Form on Laptop, Tablet & Phone) -->
+  <header class="app-bar">
     <div class="wrap">
-      <a href="index.html" class="brand-mark">
-        <span class="logo" data-text="bar.logo">bazar</span>
-        <span class="sub" data-text="bar.sub">Mauritius</span>
-      </a>
-      <nav class="pill-nav" aria-label="Landing navigation">
-        <a href="#system" data-text="nav.near">Features</a>
-        <a href="#insights" data-text="nav.insights">Insights &amp; Invoices</a>
-        <a href="#assist" data-text="nav.ai">AI Assist</a>
-        <a href="index.html" data-text="nav.market">Marketplace</a>
+      <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
+      <nav class="top-nav" aria-label="App navigation">
+        <a href="business.html" class="on">Welcome</a>
+        <a href="index.html">Marketplace</a>
+        <a href="map.html">Live Map</a>
+        <a href="resell.html">Resell</a>
+        <a href="dashboard.html">Business App</a>
       </nav>
-      <div class="nav-right">
-        <div class="lang-wrap">
+
+      <div class="right nav-right">
+        <div class="pop-wrap">
           <button type="button" class="lang-btn" id="langBtn" aria-label="Change language" aria-expanded="false" onclick="toggleLangMenu()">
             <svg viewBox="0 0 60 60" id="langFlagSvg"><clipPath id="c-en"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-en)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="14"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="8"/></g></svg>
           </button>
-          <div class="lang-menu" id="langMenu" role="menu">
-            <button type="button" class="lang-opt on" data-lang="en" onclick="setLang('en')">
+          <div class="pop-menu" id="langMenu" role="menu">
+            <button type="button" class="on" data-lang="en" onclick="setLang('en')">
               <svg viewBox="0 0 60 60"><clipPath id="m-en"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#m-en)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="14"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="8"/></g></svg>
               English
             </button>
-            <button type="button" class="lang-opt" data-lang="fr" onclick="setLang('fr')">
+            <button type="button" data-lang="fr" onclick="setLang('fr')">
               <svg viewBox="0 0 60 60"><clipPath id="m-fr"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#m-fr)"><rect width="20" height="60" fill="#002395"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#ED2939"/></g></svg>
               Français
             </button>
-            <button type="button" class="lang-opt" data-lang="mfe" onclick="setLang('mfe')">
+            <button type="button" data-lang="mfe" onclick="setLang('mfe')">
               <svg viewBox="0 0 60 60"><clipPath id="m-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#m-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g></svg>
               Kreol Morisien
             </button>
           </div>
         </div>
-        <a href="auth.html" class="ed-btn ed-btn--outline-light nav-cta" data-text="bar.open" id="navCta">↳ Get Started</a>
+        <a href="auth.html" class="btn btn-lime" id="navCta" style="display:inline-flex;min-block-size:38px;padding:0 16px;font-size:12.5px;font-weight:800;">Get Started →</a>
       </div>
     </div>
   </header>
 
-  <!-- 2. DARK CATALIS × AURACORE HERO (Centered Headline + 3D Curved Orbit Carousel + Kinetic Waveform) -->
-  <section class="hero-wrap" id="heroWrap">
-    <div class="hero-beams" aria-hidden="true"></div>
-    <div class="hero-aura" id="heroAura" aria-hidden="true"></div>
+  <main class="wrap">
 
-    <div class="wrap hero-center">
-      <span class="eyebrow" data-text="hero.eyebrow">Mauritius AI Commerce Platform</span>
-      <h1 class="t-hero" data-text="hero.title">
-        <span class="line-mask"><span style="--ld:0.06s">Every Mauritian</span></span>
-        <span class="line-mask"><span style="--ld:0.16s">business, <em>one app.</em></span></span>
-      </h1>
-      <p class="t-body-l" data-text="hero.subtitle">Discover verified shops near you, resell with Escrow protection, and run your business with smart invoicing, camera scan, and live analytics.</p>
-      <div class="hero-pills">
-        <a href="index.html" class="cat-btn cat-btn--ghost" data-text="hero.cta2">Explore Marketplace</a>
-        <a href="auth.html" class="cat-btn cat-btn--lime" data-text="hero.cta1">Get Started <span class="orb" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-
-    <!-- Continuous 3D Curved Panoramic Showcase Ring (pauses on hover) -->
-    <div class="orbit-stage" aria-label="Bazar platform showcase">
-      <div class="orbit-ring" id="orbitRing">
-        <!-- Card 1: Weekly Sales -->
-        <div class="orbit-card">
-          <div>
-            <span class="oc-kicker">Revenue</span>
-            <div class="oc-big">Rs 142K</div>
-          </div>
-          <div class="oc-bars" aria-hidden="true">
-            <i style="height:45%"></i><i style="height:72%"></i><i class="l" style="height:95%"></i><i style="height:64%"></i><i class="l" style="height:82%"></i>
-          </div>
-          <span style="font-size:11px;font-weight:700;color:var(--lime-ink);">+18% this month</span>
+    <!-- 1. NEAT LIGHT RETAIL-APP HERO CARD + INTERACTIVE CAROUSEL -->
+    <section class="hero-card" aria-label="Bazar Mauritius hero">
+      <div class="hero-left">
+        <div class="hero-slide-bar" role="tablist" aria-label="Platform highlights">
+          <button type="button" class="slide-pill on" onclick="setHeroSlide(0, this)">1 · One-Stop Mauritius App</button>
+          <button type="button" class="slide-pill" onclick="setHeroSlide(1, this)">2 · Book Services &amp; Malls</button>
+          <button type="button" class="slide-pill" onclick="setHeroSlide(2, this)">3 · AI SME &amp; VAT Suite</button>
         </div>
 
-        <!-- Card 2: Dodo Café Photo -->
-        <div class="orbit-card orbit-card--photo">
-          <img src="photos/shop-dodo-cafe.jpg" alt="Dodo Café Boutique">
-          <div class="oc-cap"><b>Dodo Café Boutique</b><span>Grand Baie · 0.8 km</span></div>
+        <h1 class="hero-title" id="heroSlideTitle">
+          Your <em>One-Stop App</em> for Every Mauritian Business!
+        </h1>
+        <p class="hero-sub" id="heroSlideSub">
+          Fast Grabbit delivery, 55+ verified shops across Bagatelle, Tribeca, Caudan &amp; La Croisette, 2-tap service booking, and safe MCB Juice &amp; Escrow checkout.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="index.html" class="btn btn-black" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;">Explore Marketplace →</a>
+          <a href="auth.html?role=business&mode=signup" class="btn" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;background:#ffffff;border:1px solid #d1d5db;color:#111827;">Open Free Shop</a>
         </div>
 
-        <!-- Card 3: Net Profit Sparkline -->
-        <div class="orbit-card">
-          <div>
-            <span class="oc-kicker">Net Profit</span>
-            <div class="oc-big">Rs 84.2K</div>
-          </div>
-          <svg viewBox="0 0 140 44" style="width:100%;height:44px;" aria-hidden="true">
-            <path d="M2 38 L28 28 L54 32 L82 16 L110 20 L138 6" fill="none" stroke="#496100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span style="font-size:11px;font-weight:700;color:var(--muted);">59% healthy margin</span>
-        </div>
-
-        <!-- Card 4: Bazar Assist AI (Dark focal card) -->
-        <div class="orbit-card orbit-card--dark">
-          <span class="oc-kicker" style="color:var(--lime);opacity:1;">● Bazar Assist</span>
-          <div style="font-size:15px;font-weight:700;line-height:1.3;">VAT due, profit &amp; 24/7 AI replies.</div>
-          <span style="font-size:11px;color:#cfc7b4;">English · Français · Kreol</span>
-        </div>
-
-        <!-- Card 5: Chelsea's Cup N Cake Photo -->
-        <div class="orbit-card orbit-card--photo">
-          <img src="photos/shop-chelseas.jpg" alt="Chelsea's Cup N Cake">
-          <div class="oc-cap"><b>Chelsea's Cup N Cake</b><span>Curepipe · Open now</span></div>
-        </div>
-
-        <!-- Card 6: Auto Invoice Receipt -->
-        <div class="orbit-card">
-          <span class="oc-kicker">Auto Invoice</span>
-          <div style="font-family:ui-monospace,monospace;font-size:12px;border-top:1px dashed #c8c1b0;border-bottom:1px dashed #c8c1b0;padding:8px 0;">
-            <b>#BZ-1048</b><br>Total: Rs 2,450<br>VAT: Rs 319
-          </div>
-          <span style="font-size:11px;font-weight:700;color:var(--lime-ink);">✓ Saved to ledger</span>
-        </div>
-
-        <!-- Card 7: Bookcourt Photo -->
-        <div class="orbit-card orbit-card--photo">
-          <img src="photos/shop-bookcourt.jpg" alt="Bookcourt Caudan Waterfront">
-          <div class="oc-cap"><b>Bookcourt · Caudan</b><span>Port Louis · 0.5 km</span></div>
-        </div>
-
-        <!-- Card 8: Resell & Escrow (Lime focal card) -->
-        <div class="orbit-card orbit-card--lime">
-          <span class="oc-kicker" style="opacity:0.8;">Escrow Trust</span>
-          <div class="oc-big">Rs 18.5K</div>
-          <span style="font-size:11.5px;font-weight:700;">Held safely until handover</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-trust">
-      <span class="trust-rot" id="trustRot" aria-live="polite">Trusted by Mauritian SMEs &amp; shoppers across the island</span>
-      <span class="hero-stars" aria-label="5 out of 5 stars">★★★★★</span>
-    </div>
-    <script>
-      // Rotating trust line: one message per thing Bazar does. Add a line here when we add a feature
-      // (and its translation row in i18n.js).
-      (function () {
-        var lines = [
-          "Trusted by Mauritian SMEs & shoppers across the island",
-          "Discover verified shops near you on a live map",
-          "See the distance and route to any shop",
-          "Buy & resell safely with Bazar Escrow",
-          "Chat with sellers without leaving Bazar",
-          "AI helps you write better listings",
-          "Automatic invoices, camera scan & live insights",
-          "Shop in English, Français or Kreol"
-        ];
-        var el = document.getElementById("trustRot"), i = 0;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        setInterval(function () {
-          el.classList.add("out");
-          setTimeout(function () {
-            i = (i + 1) % lines.length;
-            el.textContent = lines[i];
-            el.classList.remove("out");
-          }, 350);
-        }, 3200);
-      })();
-    </script>
-
-    <!-- Kinetic Vertical-Bar Equalizer Waveform -->
-    <div class="hero-wave" id="heroWave" aria-hidden="true"></div>
-  </section>
-
-  <!-- 3. SNEAK PEEK 3-PHONE SHOWCASE (Ondira-inspired) -->
-  <section class="sneak-band" aria-label="App sneak peek">
-    <div class="wrap sneak-head">
-      <div class="sneak-big" data-text="sneak.title" id="sneakTitle">DISCOVER.<br>INVOICE. GROW.</div>
-      <p class="sneak-sub t-body-l" data-text="sneak.sub" id="sneakSub">A sneak peek inside Bazar — live sales insights, automatic receipts, and 24/7 AI support in one app.</p>
-
-      <div class="phones-row" data-reveal>
-        <!-- Phone 1: Business Insights -->
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="ring-wrap">
-            <div class="ring-inner">
-              <b id="salesCounter">Rs 142K</b>
-              <span>Monthly sales</span>
+        <!-- 2 Neat Promo Cards (Matches Reference Layout) -->
+        <div class="hero-promos">
+          <div class="promo-tile promo-tile--lime">
+            <div>
+              <span class="promo-badge">AI Cross-Post</span>
+              <b style="margin-top:6px;">FB Marketplace &amp; WhatsApp</b>
+              <small>Write once with AI — publish everywhere in 1 tap.</small>
             </div>
+            <a href="resell.html" class="promo-cta">Try AI Listing →</a>
           </div>
-          <div class="p1-pills">
-            <span>48 Orders</span>
-            <span>Rs 12.4K VAT</span>
-          </div>
-        </div>
 
-        <!-- Phone 2: Auto Invoice Receipt -->
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="p2-paper">
-            <div class="p2-brand">BAZAR RECEIPT</div>
-            <div style="color:#6b665a;font-size:10px;">AUTO INVOICE · MAURITIUS</div>
-            <div class="p2-code">INV-BZ4829</div>
-            <div class="p2-row"><span>Shop:</span><b>Chelsea's Cake</b></div>
-            <div class="p2-row"><span>Subtotal:</span><span>Rs 2,130</span></div>
-            <div class="p2-row"><span>VAT (15%):</span><span>Rs 320</span></div>
-            <div class="p2-row"><span>Total:</span><b>Rs 2,450</b></div>
-            <div class="p2-row"><span>Status:</span><b>Paid · Juice</b></div>
-          </div>
-        </div>
-
-        <!-- Phone 3: AI Customer Enquiry & Support -->
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="p3-sheet">
-            <small>28 Nov 2026 · Bazar Assist</small>
-            <span class="p3-tag">EN · FR · KREOL</span>
-            <h4>Instant AI Reply</h4>
-            <p>“Bonzour! Yes, our chocolate fudge cake (Rs 950) is fresh today. Same-day delivery to Curepipe &amp; Port Louis available.”</p>
-            <p style="margin-top:auto;color:#496100;font-weight:700;">✓ Auto-replied in 2s · Order captured</p>
+          <div class="promo-tile promo-tile--white">
+            <div>
+              <span class="promo-badge">15% MRA VAT</span>
+              <b style="margin-top:6px;">For All Local Businesses</b>
+              <small>Camera bill scan, PDF invoices &amp; live profit insights.</small>
+            </div>
+            <a href="dashboard.html" class="promo-cta">Business App →</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 3B. EDITORIAL STATEMENT -->
-  <div class="wave-bars" aria-hidden="true"></div>
-  <section class="statement wrap">
-    <p class="statement-lead" data-text="statement.lead">
-      One local platform combining
-      <span class="inline-chip">Near-Me Discovery</span>,
-      <span class="inline-chip inline-chip--lime">Bazar Assist AI</span>, and
-      <span class="inline-chip">WhatsApp-ready Shops</span>
-      built for Mauritian SMEs.
-    </p>
-    <div class="statement-big" data-text="statement.big">That’s <span>BAZAR</span></div>
-  </section>
-  <div class="wave-bars" aria-hidden="true"></div>
-
-  <!-- 4. THE BAZAR SYSTEM (/ 01 / 02 / 03) -->
-  <section class="system wrap" id="system">
-    <div class="section-head">
-      <span class="eyebrow eyebrow--dark" data-text="sys.eyebrow">The Bazar System</span>
-      <h2 class="t-h1" data-text="sys.title">Three engines. One seamless experience.</h2>
-      <p class="t-body-l" data-text="sys.sub">Designed for phone-first speed, zero app-store friction, and instant local trust.</p>
-    </div>
-
-    <div class="sys-grid">
-      <!-- / 01 -->
-      <article class="sys-card reveal reveal-d1" data-reveal>
-        <div class="sys-card-top">
+      <div class="hero-right">
+        <img src="photos/hero-shopper-light.jpg?v=2" id="heroSlideImg" alt="Mauritius shopping and business app" class="hero-person" onerror="this.src='photos/shop-chelseas.jpg'">
+        <div class="hero-float-pill">
           <div>
-            <span class="sys-idx">/ 01</span>
-            <h3 data-text="sys.1-title">Discover Near You</h3>
+            <b id="heroFloatTitle">55+ Real Shops &amp; Malls</b>
+            <span id="heroFloatSub">Bagatelle · Tribeca · Caudan · La Croisette</span>
           </div>
-          <span class="sys-plus" aria-hidden="true">+</span>
-        </div>
-        <div class="sys-visual">
-          <div class="radar-row"><b>Bookcourt · Caudan</b><span>500 m · Open</span></div>
-          <div class="radar-row"><b>Chelsea's Cup N Cake</b><span>800 m · Curepipe</span></div>
-          <div class="radar-row"><b>Le Fournil Bakery</b><span>1.2 km · Grand Baie</span></div>
-        </div>
-        <hr class="sys-rule">
-        <p data-text="sys.1-text">Hyperlocal search by district and 5 km radius. Buyers find nearby bakeries, boutiques, electronics, and home services without digging through social feeds.</p>
-      </article>
-
-      <!-- / 02 -->
-      <article class="sys-card reveal reveal-d2" data-reveal>
-        <div class="sys-card-top">
-          <div>
-            <span class="sys-idx">/ 02</span>
-            <h3 data-text="sys.2-title">Customer Enquiry AI</h3>
-          </div>
-          <span class="sys-plus" aria-hidden="true">+</span>
-        </div>
-        <div class="sys-visual">
-          <div class="radar-row"><b>“Gato patate near me?”</b><span>Kreol / EN / FR</span></div>
-          <div class="radar-row"><b>“Delivery to Rose Hill?”</b><span>Instant answer</span></div>
-        </div>
-        <hr class="sys-rule">
-        <p data-text="sys.2-text">Shoppers ask Bazar Assist in plain English, French, or Kreol to check stock, compare prices, or send enquiries directly to local businesses.</p>
-      </article>
-
-      <!-- / 03 -->
-      <article class="sys-card reveal reveal-d3" data-reveal>
-        <div class="sys-card-top">
-          <div>
-            <span class="sys-idx">/ 03</span>
-            <h3 data-text="sys.3-title">Business Support AI</h3>
-          </div>
-          <span class="sys-plus" aria-hidden="true">+</span>
-        </div>
-        <div class="sys-visual">
-          <div class="stat-pair">
-            <div class="stat-box"><small>VAT Due</small><b>Rs 12,450</b></div>
-            <div class="stat-box"><small>Net Profit</small><b>Rs 84,200</b></div>
-          </div>
-        </div>
-        <hr class="sys-rule">
-        <p data-text="sys.3-text">An intelligent agent for merchants: auto-replies to buyer enquiries 24/7 and answers questions on profit, VAT due, and overdue invoices in one tap.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 4B. BUSINESS INSIGHTS, AUTO INVOICES & CAMERA SCAN -->
-  <section class="suite wrap" id="insights">
-    <div class="section-head">
-      <span class="eyebrow eyebrow--dark" data-text="suite.eyebrow">Smart Business Tools</span>
-      <h2 class="t-h1" data-text="suite.title">Automatic invoices, camera scan &amp; live insights.</h2>
-      <p class="t-body-l" data-text="suite.sub">Know exactly how your business is performing — without spreadsheets or manual bookkeeping.</p>
-    </div>
-
-    <div class="suite-grid">
-      <!-- Left: Thermal-Receipt Style Auto Invoice Generator -->
-      <div class="receipt-stage" data-reveal>
-        <div class="printer-slot" aria-hidden="true">
-          <span>INV #BZ-1048</span>
-          <span>AUTO-GENERATED</span>
-        </div>
-        <div class="receipt-clip">
-          <div class="receipt-paper">
-            <div class="rc-top">
-              <span>TAX INVOICE · MRA</span>
-              <span>VAT 15%</span>
-            </div>
-            <div class="rc-total">
-              <span>TOTAL:</span>
-              <span>Rs 2,450</span>
-            </div>
-            <div class="rc-row"><span>INVOICE NO</span><span>INV/2026/00148</span></div>
-            <div class="rc-row"><span>MERCHANT</span><span>CHELSEA'S CUP N CAKE</span></div>
-            <div class="rc-row"><span>SUBTOTAL (EXCL)</span><span>Rs 2,130.43</span></div>
-            <div class="rc-row"><span>VAT (15%)</span><span>Rs 319.57</span></div>
-            <div class="rc-row"><span>PAYMENT</span><span>JUICE / CASH ON DEL.</span></div>
-            <hr class="rc-div">
-            <div style="display:flex;align-items:center;gap:10px;padding:4px 0;">
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0e0e0c" stroke-width="1.8" style="flex:none;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
-              <div style="font-size:10px;line-height:1.35;">
-                <b style="display:block;">IRN: 8F2C-41A7-9E0B</b>
-                <span style="color:#496100;font-weight:700;">✓ Fiscalised by MRA</span>
-              </div>
-            </div>
-            <p class="rc-note">Every invoice is MRA-compliant automatically — with real-time VAT 15% calculation, IRN &amp; QR code included.</p>
-          </div>
-        </div>
-        <div class="rc-actions" aria-hidden="true">
-          <span class="rc-pill rc-pill--dark">↓ Save</span>
-          <span class="rc-pill">⎙ Share</span>
-          <span class="rc-pill">✎ Sign</span>
+          <span class="hero-float-tag" id="heroFloatTag">★ 4.9 Rated</span>
         </div>
       </div>
+    </section>
 
-      <!-- Right: Camera Invoice Scan + Business Breakdown -->
-      <div class="suite-stack">
-        <article class="suite-card reveal reveal-d1" data-reveal>
-          <div class="suite-card-head">
-            <h3 class="t-h3" data-text="scan.title">Scan paper invoices with your camera</h3>
-            <span class="suite-tag">Camera AI</span>
+    <!-- 2. EXPLORE TRENDING CATEGORIES BENTO (Matches Reference 3-Column Bento Grid) -->
+    <section class="sec-block" aria-label="Explore Trending Categories">
+      <div class="row-head">
+        <h2 class="t-h2">Explore Trending Categories</h2>
+        <a href="index.html" class="more">View all 55 shops →</a>
+      </div>
+
+      <div class="bento-cats">
+        <!-- Left Card: Phones, Tech & Smart Security -->
+        <article class="bc-tall">
+          <img src="photos/cat-electronics.jpg" alt="Phones, Tech & Smart Security">
+          <div class="bc-tags">
+            <span class="bc-tag">Phones &amp; Tech</span>
+            <span class="bc-tag">Smart Security</span>
           </div>
-          <p class="t-body" data-text="scan.text">Snap any supplier bill, market receipt, or handwritten invoice with your phone camera. Bazar reads the items, date, VAT, and total automatically into your books.</p>
-          <div class="scan-mock">
-            <div class="scan-frame" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 12h10"/></svg>
+          <div class="bc-foot">
+            <div>
+              <b>Electronics &amp; Gadgets</b>
+              <small>iShop · Galaxy · MK Smart Life</small>
             </div>
-            <div class="scan-meta">
-              <b>Supplier Invoice #882 · Captured</b>
-              <span>Flour &amp; Packaging · Rs 4,150 · VAT Rs 541</span>
-              <span class="scan-ok">✓ Recorded to Nov expenses in 1.4s</span>
-            </div>
+            <a href="index.html?cat=phones" class="explore-pill explore-pill--lime">Explore →</a>
           </div>
         </article>
 
-        <article class="suite-card reveal reveal-d2" data-reveal>
-          <div class="suite-card-head">
-            <h3 class="t-h3" data-text="bd.title">Clear breakdown of how your business is doing</h3>
-            <span class="suite-tag">Live Dashboard</span>
+        <!-- Middle Stack: 2 Clean White Horizontal Cards -->
+        <div class="bc-mid-stack">
+          <article class="bc-wide bc-wide--img-left">
+            <img src="photos/cat-home-living.jpg" alt="Home and Mall Essentials">
+            <div>
+              <h3>Home, Malls &amp; Living</h3>
+              <p>Espace Maison, Bookcourt, Conforama &amp; Sofap across Mauritius.</p>
+              <a href="index.html?cat=home" class="explore-pill">Explore shops →</a>
+            </div>
+          </article>
+
+          <article class="bc-wide">
+            <div>
+              <h3>Salons, Spas &amp; Services</h3>
+              <p>2-step Date &amp; Time booking at Johaness Spa, L'Occitane &amp; home pros.</p>
+              <a href="index.html?cat=salons" class="explore-pill">Book a slot →</a>
+            </div>
+            <img src="photos/cat-beauty.jpg" alt="Salons and Beauty">
+          </article>
+        </div>
+
+        <!-- Right Card: Food, Patisserie & Cafés -->
+        <article class="bc-tall bc-tall--lime">
+          <img src="photos/shop-chelseas.jpg" alt="Food, Cakes & Specialty Coffee">
+          <div class="bc-tags">
+            <span class="bc-tag">Food &amp; Cakes</span>
+            <span class="bc-tag">Same-Day</span>
           </div>
-          <p class="t-body" data-text="bd.text">Track revenue, net profit trends, VAT due, and top-performing categories at a glance — updated automatically with every sale and scanned invoice.</p>
-          <div class="bd-grid">
-            <!-- Colorful Revenue Card + Icon -->
-            <div class="bd-kpi bd-kpi--rev">
-              <div class="bd-kpi-top">
-                <small>Revenue</small>
-                <span class="bd-kpi-ico" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
-                </span>
-              </div>
-              <div>
-                <b>Rs 142k</b>
-                <em>+18% this mo</em>
-              </div>
+          <div class="bc-foot">
+            <div>
+              <b>Bakeries &amp; Cafés</b>
+              <small>Artisan Coffee · Chelsea's · Le Fournil</small>
             </div>
-
-            <!-- Net Profit Card + Icon + Animated Chart -->
-            <div class="bd-kpi bd-kpi--profit">
-              <div class="bd-kpi-top">
-                <small>Net Profit</small>
-                <span class="bd-kpi-ico" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-                </span>
-              </div>
-              <div>
-                <b>Rs 84.2k</b>
-                <em>59% margin</em>
-              </div>
-              <svg class="profit-chart" viewBox="0 0 140 36" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="pGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d4f53c" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#d4f53c" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M2 30 L24 24 L46 27 L70 16 L94 18 L116 9 L138 4 L138 36 L2 36 Z" fill="url(#pGrad)"/>
-                <path class="profit-line" d="M2 30 L24 24 L46 27 L70 16 L94 18 L116 9 L138 4"/>
-              </svg>
-            </div>
-
-            <!-- VAT Due Card + Icon -->
-            <div class="bd-kpi bd-kpi--vat">
-              <div class="bd-kpi-top">
-                <small>VAT Due</small>
-                <span class="bd-kpi-ico" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 10h8M8 14h5"/></svg>
-                </span>
-              </div>
-              <div>
-                <b>Rs 12.4k</b>
-                <em>Due 20 Dec</em>
-              </div>
-            </div>
-          </div>
-
-          <div class="bd-bars">
-            <div class="bd-bar-row"><span>Cakes &amp; Boxes</span><div class="bd-track"><div class="bd-fill" style="width:82%"></div></div><b>Rs 78k</b></div>
-            <div class="bd-bar-row"><span>Coffee &amp; Drinks</span><div class="bd-track"><div class="bd-fill bd-fill--lime" style="width:54%"></div></div><b>Rs 41k</b></div>
-            <div class="bd-bar-row"><span>Direct Orders</span><div class="bd-track"><div class="bd-fill" style="width:36%"></div></div><b>Rs 23k</b></div>
+            <a href="index.html?cat=food" class="explore-pill explore-pill--lime">Order fresh →</a>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5. INTERACTIVE BAZAR ASSIST PREVIEW (Business Owner Persona) -->
-  <section class="assist-band" id="assist">
-    <div class="wrap assist-grid">
-      <div class="assist-copy">
-        <span class="eyebrow" data-text="ai.eyebrow">Live Preview · Business AI</span>
-        <h2 class="t-h1" data-text="ai.title">Ask anything about your shop's numbers.</h2>
-        <p class="t-body-l" data-text="ai.sub">Bazar Assist automatically adapts to your role — business owners get instant VAT, profit, overdue invoice alerts, and 24/7 customer enquiry drafts, while customers get a dedicated shopping assistant.</p>
+    <!-- 3. INTERACTIVE APP WORKSPACE BUTTON TABS (Merchant OS, Cross-Posting & Live AI Demo) -->
+    <section class="sec-block" id="features">
+      <div class="row-head">
+        <div>
+          <h2 class="t-h2">Built for Shoppers &amp; Mauritian SMEs</h2>
+          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Switch tabs below to preview the business tools &amp; AI assistant.</p>
+        </div>
+        <a href="insights.html" class="more">MRA VAT &amp; AI Insights →</a>
       </div>
 
-      <div class="assist-box" aria-live="polite">
-        <div class="assist-head">
-          <div class="assist-avatar" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg>
+      <div class="app-view-tabs" role="tablist" aria-label="Platform capabilities" id="landTabs">
+        <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" onclick="switchLandTab('sme', this)">Business Dashboard &amp; VAT</button>
+        <button type="button" role="tab" aria-selected="false" class="app-tab-btn" onclick="switchLandTab('social', this)">FB Marketplace &amp; WhatsApp AI</button>
+        <button type="button" role="tab" aria-selected="false" class="app-tab-btn" onclick="switchLandTab('ai', this)">Try Bazar Assist AI</button>
+      </div>
+
+      <!-- Tab 1: Business Dashboard, Camera OCR & MRA VAT -->
+      <div class="feat-panel" id="landTab-sme">
+        <div class="feat-grid">
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">Camera OCR</span>
+              <h3 style="margin-top:8px;">1-Tap Supplier Bill Scan</h3>
+              <p style="margin-top:4px;">Snap any paper receipt or PDF — on-device OCR extracts the supplier, date, total, and 15% VAT straight into your expenses.</p>
+            </div>
+            <a href="dashboard.html" class="explore-pill">Open Scanner →</a>
           </div>
-          <span class="assist-title">Bazar Assist</span>
-          <span class="assist-badge">Business Assistant</span>
+
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">MRA Ready</span>
+              <h3 style="margin-top:8px;">Official PDF &amp; WhatsApp Invoices</h3>
+              <p style="margin-top:4px;">Generate branded 15% VAT invoices, share them directly on WhatsApp, and export monthly PDF financial statements.</p>
+            </div>
+            <div class="kpi-mini-row">
+              <div class="kpi-mini"><small>Monthly Sales</small><b>Rs 142k</b></div>
+              <div class="kpi-mini"><small>VAT Due (15%)</small><b>Rs 12.4k</b></div>
+            </div>
+          </div>
+
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">Live Dispatch</span>
+              <h3 style="margin-top:8px;">Deliveries, Stock &amp; Bookings</h3>
+              <p style="margin-top:4px;">Manage Grabbit Express riders, Store Pickup, live stock steppers, and service appointment slots in one clean app.</p>
+            </div>
+            <a href="insights.html" class="explore-pill explore-pill--lime">View AI Tax Glossary →</a>
+          </div>
         </div>
-
-        <div class="assist-log" id="demo-log">
-          <div class="msg msg--bot">Hi! I'm Bazar Assist. Ask me anything about your shop's numbers or customer enquiries.</div>
-        </div>
-
-        <div class="assist-chips" id="demo-chips"></div>
-
-        <form class="assist-form" onsubmit="sendDemoMsg(event)">
-          <input type="text" id="demo-input" placeholder="Ask about your business..." aria-label="Ask Bazar Assist">
-          <button type="submit" aria-label="Send">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
-          </button>
-        </form>
       </div>
-    </div>
-  </section>
 
-  <!-- 6. CTA + MAURITIUS PHOTO STRIP -->
-  <section class="cta-band wrap" id="start">
-    <span class="eyebrow eyebrow--dark" data-text="cta.eyebrow">Get Started Today</span>
-    <h2 class="t-h1" data-text="cta.title">Ready to run your business smarter?</h2>
-    <p class="t-body-l" data-text="cta.sub">Create your free Bazar account in 2 minutes. Get automatic invoices, camera receipt scanning, live business insights, and your own Mauritian storefront.</p>
-    <div class="cta-row">
-      <a href="auth.html" class="ed-btn ed-btn--black" data-text="cta.1"><span class="sq">+</span> Get Started</a>
-      <a href="index.html" class="ed-btn ed-btn--outline-dark" data-text="cta.2">↳ Browse marketplace</a>
-      <a href="#assist" class="ed-btn ed-btn--outline-dark" data-text="cta.3">↳ Try Bazar Assist</a>
-    </div>
-  </section>
+      <!-- Tab 2: FB Marketplace & WhatsApp Cross-Posting + Booking -->
+      <div class="feat-panel" id="landTab-social" style="display:none;">
+        <div class="feat-grid">
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">Write Once</span>
+              <h3 style="margin-top:8px;">Post to Facebook Marketplace</h3>
+              <p style="margin-top:4px;">Snap an item photo — AI detects the model, checks real Mauritius MUR market prices, writes the listing, and opens Facebook Marketplace with your caption copied.</p>
+            </div>
+            <a href="resell.html" class="explore-pill">Create AI Listing →</a>
+          </div>
 
-  <section class="wrap">
-    <div class="market-gallery-head">
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">WhatsApp Native</span>
+              <h3 style="margin-top:8px;">1-Tap WhatsApp Orders &amp; Replies</h3>
+              <p style="margin-top:4px;">AI drafts polite payment reminders (MCB Juice / Blink) and customer replies in English, Français, and Kreol Morisien.</p>
+            </div>
+            <a href="dashboard.html" class="explore-pill explore-pill--lime">Try 1-Tap Replies →</a>
+          </div>
+
+          <div class="white-card">
+            <div>
+              <span class="promo-badge" style="background:var(--lime);">2-Step Slots</span>
+              <h3 style="margin-top:8px;">Date &amp; Time Service Booking</h3>
+              <p style="margin-top:4px;">Customers pick Morning, Afternoon, or Evening pill slots for spas, salons, car rentals, and home repairs with instant sync.</p>
+            </div>
+            <a href="/s/zenspa" class="explore-pill">Preview Booking UI →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Interactive Bazar Assist AI Chat -->
+      <div class="feat-panel" id="landTab-ai" style="display:none;">
+        <div class="ai-demo-wrap">
+          <div>
+            <span class="promo-badge" style="background:var(--lime);">EN · FR · Kreol</span>
+            <h3 class="t-h2" style="margin-top:8px;">Ask Bazar Assist Anything</h3>
+            <p style="margin-top:8px;color:var(--black-2);font-size:14px;line-height:1.55;">
+              Test our live Business AI right here — tap a prompt chip or type a question about VAT due, profit margins, overdue invoices, or nearby Mauritius deliveries.
+            </p>
+          </div>
+
+          <div class="assist-box" aria-live="polite">
+            <div class="assist-head">
+              <span style="width:28px;height:28px;border-radius:999px;background:var(--lime);color:#0e0e0c;display:grid;place-items:center;font-weight:800;font-size:12px;">AI</span>
+              <b style="font-size:13px;">Bazar Assist · Mauritius</b>
+              <span style="margin-left:auto;font-size:11px;font-weight:700;color:#3f6212;">● Live</span>
+            </div>
+            <div class="assist-log" id="demo-log">
+              <div class="msg msg--bot">Bonzour! Ask me about your shop's profit, 15% MRA VAT due, overdue invoices, or customer replies.</div>
+            </div>
+            <div class="assist-chips" id="demo-chips"></div>
+            <form class="assist-form" onsubmit="sendDemoMsg(event)">
+              <input type="text" id="demo-input" placeholder="Ask about your business..." aria-label="Ask Bazar Assist">
+              <button type="submit" aria-label="Send">→</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN LIGHT APP FOOTER CARD -->
+    <footer class="light-footer">
       <div>
-        <span class="eyebrow eyebrow--dark">Global Marketplace Showcase</span>
-        <h3 class="t-h2" style="margin-top:8px;">Storefronts ready to get started on Bazar</h3>
+        <b style="color:var(--black);">bazar Mauritius</b> · 55+ Real Shops, Malls &amp; AI SME Tools
       </div>
-      <a href="auth.html?mode=signup&amp;role=business" class="ed-btn ed-btn--black"><span class="sq">+</span> Launch yours</a>
-    </div>
-    <div class="market-gallery">
-      <a href="index.html" class="mg-card reveal reveal-d1" data-reveal>
-        <img src="photos/shop-bookcourt.jpg" alt="Bookcourt Caudan Waterfront">
-        <div class="mg-cap"><b>Bookcourt · Caudan</b><span>Port Louis · Books &amp; Lifestyle</span></div>
-      </a>
-      <a href="index.html" class="mg-card reveal reveal-d2" data-reveal>
-        <img src="photos/shop-dodo-cafe.jpg" alt="Dodo Café Boutique">
-        <div class="mg-cap"><b>Dodo Café Boutique</b><span>Grand Baie · Specialty Coffee</span></div>
-      </a>
-      <a href="index.html" class="mg-card reveal reveal-d3" data-reveal>
-        <img src="photos/shop-chelseas.jpg" alt="Chelsea's Cup N Cake">
-        <div class="mg-cap"><b>Chelsea's Cup N Cake</b><span>Curepipe · Artisan Patisserie</span></div>
-      </a>
-      <a href="index.html" class="mg-card reveal reveal-d3" data-reveal>
-        <img src="photos/shop-le-fournil.jpg" alt="Le Fournil Bakery">
-        <div class="mg-cap"><b>Le Fournil Bakery</b><span>Grand Baie · French Bakery</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 7. LEMON-GREEN BRANDED FOOTER WITH BACKGROUND ASCII ANIMATION -->
-  <footer class="bz-footer" id="bzFooter">
-    <pre class="foot-ascii-bg" id="footAsciiCanvas" aria-hidden="true"></pre>
-    <div class="wrap foot-inner">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <div class="foot-status-pill">
-            <span class="foot-ascii-dot" aria-hidden="true"></span>
-            <span>Bazar Mauritius · Live</span>
-          </div>
-          <a href="index.html" class="brand-mark">
-            <span class="logo">bazar</span>
-            <span class="sub">Mauritius</span>
-          </a>
-          <p class="t-body">Local shops, smart invoicing, and safe resell across Mauritius.</p>
-          <a href="auth.html?role=business&mode=signup" class="foot-cta">Open Free Shop <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="foot-col">
-          <h4>Marketplace</h4>
-          <ul>
-            <li><a href="index.html">Explore Shops</a></li>
-            <li><a href="map.html">Live Shop Map</a></li>
-            <li><a href="resell.html">Resell &amp; Escrow</a></li>
-            <li><a href="#assist">Bazar Assist AI</a></li>
-          </ul>
-        </div>
-
-        <div class="foot-col">
-          <h4>For Merchants</h4>
-          <ul>
-            <li><a href="onboarding.html">Open Your Shop</a></li>
-            <li><a href="dashboard.html">Seller Dashboard</a></li>
-            <li><a href="#insights">Smart Invoicing</a></li>
-            <li><a href="#system">How It Works</a></li>
-          </ul>
-        </div>
+      <div class="light-footer-links">
+        <a href="index.html">Marketplace</a>
+        <a href="map.html">Live Map</a>
+        <a href="resell.html">Resell</a>
+        <a href="dashboard.html">Business Dashboard</a>
+        <a href="insights.html">AI Tax &amp; VAT Guide</a>
       </div>
+    </footer>
 
-      <div class="foot-bottom">
-        <span>© 2026 Bazar Mauritius · Built for local shops across the island.</span>
-        <div class="foot-legal">
-          <a href="#privacy" onclick="openInfoModal('privacy'); return false;">Privacy Policy</a>
-          <a href="#terms" onclick="openInfoModal('terms'); return false;">Terms of Use</a>
-          <a href="#ai-promise" onclick="openInfoModal('ai'); return false;">AI Data Promise</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  </main>
 
-  <!-- LEGAL, DATA PRIVACY & PARTNER INFO DIALOG -->
-  <dialog id="infoDialog" closedby="any" aria-labelledby="infoDialogTitle" style="border:1px solid var(--line);border-radius:20px;padding:0;background:var(--card);color:var(--black);width:min(92vw,480px);box-shadow:0 24px 60px rgba(14,14,12,0.35);">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--cream);border-bottom:1px solid var(--line);">
-      <b id="infoDialogTitle" style="font-size:1rem;">AI Data Promise</b>
-      <button type="button" aria-label="Close" onclick="document.getElementById('infoDialog').close()" style="width:36px;height:36px;border-radius:999px;display:grid;place-items:center;">✕</button>
-    </div>
-    <div style="padding:20px;display:flex;flex-direction:column;gap:12px;font-size:0.875rem;line-height:1.55;">
-      <p id="infoDialogBody" style="color:var(--black-2);"></p>
-      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
-        <a href="auth.html?role=business&mode=signup" class="btn btn-lime" style="min-block-size:40px;padding:0 18px;font-size:0.8125rem;">Open Free Shop</a>
-        <button type="button" class="btn btn-black" style="min-block-size:40px;padding:0 18px;font-size:0.8125rem;" onclick="document.getElementById('infoDialog').close()">Got it</button>
-      </div>
-    </div>
-  </dialog>
+  <!-- FLOATING APP DOCK (Matches Home, Map, Resell & Dashboard) -->
+  <nav class="tab-bar t-caption" aria-label="Main">
+    <a href="business.html" class="on"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/></svg></span><span>Welcome</span></a>
+    <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span>Shop</span></a>
+    <a href="map.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Map</span></a>
+    <a href="resell.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span>Resell</span></a>
+    <a href="dashboard.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span>Business</span></a>
+  </nav>
 
   <script>
-    var demoData = {
-      biz: {
-        badge: "Business mode",
-        placeholder: "Ask about your business...",
-        greeting: "Hi! I'm Bazar Assist. Ask me anything about your shop's numbers or customer enquiries.",
-        chips: [
-          { q: "VAT due?", a: "Estimated VAT due for November is Rs 12,450 (15% across 48 taxable orders). Next filing deadline: 20 Dec." },
-          { q: "My profit", a: "This month's net profit is Rs 84,200 (+14% vs October). Top seller: Chocolate fudge cake (62 units)." },
-          { q: "Overdue invoices", a: "You have 2 overdue invoices totalling Rs 6,800 (Hotel Le Palm Rs 4,500 · Café Nord Rs 2,300). Want me to draft a WhatsApp reminder?" },
-          { q: "Unanswered enquiries", a: "3 buyers asked about delivery to Quatre Bornes today. I've drafted replies in English & Kreol ready for 1-tap send." }
-        ]
+    /* 1. Neat Hero Carousel Switcher */
+    var heroSlides = [
+      {
+        title: "Your <em>One-Stop App</em> for Every Mauritian Business!",
+        sub: "Fast Grabbit delivery, 55+ verified shops across Bagatelle, Tribeca, Caudan & La Croisette, 2-tap service booking, and safe MCB Juice & Escrow checkout.",
+        img: "photos/hero-shopper-light.jpg?v=2",
+        fallback: "photos/shop-chelseas.jpg",
+        floatTitle: "55+ Real Shops & Malls",
+        floatSub: "Bagatelle · Tribeca · Caudan · La Croisette",
+        floatTag: "★ 4.9 Rated"
       },
-      cust: {
-        badge: "Customer mode",
-        placeholder: "Ask about shops, prices, or near you...",
-        greeting: "Bonzour! I'm Bazar Assist. Ask me to find shops near you, check stock, or message a seller.",
-        chips: [
-          { q: "Open near me", a: "3 verified shops are open within 1.5 km: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), and Chelsea's Cup N Cake (1.1 km)." },
-          { q: "Snacks under Rs 300", a: "Found 2 local picks: La Flore Boodhoo (Mauritian samoussas · Rs 180) and Le Fournil (Artisan butter croissants · Rs 280, delivers today)." },
-          { q: "Ask about delivery", a: "Most nearby shops offer same-day cash-on-delivery via Grabbit Express (Rs 75–125). Which shop should I message for you?" }
-        ]
+      {
+        title: "Book <em>Salons, Spas &amp; Pros</em> in 2 Simple Taps!",
+        sub: "Pick Morning, Afternoon, or Evening slots at Johaness Spa (Bagatelle), L'Occitane (Caudan), MK Smart Life (Grand Baie), and Nou Taxi (Blue Bay).",
+        img: "photos/cat-repairs.jpg",
+        fallback: "photos/cat-beauty.jpg",
+        floatTitle: "Date & Time Slot Booking",
+        floatSub: "Mon 30 · 11:30 Chosen · Instant Sync",
+        floatTag: "Zero Commission"
+      },
+      {
+        title: "Run Your Shop with <em>AI, OCR &amp; 15% VAT</em> Built In!",
+        sub: "Scan paper bills with your camera, share official PDF invoices on WhatsApp, cross-post to Facebook Marketplace, and track live profit & MRA VAT.",
+        img: "photos/shop-dodo-cafe.jpg",
+        fallback: "photos/shop-chelseas.jpg",
+        floatTitle: "Live AI Business Dashboard",
+        floatSub: "Rs 142k Sales · Rs 12.4k MRA VAT Tracked",
+        floatTag: "EN · FR · Kreol"
       }
-    };
-    var currentMode = "biz";
-
-    function renderChips() {
-      var wrap = document.getElementById("demo-chips");
-      wrap.innerHTML = "";
-      demoData[currentMode].chips.forEach(function (item) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = item.q;
-        btn.onclick = function () { appendExchange(item.q, item.a); };
-        wrap.appendChild(btn);
+    ];
+    var currentHeroIdx = 0;
+    function setHeroSlide(idx, btn) {
+      currentHeroIdx = idx;
+      var s = heroSlides[idx] || heroSlides[0];
+      document.getElementById("heroSlideTitle").innerHTML = s.title;
+      document.getElementById("heroSlideSub").textContent = s.sub;
+      var img = document.getElementById("heroSlideImg");
+      img.onerror = function () { this.onerror = null; this.src = s.fallback; };
+      img.src = s.img;
+      document.getElementById("heroFloatTitle").textContent = s.floatTitle;
+      document.getElementById("heroFloatSub").textContent = s.floatSub;
+      document.getElementById("heroFloatTag").textContent = s.floatTag;
+      document.querySelectorAll(".hero-slide-bar .slide-pill").forEach(function (b, i) {
+        b.classList.toggle("on", btn ? b === btn : i === idx);
       });
     }
 
-    function appendExchange(q, a) {
+    /* 2. App Feature Button Tabs */
+    function switchLandTab(key, btn) {
+      document.querySelectorAll("#landTabs .app-tab-btn").forEach(function (b) {
+        b.classList.toggle("on", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      ["sme", "social", "ai"].forEach(function (k) {
+        var el = document.getElementById("landTab-" + k);
+        if (el) el.style.display = k === key ? "" : "none";
+      });
+    }
+
+    /* 3. Interactive Bazar Assist Demo */
+    var demoChips = [
+      { q: "VAT due?", a: "Estimated net MRA VAT due (15%) is Rs 12,450 across 48 invoices (output VAT minus scanned supplier input VAT). Next filing: 20th." },
+      { q: "My profit", a: "Net profit this month is Rs 84,200 (59% margin). Top item: Signature Chocolate Fudge Cake." },
+      { q: "Overdue invoices", a: "2 overdue invoices (Rs 6,800). Ready-to-send MCB Juice WhatsApp reminder drafted in EN, Français & Kreol!" },
+      { q: "FB Marketplace post", a: "AI wrote your listing with Mauritius market price comparison — 1 tap copies & opens Facebook Marketplace!" }
+    ];
+    var chipsWrap = document.getElementById("demo-chips");
+    demoChips.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c.q;
+      b.onclick = function () { pushDemoMsg(c.q, c.a); };
+      chipsWrap.appendChild(b);
+    });
+    function pushDemoMsg(q, a) {
       var log = document.getElementById("demo-log");
-      var u = document.createElement("div");
-      u.className = "msg msg--user";
-      u.textContent = q;
-      var b = document.createElement("div");
-      b.className = "msg msg--bot";
-      b.textContent = a;
-      log.appendChild(u);
-      log.appendChild(b);
+      var u = document.createElement("div"); u.className = "msg msg--user"; u.textContent = q;
+      var bot = document.createElement("div"); bot.className = "msg msg--bot"; bot.textContent = a;
+      log.appendChild(u); log.appendChild(bot);
       log.scrollTop = log.scrollHeight;
     }
-
-    function setDemoMode(mode) {
-      currentMode = mode;
-      document.getElementById("tab-biz").classList.toggle("on", mode === "biz");
-      document.getElementById("tab-biz").setAttribute("aria-selected", mode === "biz");
-      document.getElementById("tab-cust").classList.toggle("on", mode === "cust");
-      document.getElementById("tab-cust").setAttribute("aria-selected", mode === "cust");
-      document.getElementById("demo-badge").textContent = demoData[mode].badge;
-      document.getElementById("demo-input").placeholder = demoData[mode].placeholder;
-      document.getElementById("demo-log").innerHTML = '<div class="msg msg--bot">' + demoData[mode].greeting + '</div>';
-      renderChips();
-    }
-
     function sendDemoMsg(e) {
       e.preventDefault();
       var inp = document.getElementById("demo-input");
-      var val = inp.value.trim();
-      if (!val) return;
-      var reply = currentMode === "biz"
-        ? "Got it! In the live app, Bazar Assist checks your orders, invoices, and customer messages to answer \"" + val + "\" instantly."
-        : "Searching verified shops near Port Louis for \"" + val + "\" — 4 matches found with same-day delivery.";
-      appendExchange(val, reply);
+      var v = inp.value.trim();
+      if (!v) return;
+      var hit = demoChips.find(function (c) { return v.toLowerCase().indexOf(c.q.toLowerCase().slice(0, 4)) > -1; });
+      pushDemoMsg(v, hit ? hit.a : "Live Mauritius check for \"" + v + "\": 55+ shops active, 15% MRA VAT synced, and Grabbit Express riders online.");
       inp.value = "";
     }
 
-    var INFO_COPY = {
-      ai: ["AI Data Promise", "Every AI feature on Bazar is 100% opt-in. Your business numbers, invoices, and customer messages are never shared with other merchants or used to train public AI models. Every AI listing or reply draft is shown to you for review before anything is published or sent."],
-      privacy: ["Privacy Policy · Mauritius DPA 2017", "Bazar collects only the details needed to run your shop or deliver your order, aligned with the Mauritius Data Protection Act 2017. Merchants and buyers can export or delete their account data at any time."],
-      terms: ["Terms of Use", "Bazar connects verified Mauritian SMEs, shoppers, and peer-to-peer sellers. Secondhand Escrow funds remain locked until handover inspection is confirmed by the buyer."],
-      npcc: ["NPCC National AI Startups Lab", "Designed in Mauritius under the NPCC National AI Startups Lab to help local home sellers and SMEs turn social DMs into real storefronts, automated MRA-ready receipts, and hyperlocal discovery."],
-      partner: ["Bazar Partner Program", "Delivery partners, local business associations, and Mauritian SME collectives can onboard merchants in bulk with zero setup fees. Create a business account to connect with our team."]
-    };
-    function openInfoModal(kind) {
-      var pair = INFO_COPY[kind] || INFO_COPY.ai;
-      document.getElementById("infoDialogTitle").textContent = pair[0];
-      document.getElementById("infoDialogBody").textContent = pair[1];
-      document.getElementById("infoDialog").showModal();
-    }
-
-    renderChips();
-
-    // Circular Flag Language Switcher (English, French, Kreol Morisien)
-    var i18n = {
-      en: {
-        flag: '<clipPath id="c-en"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-en)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="14"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="8"/></g>',
-        navCta: "↳ Get Started",
-        sneakTitle: "DISCOVER.<br>INVOICE. GROW.",
-        sneakSub: "A sneak peek inside Bazar — live sales insights, automatic receipts, and 24/7 AI support in one app."
-      },
-      fr: {
-        flag: '<clipPath id="c-fr"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-fr)"><rect width="20" height="60" fill="#002395"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#ED2939"/></g>',
-        navCta: "↳ Commencer",
-        sneakTitle: "DÉCOUVREZ.<br>FACTUREZ. GRANDISSEZ.",
-        sneakSub: "Un aperçu de Bazar — analyses en direct, factures automatiques et assistant IA 24/7 dans une seule app."
-      },
-      mfe: {
-        flag: '<clipPath id="c-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g>',
-        navCta: "↳ Koumanse",
-        sneakTitle: "DEKOUVER.<br>FAKTIR. PROGRESE.",
-        sneakSub: "Get ki ena dan Bazar — stat bisnis an direk, faktir otomatik, ek AI 24/7 dan enn sel app."
-      }
+    /* 4. Language Switcher */
+    var flags = {
+      en: '<clipPath id="c-en"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-en)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="14"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="8"/></g>',
+      fr: '<clipPath id="c-fr"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-fr)"><rect width="20" height="60" fill="#002395"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#ED2939"/></g>',
+      mfe: '<clipPath id="c-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#c-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g>'
     };
     function toggleLangMenu() {
       var m = document.getElementById("langMenu");
       var open = m.classList.toggle("open");
-      document.getElementById("langBtn").setAttribute("aria-expanded", open);
+      document.getElementById("langBtn").setAttribute("aria-expanded", String(open));
     }
     function setLang(code) {
-      var d = i18n[code] || i18n.en;
-      document.getElementById("langFlagSvg").innerHTML = d.flag;
-      document.getElementById("navCta").textContent = d.navCta;
-      document.getElementById("sneakTitle").innerHTML = d.sneakTitle;
-      document.getElementById("sneakSub").textContent = d.sneakSub;
-      document.querySelectorAll(".lang-opt").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === code); });
+      if (!flags[code]) return;
+      document.getElementById("langFlagSvg").innerHTML = flags[code];
+      document.querySelectorAll("#langMenu button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === code); });
       document.getElementById("langMenu").classList.remove("open");
       document.getElementById("langBtn").setAttribute("aria-expanded", "false");
       try { localStorage.setItem("bazar-lang", code); } catch (e) {}
     }
     document.addEventListener("click", function (e) {
-      if (!e.target.closest(".lang-wrap")) {
+      if (!e.target.closest(".pop-wrap")) {
         document.getElementById("langMenu").classList.remove("open");
         document.getElementById("langBtn").setAttribute("aria-expanded", "false");
       }
     });
-    try { var savedLang = localStorage.getItem("bazar-lang"); if (savedLang && i18n[savedLang]) setLang(savedLang); } catch (e) {}
-
-    // 1. Shrinking floating nav on scroll
-    var navShell = document.querySelector(".nav-shell");
-    window.addEventListener("scroll", function () {
-      navShell.classList.toggle("scrolled", window.scrollY > 60);
-    }, { passive: true });
-
-    // 1A. Kinetic Vertical-Bar Waveform + 3D Curved Orbit Ring Layout
-    (function initHeroMotion() {
-      var wave = document.getElementById("heroWave");
-      if (wave) {
-        var bars = 48;
-        var frag = document.createDocumentFragment();
-        for (var i = 0; i < bars; i++) {
-          var el = document.createElement("i");
-          var norm = Math.sin((i / (bars - 1)) * Math.PI);
-          var h = Math.round(22 + norm * 72);
-          el.style.setProperty("--h", h + "%");
-          el.style.setProperty("--d", (2.4 + (i % 5) * 0.35).toFixed(2) + "s");
-          el.style.setProperty("--dl", ((i * 0.07) % 2.1).toFixed(2) + "s");
-          frag.appendChild(el);
-        }
-        wave.appendChild(frag);
-      }
-
-      // Position the 8 showcase cards around a smooth 3D cylindrical orbit
-      var ring = document.getElementById("orbitRing");
-      if (ring) {
-        var cards = ring.querySelectorAll(".orbit-card");
-        function layoutOrbit() {
-          var r = window.innerWidth >= 768 ? 360 : 285;
-          ring.style.setProperty("--ring-neg", -r + "px");
-          cards.forEach(function (c, idx) {
-            var angle = idx * (360 / cards.length);
-            c.style.transform = "rotateY(" + angle + "deg) translateZ(" + r + "px)";
-          });
-        }
-        layoutOrbit();
-        window.addEventListener("resize", layoutOrbit);
-      }
-    })();
-
-    // 1B. Live Hero AI Ticker (smooth fade + glide every 3.4s)
-    var tickerSlides = [
-      { l: "Live Business AI", m: "VAT due this month: Rs 12,450 · Profit +18%" },
-      { l: "Camera Invoice Scan", m: "Supplier bill #882 recorded in 1.4s automatically" },
-      { l: "Hyperlocal Discovery", m: "Bookcourt & 14 verified shops open within 2 km" },
-      { l: "Escrow Resell Trust", m: "Rs 18,500 held safely until buyer confirms handover" }
-    ];
-    var tkIdx = 0;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(function () {
-        var box = document.getElementById("heroTicker");
-        if (!box) return;
-        box.classList.add("fading");
-        setTimeout(function () {
-          tkIdx = (tkIdx + 1) % tickerSlides.length;
-          document.getElementById("tkLabel").textContent = tickerSlides[tkIdx].l;
-          document.getElementById("tkMsg").textContent = tickerSlides[tkIdx].m;
-          box.classList.remove("fading");
-        }, 320);
-      }, 3400);
-    }
-
-    // 2. Scroll-triggered reveals (3-phone fan-up, receipt print-out, cards, breakdown bars)
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var revealEls = document.querySelectorAll("[data-reveal]");
-    var counted = false;
-
-    function animateCounter() {
-      if (counted || reduced) return;
-      counted = true;
-      var el = document.getElementById("salesCounter");
-      if (!el) return;
-      var start = performance.now();
-      var dur = 950;
-      function tick(now) {
-        var t = Math.min((now - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = "Rs " + Math.round(eased * 142) + "K";
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    if (reduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) { el.classList.add("in-view"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            if (entry.target.classList.contains("phones-row")) animateCounter();
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.18 });
-      revealEls.forEach(function (el) { io.observe(el); });
-    }
-
-    // 3. Low-Contrast Lemon-Green Background ASCII Wave Animation
-    (function initFooterAscii() {
-      var canvas = document.getElementById("footAsciiCanvas");
-      var footer = document.getElementById("bzFooter");
-      if (!canvas || !footer) return;
-
-      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var inView = true;
-      var tick = 0;
-      var timerId = null;
-
-      var WORDMARK = [
-        "██████╗  █████╗ ███████╗ █████╗ ██████╗ ",
-        "██╔══██╗██╔══██╗╚══███╔╝██╔══██╗██╔══██╗",
-        "██████╔╝███████║  ███╔╝ ███████║██████╔╝",
-        "██╔══██╗██╔══██║ ███╔╝  ██╔══██║██╔══██╗",
-        "██████╔╝██║  ██║███████╗██║  ██║██║  ██║"
-      ];
-      var WAVE_GLYPHS = [" ", " ", ".", "·", ":", "~", "░", "~", ":", "·", ".", " "];
-
-      function getGridSize() {
-        var w = footer.clientWidth || 1200;
-        var h = footer.clientHeight || 360;
-        var cols = Math.max(44, Math.min(130, Math.floor(w / 11)));
-        var rows = Math.max(12, Math.min(26, Math.floor(h / 18)));
-        return { cols: cols, rows: rows };
-      }
-
-      function waveChar(col, row, phase) {
-        var v = Math.sin(col * 0.16 - phase + row * 0.48) + Math.cos(col * 0.08 + phase * 0.55 - row * 0.32);
-        var norm = (v + 2) / 4;
-        var idx = Math.min(WAVE_GLYPHS.length - 1, Math.max(0, Math.floor(norm * WAVE_GLYPHS.length)));
-        return WAVE_GLYPHS[idx];
-      }
-
-      function renderFrame(step) {
-        var size = getGridSize();
-        var cols = size.cols;
-        var rows = size.rows;
-        var phase = step * 0.16;
-        var markTop = Math.max(2, Math.floor((rows - WORDMARK.length) / 2));
-        var lines = [];
-
-        for (var r = 0; r < rows; r++) {
-          var rowStr = "";
-          var wmIdx = r - markTop;
-          var hasMark = cols >= 56 && wmIdx >= 0 && wmIdx < WORDMARK.length;
-          var core = hasMark ? WORDMARK[wmIdx] : "";
-          var leftStart = hasMark ? Math.floor((cols - core.length) / 2) : -1;
-          var rightStart = hasMark ? leftStart + core.length : -1;
-
-          for (var c = 0; c < cols; c++) {
-            if (hasMark && c >= leftStart && c < rightStart) {
-              var ch = core.charAt(c - leftStart);
-              rowStr += ch === " " ? waveChar(c, r, phase) : ch;
-            } else {
-              rowStr += waveChar(c, r, phase);
-            }
-          }
-          lines.push(rowStr);
-        }
-
-        canvas.textContent = lines.join("\n");
-      }
-
-      function syncState() {
-        var shouldRun = !prefersReduced && inView;
-        if (shouldRun && !timerId) {
-          timerId = setInterval(function () {
-            tick += 1;
-            renderFrame(tick);
-          }, 135);
-        } else if (!shouldRun && timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-      }
-
-      if ("IntersectionObserver" in window) {
-        var asciiIo = new IntersectionObserver(function (entries) {
-          inView = Boolean(entries[0] && entries[0].isIntersecting);
-          syncState();
-        }, { threshold: 0.05 });
-        asciiIo.observe(footer);
-      }
-
-      window.addEventListener("resize", function () {
-        renderFrame(tick);
-      });
-
-      renderFrame(0);
-      syncState();
-    })();
+    try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>

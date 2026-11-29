@@ -195,8 +195,11 @@
   <script>
     function rs(n) { return "Rs " + Math.round(n || 0).toLocaleString("en-US"); }
     var ledger = [], products = [];
-    try { ledger = JSON.parse(localStorage.getItem("bazar-dash-ledger-v1") || "[]"); } catch (e) {}
-    try { products = JSON.parse(localStorage.getItem("bazar-dash-products-v1") || "[]"); } catch (e) {}
+    // The dashboard notes which shop is signed in, so we read that shop's own records.
+    var shopKey = "";
+    try { var sid = localStorage.getItem("bazar-dash-shop"); if (sid) shopKey = ":" + sid; } catch (e) {}
+    try { ledger = JSON.parse(localStorage.getItem("bazar-dash-ledger-v1" + shopKey) || "[]"); } catch (e) {}
+    try { products = JSON.parse(localStorage.getItem("bazar-dash-products-v1" + shopKey) || "[]"); } catch (e) {}
 
     var now = new Date();
     var mPrefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
@@ -231,8 +234,8 @@
       },
       {
         tag: "Profit & Margin",
-        title: "Your Net Margin is " + margin + "%",
-        text: margin >= 40
+        title: rev ? "Your Net Margin is " + margin + "%" : "No sales recorded this month",
+        text: !rev ? "Record a sale in your dashboard to see your margin." : margin >= 40
           ? "Healthy margin! You keep " + margin + " cents per Rupee after expenses and 15% VAT."
           : "Your margin is tight (" + margin + "%). Review supplier costs or bundle high-margin items.",
         prompt: "My profit"

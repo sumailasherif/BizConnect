@@ -223,9 +223,9 @@ export default async function PublicShopPage({
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
               </svg>
             </a>
-            <a className="icon-btn" href="/index.html?drawer=orders" aria-label="Cart">
-              <span className="cnt-badge" id="sharedCartBadge">
-                2
+            <a className="icon-btn" href="/index.html?drawer=cart" aria-label="Cart">
+              <span className="cnt-badge" id="sharedCartBadge" style={{ display: "none" }}>
+                0
               </span>
               <svg
                 aria-hidden="true"
