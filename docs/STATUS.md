@@ -83,10 +83,12 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - **Installable app (PWA):** `manifest.webmanifest`, `sw.js` (pages network-first, assets cached, `/api` never cached), icons in `public/icons/`. A branded "Install the Bazar app" banner appears on Android/desktop Chrome and Edge (iPhone: "Share → Add to Home Screen" tip); "Not now" hides it for 14 days. On localhost the service worker only runs with `?pwa=1`.
 - Not checked yet in a real browser: the Account page layout, the install banner, and photo upload while signed in.
 
-### Account saving blocked by the database (29 Nov)
-- The Supabase project in `.env` does not have this app's schema: `profiles` has no `phone` column, `shops` and `categories` are missing, and there is no `shop-media` bucket. So "Save details" and photo upload fail.
-- Fix for Account: run `supabase/setup-account.sql` in Supabase → SQL Editor (adds only what's missing). Shops still need the tables from `supabase/migrations/`.
-- Decide: is this Supabase project shared with another app? If so, a new project for Bazar (then run the migrations) is cleaner.
+### Account system (29–30 Nov)
+- ✅ **Account page complete:** profile picture (crop to 320px), name, phone, email, preferences, password, sign out
+- ✅ **APIs ready:** `/api/me/avatar` (upload photo), `/api/me/profile` (save name, phone, language)
+- ⏳ **Pending:** Run `supabase/setup-account.sql` in Supabase → SQL Editor to create the `profiles` table, `shop-media` bucket, and security policies
+  - See `ACCOUNT_SETUP.md` for detailed instructions (2 min setup)
+  - Shops still need the tables from `supabase/migrations/`
 
 ### Sign-in language menu (29 Nov)
 - Fixed: the language menu on `/auth` opened underneath the page (text showed through it and taps missed). The header now stacks above the page.

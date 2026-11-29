@@ -6,6 +6,8 @@
   window.BAZAR_SHOP_CAT_LABELS = {
     all: "Businesses near you",
     food: "Food, Bakeries & Cafés",
+    services: "Repairs & Professional Services",
+    travel: "Travel, Taxis & Tours",
     phones: "Phones, Laptops & Tech",
     fashion: "Fashion & Island Boutiques",
     salons: "Salons, Barbers & Wellness Spas",
@@ -15,6 +17,141 @@
   };
 
   window.BAZAR_SHOPS = [
+    // FEATURED REAL MAURITIUS BUSINESSES & SERVICES (Cover + Logo + Booking Config)
+    {
+      id: "mksmartlife", cat: "services", featured: true, bookable: true,
+      name: "MK Smart Life Ltd",
+      meta: "Business & Professional Services · Grand Baie, Rivière du Rempart",
+      tagline: "Your Comfort, Your security, Our Priority. Sales & after-sales for Hikvision, Ezviz, Centurion, Nemtek & ZKTeco.",
+      badge: "Shop · Services", dist: 1.4, rating: "5.0", revs: 64, lng: 57.5812, lat: -20.0124,
+      img: "photos/shop-phones-4.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "MK",
+      phone: "5888 4444", email: "mksmartlifeltd@myt.mu", address: "Morcellement Boucan, Grand Baie",
+      hours: "Mon–Sat · 08:30–17:00", openNow: true, types: ["Shop", "Services"],
+      booking: { mode: "Home / Site Visit", durationMin: 60, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat"], slots: ["09:00","10:30","13:00","14:30","16:00"], requiresAddress: true, notePlaceholder: "Your address in Mauritius & system needed (CCTV, Alarm, Gate, Intercom)" },
+      items: [["Hikvision 4-Cam CCTV Kit + Install", 14500], ["Smart Alarm System Setup", 8900], ["Centurion Gate Automation", 18500], ["Intercom & Access Control", 6200], ["On-Site Security Survey", 0]]
+    },
+    {
+      id: "noutaxi", cat: "travel", featured: true, bookable: true,
+      name: "Nou Taxi Mauritius",
+      meta: "Travel & Leisure · Blue Bay, Grand Port",
+      tagline: "Local drivers. Real care. No tourist traps. Private SSR airport transfers & bespoke island sightseeing tours.",
+      badge: "24/7 Booking", dist: 2.2, rating: "5.0", revs: 148, lng: 57.7168, lat: -20.4436,
+      img: "photos/mu-grand-baie.jpg", logoBg: "#0e0e0c", logoFg: "#f59e0b", logoText: "NT",
+      phone: "5740 8820", address: "Coastal Road, Blue Bay",
+      hours: "Daily · 24/7 Pickup", openNow: true, types: ["Services"],
+      booking: { mode: "Airport / Pickup", durationMin: 120, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], slots: ["06:00","08:30","10:00","13:30","16:00","19:00"], requiresAddress: true, notePlaceholder: "Flight number / hotel pickup & drop-off location" },
+      items: [["SSR Airport Private Transfer", 1600], ["Full-Day South Coast & Chamarel Tour", 4200], ["North & Port Louis Sightseeing Day", 3900], ["Blue Bay Lagoon & Catamaran Day", 2500]]
+    },
+    {
+      id: "sosmaison", cat: "services", featured: false, bookable: true,
+      name: "SOS Maison Ltd",
+      meta: "Emergency Plumbing, AC & Electrical · Port Louis & Island-wide",
+      tagline: "24/7 rapid response for leaks, AC servicing, locksmith & electrical maintenance across Mauritius.",
+      badge: "24/7 Dispatch", dist: 0.9, rating: "4.9", revs: 132, lng: 57.5035, lat: -20.1631,
+      img: "photos/shop-home-4.jpg", logoBg: "#1a206d", logoFg: "#d4f53c", logoText: "SM",
+      phone: "5250 1122", address: "Port Louis · Island-wide Mobile Team",
+      hours: "Daily · 24/7 Emergency", openNow: true, types: ["Services"],
+      booking: { mode: "Home / Site Visit", durationMin: 60, depositMur: 300, days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], slots: ["08:00","10:00","12:00","14:00","16:00","18:30"], requiresAddress: true, notePlaceholder: "Town, street address & issue (AC, leak, electrical)" },
+      items: [["AC Deep Clean & Gas Check", 1800], ["Emergency Plumbing Call-Out", 1200], ["Electrical Fault Diagnostics", 1400]]
+    },
+    {
+      id: "fixmen", cat: "services", featured: false, bookable: true,
+      name: "Fix-men Mauritius",
+      meta: "Home Maintenance & Plumbing · Grand Baie",
+      tagline: "Reliable northern contractors for plumbing installations, AC maintenance, tiling & general repairs.",
+      badge: "Slots today", dist: 1.9, rating: "4.8", revs: 74, lng: 57.5841, lat: -20.0148,
+      img: "photos/shop-home-1.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "FM",
+      phone: "5789 3310", address: "Grand Baie, Rivière du Rempart",
+      hours: "Mon–Sat · 08:00–17:00", openNow: true, types: ["Services"],
+      booking: { mode: "Home / Site Visit", durationMin: 90, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat"], slots: ["08:30","11:00","14:00","16:00"], requiresAddress: true, notePlaceholder: "Your address & repair job details" },
+      items: [["General Handyman (2 Hours)", 1200], ["Water Pump & Plumbing Install", 2400], ["Split AC Servicing", 1500]]
+    },
+    {
+      id: "flavorsmu", cat: "travel", featured: false, bookable: true,
+      name: "Flavors of Mauritius Food Tours",
+      meta: "Street Food & Cultural Walks · Port Louis",
+      tagline: "Small-group guided food walks through Port Louis Central Market — dholl puri, gato pima & island stories.",
+      badge: "Top Rated", dist: 0.5, rating: "5.0", revs: 215, lng: 57.5022, lat: -20.1608,
+      img: "photos/mu-portlouis-market.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "FM",
+      phone: "5711 4590", address: "Caudan Waterfront Meeting Point, Port Louis",
+      hours: "Mon–Sat · 09:30–16:00", openNow: true, types: ["Services"],
+      booking: { mode: "In-Shop", durationMin: 180, depositMur: 500, days: ["Mon","Tue","Wed","Thu","Fri","Sat"], slots: ["09:30","10:30","13:30"], requiresAddress: false, notePlaceholder: "Number of guests & dietary preferences" },
+      items: [["Port Louis Street Food Walk (Per Person)", 1950], ["North Coast & Cap Malheureux Food Tour", 3400]]
+    },
+    {
+      id: "painsetmoulins", cat: "food", featured: false,
+      name: "Pains et Moulins",
+      meta: "French Bakery & Coffee · Grand Baie, Rivière du Rempart",
+      tagline: "Authentic French pastries, warm croissants, artisan breads & specialty espresso.",
+      badge: "Fresh daily", dist: 1.5, rating: "4.9", revs: 184, lng: 57.5790, lat: -20.0089,
+      img: "photos/shop-le-fournil.jpg", logoBg: "#3d2b1f", logoFg: "#f4f0e6", logoText: "PM",
+      hours: "Daily · 06:30–18:00", openNow: true, types: ["Shop"],
+      items: [["All-Butter Croissants (Box of 4)", 300], ["Artisan Sourdough Boule", 190], ["French Fruit Tart (6 pax)", 780]]
+    },
+    {
+      id: "capricesgervais", cat: "food", featured: false,
+      name: "Les Caprices de Gervais",
+      meta: "Pastry Shop & Lunch · Quatre Bornes",
+      tagline: "St Jean Road favourite for classic Mauritian pastries, warm lunches & celebration cakes.",
+      badge: "Delivers today", dist: 1.7, rating: "4.9", revs: 196, lng: 57.4785, lat: -20.2649,
+      img: "photos/shop-food-2.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "CG",
+      address: "St Jean Road, Quatre Bornes", hours: "Mon–Sat · 07:30–17:30", openNow: true, types: ["Shop"],
+      items: [["Classic Mauritian Pastry Box (6)", 360], ["Gourmet Lunch Box + Dessert", 320], ["Custom Celebration Cake", 1850]]
+    },
+    {
+      id: "gourmetworkshop", cat: "food", featured: false,
+      name: "The Gourmet Workshop",
+      meta: "Artisan Patisserie · Curepipe",
+      tagline: "Light, refined French-Asian entremets, macarons & bespoke dessert tables crafted in Curepipe.",
+      badge: "Made to order", dist: 1.3, rating: "5.0", revs: 121, lng: 57.5268, lat: -20.3170,
+      img: "photos/shop-chelseas.jpg", logoBg: "#0e0e0c", logoFg: "#f4f0e6", logoText: "GW",
+      address: "Curepipe, Plaines Wilhems", hours: "Tue–Sat · 09:00–17:00", openNow: true, types: ["Shop"],
+      items: [["Signature Yuzu-Vanilla Entremet", 1350], ["Artisan Macaron Box (12)", 720]]
+    },
+    {
+      id: "multimedia101", cat: "phones", featured: false,
+      name: "101 Multimedia",
+      meta: "IT Solutions & Hardware · Port Louis",
+      tagline: "Trusted Mauritian IT partner for laptops, business networking, printers & electronics.",
+      badge: "Verified Shop", dist: 0.7, rating: "4.8", revs: 230, lng: 57.5048, lat: -20.1619,
+      img: "photos/shop-phones-2.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "101",
+      address: "Port Louis", hours: "Mon–Sat · 09:00–17:00", openNow: true, types: ["Shop", "Services"],
+      items: [["Business Laptop 16GB / 512GB SSD", 32900], ["Wi-Fi 6 Office Mesh Router", 4900], ["USB-C Docking Hub", 2150]]
+    },
+    {
+      id: "compuspeed", cat: "phones", featured: false, bookable: true,
+      name: "Compuspeed Ltd",
+      meta: "Custom PCs & Repairs · Quatre Bornes",
+      tagline: "Custom workstations, gaming PC builds, SSD upgrades & fast hardware diagnostics.",
+      badge: "Shop · Repairs", dist: 1.6, rating: "4.9", revs: 142, lng: 57.4799, lat: -20.2661,
+      img: "photos/shop-tech-hub.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "CS",
+      address: "Quatre Bornes, Plaines Wilhems", hours: "Mon–Sat · 09:00–17:30", openNow: true, types: ["Shop", "Services"],
+      booking: { mode: "In-Shop", durationMin: 45, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat"], slots: ["09:30","11:00","13:30","15:00","16:30"], requiresAddress: false, notePlaceholder: "Device model & upgrade or repair needed" },
+      items: [["Full Laptop Diagnostics & Cleanup", 950], ["NVMe SSD 1TB + OS Migration", 4600], ["Custom Workstation Consultation", 0]]
+    },
+    {
+      id: "garagerenaissance", cat: "vehicles", featured: false, bookable: true,
+      name: "Garage Renaissance Ltd",
+      meta: "Auto Servicing & Diagnostics · Quatre Bornes",
+      tagline: "Independent Mauritian automotive specialists for full servicing, brakes, AC & OBD diagnostics.",
+      badge: "Book Service", dist: 1.8, rating: "4.9", revs: 118, lng: 57.4760, lat: -20.2682,
+      img: "photos/shop-vehicles-5.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "GR",
+      address: "Quatre Bornes, Plaines Wilhems", hours: "Mon–Sat · 08:00–16:30", openNow: true, types: ["Services"],
+      booking: { mode: "In-Shop", durationMin: 90, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat"], slots: ["08:30","10:30","13:00","14:30"], requiresAddress: false, notePlaceholder: "Vehicle make, model, year & service needed" },
+      items: [["Full Oil, Filter & Safety Service", 3200], ["Computer OBD-II Fault Scan", 1100], ["Car AC Re-Gas & Leak Check", 1800]]
+    },
+    {
+      id: "absolutebeauty", cat: "salons", featured: false, bookable: true,
+      name: "Absolute Beauty Mauritius",
+      meta: "Boutique Hair & Beauty · Port Louis",
+      tagline: "Modern hair styling, botanical facials, nails & bridal beauty in the heart of Port Louis.",
+      badge: "Slots today", dist: 0.6, rating: "4.9", revs: 156, lng: 57.5019, lat: -20.1638,
+      img: "photos/shop-salons-2.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "AB",
+      address: "Port Louis", hours: "Tue–Sat · 09:00–18:00", openNow: true, types: ["Services"],
+      booking: { mode: "In-Shop", durationMin: 60, depositMur: 200, days: ["Tue","Wed","Thu","Fri","Sat"], slots: ["09:30","11:00","13:00","14:30","16:00"], requiresAddress: false, notePlaceholder: "Preferred stylist or treatment note" },
+      items: [["Signature Blowout & Styling", 850], ["Glow Botanical Facial (60m)", 1600], ["Gel Manicure & Pedicure Duo", 1450]]
+    },
+
     // 1. FOOD & CAFÉS (7 shops)
     { id: "chelseas", cat: "food", featured: true, name: "Chelsea's Cup N Cake", meta: "Artisan Patisserie · Curepipe", badge: "Delivers today", dist: 1.1, rating: "5.0", revs: 186, lng: 57.5259, lat: -20.3163, img: "photos/shop-chelseas.jpg", items: [["Signature Chocolate Fudge Cake", 950], ["Red Velvet Cupcakes (Box of 6)", 480]] },
     { id: "dodo", cat: "food", featured: true, name: "Dodo Café Boutique", meta: "Specialty Roastery · Pereybere", badge: "Local Roastery", dist: 0.8, rating: "4.9", revs: 218, lng: 57.5915, lat: -19.9940, img: "photos/shop-dodo-cafe.jpg", items: [["Single-Origin Roasted Beans 250g", 420], ["Iced Vanilla Oat Latte", 190]] },

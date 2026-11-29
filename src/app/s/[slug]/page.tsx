@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { StorefrontActions } from "./StorefrontActions";
 import { DISTRICT_LABELS } from "@/lib/districts";
 import { hasSupabaseEnv } from "@/lib/env";
-import { SHOWCASE_SHOPS } from "@/lib/showcase-shops";
+import {
+  DEFAULT_BOOKING_CONFIG,
+  SHOWCASE_SHOPS,
+  type BookingConfig,
+} from "@/lib/showcase-shops";
 import { getShopBySlug } from "@/lib/shops";
 
 interface ResolvedShopView {
@@ -12,15 +16,24 @@ interface ResolvedShopView {
   name: string;
   categoryLabel: string;
   placeLabel: string;
+  tagline: string;
   description: string;
   badge: string;
   verified: boolean;
   rating: string;
   revs: number;
   logoUrl: string | null;
+  logoText: string;
+  logoBg: string;
+  logoFg: string;
   coverUrl: string;
   whatsappPhone: string | null;
+  address: string | null;
+  hours: string | null;
+  openNow: boolean;
+  types: ("Shop" | "Services")[];
   bookable: boolean;
+  booking: BookingConfig | null;
   hasMapPin: boolean;
   items: [string, number][];
 }
@@ -34,11 +47,22 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
       if (dbShop) {
         const district = DISTRICT_LABELS[dbShop.district] ?? "Mauritius";
         const catName = dbShop.category?.name_en ?? "Local Business";
+        const isService = dbShop.category?.type === "service";
+        const initials = dbShop.name
+          .trim()
+          .split(/\s+/)
+          .map((w) => w.charAt(0))
+          .join("")
+          .slice(0, 2)
+          .toUpperCase();
         return {
           slug: dbShop.slug,
           name: dbShop.name,
           categoryLabel: catName,
-          placeLabel: `${catName} · ${district}`,
+          placeLabel: `${district}, Mauritius`,
+          tagline:
+            dbShop.description ||
+            `Trusted local business in ${district}, Mauritius.`,
           description:
             dbShop.description ||
             `Welcome to ${dbShop.name} in ${district}, Mauritius. Order directly or send us an enquiry on Bazar.`,
@@ -50,9 +74,17 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
           rating: dbShop.rating_count > 0 ? Number(dbShop.rating_avg).toFixed(1) : "New",
           revs: dbShop.rating_count,
           logoUrl: dbShop.logo_url,
+          logoText: initials,
+          logoBg: "#0e0e0c",
+          logoFg: "#d4f53c",
           coverUrl: dbShop.cover_url || "/photos/mu-caudan-harbour.jpg",
           whatsappPhone: dbShop.whatsapp_phone,
-          bookable: dbShop.category?.type === "service",
+          address: `${district}, Mauritius`,
+          hours: "Mon–Sat · 09:00–17:30",
+          openNow: true,
+          types: isService ? ["Services"] : ["Shop"],
+          bookable: isService,
+          booking: isService ? DEFAULT_BOOKING_CONFIG : null,
           hasMapPin: key in SHOWCASE_SHOPS,
           items: SHOWCASE_SHOPS[key]?.items ?? [],
         };
@@ -65,20 +97,44 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
   const demo = SHOWCASE_SHOPS[key];
   if (!demo) return null;
 
+  const initials =
+    demo.logoText ||
+    demo.name
+      .trim()
+      .split(/\s+/)
+      .map((w) => w.charAt(0))
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+  const isBookable = Boolean(demo.bookable);
+
   return {
     slug: demo.id,
     name: demo.name,
     categoryLabel: demo.cat,
     placeLabel: demo.meta,
-    description: `${demo.name} (${demo.meta}) — explore featured items, check availability, and order with island-wide delivery or store pickup on Bazar Mauritius.`,
+    tagline:
+      demo.tagline ||
+      `Verified Mauritian SME · ${demo.meta}. Order directly or book with instant confirmation.`,
+    description:
+      demo.tagline ||
+      `${demo.name} (${demo.meta}) — explore featured items, check availability, and order with island-wide delivery or store pickup on Bazar Mauritius.`,
     badge: demo.badge,
     verified: true,
     rating: demo.rating,
     revs: demo.revs,
     logoUrl: null,
+    logoText: initials,
+    logoBg: demo.logoBg || "#0e0e0c",
+    logoFg: demo.logoFg || "#d4f53c",
     coverUrl: demo.img,
-    whatsappPhone: null,
-    bookable: Boolean(demo.bookable),
+    whatsappPhone: demo.phone || null,
+    address: demo.address || demo.meta,
+    hours: demo.hours || "Mon–Sat · 09:00–17:30",
+    openNow: demo.openNow !== false,
+    types: demo.types || (isBookable ? ["Services"] : ["Shop"]),
+    bookable: isBookable,
+    booking: isBookable ? demo.booking || DEFAULT_BOOKING_CONFIG : null,
     hasMapPin: true,
     items: demo.items,
   };
@@ -113,14 +169,6 @@ export default async function PublicShopPage({
   const { slug } = await params;
   const shop = await resolveStorefront(slug);
   if (!shop) notFound();
-
-  const initials = shop.name
-    .trim()
-    .split(/\s+/)
-    .map((w) => w.charAt(0))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
   return (
     <>
@@ -187,7 +235,7 @@ export default async function PublicShopPage({
           </a>
         </div>
 
-        {/* Storefront Hero Card */}
+        {/* Storefront Hero Card (Cover Background + Overlapping Logo Badge Format) */}
         <section
           style={{
             background: "var(--card)",
@@ -200,7 +248,7 @@ export default async function PublicShopPage({
           <div
             style={{
               position: "relative",
-              height: "clamp(180px, 28vw, 260px)",
+              height: "clamp(190px, 30vw, 280px)",
               background: "#151812",
               overflow: "hidden",
             }}
@@ -210,6 +258,14 @@ export default async function PublicShopPage({
               src={shop.coverUrl}
               alt={shop.name}
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(180deg, rgba(14,14,12,0.12) 0%, rgba(14,14,12,0.55) 100%)",
+              }}
             />
             <span
               className="badge"
@@ -227,35 +283,58 @@ export default async function PublicShopPage({
             >
               {shop.badge}
             </span>
+            <div
+              style={{
+                position: "absolute",
+                top: 14,
+                right: 14,
+                padding: "6px 12px",
+                borderRadius: 999,
+                background: "rgba(14, 14, 12, 0.78)",
+                color: "#fbf8f1",
+                fontWeight: 700,
+                fontSize: "0.8rem",
+                backdropFilter: "blur(6px)",
+              }}
+            >
+              ★ {shop.rating}
+              {shop.revs > 0 ? ` (${shop.revs})` : ""}
+            </div>
           </div>
 
           <div
             style={{
-              padding: "20px",
+              padding: "0 22px 22px",
               display: "flex",
               flexDirection: "column",
               gap: 16,
             }}
           >
+            {/* Overlapping Logo + Eyebrow + Title + Status/Type Pills */}
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: 14,
+                alignItems: "flex-end",
+                gap: 16,
                 flexWrap: "wrap",
+                marginTop: -38,
+                position: "relative",
+                zIndex: 2,
               }}
             >
               <div
                 className="mono"
                 style={{
-                  width: 58,
-                  height: 58,
-                  borderRadius: 16,
-                  background: "var(--black)",
-                  color: "var(--lime)",
+                  width: 76,
+                  height: 76,
+                  borderRadius: 20,
+                  background: shop.logoBg,
+                  color: shop.logoFg,
+                  border: "4px solid var(--card)",
+                  boxShadow: "0 10px 24px rgba(14, 14, 12, 0.22)",
                   display: "grid",
                   placeItems: "center",
-                  fontSize: "1.25rem",
+                  fontSize: "1.45rem",
                   fontWeight: 800,
                   overflow: "hidden",
                   flex: "none",
@@ -269,11 +348,23 @@ export default async function PublicShopPage({
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 ) : (
-                  initials
+                  shop.logoText
                 )}
               </div>
 
-              <div style={{ flex: 1, minWidth: 200 }}>
+              <div style={{ flex: 1, minWidth: 220, paddingTop: 42 }}>
+                <div
+                  style={{
+                    fontSize: "0.72rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "var(--lime-ink)",
+                    marginBottom: 4,
+                  }}
+                >
+                  {shop.categoryLabel} · {shop.placeLabel}
+                </div>
                 <div
                   style={{
                     display: "flex",
@@ -282,51 +373,88 @@ export default async function PublicShopPage({
                     flexWrap: "wrap",
                   }}
                 >
-                  <h1 className="t-h1" style={{ fontSize: "1.5rem" }}>
+                  <h1 className="t-h1" style={{ fontSize: "clamp(1.4rem, 2.4vw, 1.85rem)" }}>
                     {shop.name}
                   </h1>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                      fontSize: "0.75rem",
-                      fontWeight: 700,
-                      color: "var(--lime-ink)",
-                    }}
-                  >
-                    {shop.verified ? "✓ Verified Business" : "• Pending review"}
-                  </span>
+                  {shop.verified ? (
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 4,
+                        fontSize: "0.74rem",
+                        fontWeight: 700,
+                        color: "var(--lime-ink)",
+                      }}
+                    >
+                      ✓ Verified
+                    </span>
+                  ) : null}
                 </div>
                 <p
                   style={{
-                    color: "var(--muted)",
-                    fontSize: "0.85rem",
-                    marginTop: 2,
+                    color: "var(--black-2)",
+                    fontSize: "0.92rem",
+                    marginTop: 4,
+                    maxWidth: "66ch",
                   }}
                 >
-                  {shop.placeLabel}
+                  {shop.tagline}
                 </p>
-              </div>
 
-              <div
-                style={{
-                  padding: "6px 12px",
-                  borderRadius: 999,
-                  background: "rgba(245, 158, 11, 0.16)",
-                  border: "1px solid rgba(245, 158, 11, 0.38)",
-                  fontWeight: 700,
-                  fontSize: "0.8125rem",
-                }}
-              >
-                ★ {shop.rating}
-                {shop.revs > 0 ? ` (${shop.revs})` : ""}
+                {/* Status & Type Pills (Open now · Shop · Services · Hours) */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 8,
+                    marginTop: 10,
+                    alignItems: "center",
+                  }}
+                >
+                  <span
+                    style={{
+                      padding: "4px 11px",
+                      borderRadius: 999,
+                      fontSize: "0.75rem",
+                      fontWeight: 700,
+                      background: shop.openNow
+                        ? "rgba(212, 245, 60, 0.35)"
+                        : "rgba(220, 38, 38, 0.12)",
+                      color: shop.openNow ? "var(--lime-ink)" : "#b91c1c",
+                    }}
+                  >
+                    ● {shop.openNow ? "Open now" : "Closed now"}
+                  </span>
+                  {shop.types.map((t) => (
+                    <span
+                      key={t}
+                      style={{
+                        padding: "4px 11px",
+                        borderRadius: 999,
+                        fontSize: "0.75rem",
+                        fontWeight: 700,
+                        background: "var(--cream)",
+                        border: "1px solid var(--line)",
+                        color: "var(--black)",
+                      }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                  {shop.hours ? (
+                    <span style={{ fontSize: "0.78rem", color: "var(--muted)", fontWeight: 600 }}>
+                      {shop.hours}
+                    </span>
+                  ) : null}
+                  {shop.address ? (
+                    <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
+                      · {shop.address}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             </div>
-
-            <p className="t-body" style={{ color: "var(--black-2)", maxWidth: "68ch" }}>
-              {shop.description}
-            </p>
 
             <StorefrontActions
               shopName={shop.name}
@@ -334,6 +462,7 @@ export default async function PublicShopPage({
               shopImg={shop.coverUrl}
               whatsappPhone={shop.whatsappPhone}
               bookable={shop.bookable}
+              bookingConfig={shop.booking}
               hasMapPin={shop.hasMapPin}
               items={shop.items}
             />

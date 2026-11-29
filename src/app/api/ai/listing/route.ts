@@ -18,13 +18,17 @@ const requestSchema = z.object({
 
 const aiListingSchema = z.object({
   title: z.string().trim().min(2).max(120),
-  description: z.string().trim().min(10).max(1200),
+  modelOptions: z.array(z.string().trim().min(2).max(80)).max(5).default([]),
+  looksIdenticalNote: z.string().trim().max(180).optional(),
   category: z
     .enum(["phones", "laptops", "audio", "watches", "fashion", "vehicles"])
     .catch("phones"),
   condition: z
     .enum(["Brand New", "Like New", "Gently Used", "Fair"])
     .catch("Like New"),
+  marketMinMur: z.number().positive().max(50_000_000).nullable().optional(),
+  marketAvgMur: z.number().positive().max(50_000_000).nullable().optional(),
+  marketMaxMur: z.number().positive().max(50_000_000).nullable().optional(),
   priceMur: z.number().positive().max(50_000_000).nullable().optional(),
   detectedSummary: z.string().trim().max(200).optional(),
 });
@@ -87,16 +91,19 @@ export async function POST(request: NextRequest) {
   const langLabel = LANG_NAMES[lang];
 
   const systemPrompt = [
-    "You are Bazar Mauritius's AI listing assistant for local sellers.",
-    `Write the title and description in ${langLabel}.`,
-    "Examine the item photo (and any visible text/labels) carefully and return ONLY a JSON object with these exact keys:",
-    '- "title": concise, specific listing title (brand, item type, color/model if visible, max 80 chars).',
-    '- "description": clear 3-4 line buyer-friendly description mentioning visible condition, notable features, and safe pickup in ' +
-      town +
-      " or delivery with Bazar Escrow. Use '__' only for specs not visible in the photo (like battery % or exact size) so the seller can fill them in.",
-    '- "category": one of ["phones", "laptops", "audio", "watches", "fashion", "vehicles"] (pick the closest match).',
+    "You are Bazar Mauritius's AI product & phone identifier for local resellers.",
+    `Respond in ${langLabel}.`,
+    "Your ONLY job when scanning the photo is to identify the exact item/phone model name (plus lookalike options if phones look identical, and the real Mauritian market value range in MUR). Do NOT write a long sales description.",
+    "Return ONLY a JSON object with these exact keys:",
+    '- "title": the most likely exact model name ONLY (e.g. "iPhone 13 Pro", "Samsung Galaxy S23", "MacBook Air M2", max 65 chars).',
+    '- "modelOptions": array of 2 to 4 identical-looking model names if the item is a phone or device whose visual design is shared across generations (e.g. ["iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "iPhone 12 Pro"] or ["iPhone 13", "iPhone 14", "iPhone 15"]). Include "title" as the first option. Return [] only if there is zero ambiguity.',
+    '- "looksIdenticalNote": short 1-sentence note explaining why options are shown (e.g. "Triple-camera iPhone Pro models look nearly identical — tick the exact one you have.").',
+    '- "category": one of ["phones", "laptops", "audio", "watches", "fashion", "vehicles"].',
     '- "condition": one of ["Brand New", "Like New", "Gently Used", "Fair"] based on visible wear/packaging.',
-    '- "priceMur": number in Mauritian Rupees ONLY if a price tag/text is explicitly visible, otherwise null. NEVER invent a price.',
+    '- "marketMinMur": realistic minimum Mauritius market price in MUR (number or null).',
+    '- "marketAvgMur": realistic typical Mauritius retail/market value in MUR (number or null).',
+    '- "marketMaxMur": realistic maximum Mauritius market price in MUR (number or null).',
+    '- "priceMur": number in Mauritian Rupees ONLY if a price tag/text is explicitly visible in the photo, otherwise null.',
     '- "detectedSummary": short 1-sentence note of what you saw in the photo.',
   ].join("\n");
 
