@@ -51,7 +51,13 @@ export async function POST(request: Request) {
     .eq("id", user.id)
     .select("full_name, phone, preferred_language, avatar_url")
     .maybeSingle();
-  if (error || !data) return fail(500, "saveFailed");
+  if (error) {
+    console.error("profile save failed:", error.code, error.message);
+    // Missing table or column: the database hasn't been set up (supabase/setup-account.sql).
+    const notReady = ["42703", "42P01", "PGRST204", "PGRST205"].includes(error.code);
+    return fail(500, notReady ? "databaseNotReady" : "saveFailed");
+  }
+  if (!data) return fail(500, "databaseNotReady"); // no profile row for this account
 
   return ok({ profile: data });
 }

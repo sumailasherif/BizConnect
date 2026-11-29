@@ -405,16 +405,6 @@
               <label><input type="radio" name="lang" value="mfe"><span>Kreol</span></label>
             </div>
           </div>
-
-          <div class="pref-block">
-            <div class="switch-row">
-              <div>
-                <b id="motionLabel">Reduce motion</b>
-                <span class="s">Stops sliding banners and calms animations on every screen.</span>
-              </div>
-              <span class="switch"><input type="checkbox" id="motionSwitch" role="switch" aria-labelledby="motionLabel" onchange="toggleMotion(this)"><i aria-hidden="true"></i></span>
-            </div>
-          </div>
         </section>
 
         <section class="card" aria-labelledby="secTitle">
@@ -511,6 +501,7 @@
       imageTooBig: "That photo is too large. Try another one.",
       uploadFailed: "The photo couldn't be uploaded. Please try again.",
       saveFailed: "That couldn't be saved. Please try again.",
+      databaseNotReady: "Account storage isn't set up yet, so this can't be saved.",
       passwordShort: "Passwords need at least 6 characters.",
       network: "You seem to be offline. Please try again.",
       generic: "Something went wrong. Please try again."
@@ -722,11 +713,6 @@
     }
     window.addEventListener("bazar-install-change", syncInstall);
 
-    function toggleMotion(input) {
-      window.BazarShell.setReduceMotion(input.checked);
-      toast(input.checked ? "Motion reduced" : "Animations on");
-    }
-
     /* ───── Password & sign-out ───── */
     function togglePw() {
       var box = $("pwBox");
@@ -791,7 +777,6 @@
       var lang = "en";
       try { lang = localStorage.getItem("bazar-lang") || "en"; } catch (err) {}
       setLang(lang);
-      $("motionSwitch").checked = !!(window.BazarShell && window.BazarShell.reduceMotion());
       syncTheme();
       syncInstall();
       paintProfile();

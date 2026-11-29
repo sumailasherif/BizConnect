@@ -83,6 +83,16 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - **Installable app (PWA):** `manifest.webmanifest`, `sw.js` (pages network-first, assets cached, `/api` never cached), icons in `public/icons/`. A branded "Install the Bazar app" banner appears on Android/desktop Chrome and Edge (iPhone: "Share → Add to Home Screen" tip); "Not now" hides it for 14 days. On localhost the service worker only runs with `?pwa=1`.
 - Not checked yet in a real browser: the Account page layout, the install banner, and photo upload while signed in.
 
+### Account saving blocked by the database (29 Nov)
+- The Supabase project in `.env` does not have this app's schema: `profiles` has no `phone` column, `shops` and `categories` are missing, and there is no `shop-media` bucket. So "Save details" and photo upload fail.
+- Fix for Account: run `supabase/setup-account.sql` in Supabase → SQL Editor (adds only what's missing). Shops still need the tables from `supabase/migrations/`.
+- Decide: is this Supabase project shared with another app? If so, a new project for Bazar (then run the migrations) is cleaner.
+
+### Sign-in language menu (29 Nov)
+- Fixed: the language menu on `/auth` opened underneath the page (text showed through it and taps missed). The header now stacks above the page.
+- Slides now size to their tallest text, with more space between label, title, description and dots.
+- Added French and Kreol for the two missing slide descriptions and the sign-in error messages (need a native-speaker check).
+
 ### Next
 1. Fill `.env`: publishable key, secret key, Resend key. Then test each method for real.
 2. Turn on Google in Supabase: Authentication → Providers → Google, with the Google OAuth client ID and secret; add `http://localhost:3000/api/auth/callback` under URL Configuration → Redirect URLs.

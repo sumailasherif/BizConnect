@@ -113,6 +113,7 @@
     }
 
     header, main { position: relative; z-index: 2; }
+    header { z-index: 30; }                 /* language menu opens over the page, never under it */
     [hidden], .hidden { display: none !important; }
 
     /* Shell layout (replaces Tailwind Play CDN) */
@@ -161,20 +162,20 @@
 
     /* 3D Cube Text Rotator */
     .cube-scene {
-      position: relative; width: 100%; min-height: 136px;
+      position: relative; width: 100%; min-height: 168px; margin-top: 8px;
       perspective: 1100px; overflow: hidden; background: transparent;
       touch-action: pan-y; user-select: none;
     }
     .cube {
-      width: 100%; min-height: 136px; position: relative;
+      width: 100%; min-height: 168px; position: relative; display: grid;
       transform-style: preserve-3d;
       transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
     }
     .cube-face {
-      position: absolute; inset: 0; width: 100%; height: 100%;
+      grid-area: 1 / 1; min-width: 0;
       backface-visibility: hidden; background: transparent;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 4px 12px 30px;
+      text-align: center; padding: 8px 12px 44px;
       opacity: 0; transition: opacity 0.65s ease;
     }
     .cube-face.active { opacity: 1; }
@@ -186,9 +187,9 @@
     .cube-face.active > :nth-child(2) { transition-delay: 0.08s; }
     .cube-face.active > :nth-child(3) { transition-delay: 0.16s; }
 
-    .auth-kicker { color: var(--lime-ink); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 4px; }
-    .auth-heading { color: var(--black); font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-    .auth-sub { color: var(--muted); font-size: 0.8125rem; margin-top: 4px; max-width: 360px; }
+    .auth-kicker { color: var(--lime-ink); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 10px; }
+    .auth-heading { color: var(--black); font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance; }
+    .auth-sub { color: var(--muted); font-size: 0.8125rem; line-height: 1.55; margin-top: 10px; max-width: 360px; text-wrap: pretty; }
 
     .cube-dots {
       position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
@@ -950,8 +951,10 @@
           if (bizBtn) pickRole(bizBtn, "business");
         }
         var err = params.get("error");
+        var detail = params.get("detail");
         if (err && AUTH_ERRORS[err]) {
-          showBanner(AUTH_ERRORS[err], err === "notConfigured" || err === "googleNotEnabled");
+          var msg = detail ? AUTH_ERRORS[err] + " (" + detail + ")" : AUTH_ERRORS[err];
+          showBanner(msg, err === "notConfigured" || err === "googleNotEnabled");
         }
       } catch (e) {}
     })();

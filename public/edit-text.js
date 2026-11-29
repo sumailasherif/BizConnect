@@ -12,7 +12,6 @@
 (function () {
   var THEME_KEY = "bazar-theme";
   var PALETTE_KEY = "bazar-palette";   // "lime" (on light) or "contrast" (on dark)
-  var MOTION_KEY = "bazar-motion";     // "reduce" calms animations everywhere
   var AVATAR_KEY = "bazar-avatar";     // preview-mode profile picture (signed out)
   var CART_KEY = "bazar-cart";
 
@@ -125,16 +124,6 @@
     applyTheme(v.theme);
   }
 
-  function applyMotion() {
-    if (readKey(MOTION_KEY) === "reduce") document.documentElement.setAttribute("data-motion", "reduce");
-    else document.documentElement.removeAttribute("data-motion");
-  }
-  function setReduceMotion(on) {
-    writeKey(MOTION_KEY, on ? "reduce" : null);
-    applyMotion();
-  }
-  applyMotion();
-
   var initialStored = null;
   try {
     var qTheme = new URLSearchParams(window.location.search).get("theme");
@@ -173,7 +162,6 @@
       var t = readKey(THEME_KEY);
       applyTheme(t === "dark" || t === "light" ? t : null);
     }
-    if (ev.key === MOTION_KEY) applyMotion();
     if (ev.key === AVATAR_KEY) paintLocalAvatar();
     if (ev.key === CART_KEY) syncSharedCartBadge();
   });
@@ -421,8 +409,6 @@
     currentVariant: currentVariant,
     followsDevice: followsDevice,
     setThemeVariant: setThemeVariant,
-    reduceMotion: function () { return readKey(MOTION_KEY) === "reduce"; },
-    setReduceMotion: setReduceMotion,
     localAvatar: function () { return safeImg(readKey(AVATAR_KEY)); },
     setLocalAvatar: function (dataUrl) { writeKey(AVATAR_KEY, safeImg(dataUrl) || null); paintLocalAvatar(); },
     paintAvatar: function (url, name) {

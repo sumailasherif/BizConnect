@@ -38,14 +38,22 @@ export async function POST(request: Request) {
     contentType: file.type,
     upsert: false,
   });
-  if (error) return fail(500, "uploadFailed");
+  if (error) {
+    console.error("avatar upload failed:", error.message);
+    return fail(500, /bucket not found/i.test(error.message) ? "databaseNotReady" : "uploadFailed");
+  }
 
   const { data } = supabase.storage.from("shop-media").getPublicUrl(path);
-  const { error: saveError } = await supabase
+  const { data: saved, error: saveError } = await supabase
     .from("profiles")
     .update({ avatar_url: data.publicUrl })
-    .eq("id", user.id);
-  if (saveError) return fail(500, "saveFailed");
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
+  if (saveError || !saved) {
+    console.error("avatar save failed:", saveError?.code, saveError?.message ?? "no profile row");
+    return fail(500, "databaseNotReady");
+  }
 
   return ok({ url: data.publicUrl });
 }

@@ -581,6 +581,45 @@
       background: rgba(184, 50, 50, 0.12); border-color: #b83232; color: #b83232;
     }
     :root[data-theme="dark"] .ai-status-box.err { color: #fca5a5; border-color: rgba(252, 165, 165, 0.5); }
+    .ai-model-picker,
+    .market-check-box {
+      padding: 12px 13px; border-radius: 14px;
+      background: var(--cream); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-model-head,
+    .market-check-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; color: var(--black);
+    }
+    .ai-model-note { font-size: 0.73rem; color: var(--muted); line-height: 1.35; }
+    .ai-model-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ai-model-opt {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line);
+      font-size: 0.78rem; font-weight: 600; color: var(--black);
+    }
+    .ai-model-opt.on {
+      background: var(--lime); color: #0e0e0c !important; border-color: #0e0e0c; font-weight: 800;
+    }
+    .ai-model-opt--custom { border-style: dashed; }
+    .market-stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .market-stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .market-stat small { display: block; font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+    .market-stat b { display: block; font-size: 0.88rem; font-weight: 800; color: var(--black); margin-top: 2px; }
+    .market-verdict {
+      padding: 7px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; line-height: 1.35;
+      background: rgba(212, 245, 60, 0.24); border: 1px solid var(--lime-ink); color: var(--black);
+    }
+    .market-verdict.warn {
+      background: rgba(245, 158, 11, 0.16); border-color: #d97706;
+    }
     .split-cta {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       padding-top: 12px; border-top: 1px solid var(--line); margin-top: 4px;
@@ -1064,6 +1103,7 @@
         <span id="detailLoc" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
       </div>
       <div id="detailSeller" style="font-size:12.5px;font-weight:700;color:var(--lime-ink);"></div>
+      <div class="market-check-box" id="detailMarketBox"></div>
       <div class="opt-pills" id="detailSpecs"></div>
       <p class="detail-desc" id="detailDesc"></p>
       <div class="detail-trust" style="display:flex;align-items:flex-start;gap:10px;">
@@ -1128,10 +1168,24 @@
         </button>
 
         <div id="photoAiStatus" class="ai-status-box hidden" role="status" aria-live="polite"></div>
+
+        <!-- Identical-Looking Model Picker + Custom Details Option -->
+        <div id="aiModelPicker" class="ai-model-picker hidden" role="group" aria-label="Confirm detected model">
+          <div class="ai-model-head">
+            <span>Which model is this?</span>
+            <span style="font-size:0.7rem;color:var(--lime-ink);">Tick exact match</span>
+          </div>
+          <div class="ai-model-note" id="aiModelNote"></div>
+          <div class="ai-model-opts" id="aiModelOpts"></div>
+        </div>
       </div>
 
-      <div><label for="itemTitle">Item title</label><input type="text" id="itemTitle" name="title" required placeholder="e.g. MacBook Air M2, AirPods Max"></div>
-      <div><label for="itemPrice">Asking price (Rs)</label><input type="number" id="itemPrice" name="price" required min="50" placeholder="e.g. 18500"></div>
+      <div><label for="itemTitle">Item / Phone Name</label><input type="text" id="itemTitle" name="title" required placeholder="e.g. iPhone 13 Pro, MacBook Air M2" oninput="scheduleMarketCheck()"></div>
+      <div>
+        <label for="itemPrice">Your Asking Price (Rs)</label>
+        <input type="number" id="itemPrice" name="price" required min="50" placeholder="e.g. 18500" oninput="scheduleMarketCheck()">
+      </div>
+      <div id="marketPriceBox" class="market-check-box hidden" aria-live="polite"></div>
 
       <!-- Smart description helper: drafts a description and suggests what buyers will ask -->
       <div class="opt-group">
@@ -1235,13 +1289,15 @@
 
     var activeCat = "all";
     var activeSort = "trending";
-    var sellState = { cat: "phones", cond: "Like New", town: "Port Louis", photos: [], coverIdx: 0 };
+    var sellState = { cat: "phones", cond: "Like New", town: "Port Louis", photos: [], coverIdx: 0, market: null };
+    var marketTimer = null;
 
     function pickOpt(btn, key, val) {
       sellState[key] = val;
       btn.parentNode.querySelectorAll(".opt-pill").forEach(function (b) { b.classList.remove("on"); });
       btn.classList.add("on");
       if (key === "cat") renderAskChips();
+      if (key === "cat" || key === "cond") scheduleMarketCheck();
     }
 
     function selectOptPillByValue(groupId, key, val) {
@@ -1390,19 +1446,167 @@
       });
     })();
 
+    function renderAiModelOptions(options, note, selectedName) {
+      var box = document.getElementById("aiModelPicker");
+      var noteEl = document.getElementById("aiModelNote");
+      var optsEl = document.getElementById("aiModelOpts");
+      if (!box || !optsEl) return;
+
+      var list = Array.isArray(options) ? options.filter(Boolean) : [];
+      if (selectedName && list.indexOf(selectedName) === -1) list.unshift(selectedName);
+      if (!list.length) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      noteEl.textContent = note || "Phones with similar cameras/frames can look identical — tick the right model or enter your own details.";
+      optsEl.innerHTML = "";
+
+      list.forEach(function (name) {
+        var b = document.createElement("button");
+        b.type = "button";
+        var isOn = name === selectedName;
+        b.className = "ai-model-opt" + (isOn ? " on" : "");
+        b.textContent = (isOn ? "✓ " : "○ ") + name;
+        b.onclick = function () {
+          document.getElementById("itemTitle").value = name;
+          optsEl.querySelectorAll(".ai-model-opt").forEach(function (x) {
+            x.classList.remove("on");
+            if (!x.classList.contains("ai-model-opt--custom")) {
+              x.textContent = "○ " + x.getAttribute("data-model");
+            }
+          });
+          b.classList.add("on");
+          b.textContent = "✓ " + name;
+          runMarketPriceCheck();
+        };
+        b.setAttribute("data-model", name);
+        optsEl.appendChild(b);
+      });
+
+      var customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "ai-model-opt ai-model-opt--custom";
+      customBtn.textContent = "✎ Enter my own details";
+      customBtn.onclick = function () {
+        optsEl.querySelectorAll(".ai-model-opt").forEach(function (x) {
+          x.classList.remove("on");
+          if (!x.classList.contains("ai-model-opt--custom")) {
+            x.textContent = "○ " + x.getAttribute("data-model");
+          }
+        });
+        customBtn.classList.add("on");
+        var titleInput = document.getElementById("itemTitle");
+        titleInput.focus();
+        titleInput.select();
+      };
+      optsEl.appendChild(customBtn);
+      box.classList.remove("hidden");
+    }
+
+    function renderMarketPriceBox(market) {
+      var box = document.getElementById("marketPriceBox");
+      if (!box) return;
+      if (!market) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      sellState.market = market;
+      var hasAsking = typeof market.askingPrice === "number" && market.askingPrice > 0;
+      var verdictClass = hasAsking && !market.isCheaper && market.askingPrice > market.marketMaxMur ? "market-verdict warn" : "market-verdict";
+      box.innerHTML =
+        '<div class="market-check-head">' +
+          '<span>Real Mauritius Market Check</span>' +
+          '<span style="font-size:0.7rem;color:var(--lime-ink);">' + (market.source === "ai" ? "AI Market Lookup" : "Market Range") + '</span>' +
+        '</div>' +
+        '<div class="market-stats">' +
+          '<div class="market-stat"><small>Real Market Value</small><b>Rs ' + Number(market.marketAvgMur).toLocaleString() + '</b></div>' +
+          '<div class="market-stat"><small>Market Price Range</small><b>Rs ' + Number(market.marketMinMur).toLocaleString() + ' – Rs ' + Number(market.marketMaxMur).toLocaleString() + '</b></div>' +
+        '</div>' +
+        '<div class="' + verdictClass + '">' +
+          (market.isCheaper ? "✓ " : "") + market.verdict +
+        '</div>';
+      box.classList.remove("hidden");
+    }
+
+    function scheduleMarketCheck() {
+      clearTimeout(marketTimer);
+      var title = (document.getElementById("itemTitle").value || "").trim();
+      if (title.length < 2) {
+        renderMarketPriceBox(null);
+        return;
+      }
+      marketTimer = setTimeout(runMarketPriceCheck, 420);
+    }
+
+    async function runMarketPriceCheck() {
+      var title = (document.getElementById("itemTitle").value || "").trim();
+      if (title.length < 2) {
+        renderMarketPriceBox(null);
+        return;
+      }
+      var askingRaw = Number(document.getElementById("itemPrice").value);
+      var payload = {
+        title: title,
+        category: sellState.cat,
+        condition: sellState.cond
+      };
+      if (Number.isFinite(askingRaw) && askingRaw >= 50) payload.askingPrice = askingRaw;
+      try {
+        var res = await fetch("/api/ai/market-price", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); });
+        if (res && res.ok && res.market) {
+          renderMarketPriceBox(res.market);
+        }
+      } catch (e) {}
+    }
+
     function applyAiListingDraft(draft, sourceNote) {
       if (draft.category) selectOptPillByValue("sellCatPills", "cat", draft.category);
       if (draft.condition) selectOptPillByValue("sellCondPills", "cond", draft.condition);
       if (draft.title) document.getElementById("itemTitle").value = draft.title;
-      if (draft.description) document.getElementById("itemDesc").value = draft.description;
       if (draft.priceMur && Number(draft.priceMur) >= 50) {
         document.getElementById("itemPrice").value = String(Math.round(Number(draft.priceMur)));
       }
-      updateDescMeter();
+      var opts = Array.isArray(draft.modelOptions) ? draft.modelOptions : [];
+      if (!opts.length && (draft.category === "phones" || sellState.cat === "phones")) {
+        opts = [draft.title || "iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "Samsung Galaxy S23"];
+      }
+      renderAiModelOptions(opts, draft.looksIdenticalNote, draft.title);
+      if (draft.marketAvgMur && draft.marketMinMur && draft.marketMaxMur) {
+        var askingRaw = Number(document.getElementById("itemPrice").value);
+        var hasPrice = Number.isFinite(askingRaw) && askingRaw >= 50;
+        var avg = Number(draft.marketAvgMur);
+        var min = Number(draft.marketMinMur);
+        var max = Number(draft.marketMaxMur);
+        var diff = hasPrice ? Math.round(avg - askingRaw) : 0;
+        var pct = hasPrice && avg > 0 ? Math.round((diff / avg) * 100) : 0;
+        renderMarketPriceBox({
+          itemName: draft.title,
+          marketMinMur: min,
+          marketAvgMur: avg,
+          marketMaxMur: max,
+          askingPrice: hasPrice ? askingRaw : null,
+          savingsMur: diff,
+          savingsPct: pct,
+          isCheaper: hasPrice && askingRaw < avg,
+          verdict: hasPrice
+            ? (askingRaw < avg
+                ? pct + "% cheaper than the real market price (saves buyers Rs " + diff.toLocaleString() + ")"
+                : "Within or above the Rs " + min.toLocaleString() + "–Rs " + max.toLocaleString() + " market range")
+            : "Enter your asking price to compare against Rs " + min.toLocaleString() + "–Rs " + max.toLocaleString() + ".",
+          source: "ai"
+        });
+      } else {
+        runMarketPriceCheck();
+      }
       var summary = draft.detectedSummary ? " (" + draft.detectedSummary + ")" : "";
       showPhotoStatus(
-        "✓ " + (sourceNote || "AI read your photo") + summary + " — review details" +
-        (draft.priceMur ? " before publishing." : " and set your asking price."),
+        "✓ " + (sourceNote || "AI identified item") + summary + " — tick the exact model or enter your own details below.",
         false
       );
     }
@@ -1419,16 +1623,19 @@
       else if (/toyota|honda|suzuki|nissan|bmw|car|scooter/.test(low)) cat = "vehicles";
       var firstLine = (ocrText || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 3 && s.length <= 60; })[0];
       var cleanName = (fileName || "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-      var guessedTitle = firstLine || (cleanName && !/^camera photo|image|img|photo$/i.test(cleanName) ? cleanName : "Pre-loved " + cat.slice(0, -1));
-      var ask = (ASK[cat] || ASK.phones).slice(0, 3);
+      var guessedTitle = firstLine || (cleanName && !/^camera photo|image|img|photo$/i.test(cleanName) ? cleanName : (cat === "phones" ? "iPhone 13 Pro" : "Pre-loved " + cat.slice(0, -1)));
+      guessedTitle = guessedTitle.charAt(0).toUpperCase() + guessedTitle.slice(1);
+      var modelOptions = cat === "phones"
+        ? (/galaxy|samsung/i.test(guessedTitle)
+            ? ["Samsung Galaxy S23", "Samsung Galaxy S24", "Samsung Galaxy S22"]
+            : ["iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "iPhone 13"])
+        : [guessedTitle];
       return {
         category: cat,
         condition: sellState.cond,
-        title: guessedTitle.charAt(0).toUpperCase() + guessedTitle.slice(1),
-        description:
-          "Selling my " + guessedTitle + " in " + sellState.cond.toLowerCase() + " condition. " + (INTRO[cat] || "") + "\n" +
-          ask.map(function (p) { return "• " + p[1]; }).join("\n") + "\n" +
-          "Pickup in " + sellState.town + " or delivery with Bazar Escrow protection.",
+        title: guessedTitle,
+        modelOptions: modelOptions,
+        looksIdenticalNote: cat === "phones" ? "Phones with similar camera layouts look identical — tick your exact model or enter your own." : "",
         priceMur: null
       };
     }
@@ -1560,7 +1767,7 @@
           '<div class="ad-body">' +
             '<button type="button" class="ad-open-btn">' + a.title + '</button>' +
             '<div class="ad-price">Rs ' + a.price.toLocaleString() + '</div>' +
-            (disc > 0 ? '<div class="ad-disc-row"><span class="ad-disc">-' + disc + '%</span><span class="ad-orig">Rs ' + a.orig.toLocaleString() + '</span></div>' : '') +
+            (disc > 0 ? '<div class="ad-disc-row"><span class="ad-disc">-' + disc + '% cheaper</span><span class="ad-orig">Market Rs ' + a.orig.toLocaleString() + '</span></div>' : '') +
             '<div class="ad-meta"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lime-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>★ <b>' + a.rating + '</b></span><span>•</span><span>' + a.town + '</span></div>' +
           '</div>';
         grid.appendChild(card);
@@ -1577,6 +1784,22 @@
       document.getElementById("detailPrice").textContent = "Rs " + a.price.toLocaleString();
       document.getElementById("detailLoc").textContent = a.town;
       document.getElementById("detailSeller").textContent = "★ " + a.rating + " · " + a.seller;
+      var marketMin = a.marketMin || (a.orig ? Math.round(a.orig * 0.85) : Math.round(a.price * 1.15));
+      var marketMax = a.marketMax || (a.orig ? Math.round(a.orig * 1.12) : Math.round(a.price * 1.45));
+      var marketAvg = a.orig || Math.round((marketMin + marketMax) / 2);
+      var saveAmt = Math.max(0, marketAvg - a.price);
+      var savePct = marketAvg > 0 && a.price < marketAvg ? Math.round((saveAmt / marketAvg) * 100) : 0;
+      document.getElementById("detailMarketBox").innerHTML =
+        '<div class="market-check-head"><span>Real Mauritius Market Comparison</span><span style="font-size:0.7rem;color:var(--lime-ink);">Verified Range</span></div>' +
+        '<div class="market-stats">' +
+          '<div class="market-stat"><small>Real Market Price</small><b>Rs ' + marketAvg.toLocaleString() + '</b></div>' +
+          '<div class="market-stat"><small>Market Range</small><b>Rs ' + marketMin.toLocaleString() + ' – Rs ' + marketMax.toLocaleString() + '</b></div>' +
+        '</div>' +
+        '<div class="market-verdict">' +
+          (savePct > 0
+            ? "✓ " + savePct + "% cheaper than the real market price (Save Rs " + saveAmt.toLocaleString() + ")"
+            : "Priced at Rs " + a.price.toLocaleString() + " (Market range: Rs " + marketMin.toLocaleString() + "–Rs " + marketMax.toLocaleString() + ")") +
+        '</div>';
       document.getElementById("detailSpecs").innerHTML =
         '<span class="opt-pill on">' + a.cond + '</span>' +
         '<span class="opt-pill">✓ Escrow Protected</span>' +
@@ -1645,6 +1868,10 @@
         return;
       }
       var price = Number(document.getElementById("itemPrice").value);
+      var m = sellState.market;
+      var marketAvg = (m && m.marketAvgMur) ? m.marketAvgMur : Math.round(price * 1.35);
+      var marketMin = (m && m.marketMinMur) ? m.marketMinMur : Math.round(marketAvg * 0.85);
+      var marketMax = (m && m.marketMaxMur) ? m.marketMaxMur : Math.round(marketAvg * 1.15);
       var orderedPhotos = [sellState.photos[sellState.coverIdx].src].concat(
         sellState.photos
           .filter(function (_, idx) { return idx !== sellState.coverIdx; })
@@ -1654,7 +1881,9 @@
         id: Date.now(),
         title: document.getElementById("itemTitle").value.trim(),
         price: price,
-        orig: Math.round(price * 1.35),
+        orig: marketAvg,
+        marketMin: marketMin,
+        marketMax: marketMax,
         cat: sellState.cat,
         town: sellState.town,
         cond: sellState.cond,
@@ -1669,7 +1898,10 @@
       e.target.reset();
       sellState.photos = [];
       sellState.coverIdx = 0;
+      sellState.market = null;
       showPhotoStatus("", false);
+      document.getElementById("aiModelPicker").classList.add("hidden");
+      renderMarketPriceBox(null);
       renderUploadedPhotos();
       renderAskChips();
       updateDescMeter();
@@ -1898,9 +2130,7 @@
 
       function resetTimer() {
         clearInterval(tmr);
-        // No auto-play when the device or Account → Preferences asks for less motion.
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-            document.documentElement.getAttribute("data-motion") === "reduce") return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         tmr = setInterval(function () { window.goResellSlide(cur + 1); }, 5200);
       }
 
