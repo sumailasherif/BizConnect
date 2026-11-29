@@ -87,8 +87,16 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 - ✅ **Account page complete:** profile picture (crop to 320px), name, phone, email, preferences, password, sign out
 - ✅ **APIs ready:** `/api/me/avatar` (upload photo), `/api/me/profile` (save name, phone, language)
 - ✅ **Database for Account:** checked on 29 Nov; `profiles` columns and the `shop-media` bucket exist (saving and photo upload not yet tested signed in).
-- ⏳ **Pending:** `categories` and `shops` tables are missing, so onboarding stops at step 2. The migrations need adapting first, because `profiles` already exists.
+- ✅ **Shop tables:** `supabase/setup-shops.sql` was run on 29 Nov; the app now returns 18 categories. Creating a shop is not yet tested end to end. This database is shared with another app, so don't run `supabase/migrations/` on it.
+- Rodrigues removed from the district lists.
 - Supabase secret key was replaced after exposure; delete the old key in Supabase and update Vercel.
+
+### Orders and app tabs (29 Nov)
+- Added order APIs (`POST|GET /api/orders`, `PATCH /api/orders/[id]`), receipt email, and `supabase/setup-orders.sql` (not confirmed as run; without the tables, orders are saved in a private storage bucket).
+- Added view tabs on Home and Dashboard, and a restyled top bar and bottom dock.
+- Type check and build pass; nothing here is tested in a browser or against the database.
+- ⚠️ Checkout is not finished: the form in `home.html` has no script to send it to `/api/orders`.
+- ⚠️ Fix before real orders: a new shop could take a showcase shop's link and read its buyers' details; prices of items outside the showcase list are taken from the browser.
 
 ### Shop screens (29 Nov)
 - Updated Home, Resell, Dashboard, storefront actions and showcase shop data; added a repairs category photo (not reviewed in a browser).

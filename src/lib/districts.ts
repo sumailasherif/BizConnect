@@ -1,4 +1,4 @@
-/** Mauritius districts plus Rodrigues. Values match the database enum. */
+/** Mauritius districts. Values match the database enum. */
 export const districts = [
   "port_louis",
   "pamplemousses",
@@ -9,7 +9,6 @@ export const districts = [
   "black_river",
   "plaines_wilhems",
   "moka",
-  "rodrigues",
 ] as const;
 
 export type District = (typeof districts)[number];
@@ -23,6 +22,4 @@ export const DISTRICT_LABELS: Record<District, string> = {
   savanne: "Savanne",
   black_river: "Black River",
   plaines_wilhems: "Plaines Wilhems",
-  moka: "Moka",
-  rodrigues: "Rodrigues",
-};
+  moka: "Moka",};

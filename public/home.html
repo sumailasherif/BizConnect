@@ -400,6 +400,31 @@
     .notif-body small { display: inline-block; font-size: 10.5px; color: var(--lime-ink); font-weight: 600; margin-top: 4px; }
 
     /* Delivery Side Drawer Styles */
+    .deliv-top-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 16px;
+      background: var(--card); border-bottom: 1px solid var(--line);
+    }
+    .deliv-top-tab {
+      min-height: 38px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      color: var(--muted); background: var(--cream); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .deliv-top-tab.on { background: var(--black); color: var(--lime); border-color: var(--black); }
+    .deliv-top-tab i {
+      font-style: normal; font-size: 10.5px; font-weight: 800; padding: 1px 6px;
+      border-radius: 999px; background: rgba(14,14,12,0.08); color: inherit;
+    }
+    .deliv-top-tab.on i { background: rgba(212,245,60,0.22); color: var(--lime); }
+    :root[data-theme="dark"] .deliv-top-tab.on { background: var(--lime); color: #0e0e0c; border-color: var(--lime); }
+    :root[data-theme="dark"] .deliv-top-tab.on i { background: rgba(14,14,12,0.16); color: #0e0e0c; }
+
+    .deliv-dest-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none;
+      font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .deliv-dest-btn span { color: var(--lime-ink); text-decoration: underline; font-weight: 700; }
+
     .deliv-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
     .deliv-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
@@ -420,23 +445,125 @@
     .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .tier-card {
       padding: 10px 11px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--cream);
-      text-align: left; transition: border-color .15s, background .15s;
+      text-align: left; transition: border-color .15s, background .15s; cursor: pointer; display: block;
     }
     .tier-card.on { border-color: var(--black); background: rgba(212, 245, 60, 0.2); }
     .tier-card b { display: block; font-size: 12.5px; font-weight: 700; }
     .tier-card span { font-size: 11px; color: var(--muted); }
+    .cart-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .cart-sec-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .cart-clear-btn { font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: underline; }
+    .cart-clear-btn:hover { color: #b91c1c; }
     .cart-items { display: flex; flex-direction: column; gap: 8px; }
     .cart-row {
       display: flex; align-items: center; gap: 10px; padding: 9px 10px;
       border-radius: 13px; background: var(--cream); border: 1px solid var(--line);
     }
-    .cart-row img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
+    .cart-row img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: var(--line); }
     .cart-row-info { flex: 1; min-width: 0; }
     .cart-row-info b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cart-row-info span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .cart-row-info a, .cart-row-info em {
+      display: block; font-style: normal; font-size: 11px; color: var(--lime-ink); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
+    }
+    .cart-row-info a:hover { text-decoration: underline; }
+    .cart-row-info span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .qty-box { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 6px; font-size: 12px; font-weight: 700; }
     .qty-box button { min-width: 28px; min-height: 28px; border-radius: 999px; display: grid; place-items: center; }
     .qty-box button:hover { background: var(--line); }
+
+    .cart-empty {
+      padding: 26px 16px; border-radius: 18px; background: var(--cream); border: 1px dashed var(--line);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .cart-empty-ico {
+      width: 48px; height: 48px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--muted);
+    }
+    .cart-empty b { font-size: 14.5px; font-weight: 700; }
+    .cart-empty p { font-size: 12.5px; color: var(--muted); max-width: 28ch; line-height: 1.45; }
+
+    /* Checkout Form Controls */
+    .co-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .co-legend { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; padding: 0; }
+    .co-field { display: flex; flex-direction: column; gap: 4px; }
+    .co-field label { font-size: 12px; font-weight: 600; color: var(--black-2); }
+    .co-field input, .co-field select, .co-field textarea {
+      width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--cream); color: var(--black); font: inherit; font-size: 16px;
+      padding: 10px 12px; min-height: 44px;
+    }
+    .co-field textarea { min-height: 64px; resize: vertical; line-height: 1.35; }
+    .co-field input:focus, .co-field select:focus, .co-field textarea:focus {
+      border-color: var(--black); background: var(--card); outline: none;
+    }
+    .co-field [aria-invalid="true"] { border-color: #b91c1c; background: rgba(185, 28, 28, 0.05); }
+    .co-err { font-size: 11.5px; color: #b91c1c; font-weight: 600; min-height: 0; }
+    .co-err:empty { display: none; }
+    .co-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 400px) { .co-grid-2 { grid-template-columns: 1fr; } }
+
+    .visually-hidden {
+      position: absolute; clip-path: inset(50%); overflow: hidden;
+      width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
+    }
+    .pay-radio-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pay-radio-lbl {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--black-2);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pay-radio-input:checked + .pay-radio-lbl {
+      background: var(--black); border-color: var(--black); color: var(--lime);
+    }
+    .pay-radio-input:focus-visible + .pay-radio-lbl {
+      outline: 2px solid var(--black); outline-offset: 2px;
+    }
+    :root[data-theme="dark"] .pay-radio-input:checked + .pay-radio-lbl {
+      background: var(--lime); border-color: var(--lime); color: #0e0e0c;
+    }
+    .pay-hint-box {
+      padding: 9px 11px; border-radius: 11px; background: var(--cream); border: 1px solid var(--line);
+      font-size: 11.5px; color: var(--muted); line-height: 1.4;
+    }
+    .pickup-info-box {
+      padding: 10px 12px; border-radius: 13px; background: var(--cream); border: 1px solid var(--line);
+      font-size: 12px; line-height: 1.4;
+    }
+    .pickup-info-box b { display: block; font-size: 12.5px; color: var(--black); margin-bottom: 2px; }
+
+    /* Live My Orders Cards */
+    .ord-card {
+      border-radius: 16px; background: var(--cream); border: 1px solid var(--line);
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .ord-card--fresh { border-color: var(--lime-ink); box-shadow: 0 0 0 1.5px var(--lime); }
+    .ord-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .ord-no { font-size: 13px; font-weight: 800; color: var(--black); }
+    .ord-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .ord-pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+      background: rgba(212,245,60,0.35); color: var(--lime-ink);
+    }
+    .ord-pill--cancelled { background: rgba(185,28,28,0.12); color: #b91c1c; }
+    .ord-pill--done { background: rgba(22,163,74,0.16); color: #15803d; }
+    :root[data-theme="dark"] .ord-pill--done { color: #86efac; }
+    .ord-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .ord-step { height: 5px; border-radius: 999px; background: var(--line); }
+    .ord-step.done { background: #16a34a; }
+    :root[data-theme="dark"] .ord-step.done { background: var(--lime); }
+    .ord-items-list { font-size: 12px; color: var(--black-2); line-height: 1.45; }
+    .ord-meta-line { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: 7px; }
+    .ord-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ord-act-btn {
+      min-height: 32px; padding: 0 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--line); color: var(--black);
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    }
+    .ord-act-btn--wa { background: var(--black); color: var(--lime); border-color: var(--black); }
+    .ord-act-btn--cancel { color: #b91c1c; }
+
     .deliv-foot { padding: 14px 16px; border-top: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 8px; }
     .sum-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
     .sum-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; color: var(--black); padding-top: 4px; border-top: 1px dashed var(--line); }
@@ -607,29 +734,29 @@
 
     /* ───── TABLET ───── */
     @media (min-width: 768px) {
-      main section { margin-top: 36px; }
-      .intro { padding: 24px 56px 24px 24px; }
-      .cats-row { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .cat { width: auto; min-height: 204px; }
+      main section { margin-top: 22px; }
+      .intro { padding: 18px 52px 18px 20px; }
+      .cats-row { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .cat { width: auto; min-height: 196px; }
       .shop { width: 300px; }
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 22px 16px; }
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
     }
 
     /* ───── LAPTOP ───── */
     @media (min-width: 1280px) {
-      main section { margin-top: 48px; }
-      .top-area { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: stretch; margin-top: 14px; }
-      .intro { margin-top: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 64px 28px 28px; }
+      main section { margin-top: 24px; }
+      .top-area { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 16px; align-items: stretch; margin-top: 10px; }
+      .intro { margin-top: 0; display: flex; flex-direction: column; justify-content: center; padding: 18px 52px 18px 22px; }
       .search-stack { margin-top: 0; align-self: center; }
-      .search label { height: 58px; }
-      .search .filter { width: 58px; height: 58px; }
+      .search label { height: 50px; }
+      .search .filter { width: 50px; height: 50px; }
       .intro.hidden + .search-stack { grid-column: 1 / -1; }
-      .cats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
-      .cat { width: auto; min-height: 224px; }
+      .cats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; overflow: visible; margin: 0; padding: 0; }
+      .cat { width: auto; min-height: 206px; }
       .shops-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
       .shop { width: auto; }
-      .grid { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
-      .biz { padding: 28px 32px; }
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
+      .biz { padding: 22px 26px; }
     }
 
     /* ───── CATEGORY SHOP DIRECTORY GRID, STOREFRONT MODAL, MOTION & DARK MODE ───── */
@@ -769,7 +896,7 @@
         <a href="index.html" class="on" data-text="nav.home">Home</a>
         <a href="map.html" data-text="nav.map">Map</a>
         <a href="resell.html" data-text="nav.resell">Resell</a>
-        <a href="#" onclick="openDeliveryDrawer(); return false;" data-text="nav.orders">Orders</a>
+        <a href="#" onclick="openDeliveryDrawer('orders'); return false;" data-text="nav.orders">Orders</a>
       </nav>
       <div class="right">
         <!-- Language Flag Switcher -->
@@ -785,7 +912,7 @@
         </div>
         <!-- Notifications Bell Icon -->
         <button class="icon-btn" aria-label="Notifications" onclick="openNotifications()">
-          <span class="cnt-badge cnt-badge--coral" id="notifBadge">3</span>
+          <span class="cnt-badge cnt-badge--coral" id="notifBadge" style="display:none">0</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         </button>
         <!-- Messages Icon (Direct Customer ↔ Shop / Business Owner Inbox) -->
@@ -793,8 +920,8 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
         </button>
         <!-- Cart & Delivery Icon -->
-        <button class="icon-btn" aria-label="Cart and Delivery" onclick="openDeliveryDrawer()">
-          <span class="cnt-badge" id="cartBadge">2</span>
+        <button class="icon-btn" aria-label="Cart and Delivery" onclick="openDeliveryDrawer('cart')">
+          <span class="cnt-badge" id="cartBadge" style="display:none">0</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </button>
         <!-- Profile Icon with Account Dropdown -->
@@ -805,7 +932,7 @@
           <div class="pop-menu" id="profileMenu">
             <a href="account.html">Account &amp; Settings</a>
             <button type="button" onclick="filterSavedProducts()">Saved Items</button>
-            <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); openDeliveryDrawer();">My Orders &amp; Cart</button>
+            <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); openDeliveryDrawer('orders');">My Orders &amp; Cart</button>
             <a href="resell.html?view=escrow">My Resell Listings</a>
             <div class="pop-sep"></div>
             <a href="auth.html">Sign in / Switch Account</a>
@@ -846,7 +973,7 @@
         <form class="search" onsubmit="return false">
           <label>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="homeSearchInput" oninput="renderShopsDirectory()" placeholder="Search 43 Mauritian shops, products, or towns..." aria-label="Search">
+            <input type="search" id="homeSearchInput" oninput="renderShopsDirectory()" placeholder="Search 55 Mauritian shops, malls, services, or products..." aria-label="Search">
           </label>
           <button class="filter" type="button" aria-label="Filters" onclick="openLoc()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
@@ -862,8 +989,18 @@
       </div>
     </div>
 
-    <!-- 3. FEATURED CATEGORIES (7 Categories × 6–7 Real Mauritian Shops Each = 43 Verified Shops) -->
-    <section>
+    <!-- APP WORKSPACE BUTTON TABS (Switches Views Cleanly Like a Desktop / Mobile App) -->
+    <div class="app-view-tabs" role="tablist" aria-label="Marketplace sections" id="homeAppTabs">
+      <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-view="all" onclick="switchHomeAppTab('all', this)">Explore All</button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="categories" onclick="switchHomeAppTab('categories', this)">Categories <span class="tab-cnt">9</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="shops" onclick="switchHomeAppTab('shops', this)">Shops &amp; Malls <span class="tab-cnt">55</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="services" onclick="switchHomeAppTab('services', this)">Book Services <span class="tab-cnt">18</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="products" onclick="switchHomeAppTab('products', this)">Products <span class="tab-cnt">8</span></button>
+      <button type="button" class="app-tab-btn" onclick="openDeliveryDrawer('cart')">Delivery &amp; Cart</button>
+    </div>
+
+    <!-- 3. FEATURED CATEGORIES (9 Full-Bleed Mauritius Categories) -->
+    <section id="catsSection">
       <div class="row-head">
         <div>
           <h2 class="t-h2" data-text="cats.title">Featured categories</h2>
@@ -953,48 +1090,48 @@
           <h2 class="t-h2" id="productsHeading" data-text="products.title">Picked for you</h2>
           <p class="t-caption" id="savedFilterSub" style="display:none;color:var(--lime-ink);font-weight:600;margin-top:2px;">Showing your saved items · <button type="button" style="text-decoration:underline;font-weight:700;" onclick="clearSavedFilter()">Show all</button></p>
         </div>
-        <button type="button" class="more" onclick="openDeliveryDrawer()" data-text="products.more">Delivery options ↗</button>
+        <button type="button" class="more" onclick="openDeliveryDrawer('cart')" data-text="products.more">Delivery options ↗</button>
       </div>
       <div class="grid">
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-cake.jpg" alt="Signature Chocolate Fudge Cake"><span class="tag">Same-day</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.1-name">Signature chocolate fudge cake</div><div class="shopname" data-text="p.1-shop">Chelsea's Cup N Cake · Curepipe</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Signature chocolate fudge cake', '5.0', 94)"><i>★</i> 5.0 (94)</button>
-          <div class="price-row"><span class="price" data-text="p.1-price">Rs 950</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Signature chocolate fudge cake', 950, 'photos/prod-cake.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.1-name">Signature Chocolate Fudge Cake</div><div class="shopname" data-text="p.1-shop">Chelsea's Cup N Cake · Curepipe</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Signature Chocolate Fudge Cake', '5.0', 94)"><i>★</i> 5.0 (94)</button>
+          <div class="price-row"><span class="price" data-text="p.1-price">Rs 950</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Signature Chocolate Fudge Cake', 950, 'photos/prod-cake.jpg', 'Chelsea\'s Cup N Cake', 'chelseas')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-coffee.jpg" alt="Single-Origin Mauritian Roast"><span class="tag">Made in MU</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.2-name">Single-origin roasted beans, 250g</div><div class="shopname" data-text="p.2-shop">Dodo Café Boutique · Pereybere</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Single-origin roasted beans', '4.9', 76)"><i>★</i> 4.9 (76)</button>
-          <div class="price-row"><span class="price" data-text="p.2-price">Rs 420</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Single-origin roasted beans', 420, 'photos/prod-coffee.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.2-name">Single-Origin Roasted Beans 250g</div><div class="shopname" data-text="p.2-shop">Artisan Coffee · Bagatelle Mall</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Single-Origin Roasted Beans 250g', '4.9', 76)"><i>★</i> 4.9 (76)</button>
+          <div class="price-row"><span class="price" data-text="p.2-price">Rs 420</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Single-Origin Roasted Beans 250g', 420, 'photos/prod-coffee.jpg', 'Artisan Coffee', 'dodo')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-croissant.jpg" alt="Artisan Butter Croissants Box"><span class="tag">Fresh</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.3-name">Artisan butter croissants (box of 4)</div><div class="shopname" data-text="p.3-shop">Le Fournil · Grand Baie</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Artisan butter croissants', '4.9', 112)"><i>★</i> 4.9 (112)</button>
-          <div class="price-row"><span class="price" data-text="p.3-price">Rs 280</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Artisan butter croissants', 280, 'photos/prod-croissant.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.3-name">Artisan Butter Croissants (4)</div><div class="shopname" data-text="p.3-shop">Le Fournil Bakery · Grand Baie</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Artisan Butter Croissants (4)', '4.9', 112)"><i>★</i> 4.9 (112)</button>
+          <div class="price-row"><span class="price" data-text="p.3-price">Rs 280</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Artisan Butter Croissants (4)', 280, 'photos/prod-croissant.jpg', 'Le Fournil Bakery', 'fournil')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/resell-iphone.jpg" alt="Refurbished Smartphone 128GB" style="background:#f4f8eb;object-fit:contain;padding:12px;"><span class="tag">Warranty</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.4-name">iPhone 13 Pro, 256GB (Certified)</div><div class="shopname" data-text="p.4-shop">St Jean Tech Hub · Quatre Bornes</div>
-          <button type="button" class="prod-rating" onclick="openRatings('iPhone 13 Pro Certified', '4.8', 41)"><i>★</i> 4.8 (41)</button>
-          <div class="price-row"><span class="price" data-text="p.4-price">Rs 24,500</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'iPhone 13 Pro Certified', 24500, 'photos/resell-iphone.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.4-name">iPhone 13 Pro, 256GB (Certified)</div><div class="shopname" data-text="p.4-shop">Galaxy Electronics · Phoenix Mall</div>
+          <button type="button" class="prod-rating" onclick="openRatings('iPhone 13 Pro, 256GB (Certified)', '4.8', 41)"><i>★</i> 4.8 (41)</button>
+          <div class="price-row"><span class="price" data-text="p.4-price">Rs 24,500</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'iPhone 13 Pro, 256GB (Certified)', 24500, 'photos/resell-iphone.jpg', 'Galaxy Electronics', 'sjtech')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-bag.jpg" alt="Handwoven Raffia Tote Bag"><span class="tag">Made in MU</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.5-name">Handwoven raffia beach tote</div><div class="shopname" data-text="p.5-shop">Caudan Craft Market · Port Louis</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Handwoven raffia beach tote', '4.9', 53)"><i>★</i> 4.9 (53)</button>
-          <div class="price-row"><span class="price" data-text="p.5-price">Rs 1,200</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Handwoven raffia beach tote', 1200, 'photos/prod-bag.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.5-name">Handwoven Vacacoas Tote Bag</div><div class="shopname" data-text="p.5-shop">Le Craft Market Caudan · Port Louis</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Handwoven Vacacoas Tote Bag', '4.9', 53)"><i>★</i> 4.9 (53)</button>
+          <div class="price-row"><span class="price" data-text="p.5-price">Rs 790</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Handwoven Vacacoas Tote Bag', 790, 'photos/prod-bag.jpg', 'Le Craft Market Caudan', 'rueroyale')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-earrings.jpg" alt="Island Gold Drop Earrings"><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.6-name">Island gold drop earrings</div><div class="shopname" data-text="p.6-shop">Goyco Boutique · Pereybere</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Island gold drop earrings', '4.8', 38)"><i>★</i> 4.8 (38)</button>
-          <div class="price-row"><span class="price" data-text="p.6-price">Rs 650</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Island gold drop earrings', 650, 'photos/prod-earrings.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.6-name">Mauritian Artisan Gold Drop Earrings</div><div class="shopname" data-text="p.6-shop">My Pop-Up Store · Bagatelle Mall</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Mauritian Artisan Gold Drop Earrings', '4.8', 38)"><i>★</i> 4.8 (38)</button>
+          <div class="price-row"><span class="price" data-text="p.6-price">Rs 650</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Mauritian Artisan Gold Drop Earrings', 650, 'photos/prod-earrings.jpg', 'My Pop-Up Store', 'goyco')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-samosa.jpg" alt="Fresh Mauritian Samoussas"><span class="tag">Fresh</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.7-name">Mauritian samoussas (box of 12)</div><div class="shopname" data-text="p.7-shop">La Flore Boodhoo · Port Louis</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Mauritian samoussas (box of 12)', '5.0', 204)"><i>★</i> 5.0 (204)</button>
-          <div class="price-row"><span class="price" data-text="p.7-price">Rs 180</span><span class="deal">Under Rs 200</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Mauritian samoussas (box of 12)', 180, 'photos/prod-samosa.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.7-name">Mauritian Samoussas (Box of 12)</div><div class="shopname" data-text="p.7-shop">La Flore Boodhoo · Port Louis</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Mauritian Samoussas (Box of 12)', '5.0', 204)"><i>★</i> 5.0 (204)</button>
+          <div class="price-row"><span class="price" data-text="p.7-price">Rs 180</span><span class="deal">Under Rs 200</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Mauritian Samoussas (Box of 12)', 180, 'photos/prod-samosa.jpg', 'La Flore Boodhoo', 'laflore')">+ Add</button></div></div>
 
         <div class="prod reveal-up"><div class="ph"><img src="photos/prod-soap.jpg" alt="Natural Artisan Soap Bar"><span class="tag">Made in MU</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.8-name">Botanical handmade soap bar</div><div class="shopname" data-text="p.8-shop">Caudan Craft Market · Port Louis</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Botanical handmade soap bar', '4.7', 29)"><i>★</i> 4.7 (29)</button>
-          <div class="price-row"><span class="price" data-text="p.8-price">Rs 165</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Botanical handmade soap bar', 165, 'photos/prod-soap.jpg')">+ Add</button></div></div>
+          <div class="name" data-text="p.8-name">Botanical Handmade Soap Bar</div><div class="shopname" data-text="p.8-shop">Le Craft Market Caudan · Port Louis</div>
+          <button type="button" class="prod-rating" onclick="openRatings('Botanical Handmade Soap Bar', '4.7', 29)"><i>★</i> 4.7 (29)</button>
+          <div class="price-row"><span class="price" data-text="p.8-price">Rs 165</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Botanical Handmade Soap Bar', 165, 'photos/prod-soap.jpg', 'Le Craft Market Caudan', 'rueroyale')">+ Add</button></div></div>
       </div>
     </section>
 
@@ -1020,7 +1157,7 @@
   </button>
 
   <!-- SIDE-EDGE OPT-IN DELIVERY TAB -->
-  <button type="button" class="deliv-side-tab" onclick="openDeliveryDrawer()" aria-label="Opt for Delivery options">
+  <button type="button" class="deliv-side-tab" onclick="openDeliveryDrawer('cart')" aria-label="Opt for Delivery options">
     <span class="deliv-side-ico" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
     </span>
@@ -1037,110 +1174,194 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
       </span>
       <div>
-        <div class="dlg-title" id="notifDialogTitle">Notifications</div>
+        <h1 class="dlg-title" id="notifDialogTitle" style="margin:0;">Notifications</h1>
         <div style="font-size:11px;color:var(--muted);font-weight:500;">Orders, bookings &amp; local alerts</div>
       </div>
       <button type="button" style="margin-left:auto;font-size:11.5px;font-weight:700;color:var(--lime-ink);margin-right:8px;" onclick="markAllNotifsRead()">Mark read</button>
       <button type="button" class="dlg-close" style="margin-left:0" aria-label="Close Notifications" onclick="document.getElementById('notifDialog').close()">✕</button>
     </div>
-    <div class="notif-list" id="notifList">
-      <div class="notif-card unread">
-        <span class="notif-ico ni-deliv" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-        </span>
-        <div class="notif-body">
-          <b>Rider on the way · Grabbit Express</b>
-          <p>Your order from Chelsea's Cup N Cake is 8 mins away.</p>
-          <small>Just now</small>
-        </div>
-      </div>
-      <div class="notif-card unread">
-        <span class="notif-ico ni-book" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </span>
-        <div class="notif-body">
-          <b>Appointment Confirmed</b>
-          <p>Lagon Beauty &amp; Hair confirmed your slot for Saturday at 11:30.</p>
-          <small>24m ago</small>
-        </div>
-      </div>
-      <div class="notif-card unread">
-        <span class="notif-ico ni-deal" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <div class="notif-body">
-          <b>Price Drop + Escrow Ready</b>
-          <p>Saved iPhone 13 Pro dropped by Rs 1,500 at St Jean Tech Hub.</p>
-          <small>2h ago</small>
-        </div>
-      </div>
-    </div>
+    <div class="notif-list" id="notifList"></div>
   </dialog>
 
-  <!-- DELIVERY OPT-IN & CART SIDE DRAWER -->
+  <!-- DELIVERY, CART & LIVE ORDER TRACKING SIDE DRAWER -->
   <dialog id="deliveryDialog" class="side-ai" closedby="any" aria-labelledby="delivDialogTitle">
     <div class="dlg-head">
       <span class="dlg-avatar" aria-hidden="true">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
       </span>
       <div>
-        <div class="dlg-title" id="delivDialogTitle">Delivery &amp; Cart</div>
-        <div style="font-size:11px;color:var(--muted);font-weight:500;" id="delivDestLabel">To Port Louis, Mauritius</div>
+        <h1 class="dlg-title" id="delivDialogTitle" style="margin:0;">Delivery &amp; Cart</h1>
+        <button type="button" class="deliv-dest-btn" onclick="changeDeliveryLocationFromDrawer()" aria-label="Change delivery location">
+          <b id="delivDestLabel" style="font-weight:600;color:var(--muted);">To Port Louis, Mauritius</b>
+          <span>Change</span>
+        </button>
       </div>
       <button type="button" class="dlg-close" aria-label="Close Delivery Drawer" onclick="document.getElementById('deliveryDialog').close()">✕</button>
     </div>
 
-    <div class="deliv-body">
-      <!-- Opt for Delivery vs Store Pickup -->
-      <div class="deliv-switch" role="tablist" aria-label="Fulfillment method">
-        <button type="button" role="tab" aria-selected="true" id="optDelivBtn" class="on" onclick="setFulfillment('delivery')">Opt for Delivery</button>
-        <button type="button" role="tab" aria-selected="false" id="optPickupBtn" onclick="setFulfillment('pickup')">Store Pickup (Free)</button>
-      </div>
-
-      <!-- Free Delivery Progress Bar -->
-      <div class="free-bar-box" id="freeDelivBox">
-        <small id="freeDelivText">Add Rs 130 more for FREE island-wide delivery!</small>
-        <div class="free-track"><div class="free-fill" id="freeDelivFill" style="width:82%"></div></div>
-      </div>
-
-      <!-- Speed Tiers (Shown when opted in for delivery) -->
-      <div id="delivTiersWrap">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;">Delivery Speed</div>
-        <div class="tier-grid">
-          <button type="button" class="tier-card on" id="tierExpress" onclick="setDelivTier('express', 95)">
-            <b>Express · 35m</b>
-            <span>Grabbit Rider · Rs 95</span>
-          </button>
-          <button type="button" class="tier-card" id="tierStd" onclick="setDelivTier('standard', 60)">
-            <b>Same-Day</b>
-            <span>Island-wide · Rs 60</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Cart Items -->
-      <div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;">Your Items</div>
-        <div class="cart-items" id="cartItemsList"></div>
-      </div>
-
-      <!-- Payment Method -->
-      <div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;">Payment</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="payPills">
-          <button type="button" class="chip on" style="min-height:32px;font-size:12px;" onclick="setChip(this)">Cash on Delivery</button>
-          <button type="button" class="chip" style="min-height:32px;font-size:12px;" onclick="setChip(this)">MCB Juice</button>
-          <button type="button" class="chip" style="min-height:32px;font-size:12px;" onclick="setChip(this)">Card</button>
-        </div>
-      </div>
-      <div class="book-ok" id="orderPlacedMsg"></div>
+    <div class="deliv-top-tabs" role="tablist" aria-label="Cart or Orders">
+      <button type="button" role="tab" aria-selected="true" class="deliv-top-tab on" id="drawerTabCart" onclick="switchDrawerView('cart')">
+        <span>Cart</span> <i id="drawerCartCnt">0</i>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="deliv-top-tab" id="drawerTabOrders" onclick="switchDrawerView('orders')">
+        <span>My Orders</span> <i id="drawerOrdersCnt">0</i>
+      </button>
     </div>
 
-    <div class="deliv-foot">
-      <div class="sum-line"><span>Subtotal</span><span id="sumSub">Rs 1,370</span></div>
-      <div class="sum-line"><span id="sumFeeLabel">Delivery (Grabbit Express)</span><span id="sumFee">Rs 95</span></div>
-      <div class="sum-total"><span>Total</span><span id="sumTotal">Rs 1,465</span></div>
-      <button type="button" class="btn btn-black" style="width:100%" onclick="placeCustomerOrder()">Confirm Order</button>
+    <!-- VIEW 1: CART & REAL CHECKOUT -->
+    <div class="deliv-body" id="drawerCartView">
+      <!-- Empty Cart State -->
+      <div class="cart-empty" id="cartEmptyState" style="display:none;">
+        <span class="cart-empty-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </span>
+        <b>Your cart is empty</b>
+        <p>Browse verified Mauritian shops and tap <b>+ Add</b> on any item to build your order.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+          <button type="button" class="btn btn-black" style="min-height:40px;padding:0 16px;font-size:12.5px;" onclick="browseProductsFromEmptyCart()">Browse Products</button>
+          <button type="button" class="btn btn-lime" style="min-height:40px;padding:0 16px;font-size:12.5px;" onclick="switchDrawerView('orders')">My Orders</button>
+        </div>
+      </div>
+
+      <!-- Populated Cart & Checkout Flow -->
+      <div id="cartPopulatedWrap" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Opt for Delivery vs Store Pickup -->
+        <div class="deliv-switch" role="tablist" aria-label="Fulfillment method">
+          <button type="button" role="tab" aria-selected="true" id="optDelivBtn" class="on" onclick="setFulfillment('delivery')">Opt for Delivery</button>
+          <button type="button" role="tab" aria-selected="false" id="optPickupBtn" onclick="setFulfillment('pickup')">Store Pickup (Free)</button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="free-bar-box" id="freeDelivBox">
+          <small id="freeDelivText">Add Rs 1,500 more for FREE island-wide delivery!</small>
+          <div class="free-track"><div class="free-fill" id="freeDelivFill" style="width:0%"></div></div>
+        </div>
+
+        <!-- Speed Tiers (Shown when opted in for delivery) -->
+        <div id="delivTiersWrap">
+          <div class="cart-sec-label" style="margin-bottom:6px;">Delivery Speed</div>
+          <div class="tier-grid">
+            <button type="button" class="tier-card on" id="tierExpress" onclick="setDelivTier('express', 95)">
+              <b>Express · 35m</b>
+              <span id="tierExpressSub">Grabbit Rider · Rs 95</span>
+            </button>
+            <button type="button" class="tier-card" id="tierStd" onclick="setDelivTier('standard', 60)">
+              <b>Same-Day</b>
+              <span id="tierStdSub">Island-wide · Rs 60</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Store Pickup Summary (Shown when Store Pickup is chosen) -->
+        <div class="pickup-info-box" id="pickupInfoBox" style="display:none;">
+          <b>Free Store Collection</b>
+          <span id="pickupShopSummary" style="color:var(--muted);">Collect directly from the merchant once your order is marked Ready.</span>
+        </div>
+
+        <!-- Cart Items -->
+        <div>
+          <div class="cart-sec-head">
+            <span class="cart-sec-label">Your Items</span>
+            <button type="button" class="cart-clear-btn" onclick="clearCartItems()">Clear cart</button>
+          </div>
+          <div class="cart-items" id="cartItemsList"></div>
+        </div>
+
+        <!-- Real Validated Checkout Form -->
+        <form id="checkoutForm" action="/api/orders" method="POST" aria-labelledby="delivDialogTitle" novalidate style="display:flex;flex-direction:column;gap:14px;">
+          <!-- Delivery Address Fields -->
+          <fieldset class="co-fieldset" id="coDeliveryFieldset">
+            <legend class="co-legend">Delivery Address</legend>
+            <div class="co-grid-2">
+              <div class="co-field">
+                <label for="coDistrict">District <span aria-hidden="true">*</span></label>
+                <select id="coDistrict" name="district" required onchange="syncDestinationFromForm()">
+                  <option value="port_louis">Port Louis</option>
+                  <option value="plaines_wilhems">Plaines Wilhems</option>
+                  <option value="moka">Moka</option>
+                  <option value="pamplemousses">Pamplemousses</option>
+                  <option value="riviere_du_rempart">Rivière du Rempart</option>
+                  <option value="black_river">Black River</option>
+                  <option value="flacq">Flacq</option>
+                  <option value="grand_port">Grand Port</option>
+                  <option value="savanne">Savanne</option>
+                </select>
+              </div>
+              <div class="co-field">
+                <label for="coTown">Town / Village <span aria-hidden="true">*</span></label>
+                <input type="text" id="coTown" name="town" value="Port Louis" autocomplete="address-level2" enterkeyhint="next" required maxlength="100" aria-describedby="coTownErr" oninput="clearCoFieldError('coTown'); syncDestinationFromForm()" onblur="validateCoField('coTown')">
+                <span class="co-err" id="coTownErr"></span>
+              </div>
+            </div>
+            <div class="co-field" id="coAddressGroup">
+              <label for="coAddress">Street address &amp; landmark <span aria-hidden="true">*</span></label>
+              <textarea id="coAddress" name="streetAddress" rows="2" autocomplete="street-address" required maxlength="300" placeholder="House / building, street name, nearest landmark..." aria-describedby="coAddressErr" oninput="clearCoFieldError('coAddress')" onblur="validateCoField('coAddress')"></textarea>
+              <span class="co-err" id="coAddressErr"></span>
+            </div>
+          </fieldset>
+
+          <!-- Customer Contact Details -->
+          <fieldset class="co-fieldset">
+            <legend class="co-legend">Contact Details</legend>
+            <div class="co-field">
+              <label for="coName">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="coName" name="buyerName" autocomplete="name" enterkeyhint="next" required maxlength="100" placeholder="Your full name" aria-describedby="coNameErr" oninput="clearCoFieldError('coName')" onblur="validateCoField('coName')">
+              <span class="co-err" id="coNameErr"></span>
+            </div>
+            <div class="co-grid-2">
+              <div class="co-field">
+                <label for="coPhone">Mobile / WhatsApp <span aria-hidden="true">*</span></label>
+                <input type="tel" id="coPhone" name="buyerPhone" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="20" placeholder="+230 5712 3456" aria-describedby="coPhoneErr" oninput="clearCoFieldError('coPhone')" onblur="validateCoField('coPhone')">
+                <span class="co-err" id="coPhoneErr"></span>
+              </div>
+              <div class="co-field">
+                <label for="coEmail">Email for receipt</label>
+                <input type="email" id="coEmail" name="buyerEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="254" placeholder="Optional" aria-describedby="coEmailErr" oninput="clearCoFieldError('coEmail')" onblur="validateCoField('coEmail')">
+                <span class="co-err" id="coEmailErr"></span>
+              </div>
+            </div>
+            <div class="co-field">
+              <label for="coNotes">Order / delivery notes</label>
+              <input type="text" id="coNotes" name="notes" enterkeyhint="done" maxlength="500" placeholder="Gate code, message on cake, preferred time...">
+            </div>
+          </fieldset>
+
+          <!-- Payment Method (Accessible 3-option radio group) -->
+          <fieldset class="co-fieldset">
+            <legend class="co-legend">Payment</legend>
+            <div class="pay-radio-row">
+              <input type="radio" id="payCod" name="paymentMethod" value="cash_on_delivery" class="visually-hidden pay-radio-input" checked onchange="onPaymentMethodChange()">
+              <label for="payCod" class="pay-radio-lbl">Cash on Delivery</label>
+
+              <input type="radio" id="payJuice" name="paymentMethod" value="mcb_juice" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
+              <label for="payJuice" class="pay-radio-lbl">MCB Juice</label>
+
+              <input type="radio" id="payCard" name="paymentMethod" value="card_on_delivery" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
+              <label for="payCard" class="pay-radio-lbl">Card (POS)</label>
+            </div>
+            <div class="pay-hint-box" id="payMethodHint">Pay cash in Mauritian Rupees (MUR) upon delivery or collection.</div>
+            <div class="co-field" id="juiceRefGroup" style="display:none;">
+              <label for="coJuiceRef">MCB Juice reference (optional)</label>
+              <input type="text" id="coJuiceRef" name="paymentReference" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="Enter ref if already sent, or pay on confirmation">
+            </div>
+          </fieldset>
+
+          <div class="co-err" id="checkoutFormErr" role="alert" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW 2: MY LIVE ORDERS & RECEIPTS -->
+    <div class="deliv-body" id="drawerOrdersView" style="display:none;">
+      <div class="book-ok" id="orderPlacedMsg" role="status" aria-live="polite"></div>
+      <div id="customerOrdersList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <div class="deliv-foot" id="drawerCartFoot">
+      <div class="sum-line"><span>Subtotal</span><span id="sumSub">Rs 0</span></div>
+      <div class="sum-line"><span id="sumFeeLabel">Delivery (Grabbit Express)</span><span id="sumFee">Rs 0</span></div>
+      <div class="sum-total"><span>Total</span><span id="sumTotal">Rs 0</span></div>
+      <button type="submit" form="checkoutForm" id="confirmOrderBtn" class="btn btn-black" style="width:100%">Confirm Order</button>
     </div>
   </dialog>
 
@@ -1360,7 +1581,7 @@
     <a href="index.html" class="on"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span data-text="tab.home">Home</span></a>
     <a href="map.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span data-text="tab.map">Map</span></a>
     <a href="resell.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span data-text="tab.resell">Resell</span></a>
-    <a href="#" onclick="openDeliveryDrawer(); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span data-text="tab.orders">Orders</span></a>
+    <a href="#" onclick="openDeliveryDrawer('orders'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span data-text="tab.orders">Orders</span></a>
   </nav>
 
   <script src="shops-data.js"></script>
@@ -1421,12 +1642,56 @@
       document.querySelectorAll(".pop-menu").forEach(function (m) { m.classList.remove("open"); });
       savedOnlyMode = true;
       syncSavedHearts();
+
+    function switchHomeAppTab(view, btn) {
+      document.querySelectorAll("#homeAppTabs .app-tab-btn[data-view]").forEach(function (b) {
+        var on = b === btn || (!btn && b.getAttribute("data-view") === view);
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      var map = {
+        categories: ["catsSection"],
+        shops: ["nearby"],
+        services: ["services", "nearby"],
+        products: ["pickedProducts"]
+      };
+      var ids = ["catsSection", "services", "nearby", "pickedProducts"];
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
+      });
+      if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
+      if (view === "services") { selectShopCategory("salons", false); }
+    }
       var sec = document.getElementById("pickedProducts");
       if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function clearSavedFilter() {
       savedOnlyMode = false;
       syncSavedHearts();
+
+    function switchHomeAppTab(view, btn) {
+      document.querySelectorAll("#homeAppTabs .app-tab-btn[data-view]").forEach(function (b) {
+        var on = b === btn || (!btn && b.getAttribute("data-view") === view);
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      var map = {
+        categories: ["catsSection"],
+        shops: ["nearby"],
+        services: ["services", "nearby"],
+        products: ["pickedProducts"]
+      };
+      var ids = ["catsSection", "services", "nearby", "pickedProducts"];
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
+      });
+      if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
+      if (view === "services") { selectShopCategory("salons", false); }
+    }
     }
 
     var SHOP_CAT_LABELS = window.BAZAR_SHOP_CAT_LABELS || { all: "Businesses near you" };
@@ -1576,7 +1841,7 @@
           };
         } else {
           act.textContent = "+ Add";
-          act.onclick = function () { addToDelivery(act, title, price, s.img); };
+          act.onclick = function () { addToDelivery(act, title, price, s.img, s.name, s.id); };
         }
         row.appendChild(act);
         itemsWrap.appendChild(row);
@@ -1686,99 +1951,466 @@
       document.getElementById("loc-rad").textContent = "· " + rad;
     }
 
+    var TOWN_TO_DISTRICT = {
+      "port louis": "port_louis",
+      "caudan": "port_louis",
+      "grand baie": "riviere_du_rempart",
+      "pereybere": "riviere_du_rempart",
+      "cap malheureux": "riviere_du_rempart",
+      "curepipe": "plaines_wilhems",
+      "quatre bornes": "plaines_wilhems",
+      "rose hill": "plaines_wilhems",
+      "phoenix": "plaines_wilhems",
+      "vacoas": "plaines_wilhems",
+      "floreal": "plaines_wilhems",
+      "trianon": "plaines_wilhems",
+      "mahebourg": "grand_port",
+      "mahébourg": "grand_port",
+      "blue bay": "grand_port",
+      "plaine magnien": "grand_port",
+      "moka": "moka",
+      "bagatelle": "moka",
+      "ebene": "plaines_wilhems",
+      "ébène": "plaines_wilhems",
+      "flic en flac": "black_river",
+      "tamarin": "black_river",
+      "cascavelle": "black_river",
+      "flacq": "flacq",
+      "pamplemousses": "pamplemousses",
+      "souillac": "savanne"
+    };
+    var DISTRICT_LABELS_MAP = {
+      port_louis: "Port Louis",
+      plaines_wilhems: "Plaines Wilhems",
+      moka: "Moka",
+      pamplemousses: "Pamplemousses",
+      riviere_du_rempart: "Rivière du Rempart",
+      black_river: "Black River",
+      flacq: "Flacq",
+      grand_port: "Grand Port",
+      savanne: "Savanne"
+    };
+
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function inferDistrictFromTown(text) {
+      var low = String(text || "").toLowerCase();
+      for (var k in TOWN_TO_DISTRICT) {
+        if (low.indexOf(k) > -1) return TOWN_TO_DISTRICT[k];
+      }
+      return null;
+    }
+
     function applyLocation() {
       var val = document.getElementById("locSearchInput").value.trim();
       var finalLoc = val || pendingCity;
       document.getElementById("loc-city").textContent = finalLoc;
+      var cleanTown = finalLoc.replace(/,\s*Mauritius$/i, "").trim() || "Port Louis";
+      var townInput = document.getElementById("coTown");
+      if (townInput && !/^Pinned\s*\(/i.test(cleanTown)) townInput.value = cleanTown;
+      var distSel = document.getElementById("coDistrict");
+      var inferred = inferDistrictFromTown(cleanTown);
+      if (distSel && inferred) distSel.value = inferred;
       var dest = document.getElementById("delivDestLabel");
       if (dest) dest.textContent = "To " + finalLoc;
+      try {
+        localStorage.setItem("bazar-location", JSON.stringify({
+          label: finalLoc,
+          town: cleanTown,
+          district: (distSel && distSel.value) || inferred || "port_louis",
+          lngLat: pendingLngLat
+        }));
+      } catch (e) {}
       document.getElementById("locDialog").close();
     }
 
-    // Notifications Drawer
+    function changeDeliveryLocationFromDrawer() {
+      var dlg = document.getElementById("deliveryDialog");
+      if (dlg && dlg.open) dlg.close();
+      openLoc();
+    }
+
+    function syncDestinationFromForm() {
+      var townEl = document.getElementById("coTown");
+      var distEl = document.getElementById("coDistrict");
+      var town = townEl ? townEl.value.trim() : "";
+      var distLabel = distEl ? (DISTRICT_LABELS_MAP[distEl.value] || "Mauritius") : "Mauritius";
+      var label = town ? (town + ", " + distLabel) : (distLabel + ", Mauritius");
+      var dest = document.getElementById("delivDestLabel");
+      if (dest) dest.textContent = "To " + label;
+    }
+
+    (function restoreSavedLocation() {
+      try {
+        var savedLoc = JSON.parse(localStorage.getItem("bazar-location") || "null");
+        if (savedLoc && savedLoc.label) {
+          pendingCity = savedLoc.label;
+          if (Array.isArray(savedLoc.lngLat) && savedLoc.lngLat.length === 2) pendingLngLat = savedLoc.lngLat;
+          var locCity = document.getElementById("loc-city");
+          if (locCity) locCity.textContent = savedLoc.label;
+          var locInp = document.getElementById("locSearchInput");
+          if (locInp) locInp.value = savedLoc.label;
+          var dest = document.getElementById("delivDestLabel");
+          if (dest) dest.textContent = "To " + savedLoc.label;
+          var townInp = document.getElementById("coTown");
+          if (townInp && savedLoc.town) townInp.value = savedLoc.town;
+          var distSel = document.getElementById("coDistrict");
+          if (distSel && savedLoc.district) distSel.value = savedLoc.district;
+        }
+      } catch (e) {}
+    })();
+
+    // Real Notifications Drawer (Driven by actual customer orders & service bookings)
+    var NOTIF_READ_KEY = "bazar-notifs-read-at";
+    function renderNotifications() {
+      var listEl = document.getElementById("notifList");
+      var badgeEl = document.getElementById("notifBadge");
+      if (!listEl) return;
+
+      var readAt = 0;
+      try { readAt = Number(localStorage.getItem(NOTIF_READ_KEY) || 0); } catch (e) {}
+
+      var entries = [];
+      (customerOrders || []).forEach(function (o) {
+        var ts = Date.parse(o.updated_at || o.created_at || "") || Date.now();
+        var statusMap = {
+          new: "Order placed · Awaiting shop confirmation",
+          confirmed: "Order confirmed by shop",
+          preparing: "Shop is preparing your order",
+          ready: o.fulfillment_method === "pickup" ? "Ready for store collection!" : "Order packed · Awaiting rider",
+          out_for_delivery: "On the way" + (o.rider_info ? " · " + o.rider_info : " · Grabbit Express"),
+          delivered: o.fulfillment_method === "pickup" ? "Collected from store" : "Delivered",
+          completed: "Completed",
+          cancelled: "Order cancelled"
+        };
+        entries.push({
+          ts: ts,
+          unread: ts > readAt,
+          kind: "order",
+          title: "Order #" + (o.order_no || o.id) + " · " + (o.shop_name || "Bazar"),
+          body: (statusMap[o.status] || "Order update") + " · Rs " + Number(o.total_mur || o.total || 0).toLocaleString("en-US"),
+          when: formatRelativeTime(ts)
+        });
+      });
+
+      try {
+        var bookings = JSON.parse(localStorage.getItem("bazar-bookings") || "[]");
+        if (Array.isArray(bookings)) {
+          bookings.forEach(function (b) {
+            var ts = Date.parse(b.createdAt || "") || 0;
+            entries.push({
+              ts: ts,
+              unread: ts > readAt,
+              kind: "booking",
+              title: "Booking #" + (b.id || "") + " · " + (b.shop || "Service"),
+              body: (b.service || "Appointment") + " on " + (b.day || "") + " at " + (b.time || ""),
+              when: ts ? formatRelativeTime(ts) : "Booked"
+            });
+          });
+        }
+      } catch (e) {}
+
+      entries.sort(function (a, b) { return b.ts - a.ts; });
+
+      var unreadCount = entries.filter(function (x) { return x.unread; }).length;
+      if (badgeEl) {
+        badgeEl.textContent = String(unreadCount);
+        badgeEl.style.display = unreadCount > 0 ? "grid" : "none";
+      }
+
+      if (!entries.length) {
+        listEl.innerHTML =
+          '<div class="cart-empty" style="margin:8px 0;">' +
+            '<b>No notifications yet</b>' +
+            '<p>Real-time updates on your orders and service bookings appear here.</p>' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = entries.slice(0, 20).map(function (n) {
+        var icoCls = n.kind === "booking" ? "ni-book" : "ni-deliv";
+        var svg = n.kind === "booking"
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+        return (
+          '<div class="notif-card' + (n.unread ? ' unread' : '') + '">' +
+            '<span class="notif-ico ' + icoCls + '" aria-hidden="true">' + svg + '</span>' +
+            '<div class="notif-body">' +
+              '<b>' + escHtml(n.title) + '</b>' +
+              '<p>' + escHtml(n.body) + '</p>' +
+              '<small>' + escHtml(n.when) + '</small>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "";
+      var diffMin = Math.max(0, Math.round((Date.now() - ts) / 60000));
+      if (diffMin < 1) return "Just now";
+      if (diffMin < 60) return diffMin + "m ago";
+      var hrs = Math.round(diffMin / 60);
+      if (hrs < 24) return hrs + "h ago";
+      return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    }
+
     function openNotifications() {
+      renderNotifications();
       document.getElementById("notifDialog").showModal();
     }
     function markAllNotifsRead() {
-      document.querySelectorAll("#notifList .notif-card").forEach(function (c) { c.classList.remove("unread"); });
-      var b = document.getElementById("notifBadge");
-      if (b) b.style.display = "none";
+      try { localStorage.setItem(NOTIF_READ_KEY, String(Date.now())); } catch (e) {}
+      renderNotifications();
     }
 
-    // Side Option to Opt for Delivery + Persisted Cart Logic
-    var DEFAULT_CART = [
-      { title: "Signature chocolate fudge cake", price: 950, qty: 1, img: "photos/prod-cake.jpg" },
-      { title: "Single-origin roasted beans", price: 420, qty: 1, img: "photos/prod-coffee.jpg" }
-    ];
-    var cart = DEFAULT_CART.slice();
-    try {
-      var storedCart = JSON.parse(localStorage.getItem("bazar-cart") || "null");
-      if (Array.isArray(storedCart)) cart = storedCart;
-    } catch (e) {}
-    function saveCart() {
-      try { localStorage.setItem("bazar-cart", JSON.stringify(cart)); } catch (e) {}
+    // Real Cart, Validated Checkout & Live Order Tracking (Zero Mock Data)
+    var CART_STORAGE_KEY = "bazar-cart";
+    var CART_VERSION_KEY = "bazar-cart-v2";
+    var CONTACT_STORAGE_KEY = "bazar-checkout-contact";
+    var FREE_DELIVERY_GOAL = 1500;
+
+    // One-time cleanup of legacy prototype mock cart & mock orders
+    (function purgeLegacyMockData() {
+      try {
+        if (!localStorage.getItem(CART_VERSION_KEY)) {
+          var raw = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "null");
+          if (
+            Array.isArray(raw) &&
+            raw.length === 2 &&
+            !raw[0].shopSlug &&
+            !raw[1].shopSlug &&
+            /chocolate fudge cake/i.test(raw[0].title || "") &&
+            /roasted beans/i.test(raw[1].title || "")
+          ) {
+            localStorage.removeItem(CART_STORAGE_KEY);
+          }
+          localStorage.setItem(CART_VERSION_KEY, "1");
+        }
+        var rawOrds = JSON.parse(localStorage.getItem("bazar-orders") || "null");
+        if (Array.isArray(rawOrds)) {
+          var mockIds = { "ORD-2041": 1, "ORD-2042": 1, "ORD-2043": 1, "ORD-2044": 1 };
+          var cleaned = rawOrds.filter(function (o) {
+            return o && !mockIds[o.id] && !(o.customer === "Mauritius Customer" && o.phone === "5 712 3456");
+          });
+          if (cleaned.length !== rawOrds.length) {
+            localStorage.setItem("bazar-orders", JSON.stringify(cleaned));
+          }
+        }
+      } catch (e) {}
+    })();
+
+    var cart = [];
+    function loadCartFromStorage() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+        if (Array.isArray(parsed)) {
+          cart = parsed.filter(function (it) {
+            return it && typeof it.title === "string" && it.title.trim() && Number(it.qty) > 0 && Number(it.price) >= 0;
+          }).map(function (it) {
+            return {
+              title: it.title.trim(),
+              price: Number(it.price) || 0,
+              qty: Math.min(99, Math.max(1, Math.round(Number(it.qty) || 1))),
+              img: it.img || "photos/mu-caudan-harbour.jpg",
+              shop: it.shop || "",
+              shopSlug: it.shopSlug || ""
+            };
+          });
+        } else {
+          cart = [];
+        }
+      } catch (e) {
+        cart = [];
+      }
     }
+    loadCartFromStorage();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        localStorage.setItem(CART_VERSION_KEY, "1");
+        window.dispatchEvent(new StorageEvent("storage", { key: CART_STORAGE_KEY }));
+      } catch (e) {}
+      if (window.BazarShell && window.BazarShell.syncCartBadge) {
+        window.BazarShell.syncCartBadge();
+      }
+    }
+
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === CART_STORAGE_KEY) {
+        loadCartFromStorage();
+        renderCart();
+      }
+    });
+
+    var activeDrawerView = "cart";
     var fulfillment = "delivery";
+    var delivTierCode = "express";
     var delivFee = 95;
     var delivTierName = "Grabbit Express";
+    var customerOrders = [];
+    var freshOrderId = null;
+    var isSubmittingOrder = false;
+    var touchedCheckoutFields = {};
+
+    function findShopMetaForCartItem(it) {
+      if (it.shopSlug) {
+        var bySlug = ALL_SHOPS.find(function (s) { return s.id === it.shopSlug; });
+        if (bySlug) return { slug: bySlug.id, name: bySlug.name, meta: bySlug.meta };
+      }
+      var low = (it.title || "").toLowerCase();
+      var byItem = ALL_SHOPS.find(function (s) {
+        return (s.items || []).some(function (pair) { return String(pair[0] || "").toLowerCase() === low; });
+      });
+      if (byItem) return { slug: byItem.id, name: byItem.name, meta: byItem.meta };
+      return { slug: it.shopSlug || "", name: it.shop || "Verified Mauritian Shop", meta: "" };
+    }
 
     function renderCart() {
       var wrap = document.getElementById("cartItemsList");
+      var emptyBox = document.getElementById("cartEmptyState");
+      var popWrap = document.getElementById("cartPopulatedWrap");
+      var foot = document.getElementById("drawerCartFoot");
       if (!wrap) return;
+
       wrap.innerHTML = "";
       var sub = 0, count = 0;
+      var pickupShops = [];
+
       cart.forEach(function (it, idx) {
         sub += it.price * it.qty;
         count += it.qty;
+        var sm = findShopMetaForCartItem(it);
+        if (sm.name && pickupShops.indexOf(sm.name) === -1) pickupShops.push(sm.name);
+
         var row = document.createElement("div");
         row.className = "cart-row";
+        var shopLine = sm.slug
+          ? '<a href="/s/' + encodeURIComponent(sm.slug) + '">' + escHtml(sm.name) + ' ↗</a>'
+          : '<em>' + escHtml(sm.name) + '</em>';
+        var imgSrc = /^(https?:\/\/|\/|photos\/)/.test(it.img || "") ? it.img : "photos/mu-caudan-harbour.jpg";
         row.innerHTML =
-          '<img src="' + it.img + '" alt="">' +
-          '<div class="cart-row-info"><b>' + it.title + '</b><span>Rs ' + (it.price * it.qty).toLocaleString() + '</span></div>' +
+          '<img src="' + escHtml(imgSrc) + '" alt="">' +
+          '<div class="cart-row-info">' +
+            '<b>' + escHtml(it.title) + '</b>' +
+            shopLine +
+            '<span>Rs ' + (it.price * it.qty).toLocaleString("en-US") + (it.qty > 1 ? ' (' + it.qty + ' × Rs ' + it.price.toLocaleString("en-US") + ')' : '') + '</span>' +
+          '</div>' +
           '<div class="qty-box">' +
-            '<button type="button" aria-label="Decrease" onclick="stepQty(' + idx + ', -1)">−</button>' +
+            '<button type="button" aria-label="Decrease quantity of ' + escHtml(it.title) + '" onclick="stepQty(' + idx + ', -1)">−</button>' +
             '<span>' + it.qty + '</span>' +
-            '<button type="button" aria-label="Increase" onclick="stepQty(' + idx + ', 1)">+</button>' +
+            '<button type="button" aria-label="Increase quantity of ' + escHtml(it.title) + '" onclick="stepQty(' + idx + ', 1)">+</button>' +
           '</div>';
         wrap.appendChild(row);
       });
+
       var badge = document.getElementById("cartBadge");
       if (badge) {
-        badge.textContent = count;
-        badge.style.display = count ? "grid" : "none";
+        badge.textContent = String(count);
+        badge.style.display = count > 0 ? "grid" : "none";
       }
-      var freeGoal = 1500;
-      var pct = Math.min(100, Math.round((sub / freeGoal) * 100));
-      document.getElementById("freeDelivFill").style.width = pct + "%";
-      var isFree = sub >= freeGoal;
-      document.getElementById("freeDelivText").textContent = isFree
-        ? "✓ Free island-wide delivery unlocked!"
-        : "Add Rs " + (freeGoal - sub).toLocaleString() + " more for FREE island-wide delivery!";
+      var tabCnt = document.getElementById("drawerCartCnt");
+      if (tabCnt) tabCnt.textContent = String(count);
 
-      var appliedFee = fulfillment === "pickup" ? 0 : (isFree ? 0 : delivFee);
-      document.getElementById("sumSub").textContent = "Rs " + sub.toLocaleString();
-      document.getElementById("sumFeeLabel").textContent = fulfillment === "pickup" ? "Store Pickup" : "Delivery (" + delivTierName + ")";
-      document.getElementById("sumFee").textContent = appliedFee === 0 ? "FREE" : "Rs " + appliedFee;
-      document.getElementById("sumTotal").textContent = "Rs " + (sub + appliedFee).toLocaleString();
+      var hasItems = count > 0;
+      if (emptyBox) emptyBox.style.display = hasItems ? "none" : "flex";
+      if (popWrap) popWrap.style.display = hasItems ? "flex" : "none";
+      if (foot) foot.style.display = (activeDrawerView === "cart" && hasItems) ? "flex" : "none";
+
+      var isDeliv = fulfillment === "delivery";
+      var isFree = hasItems && sub >= FREE_DELIVERY_GOAL;
+      var pct = hasItems ? Math.min(100, Math.round((sub / FREE_DELIVERY_GOAL) * 100)) : 0;
+
+      var fillEl = document.getElementById("freeDelivFill");
+      if (fillEl) fillEl.style.width = pct + "%";
+      var freeTxtEl = document.getElementById("freeDelivText");
+      if (freeTxtEl) {
+        freeTxtEl.textContent = isFree
+          ? "✓ Free island-wide delivery unlocked!"
+          : "Add Rs " + Math.max(0, FREE_DELIVERY_GOAL - sub).toLocaleString("en-US") + " more for FREE island-wide delivery!";
+      }
+
+      var expSub = document.getElementById("tierExpressSub");
+      if (expSub) expSub.textContent = isFree ? "Grabbit Rider · FREE" : "Grabbit Rider · Rs 95";
+      var stdSub = document.getElementById("tierStdSub");
+      if (stdSub) stdSub.textContent = isFree ? "Island-wide · FREE" : "Island-wide · Rs 60";
+
+      var pickupSummary = document.getElementById("pickupShopSummary");
+      if (pickupSummary) {
+        pickupSummary.textContent = pickupShops.length
+          ? "Collect from " + pickupShops.join(" & ") + " — we'll notify you as soon as it's ready."
+          : "Collect directly from the shop once your order is marked Ready.";
+      }
+
+      var appliedFee = (!hasItems || !isDeliv || isFree) ? 0 : delivFee;
+      var total = sub + appliedFee;
+
+      document.getElementById("sumSub").textContent = "Rs " + sub.toLocaleString("en-US");
+      document.getElementById("sumFeeLabel").textContent = !isDeliv ? "Store Pickup" : "Delivery (" + delivTierName + ")";
+      document.getElementById("sumFee").textContent = appliedFee === 0 ? "FREE" : "Rs " + appliedFee.toLocaleString("en-US");
+      document.getElementById("sumTotal").textContent = "Rs " + total.toLocaleString("en-US");
+
+      var btn = document.getElementById("confirmOrderBtn");
+      if (btn && !isSubmittingOrder) {
+        btn.textContent = hasItems ? ("Confirm Order · Rs " + total.toLocaleString("en-US")) : "Confirm Order";
+      }
     }
 
     function stepQty(idx, d) {
+      if (!cart[idx]) return;
       cart[idx].qty += d;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCart();
       renderCart();
     }
 
-    function addToDelivery(btn, title, price, img) {
-      var existing = cart.find(function (x) { return x.title === title; });
-      if (existing) existing.qty += 1;
-      else cart.push({ title: title, price: price, qty: 1, img: img });
+    function clearCartItems() {
+      if (!cart.length) return;
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function browseProductsFromEmptyCart() {
+      var dlg = document.getElementById("deliveryDialog");
+      if (dlg && dlg.open) dlg.close();
+      var sec = document.getElementById("pickedProducts");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function addToDelivery(btn, title, price, img, shopName, shopSlug) {
+      var existing = cart.find(function (x) {
+        return x.title === title && (!shopSlug || !x.shopSlug || x.shopSlug === shopSlug);
+      });
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + 1);
+        if (shopName && !existing.shop) existing.shop = shopName;
+        if (shopSlug && !existing.shopSlug) existing.shopSlug = shopSlug;
+      } else {
+        cart.push({
+          title: title,
+          price: Number(price) || 0,
+          qty: 1,
+          img: img || "photos/mu-caudan-harbour.jpg",
+          shop: shopName || "",
+          shopSlug: shopSlug || ""
+        });
+      }
       saveCart();
       renderCart();
       var badge = document.getElementById("cartBadge");
       if (badge) { badge.classList.remove("pop-anim"); void badge.offsetWidth; badge.classList.add("pop-anim"); }
       if (btn) {
-        var orig = btn.textContent;
+        var orig = btn.__origLabel || btn.textContent;
+        btn.__origLabel = orig;
         btn.textContent = "✓ Added";
         btn.classList.add("added");
         setTimeout(function () { btn.textContent = orig; btn.classList.remove("added"); }, 1100);
@@ -1786,95 +2418,538 @@
     }
 
     function setFulfillment(mode) {
-      fulfillment = mode;
-      var isDeliv = mode === "delivery";
+      fulfillment = mode === "pickup" ? "pickup" : "delivery";
+      var isDeliv = fulfillment === "delivery";
       document.getElementById("optDelivBtn").classList.toggle("on", isDeliv);
       document.getElementById("optDelivBtn").setAttribute("aria-selected", String(isDeliv));
       document.getElementById("optPickupBtn").classList.toggle("on", !isDeliv);
       document.getElementById("optPickupBtn").setAttribute("aria-selected", String(!isDeliv));
+
       document.getElementById("delivTiersWrap").style.display = isDeliv ? "block" : "none";
       document.getElementById("freeDelivBox").style.display = isDeliv ? "block" : "none";
+      document.getElementById("pickupInfoBox").style.display = isDeliv ? "none" : "block";
+      document.getElementById("coDeliveryFieldset").style.display = isDeliv ? "flex" : "none";
+
+      var addrEl = document.getElementById("coAddress");
+      if (addrEl) addrEl.required = isDeliv;
+
       document.getElementById("sideDelivTitle").textContent = isDeliv ? "Delivery · On" : "Pickup · On";
-      document.getElementById("sideDelivSub").textContent = isDeliv ? (delivFee === 95 ? "35–45 min" : "Same-day") : "Free collect";
+      document.getElementById("sideDelivSub").textContent = isDeliv ? (delivTierCode === "express" ? "35–45 min" : "Same-day") : "Free collect";
       renderCart();
     }
 
     function setDelivTier(tier, fee) {
+      delivTierCode = tier === "standard" ? "standard" : "express";
       delivFee = fee;
-      delivTierName = tier === "express" ? "Grabbit Express" : "Same-Day";
-      document.getElementById("tierExpress").classList.toggle("on", tier === "express");
-      document.getElementById("tierStd").classList.toggle("on", tier === "standard");
-      document.getElementById("sideDelivSub").textContent = tier === "express" ? "35–45 min" : "Same-day";
+      delivTierName = delivTierCode === "express" ? "Grabbit Express" : "Same-Day";
+      document.getElementById("tierExpress").classList.toggle("on", delivTierCode === "express");
+      document.getElementById("tierStd").classList.toggle("on", delivTierCode === "standard");
+      document.getElementById("sideDelivSub").textContent = delivTierCode === "express" ? "35–45 min" : "Same-day";
       renderCart();
     }
 
-    function openDeliveryDrawer() {
-      document.getElementById("orderPlacedMsg").classList.remove("show");
-      renderCart();
-      document.getElementById("deliveryDialog").showModal();
+    function onPaymentMethodChange() {
+      var checked = document.querySelector('input[name="paymentMethod"]:checked');
+      var val = checked ? checked.value : "cash_on_delivery";
+      var hint = document.getElementById("payMethodHint");
+      var juiceBox = document.getElementById("juiceRefGroup");
+      if (val === "mcb_juice") {
+        if (hint) hint.textContent = "Pay via MCB Juice once the shop confirms your order, or add your Juice transfer reference below.";
+        if (juiceBox) juiceBox.style.display = "flex";
+      } else if (val === "card_on_delivery") {
+        if (hint) hint.textContent = "Pay by Visa / Mastercard on a wireless POS terminal upon delivery or at store pickup.";
+        if (juiceBox) juiceBox.style.display = "none";
+      } else {
+        if (hint) hint.textContent = "Pay cash in Mauritian Rupees (MUR) upon delivery or collection.";
+        if (juiceBox) juiceBox.style.display = "none";
+      }
     }
 
-    function placeCustomerOrder() {
-      var msg = document.getElementById("orderPlacedMsg");
-      if (!cart || !cart.length) {
-        msg.textContent = "Add at least one item to your cart first.";
-        msg.classList.add("show");
+    function switchDrawerView(view) {
+      activeDrawerView = view === "orders" ? "orders" : "cart";
+      var isCart = activeDrawerView === "cart";
+      document.getElementById("drawerTabCart").classList.toggle("on", isCart);
+      document.getElementById("drawerTabCart").setAttribute("aria-selected", String(isCart));
+      document.getElementById("drawerTabOrders").classList.toggle("on", !isCart);
+      document.getElementById("drawerTabOrders").setAttribute("aria-selected", String(!isCart));
+      document.getElementById("drawerCartView").style.display = isCart ? "flex" : "none";
+      document.getElementById("drawerOrdersView").style.display = isCart ? "none" : "flex";
+      renderCart();
+      if (!isCart) {
+        loadCustomerOrders();
+      }
+    }
+
+    function openDeliveryDrawer(preferredView) {
+      var targetView = preferredView;
+      if (!targetView) {
+        targetView = cart.length > 0 ? "cart" : (customerOrders.length > 0 ? "orders" : "cart");
+      } else if (targetView === "orders" && cart.length > 0 && customerOrders.length === 0) {
+        // Still respect explicit "orders" tab click so user sees their orders empty/history state
+        targetView = "orders";
+      }
+      if (targetView !== "orders") {
+        document.getElementById("orderPlacedMsg").classList.remove("show");
+      }
+      switchDrawerView(targetView);
+      var dlg = document.getElementById("deliveryDialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+
+    // Checkout Contact Prefill (from /api/me if signed in, or remembered local checkout details)
+    (function initCheckoutContact() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(CONTACT_STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          if (saved.name && !document.getElementById("coName").value) document.getElementById("coName").value = saved.name;
+          if (saved.phone && !document.getElementById("coPhone").value) document.getElementById("coPhone").value = saved.phone;
+          if (saved.email && !document.getElementById("coEmail").value) document.getElementById("coEmail").value = saved.email;
+          if (saved.address && !document.getElementById("coAddress").value) document.getElementById("coAddress").value = saved.address;
+          if (saved.town) document.getElementById("coTown").value = saved.town;
+          if (saved.district) document.getElementById("coDistrict").value = saved.district;
+          syncDestinationFromForm();
+        }
+      } catch (e) {}
+
+      fetch("/api/me")
+        .then(function (r) { return r.json(); })
+        .then(function (me) {
+          if (!me || !me.signedIn) return;
+          var fullName = (me.profile && me.profile.full_name) || (me.user && me.user.name) || "";
+          var phone = (me.profile && me.profile.phone) || "";
+          var email = (me.user && me.user.email) || "";
+          var nameEl = document.getElementById("coName");
+          var phoneEl = document.getElementById("coPhone");
+          var emailEl = document.getElementById("coEmail");
+          if (nameEl && !nameEl.value && fullName) nameEl.value = fullName;
+          if (phoneEl && !phoneEl.value && phone) phoneEl.value = phone;
+          if (emailEl && !emailEl.value && email) emailEl.value = email;
+        })
+        .catch(function () {});
+    })();
+
+    // Validation Timing: clear on input, check edited fields on blur, route focus on submit
+    function isValidMuOrIntlPhone(raw) {
+      var cleaned = String(raw || "").trim().replace(/[\s().-]/g, "");
+      if (!cleaned) return false;
+      var digits = cleaned.replace(/^\+|^00/, "");
+      if (/^[5]\d{7}$/.test(digits) || /^[246]\d{6}$/.test(digits)) return true;
+      if (/^230([5]\d{7}|[246]\d{6})$/.test(digits)) return true;
+      if (cleaned.charAt(0) === "+" && /^[1-9]\d{6,14}$/.test(digits)) return true;
+      return false;
+    }
+
+    function setCoFieldError(id, msg) {
+      var el = document.getElementById(id);
+      var err = document.getElementById(id + "Err");
+      if (el) {
+        if (msg) el.setAttribute("aria-invalid", "true");
+        else el.removeAttribute("aria-invalid");
+      }
+      if (err) err.textContent = msg || "";
+    }
+
+    function clearCoFieldError(id) {
+      touchedCheckoutFields[id] = true;
+      setCoFieldError(id, "");
+      var formErr = document.getElementById("checkoutFormErr");
+      if (formErr) formErr.textContent = "";
+    }
+
+    function checkSingleField(id) {
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var val = el.value.trim();
+      if (id === "coName") {
+        if (val.length < 2) return "Please enter your full name.";
+      } else if (id === "coPhone") {
+        if (!isValidMuOrIntlPhone(val)) return "Enter a valid Mauritian mobile (e.g. 5712 3456) or +country number.";
+      } else if (id === "coEmail") {
+        if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return "Enter a valid email address or leave blank.";
+      } else if (id === "coTown" && fulfillment === "delivery") {
+        if (val.length < 2) return "Enter your town or village.";
+      } else if (id === "coAddress" && fulfillment === "delivery") {
+        if (val.length < 3) return "Enter your street address and nearest landmark.";
+      }
+      return "";
+    }
+
+    function validateCoField(id) {
+      if (!touchedCheckoutFields[id]) return true;
+      var msg = checkSingleField(id);
+      setCoFieldError(id, msg);
+      return !msg;
+    }
+
+    var SERVER_ERR_MESSAGES = {
+      nameTooShort: "Please enter your full name (at least 2 characters).",
+      phoneFormat: "Enter a valid Mauritian mobile (e.g. 5712 3456) or international +number.",
+      emailFormat: "Please enter a valid email address.",
+      townRequired: "Please enter your town or village.",
+      addressRequired: "Please enter your street address for delivery.",
+      emptyCart: "Your cart is empty."
+    };
+
+    document.getElementById("checkoutForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (isSubmittingOrder || !cart.length) return;
+
+      var checkIds = fulfillment === "delivery"
+        ? ["coDistrict", "coTown", "coAddress", "coName", "coPhone", "coEmail"]
+        : ["coName", "coPhone", "coEmail"];
+
+      var firstInvalid = null;
+      checkIds.forEach(function (id) {
+        touchedCheckoutFields[id] = true;
+        var msg = checkSingleField(id);
+        setCoFieldError(id, msg);
+        if (msg && !firstInvalid) firstInvalid = document.getElementById(id);
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
-      var sub = cart.reduce(function (s, i) { return s + (Number(i.price) || 0) * (Number(i.qty) || 1); }, 0);
-      var fee = fulfillment === "delivery" ? (sub >= 1500 ? 0 : delivFee) : 0;
-      var total = sub + fee;
-      var payChip = document.querySelector("#payPills .chip.on");
-      var payment = payChip ? payChip.textContent.trim() : "Cash on Delivery";
-      var destEl = document.getElementById("delivDestLabel");
-      var town = destEl ? destEl.textContent.replace(/^To\s+/i, "").replace(/,\s*Mauritius$/i, "").trim() : "Port Louis";
-      var ordId = "ORD-" + Date.now().toString().slice(-4);
 
-      var orderRecord = {
-        id: ordId,
-        customer: "Mauritius Customer",
-        phone: "5 712 3456",
-        town: town || "Port Louis",
-        fulfillment: fulfillment,
-        tier: fulfillment === "delivery" ? delivTierName : "Store Pickup (Free)",
-        payment: payment,
-        items: cart.map(function (i) { return { title: i.title, qty: i.qty, price: i.price }; }),
-        total: total,
-        status: "pending",
-        rider: "",
-        createdAt: new Date().toISOString()
+      var buyerName = document.getElementById("coName").value.trim();
+      var buyerPhone = document.getElementById("coPhone").value.trim();
+      var buyerEmail = document.getElementById("coEmail").value.trim();
+      var district = document.getElementById("coDistrict").value || "port_louis";
+      var town = (document.getElementById("coTown").value.trim() || DISTRICT_LABELS_MAP[district] || "Port Louis");
+      var streetAddress = fulfillment === "delivery" ? document.getElementById("coAddress").value.trim() : "";
+      var notes = document.getElementById("coNotes").value.trim();
+      var payRadio = document.querySelector('input[name="paymentMethod"]:checked');
+      var paymentMethod = payRadio ? payRadio.value : "cash_on_delivery";
+      var paymentReference = paymentMethod === "mcb_juice" ? document.getElementById("coJuiceRef").value.trim() : "";
+
+      try {
+        localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify({
+          name: buyerName,
+          phone: buyerPhone,
+          email: buyerEmail,
+          district: district,
+          town: town,
+          address: streetAddress
+        }));
+      } catch (e) {}
+
+      var payload = {
+        buyerName: buyerName,
+        buyerPhone: buyerPhone,
+        buyerEmail: buyerEmail || undefined,
+        fulfillmentMethod: fulfillment,
+        deliveryTier: fulfillment === "pickup" ? "pickup" : delivTierCode,
+        district: district,
+        town: town,
+        streetAddress: streetAddress || undefined,
+        notes: notes || undefined,
+        paymentMethod: paymentMethod,
+        paymentReference: paymentReference || undefined,
+        channel: "marketplace",
+        items: cart.map(function (it) {
+          var sm = findShopMetaForCartItem(it);
+          return {
+            title: it.title,
+            price: Number(it.price) || 0,
+            qty: Number(it.qty) || 1,
+            img: it.img,
+            shop: sm.name,
+            shopSlug: sm.slug || undefined
+          };
+        })
       };
 
+      var btn = document.getElementById("confirmOrderBtn");
+      var formErr = document.getElementById("checkoutFormErr");
+      if (formErr) formErr.textContent = "";
+      isSubmittingOrder = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Placing Order…";
+      }
+
+      fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) {
+          return r.json().then(function (body) { return { status: r.status, body: body }; });
+        })
+        .then(function (res) {
+          if (res.body && res.body.ok && res.body.order) {
+            finalizePlacedOrder(res.body.order);
+            return;
+          }
+          if (res.body && res.body.error === "validation" && res.body.errors) {
+            var fieldMap = {
+              buyerName: "coName",
+              buyerPhone: "coPhone",
+              buyerEmail: "coEmail",
+              town: "coTown",
+              streetAddress: "coAddress"
+            };
+            var focusEl = null;
+            Object.keys(res.body.errors).forEach(function (k) {
+              var domId = fieldMap[k];
+              var code = res.body.errors[k];
+              var human = SERVER_ERR_MESSAGES[code] || "Please check this field.";
+              if (domId) {
+                setCoFieldError(domId, human);
+                if (!focusEl) focusEl = document.getElementById(domId);
+              } else if (formErr) {
+                formErr.textContent = human;
+              }
+            });
+            if (focusEl) focusEl.focus();
+            return;
+          }
+          if (res.body && res.body.error === "notConfigured") {
+            // Local offline preview fallback when .env has no Supabase credentials
+            var sub = payload.items.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+            var fee = payload.fulfillmentMethod === "pickup" || sub >= FREE_DELIVERY_GOAL ? 0 : (payload.deliveryTier === "standard" ? 60 : 95);
+            var localOrder = {
+              id: "local-" + Date.now(),
+              order_no: "BZR-" + String(Date.now()).slice(-6),
+              shop_slug: payload.items[0].shopSlug || "bazar",
+              shop_name: payload.items[0].shop || "Bazar Shop",
+              buyer_name: payload.buyerName,
+              buyer_phone: payload.buyerPhone,
+              buyer_email: payload.buyerEmail || null,
+              status: "new",
+              fulfillment_method: payload.fulfillmentMethod,
+              delivery_tier: payload.deliveryTier,
+              district: payload.district,
+              town: payload.town,
+              street_address: payload.streetAddress || null,
+              notes: payload.notes || null,
+              payment_method: payload.paymentMethod,
+              payment_reference: payload.paymentReference || null,
+              payment_status: "unpaid",
+              subtotal_mur: sub,
+              delivery_fee_mur: fee,
+              total_mur: sub + fee,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+              items: payload.items.map(function (x) {
+                return {
+                  title_snapshot: x.title,
+                  unit_price_mur: x.price,
+                  qty: x.qty,
+                  image_url: x.img,
+                  shop_name: x.shop,
+                  shop_slug: x.shopSlug || ""
+                };
+              })
+            };
+            finalizePlacedOrder(localOrder);
+            return;
+          }
+          if (formErr) formErr.textContent = "Could not place your order right now. Please check your connection and try again.";
+        })
+        .catch(function () {
+          if (formErr) formErr.textContent = "Network error while placing your order. Please try again.";
+        })
+        .finally(function () {
+          isSubmittingOrder = false;
+          if (btn) btn.disabled = false;
+          renderCart();
+        });
+    });
+
+    function mirrorOrderToLocalQueue(ord) {
       try {
         var existing = JSON.parse(localStorage.getItem("bazar-orders") || "[]");
         if (!Array.isArray(existing)) existing = [];
-        existing.unshift(orderRecord);
+        var mapped = {
+          id: ord.order_no || ord.id,
+          dbId: ord.id,
+          customer: ord.buyer_name,
+          phone: ord.buyer_phone,
+          town: ord.town + (ord.street_address ? " · " + ord.street_address : ""),
+          shopSlug: ord.shop_slug,
+          shopName: ord.shop_name,
+          fulfillment: ord.fulfillment_method,
+          tier: ord.fulfillment_method === "pickup" ? "Store Pickup (Free)" : (ord.delivery_tier === "express" ? "Grabbit Express · 35m" : "Same-Day Island"),
+          payment: ord.payment_method === "mcb_juice" ? "MCB Juice" : (ord.payment_method === "card_on_delivery" ? "Card (POS)" : "Cash on Delivery"),
+          items: (ord.items || []).map(function (i) {
+            return { title: i.title_snapshot || i.title, qty: i.qty, price: i.unit_price_mur != null ? i.unit_price_mur : i.price };
+          }),
+          total: Number(ord.total_mur != null ? ord.total_mur : ord.total) || 0,
+          status: ord.status === "new" ? "pending" : ord.status,
+          rider: ord.rider_info || "",
+          createdAt: ord.created_at || new Date().toISOString()
+        };
+        existing = [mapped].concat(existing.filter(function (x) { return x && x.id !== mapped.id && x.dbId !== ord.id; })).slice(0, 50);
         localStorage.setItem("bazar-orders", JSON.stringify(existing));
         window.dispatchEvent(new StorageEvent("storage", { key: "bazar-orders" }));
       } catch (e) {}
+    }
 
-      // Push live notification into Notifications drawer
-      var notifList = document.getElementById("notifList");
-      if (notifList) {
-        var card = document.createElement("div");
-        card.className = "notif-card unread";
-        card.innerHTML =
-          '<span class="notif-ico ni-deliv" aria-hidden="true">🚚</span>' +
-          '<div class="notif-body"><b>Order #' + ordId + ' · ' + (fulfillment === "delivery" ? "Awaiting Grabbit Rider" : "Ready for Store Pickup") + '</b>' +
-          '<p>Rs ' + total.toLocaleString("en-US") + ' (' + payment + ') · To ' + town + '</p><small>Just now</small></div>';
-        notifList.prepend(card);
-      }
+    function finalizePlacedOrder(order) {
+      freshOrderId = order.id;
+      customerOrders = [order].concat(customerOrders.filter(function (o) { return o.id !== order.id; }));
+      mirrorOrderToLocalQueue(order);
 
       cart = [];
-      try { localStorage.setItem("bazar-cart", "[]"); } catch (e) {}
+      saveCart();
+      document.getElementById("coNotes").value = "";
+      document.getElementById("coJuiceRef").value = "";
       renderCart();
+      renderCustomerOrders();
+      renderNotifications();
 
-      msg.innerHTML = (fulfillment === "delivery"
-        ? "✓ Order <b>#" + ordId + "</b> sent to Delivery Dashboard! Awaiting Grabbit rider dispatch."
-        : "✓ Pickup Order <b>#" + ordId + "</b> confirmed! The shop has been notified.") +
-        ' <a href="dashboard.html#deliveries" style="color:inherit;text-decoration:underline;margin-left:4px;">Track in Dashboard ↗</a>';
-      msg.classList.add("show");
+      var msg = document.getElementById("orderPlacedMsg");
+      if (msg) {
+        msg.innerHTML =
+          "✓ Order <b>#" + escHtml(order.order_no) + "</b> confirmed with <b>" + escHtml(order.shop_name) + "</b>! " +
+          (order.fulfillment_method === "pickup"
+            ? "We'll alert you as soon as it's ready for collection."
+            : "Sent for preparation &amp; dispatch.");
+        msg.classList.add("show");
+      }
+      switchDrawerView("orders");
     }
+
+    function loadCustomerOrders() {
+      fetch("/api/orders")
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && Array.isArray(res.orders)) {
+            customerOrders = res.orders;
+          }
+          renderCustomerOrders();
+          renderNotifications();
+        })
+        .catch(function () {
+          renderCustomerOrders();
+          renderNotifications();
+        });
+    }
+
+    var ORDER_STAGE_META = {
+      new: { label: "Order Placed", step: 1, cls: "" },
+      confirmed: { label: "Confirmed", step: 2, cls: "" },
+      preparing: { label: "Preparing", step: 2, cls: "" },
+      ready: { label: "Ready", step: 3, cls: "" },
+      out_for_delivery: { label: "On the Way", step: 3, cls: "" },
+      delivered: { label: "Delivered", step: 4, cls: "ord-pill--done" },
+      completed: { label: "Completed", step: 4, cls: "ord-pill--done" },
+      cancelled: { label: "Cancelled", step: 0, cls: "ord-pill--cancelled" }
+    };
+
+    function renderCustomerOrders() {
+      var listEl = document.getElementById("customerOrdersList");
+      var cntEl = document.getElementById("drawerOrdersCnt");
+      if (cntEl) {
+        var activeCount = customerOrders.filter(function (o) { return o.status !== "cancelled"; }).length;
+        cntEl.textContent = String(activeCount);
+      }
+      if (!listEl) return;
+
+      if (!customerOrders.length) {
+        listEl.innerHTML =
+          '<div class="cart-empty">' +
+            '<b>No orders placed yet</b>' +
+            '<p>Once you confirm an order, live preparation &amp; delivery updates appear right here.</p>' +
+            '<button type="button" class="btn btn-black" style="min-height:38px;padding:0 16px;font-size:12.5px;" onclick="switchDrawerView(\'cart\')">Go to Cart</button>' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = customerOrders.map(function (o) {
+        var st = ORDER_STAGE_META[o.status] || ORDER_STAGE_META.new;
+        var payLabel = o.payment_method === "mcb_juice" ? "MCB Juice" : (o.payment_method === "card_on_delivery" ? "Card (POS)" : "Cash on Delivery");
+        var destText = o.fulfillment_method === "pickup"
+          ? ("Store Pickup · " + (o.shop_name || "Shop"))
+          : ("To " + [o.street_address, o.town, DISTRICT_LABELS_MAP[o.district] || ""].filter(Boolean).join(", "));
+
+        var itemsSummary = (o.items || []).map(function (it) {
+          return escHtml(it.qty + "× " + (it.title_snapshot || it.title || "Item")) + " (Rs " + Number((it.unit_price_mur || it.price || 0) * (it.qty || 1)).toLocaleString("en-US") + ")";
+        }).join(" · ");
+
+        var stepsHtml = "";
+        if (o.status !== "cancelled") {
+          stepsHtml = '<div class="ord-steps" aria-label="Order progress">' +
+            [1, 2, 3, 4].map(function (n) {
+              return '<span class="ord-step' + (n <= st.step ? ' done' : '') + '"></span>';
+            }).join("") +
+          '</div>';
+        }
+
+        var waLines =
+          "Bonzour " + (o.shop_name || "Bazar") + "! Order #" + o.order_no + ":\n" +
+          (o.items || []).map(function (it) { return "• " + it.qty + "× " + (it.title_snapshot || it.title); }).join("\n") +
+          "\nTotal: Rs " + Number(o.total_mur || 0).toLocaleString("en-US") + " (" + payLabel + ")" +
+          "\nCustomer: " + o.buyer_name + " (" + o.buyer_phone + ")" +
+          "\n" + (o.fulfillment_method === "pickup" ? "Fulfillment: Store Pickup" : ("Delivery: " + [o.street_address, o.town].filter(Boolean).join(", ")));
+        var cleanWa = String(o.shop_whatsapp || "").replace(/\D/g, "");
+        var waNum = cleanWa ? (cleanWa.indexOf("230") === 0 ? cleanWa : "230" + cleanWa) : "";
+        var waHref = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waLines);
+
+        var canCancel = (o.status === "new" || o.status === "confirmed") && String(o.id).indexOf("local-") !== 0;
+
+        return (
+          '<article class="ord-card' + (o.id === freshOrderId ? ' ord-card--fresh' : '') + '">' +
+            '<div class="ord-head">' +
+              '<div>' +
+                '<div class="ord-no">#' + escHtml(o.order_no) + ' · ' + escHtml(o.shop_name) + '</div>' +
+                '<div class="ord-sub">' + escHtml(formatRelativeTime(Date.parse(o.created_at || ""))) + (o.rider_info ? ' · ' + escHtml(o.rider_info) : '') + '</div>' +
+              '</div>' +
+              '<span class="ord-pill ' + st.cls + '">' + escHtml(o.fulfillment_method === "pickup" && o.status === "delivered" ? "Collected" : st.label) + '</span>' +
+            '</div>' +
+            stepsHtml +
+            '<div class="ord-items-list">' + itemsSummary + '</div>' +
+            '<div class="ord-meta-line">' +
+              '<span>' + escHtml(destText) + '</span>' +
+              '<b style="color:var(--black);">Rs ' + Number(o.total_mur || 0).toLocaleString("en-US") + ' · ' + escHtml(payLabel) + '</b>' +
+            '</div>' +
+            '<div class="ord-actions">' +
+              '<a class="ord-act-btn ord-act-btn--wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">WhatsApp Shop ↗</a>' +
+              '<button type="button" class="ord-act-btn" onclick="reorderFromPastOrder(\'' + escHtml(o.id) + '\')">Reorder</button>' +
+              (canCancel ? '<button type="button" class="ord-act-btn ord-act-btn--cancel" onclick="cancelCustomerOrder(\'' + escHtml(o.id) + '\')">Cancel</button>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function reorderFromPastOrder(orderId) {
+      var ord = customerOrders.find(function (o) { return o.id === orderId; });
+      if (!ord || !Array.isArray(ord.items)) return;
+      ord.items.forEach(function (it) {
+        addToDelivery(
+          null,
+          it.title_snapshot || it.title,
+          Number(it.unit_price_mur || it.price) || 0,
+          it.image_url || "photos/mu-caudan-harbour.jpg",
+          it.shop_name || ord.shop_name,
+          it.shop_slug || ord.shop_slug
+        );
+      });
+      switchDrawerView("cart");
+    }
+
+    function cancelCustomerOrder(orderId) {
+      if (!confirm("Cancel this order?")) return;
+      fetch("/api/orders/" + encodeURIComponent(orderId), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "cancelled", note: "Cancelled by customer" })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && res.order) {
+            customerOrders = customerOrders.map(function (o) { return o.id === orderId ? res.order : o; });
+            mirrorOrderToLocalQueue(res.order);
+            renderCustomerOrders();
+            renderNotifications();
+          }
+        })
+        .catch(function () {});
+    }
+
+    loadCustomerOrders();
 
     // Shop & Product Ratings Modal
     var reviewsStore = {
@@ -2261,6 +3336,28 @@
 
     syncSavedHearts();
 
+    function switchHomeAppTab(view, btn) {
+      document.querySelectorAll("#homeAppTabs .app-tab-btn[data-view]").forEach(function (b) {
+        var on = b === btn || (!btn && b.getAttribute("data-view") === view);
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      var map = {
+        categories: ["catsSection"],
+        shops: ["nearby"],
+        services: ["services", "nearby"],
+        products: ["pickedProducts"]
+      };
+      var ids = ["catsSection", "services", "nearby", "pickedProducts"];
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
+      });
+      if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
+      if (view === "services") { selectShopCategory("salons", false); }
+    }
+
     // Support cross-screen deep links (?drawer=orders|messages|notifications, ?filter=saved, ?cat=...)
     (function handleHomeQueryParams() {
       try {
@@ -2269,7 +3366,8 @@
         if (cat && SHOP_CAT_LABELS[cat]) selectShopCategory(cat, true);
         if (qp.get("filter") === "saved") filterSavedProducts();
         var drawer = qp.get("drawer");
-        if (drawer === "orders") setTimeout(openDeliveryDrawer, 80);
+        if (drawer === "cart") setTimeout(function () { openDeliveryDrawer("cart"); }, 80);
+        else if (drawer === "orders") setTimeout(function () { openDeliveryDrawer(cart.length ? "cart" : "orders"); }, 80);
         else if (drawer === "messages") setTimeout(function () { openMessages(qp.get("shop") || ""); }, 80);
         else if (drawer === "notifications") setTimeout(openNotifications, 80);
       } catch (e) {}

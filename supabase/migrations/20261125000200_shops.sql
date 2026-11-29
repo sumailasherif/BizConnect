@@ -11,8 +11,7 @@ create type public.mu_district as enum (
   'savanne',
   'black_river',
   'plaines_wilhems',
-  'moka',
-  'rodrigues'
+  'moka'
 );
 
 -- Words that cannot be shop links because the app uses them.

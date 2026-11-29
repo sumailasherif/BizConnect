@@ -69,3 +69,98 @@ export async function sendResendOtpEmail({
     return { ok: false, error: "resendFailed" };
   }
 }
+
+export type OrderReceiptEmailPayload = {
+  to: string;
+  orderNo: string;
+  buyerName: string;
+  shopName: string;
+  fulfillmentMethod: "delivery" | "pickup";
+  deliveryLabel: string;
+  destination: string;
+  paymentLabel: string;
+  subtotalMur: number;
+  deliveryFeeMur: number;
+  totalMur: number;
+  items: { title: string; qty: number; unitPriceMur: number }[];
+};
+
+function escHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Sends a real order confirmation & receipt email via Resend when RESEND_API_KEY is set.
+ */
+export async function sendOrderConfirmationEmail(
+  payload: OrderReceiptEmailPayload,
+): Promise<{ ok: boolean }> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !payload.to) return { ok: false };
+
+  const from =
+    process.env.RESEND_FROM_EMAIL || "Bazar Mauritius <onboarding@resend.dev>";
+
+  const rowsHtml = payload.items
+    .map(
+      (it) =>
+        `<tr>
+          <td style="padding:6px 0;font-size:13px;color:#0e0e0c;">${escHtml(it.title)} × ${it.qty}</td>
+          <td style="padding:6px 0;font-size:13px;font-weight:700;text-align:right;color:#0e0e0c;">Rs ${(it.unitPriceMur * it.qty).toLocaleString("en-US")}</td>
+        </tr>`,
+    )
+    .join("");
+
+  const html = `
+  <div style="font-family:Inter,Arial,sans-serif;max-width:500px;margin:0 auto;padding:28px 24px;background:#f4f0e6;color:#0e0e0c;border-radius:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <span style="display:inline-block;background:#d4f53c;color:#0e0e0c;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">bazar</span>
+      <span style="font-size:12px;font-weight:700;color:#496100;">Order #${escHtml(payload.orderNo)}</span>
+    </div>
+    <h2 style="margin:0 0 8px;font-size:19px;">Merci ${escHtml(payload.buyerName)}! Your order is confirmed.</h2>
+    <p style="margin:0 0 16px;font-size:13.5px;color:#4a463d;">
+      We've sent your order to <b>${escHtml(payload.shopName)}</b> (${escHtml(payload.deliveryLabel)} · ${escHtml(payload.destination)}).
+    </p>
+    <div style="background:#fbf8f1;border:1px solid #ded8c8;border-radius:14px;padding:14px 16px;margin-bottom:16px;">
+      <table style="width:100%;border-collapse:collapse;">
+        ${rowsHtml}
+        <tr style="border-top:1px solid #ded8c8;">
+          <td style="padding:8px 0 4px;font-size:12.5px;color:#6b665a;">Subtotal</td>
+          <td style="padding:8px 0 4px;font-size:12.5px;text-align:right;color:#6b665a;">Rs ${payload.subtotalMur.toLocaleString("en-US")}</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 0 8px;font-size:12.5px;color:#6b665a;">${escHtml(payload.deliveryLabel)}</td>
+          <td style="padding:2px 0 8px;font-size:12.5px;text-align:right;color:#6b665a;">${payload.deliveryFeeMur === 0 ? "FREE" : `Rs ${payload.deliveryFeeMur.toLocaleString("en-US")}`}</td>
+        </tr>
+        <tr style="border-top:1px dashed #ded8c8;">
+          <td style="padding:8px 0 0;font-size:15px;font-weight:800;">Total (${escHtml(payload.paymentLabel)})</td>
+          <td style="padding:8px 0 0;font-size:15px;font-weight:800;text-align:right;">Rs ${payload.totalMur.toLocaleString("en-US")}</td>
+        </tr>
+      </table>
+    </div>
+    <p style="margin:0;font-size:12px;color:#6b665a;">You can track live order updates anytime inside Bazar → Orders.</p>
+  </div>`;
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [payload.to],
+        subject: `Bazar Order #${payload.orderNo} Confirmed — Rs ${payload.totalMur.toLocaleString("en-US")}`,
+        html,
+      }),
+    });
+    return { ok: res.ok };
+  } catch {
+    return { ok: false };
+  }
+}

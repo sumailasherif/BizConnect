@@ -572,9 +572,20 @@
           <small>✦ AI Demand Insight</small>
           <p id="aiDemandText">Monitoring your live Mauritius catalog &amp; stock levels...</p>
         </div>
-        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Review stock levels →</button>
+        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="switchDashTab('catalog')">Review stock levels →</button>
       </div>
     </section>
+
+    <!-- APP WORKSPACE BUTTON TABS (True Desktop & Mobile App Tab Switching) -->
+    <div class="app-view-tabs" role="tablist" aria-label="Business workspace tabs" id="dashAppTabs">
+      <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-dtab="overview" onclick="switchDashTab('overview', this)">Overview</button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="deliveries" onclick="switchDashTab('deliveries', this)">Deliveries <span class="tab-cnt" id="tabCntDeliv">3</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="invoices" onclick="switchDashTab('invoices', this)">Invoices &amp; VAT</button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="catalog" onclick="switchDashTab('catalog', this)">Products &amp; Stock <span class="tab-cnt" id="tabCntStock">6</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="bookings" onclick="switchDashTab('bookings', this)">Bookings <span class="tab-cnt" id="tabCntBook">3</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="settings" onclick="switchDashTab('settings', this)">AI &amp; Payments</button>
+      <a href="insights.html" class="app-tab-btn" style="text-decoration:none;">✦ AI Insights ↗</a>
+    </div>
 
     <!-- ROW 1: 4 EQUAL KPI CARDS -->
     <section class="kpi-row" aria-label="Business KPIs">
@@ -1172,6 +1183,7 @@
     }
 
     function getOrders() {
+      if (LIVE_SHOP) return []; // online orders are not connected yet
       try {
         var raw = localStorage.getItem(ORDERS_KEY);
         if (raw) {
@@ -1254,14 +1266,14 @@
         return o.status === activeDelivFilter;
       });
       var sub = document.getElementById("delivSummarySub");
-      if (sub) {
+      if (sub && !LIVE_SHOP) {
         var activeCnt = list.filter(function (o) { return o.status !== "delivered"; }).length;
         var grabbitCnt = list.filter(function (o) { return o.fulfillment === "delivery" && o.status !== "delivered"; }).length;
         sub.textContent = activeCnt + " active orders · " + grabbitCnt + " Mauritius deliveries · Live sync with Storefront";
       }
       box.innerHTML = "";
       if (!filtered.length) {
-        box.innerHTML = '<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--muted);">No orders in this filter yet. Orders placed from Buyer Home or /s/[slug] appear here automatically.</div>';
+        box.innerHTML = emptyNote(LIVE_SHOP ? "No orders yet. Online orders aren't connected to this dashboard yet." : "No orders in this filter yet.");
         return;
       }
       filtered.forEach(function (o) {
@@ -1339,6 +1351,7 @@
     }
 
     function getBookings() {
+      if (LIVE_SHOP) return readList(BOOKINGS_KEY).filter(function (b) { return b.shopSlug === LIVE_SHOP.slug; });
       try {
         var raw = localStorage.getItem(BOOKINGS_KEY);
         if (raw) {
@@ -1355,7 +1368,7 @@
       return seed;
     }
     function approveBooking(id) {
-      var list = getBookings();
+      var list = LIVE_SHOP ? readList(BOOKINGS_KEY) : getBookings(); // save back the whole list
       var bk = list.find(function (x) { return x.id === id; });
       if (bk) bk.status = "confirmed";
       try { localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list)); } catch (e) {}
@@ -1376,7 +1389,7 @@
       var list = getBookings().filter(function (b) { return activeApptDay === "all" || (b.day || "").indexOf(activeApptDay) > -1; });
       box.innerHTML = "";
       if (!list.length) {
-        box.innerHTML = '<div style="padding:12px;text-align:center;font-size:12.5px;color:var(--muted);">No bookings for this day yet. Service reservations from /s/[slug] appear here automatically.</div>';
+        box.innerHTML = emptyNote(LIVE_SHOP ? "No bookings yet." : "No bookings for this day yet.");
         return;
       }
       list.forEach(function (b) {
@@ -1427,6 +1440,11 @@
       if ((el = document.getElementById("kpiOrdNum"))) el.textContent = String(activeOrders.length);
       if ((el = document.getElementById("kpiOrdFoot"))) el.textContent = awaitingPickup + " awaiting Grabbit pickup";
       if ((el = document.getElementById("gaugePct"))) el.textContent = goalPct + "%";
+      if (LIVE_SHOP && (el = document.querySelector(".gauge-paid"))) {
+        el.setAttribute("stroke-dasharray", goalPct + " 100");
+        el.style.display = goalPct ? "" : "none";
+        el.closest("svg").setAttribute("aria-label", goalPct + " percent of monthly goal reached");
+      }
       if ((el = document.getElementById("aiOverdueStat"))) el.textContent = overdue.length + " Overdue";
       if ((el = document.getElementById("aiOverdueSub"))) el.textContent = overdueTotal > 0 ? ("Rs " + Math.round(overdueTotal).toLocaleString("en-US") + " ready to follow up") : "All invoices paid!";
 
@@ -1464,10 +1482,70 @@
        Before the Supabase keys are set, the dashboard stays in demo mode. */
     var DISTRICT_NAMES = { port_louis: "Port Louis", pamplemousses: "Pamplemousses", riviere_du_rempart: "Rivière du Rempart",
       flacq: "Flacq", grand_port: "Grand Port", savanne: "Savanne", black_river: "Black River",
-      plaines_wilhems: "Plaines Wilhems", moka: "Moka", rodrigues: "Rodrigues" };
+      plaines_wilhems: "Plaines Wilhems", moka: "Moka" };
     var STATUS_NAMES = { verified: "Verified", pending: "Awaiting check", rejected: "Not approved" };
+    var LIVE_SHOP = null; // set for a signed-in shop owner; null = demo with sample data
+    var dashMain = document.querySelector("main");
+    dashMain.style.visibility = "hidden"; // no flash of sample data while we check who this is
+    function openTabFromHash() {
+      var tab = location.hash.slice(1);
+      if (["deliveries", "invoices", "catalog", "bookings", "settings"].indexOf(tab) > -1) switchDashTab(tab);
+    }
+    window.addEventListener("hashchange", openTabFromHash);
+    function readList(key) {
+      try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    }
+    function emptyNote(text) {
+      return '<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--muted);">' + text + '</div>';
+    }
+    function renderLiveInvoices() {
+      var box = document.getElementById("invList");
+      box.innerHTML = ledger.length ? "" : emptyNote("No invoices or bills yet.");
+      ledger.slice(-4).forEach(function (e) {
+        var paid = e.type === "sale" && e.status === "paid";
+        addInvRow(e.type === "expense" || paid ? "✓" : "⏱", "#" + e.ref + " · " + (e.type === "expense" ? "Bill" : paid ? "Paid" : "Sent"), e.party || "", e.amount, paid);
+      });
+    }
+    /** Swap every sample for this shop's own records (kept on this device, per shop). */
+    function goLive(shop) {
+      LIVE_SHOP = shop;
+      BUSINESS.brn = ""; BUSINESS.vatNo = "";
+      LEDGER_KEY += ":" + shop.id;
+      CATALOG_KEY += ":" + shop.id;
+      SOCIAL_KEY += ":" + shop.id;
+      ledger = readList(LEDGER_KEY);
+      invSeq = ledger.reduce(function (n, e) { var m = /^BZ-(\d+)$/.exec(e.ref); return m ? Math.max(n, Number(m[1])) : n; }, 1000);
+      PRODUCTS.length = 0;
+      readList(CATALOG_KEY).forEach(function (p) { PRODUCTS.push(p); });
+
+      var path = "/s/" + encodeURIComponent(shop.slug);
+      document.getElementById("viewPublicShopLink").href = path;
+      document.getElementById("settingsPublicLink").href = path;
+      document.getElementById("bizWaNumber").value = loadSocialChannels().wa || shop.whatsapp_phone || "";
+
+      var question = document.getElementById("buyerQuestionBox");
+      if (question) question.remove();
+      document.querySelector("#orders .order-list").innerHTML = emptyNote("No orders or enquiries yet. Online orders aren't connected to this dashboard yet.");
+      // Gauge: one arc, filled to the real percentage by refreshDashboardMetrics()
+      var arc = document.querySelector(".gauge-paid");
+      arc.previousElementSibling.remove();
+      arc.setAttribute("d", "M 20 100 A 80 80 0 0 1 180 100");
+      arc.setAttribute("pathLength", "100");
+      document.querySelector(".gauge-leg").remove();
+      // The day filters and example chip are written for the sample data
+      document.querySelectorAll('[onclick^="filterAppts"]').forEach(function (b) { b.style.display = "none"; });
+      document.querySelectorAll('.chat-chips [onclick*="Hotel Le Palm"]').forEach(function (b) { b.remove(); });
+      document.getElementById("delivSummarySub").textContent = "";
+
+      renderLiveInvoices();
+      refreshDashboardMetrics();
+      renderDeliveries();
+      renderBookings();
+      renderCatalog();
+      syncDashTabCounts();
+    }
     fetch("/api/me").then(function (r) { return r.json(); }).then(function (me) {
-      if (me.error === "notConfigured") { demoNotice(); return; }
+      if (me.error === "notConfigured") { demoNotice(); dashMain.style.visibility = ""; openTabFromHash(); return; }
       if (!me.signedIn) { location.replace("/auth?next=/dashboard&role=business"); return; }
       if (!me.shop) { location.replace("/onboarding"); return; }
       var s = me.shop, place = DISTRICT_NAMES[s.district] || "";
@@ -1478,7 +1556,14 @@
       document.getElementById("profileAv").textContent = s.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
       var pubLink = document.getElementById("viewPublicShopLink");
       if (pubLink && s.slug) pubLink.href = "/s/" + encodeURIComponent(s.slug);
-    }).catch(demoNotice);
+      goLive(s);
+      dashMain.style.visibility = "";
+      openTabFromHash();
+    }).catch(function (err) {
+      console.error("Dashboard load failed", err);
+      dashMain.style.visibility = "";
+      dashMain.innerHTML = emptyNote("We couldn't load your shop. Check your connection and refresh the page.");
+    });
     function demoNotice() {
       var n = document.createElement("div");
       n.className = "demo-banner";
@@ -1957,7 +2042,11 @@
         }
       }
       var demandText = document.getElementById("aiDemandText");
-      if (demandText) {
+      if (demandText && LIVE_SHOP) {
+        demandText.textContent = !PRODUCTS.length ? "Add your first product to start tracking stock."
+          : lowItems.length ? lowItems.length + " item(s) low or out of stock."
+          : "All your products are in stock.";
+      } else if (demandText) {
         demandText.textContent = lowItems.length
           ? ("Local Mauritius demand is up this week — " + lowItems.length + " item(s) running low (" + lowItems[0].name + (outItems.length ? ", " + outItems.length + " out of stock" : "") + "). Restock to avoid missed orders.")
           : ("All " + PRODUCTS.length + " products are well-stocked and live on your Mauritius storefront.");
@@ -1965,10 +2054,12 @@
       var sumEl = document.getElementById("catalogSummary");
       if (sumEl) {
         var visibleCnt = PRODUCTS.filter(function (p) { return p.visible !== false; }).length;
-        sumEl.textContent = PRODUCTS.length + " products · " + visibleCnt + " visible on storefront · Tap − / + to adjust live inventory";
+        sumEl.textContent = LIVE_SHOP
+          ? PRODUCTS.length + " products · saved on this device · not yet shown on your public page"
+          : PRODUCTS.length + " products · " + visibleCnt + " visible on storefront · Tap − / + to adjust live inventory";
       }
 
-      grid.innerHTML = "";
+      grid.innerHTML = LIVE_SHOP && !PRODUCTS.length ? emptyNote("No products yet. Tap “+ Add Product”.") : "";
       PRODUCTS.forEach(function (p, idx) {
         var stk = Number(p.stock || 0);
         var badgeCls = stk === 0 ? "stk-out" : (stk <= 3 ? "stk-low" : "stk-ok");
@@ -2258,6 +2349,50 @@
     initAcceptedPayments();
     initSocialChannels();
 
+    function syncDashTabCounts() {
+      var d = document.getElementById("tabCntDeliv"), s = document.getElementById("tabCntStock"), b = document.getElementById("tabCntBook");
+      if (d) d.textContent = String(getOrders().filter(function (o) { return o.status !== "delivered"; }).length);
+      if (s) s.textContent = String(PRODUCTS.length);
+      if (b) b.textContent = String(getBookings().length);
+    }
+    syncDashTabCounts();
+
+    function switchDashTab(tab, btn) {
+      document.querySelectorAll("#dashAppTabs .app-tab-btn[data-dtab]").forEach(function (el) {
+        var on = el === btn || (!btn && el.getAttribute("data-dtab") === tab);
+        el.classList.toggle("on", on);
+        el.setAttribute("aria-selected", String(on));
+      });
+      var kpi = document.querySelector(".kpi-row");
+      var bento = document.querySelector(".bento-main");
+      var secs = {
+        deliveries: document.getElementById("deliveries"),
+        catalog: document.getElementById("catalog"),
+        bookings: document.getElementById("bookings"),
+        settings: document.getElementById("settings")
+      };
+      if (tab === "overview") {
+        if (kpi) kpi.style.display = "";
+        if (bento) bento.style.display = "";
+        Object.keys(secs).forEach(function (k) { if (secs[k]) secs[k].style.display = ""; });
+        return;
+      }
+      if (tab === "invoices") {
+        if (kpi) kpi.style.display = "";
+        if (bento) bento.style.display = "";
+        Object.keys(secs).forEach(function (k) { if (secs[k]) secs[k].style.display = "none"; });
+        var inv = document.getElementById("invoices");
+        if (inv) inv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (kpi) kpi.style.display = "none";
+      if (bento) bento.style.display = "none";
+      Object.keys(secs).forEach(function (k) {
+        if (secs[k]) secs[k].style.display = k === tab ? "" : "none";
+      });
+      syncDashTabCounts();
+    }
+
     /* ═════════ Live Dashboard Search, Notifications & Language Menu ═════════ */
     function filterDashboard(query) {
       var q = (query || "").trim().toLowerCase();
@@ -2274,6 +2409,21 @@
     });
 
     function openDashNotifs() {
+      if (LIVE_SHOP) {
+        var dot0 = document.getElementById("dashNotifDot");
+        if (dot0) dot0.style.display = "none";
+        var old = document.getElementById("dashNotifDialog");
+        if (old) old.remove();
+        var late = ledger.filter(function (e) { return e.type === "sale" && (e.status === "overdue" || e.status === "unpaid"); }).length;
+        var box = document.createElement("dialog");
+        box.id = "dashNotifDialog";
+        box.setAttribute("closedby", "any");
+        box.innerHTML = '<div class="dlg-head"><b>Merchant Alerts</b><button type="button" aria-label="Close" onclick="this.closest(\'dialog\').close()">✕</button></div>' +
+          '<div class="dlg-body">' + emptyNote(late ? late + " unpaid invoice(s)." : "No alerts yet.") + '</div>';
+        document.body.appendChild(box);
+        box.showModal();
+        return;
+      }
       var dlg = document.getElementById("dashNotifDialog");
       if (!dlg) {
         dlg = document.createElement("dialog");

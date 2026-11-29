@@ -50,10 +50,10 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/app.css" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
-        <Script src="/i18n.js" strategy="afterInteractive" />
-        <Script src="/edit-text.js" strategy="afterInteractive" />
+        <Script src="/i18n.js" strategy="lazyOnload" />
+        <Script src="/edit-text.js" strategy="lazyOnload" />
       </body>
     </html>
   );

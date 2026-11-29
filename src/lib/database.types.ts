@@ -59,3 +59,72 @@ export function categoryName(category: Category, locale: Locale): string {
       ? category.name_mfe
       : category.name_en;
 }
+
+export type OrderStatus =
+  | "new"
+  | "confirmed"
+  | "preparing"
+  | "ready"
+  | "out_for_delivery"
+  | "delivered"
+  | "completed"
+  | "cancelled";
+
+export type FulfillmentMethod = "delivery" | "pickup";
+export type DeliveryTier = "express" | "standard" | "pickup";
+export type PaymentMethod = "cash_on_delivery" | "mcb_juice" | "card_on_delivery";
+export type PaymentStatus = "unpaid" | "pending_verification" | "paid";
+
+export type OrderItem = {
+  id: string;
+  order_id: string;
+  shop_slug: string;
+  shop_name: string;
+  title_snapshot: string;
+  image_url: string | null;
+  unit_price_mur: number;
+  qty: number;
+  created_at: string;
+};
+
+export type OrderEvent = {
+  id: string;
+  order_id: string;
+  status: OrderStatus;
+  note: string | null;
+  actor_id: string | null;
+  created_at: string;
+};
+
+export type Order = {
+  id: string;
+  order_no: string;
+  tracking_token: string;
+  shop_id: string | null;
+  shop_slug: string;
+  shop_name: string;
+  buyer_id: string | null;
+  buyer_name: string;
+  buyer_phone: string;
+  buyer_email: string | null;
+  channel: "shop_link" | "marketplace" | "whatsapp" | "facebook" | "instagram" | "manual";
+  status: OrderStatus;
+  fulfillment_method: FulfillmentMethod;
+  delivery_tier: DeliveryTier;
+  district: District;
+  town: string;
+  street_address: string | null;
+  notes: string | null;
+  payment_method: PaymentMethod;
+  payment_reference: string | null;
+  payment_status: PaymentStatus;
+  subtotal_mur: number;
+  delivery_fee_mur: number;
+  total_mur: number;
+  rider_info: string | null;
+  created_at: string;
+  updated_at: string;
+  items?: OrderItem[];
+  events?: OrderEvent[];
+};
+

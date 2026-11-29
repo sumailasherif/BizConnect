@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { StorefrontActions } from "./StorefrontActions";
+import { getUser } from "@/lib/auth";
 import { DISTRICT_LABELS } from "@/lib/districts";
 import { hasSupabaseEnv } from "@/lib/env";
 import {
@@ -36,6 +37,8 @@ interface ResolvedShopView {
   booking: BookingConfig | null;
   hasMapPin: boolean;
   items: [string, number][];
+  /** Account that owns the shop; null for showcase shops. */
+  ownerId: string | null;
 }
 
 async function resolveStorefront(slug: string): Promise<ResolvedShopView | null> {
@@ -43,7 +46,10 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
 
   if (hasSupabaseEnv()) {
     try {
-      const dbShop = await getShopBySlug(key);
+      const dbShop = await Promise.race([
+        getShopBySlug(key),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
+      ]);
       if (dbShop) {
         const district = DISTRICT_LABELS[dbShop.district] ?? "Mauritius";
         const catName = dbShop.category?.name_en ?? "Local Business";
@@ -87,6 +93,7 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
           booking: isService ? DEFAULT_BOOKING_CONFIG : null,
           hasMapPin: key in SHOWCASE_SHOPS,
           items: SHOWCASE_SHOPS[key]?.items ?? [],
+          ownerId: dbShop.owner_id,
         };
       }
     } catch {
@@ -137,6 +144,7 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
     booking: isBookable ? demo.booking || DEFAULT_BOOKING_CONFIG : null,
     hasMapPin: true,
     items: demo.items,
+    ownerId: null,
   };
 }
 
@@ -163,12 +171,19 @@ export async function generateMetadata({
 
 export default async function PublicShopPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ view?: string }>;
 }) {
   const { slug } = await params;
+  const { view } = await searchParams;
   const shop = await resolveStorefront(slug);
   if (!shop) notFound();
+
+  // The owner gets business tools; "?view=customer" shows what buyers see.
+  const isMine = shop.ownerId ? (await getUser())?.id === shop.ownerId : false;
+  const isOwner = isMine && view !== "customer";
 
   return (
     <>
@@ -178,12 +193,22 @@ export default async function PublicShopPage({
           <a href="/" className="logo">
             bazar
           </a>
+          {isOwner ? (
+            <nav className="top-nav" aria-label="Business">
+              <a href="/dashboard">Dashboard</a>
+              <a href="/dashboard#catalog">Products</a>
+              <a href="/dashboard#invoices">Invoices</a>
+              <a href="/dashboard#bookings">Bookings</a>
+            </nav>
+          ) : (
           <nav className="top-nav" aria-label="Primary">
             <a href="/index.html">Home</a>
             <a href="/map">Map</a>
             <a href="/resell">Resell</a>
             <a href="/index.html?drawer=orders">Orders</a>
           </nav>
+          )}
+          {isOwner ? null : (
           <div className="right">
             <a className="icon-btn" href="/index.html?drawer=messages" aria-label="Messages">
               <svg
@@ -217,21 +242,63 @@ export default async function PublicShopPage({
               </svg>
             </a>
           </div>
+          )}
         </div>
       </header>
 
       <main className="wrap" style={{ paddingTop: 18 }}>
+        {isMine ? (
+          <section
+            aria-label="Owner tools"
+            style={{
+              background: "var(--card)",
+              border: "1px solid var(--line)",
+              borderRadius: 18,
+              padding: 16,
+              marginBottom: 12,
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+            }}
+          >
+            <div>
+              <b style={{ display: "block" }}>
+                {isOwner ? "This is your shop" : "You're seeing your shop as a customer"}
+              </b>
+              <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+                {isOwner
+                  ? "Manage it from your business dashboard."
+                  : "Buyer buttons are shown below."}
+              </span>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <a href="/dashboard" className="btn btn-lime" style={{ minBlockSize: 44, padding: "0 16px" }}>
+                Go to dashboard
+              </a>
+              <a
+                href={isOwner ? `/s/${shop.slug}?view=customer` : `/s/${shop.slug}`}
+                className="btn btn-black"
+                style={{ minBlockSize: 44, padding: "0 16px" }}
+              >
+                {isOwner ? "See as customer" : "Back to owner view"}
+              </a>
+            </div>
+          </section>
+        ) : null}
+
         {/* Back Breadcrumb */}
         <div style={{ marginBottom: 12 }}>
           <a
-            href="/index.html"
+            href={isOwner ? "/dashboard" : "/index.html"}
             style={{
               fontSize: "0.8125rem",
               fontWeight: 600,
               color: "var(--muted)",
             }}
           >
-            ← Back to Bazar Marketplace
+            {isOwner ? "← Back to dashboard" : "← Back to Bazar Marketplace"}
           </a>
         </div>
 
@@ -465,12 +532,21 @@ export default async function PublicShopPage({
               bookingConfig={shop.booking}
               hasMapPin={shop.hasMapPin}
               items={shop.items}
+              isOwner={isOwner}
             />
           </div>
         </section>
       </main>
 
       {/* Mobile / Tablet Bottom Tab Bar */}
+      {isOwner ? (
+        <nav className="tab-bar t-caption" aria-label="Business">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/dashboard#catalog">Products</a>
+          <a href="/dashboard#invoices">Invoices</a>
+          <a href="/dashboard#bookings">Bookings</a>
+        </nav>
+      ) : (
       <nav className="tab-bar t-caption" aria-label="Bottom">
         <a href="/index.html">
           <span className="pill">
@@ -539,6 +615,7 @@ export default async function PublicShopPage({
           <span>Orders</span>
         </a>
       </nav>
+      )}
     </>
   );
 }

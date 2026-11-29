@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { BookingConfig } from "@/lib/showcase-shops";
 
 interface StorefrontActionsProps {
@@ -13,6 +13,8 @@ interface StorefrontActionsProps {
   bookingConfig?: BookingConfig | null;
   hasMapPin?: boolean;
   items: [string, number][];
+  /** The signed-in owner: no buttons for contacting or buying from yourself. */
+  isOwner?: boolean;
 }
 
 interface CartItem {
@@ -38,6 +40,7 @@ export function StorefrontActions({
   bookingConfig,
   hasMapPin,
   items,
+  isOwner,
 }: StorefrontActionsProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
@@ -45,6 +48,7 @@ export function StorefrontActions({
   const [justAdded, setJustAdded] = useState<string | null>(null);
 
   // 2-step Salon/Service Booking Flow (Date & Time -> Review & Confirm)
+  const bookingSheetRef = useRef<HTMLDivElement | null>(null);
   const [bookingService, setBookingService] = useState<{ title: string; price: number } | null>(null);
   const [bookingStep, setBookingStep] = useState<1 | 2>(1);
   const [weekOffset, setWeekOffset] = useState(0);
@@ -116,6 +120,9 @@ export function StorefrontActions({
     setBookingStep(1);
     setSelectedSlot("11:30");
     setBookingConfirmed(null);
+    setTimeout(() => {
+      bookingSheetRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
   }
 
   function submitBooking(e: React.FormEvent) {
@@ -239,6 +246,8 @@ export function StorefrontActions({
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Action Bar (WhatsApp · Message · Call · Directions · FB Share · Save) */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        {isOwner ? null : (
+          <>
         <a
           href={waHref}
           target="_blank"
@@ -270,6 +279,8 @@ export function StorefrontActions({
             Call {whatsappPhone}
           </a>
         ) : null}
+          </>
+        )}
         {hasMapPin ? (
           <a
             href={`/map?shop=${encodeURIComponent(shopSlug)}`}
@@ -299,6 +310,7 @@ export function StorefrontActions({
         >
           {copied ? "Copied ✓" : "Share"}
         </button>
+        {isOwner ? null : (
         <button
           type="button"
           onClick={() => setSaved((s) => !s)}
@@ -315,11 +327,13 @@ export function StorefrontActions({
         >
           {saved ? "♥" : "♡"}
         </button>
+        )}
       </div>
 
       {/* Screenshot-Matched 2-Step "Date and time" Salon & Service Booking UI */}
       {bookingService && bookable ? (
         <div
+          ref={bookingSheetRef}
           style={{
             background: "linear-gradient(165deg, #fbf8f4 0%, #f5efe6 100%)",
             color: "#141218",
@@ -600,9 +614,15 @@ export function StorefrontActions({
           <h2 className="t-h2">
             {bookable ? "Services & Bookable Packages" : "Shop Catalogue"}
           </h2>
+          {isOwner ? (
+            <a href="/dashboard#catalog" className="more">
+              Manage products ↗
+            </a>
+          ) : (
           <a href="/index.html?drawer=orders" className="more">
             Open Cart &amp; Delivery ↗
           </a>
+          )}
         </div>
 
         {items.length > 0 ? (
@@ -659,7 +679,7 @@ export function StorefrontActions({
                     <b style={{ fontSize: "1rem", fontWeight: 800 }}>
                       {price > 0 ? `Rs ${price.toLocaleString()}` : "Free Quote"}
                     </b>
-                    {bookable ? (
+                    {isOwner ? null : bookable ? (
                       <button
                         type="button"
                         onClick={() => openBookingFor(title, price)}
@@ -708,11 +728,12 @@ export function StorefrontActions({
             }}
           >
             <b className="t-h3" style={{ display: "block" }}>
-              First catalogue items coming soon
+              {isOwner ? "No products on your public page yet" : "First catalogue items coming soon"}
             </b>
             <p style={{ color: "var(--muted)", marginTop: 6 }}>
-              Message {shopName} directly above to ask about today&apos;s stock,
-              custom orders, or cash-on-delivery across Mauritius.
+              {isOwner
+                ? "You can build your product list in the dashboard. Showing it on this page isn't connected yet."
+                : `Message ${shopName} directly above to ask about today's stock, custom orders, or cash-on-delivery across Mauritius.`}
             </p>
           </div>
         )}
