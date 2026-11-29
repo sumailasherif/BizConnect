@@ -86,9 +86,12 @@ Shared: `brand.css`, `app.css`, `i18n.js` (EN / FR / Kreol), `doc-tools.js`
 ### Account system (29–30 Nov)
 - ✅ **Account page complete:** profile picture (crop to 320px), name, phone, email, preferences, password, sign out
 - ✅ **APIs ready:** `/api/me/avatar` (upload photo), `/api/me/profile` (save name, phone, language)
-- ⏳ **Pending:** Run `supabase/setup-account.sql` in Supabase → SQL Editor to create the `profiles` table, `shop-media` bucket, and security policies
-  - See `ACCOUNT_SETUP.md` for detailed instructions (2 min setup)
-  - Shops still need the tables from `supabase/migrations/`
+- ✅ **Database for Account:** checked on 29 Nov; `profiles` columns and the `shop-media` bucket exist (saving and photo upload not yet tested signed in).
+- ⏳ **Pending:** `categories` and `shops` tables are missing, so onboarding stops at step 2. The migrations need adapting first, because `profiles` already exists.
+- Supabase secret key was replaced after exposure; delete the old key in Supabase and update Vercel.
+
+### Shop screens (29 Nov)
+- Updated Home, Resell, Dashboard, storefront actions and showcase shop data; added a repairs category photo (not reviewed in a browser).
 
 ### Sign-in language menu (29 Nov)
 - Fixed: the language menu on `/auth` opened underneath the page (text showed through it and taps missed). The header now stacks above the page.

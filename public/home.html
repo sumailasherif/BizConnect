@@ -146,25 +146,37 @@
     }
     .book-btn:hover { background: var(--black-2); }
 
-    /* Calendar Booking Dialog */
-    .cal-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    /* Calendar Booking Dialog (Screenshot-matched Date & Time Flow) */
+    .bk-sheet { background: linear-gradient(165deg, #fbf8f4 0%, #f5efe6 100%) !important; color: #141218 !important; border-radius: 28px !important; padding: 20px 18px !important; width: min(94vw, 430px) !important; }
+    .bk-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .bk-circle { width: 36px; height: 36px; border-radius: 999px; background: #ffffff; border: 1px solid rgba(14,14,12,0.08); display: grid; place-items: center; font-weight: 700; color: #141218; cursor: pointer; }
+    .bk-month-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; }
+    .bk-month-row h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #141218; }
+    .cal-days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
     .cal-day {
-      padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--cream);
-      text-align: center; font-size: 11px; font-weight: 600; color: var(--muted);
+      padding: 11px 4px; border-radius: 999px; border: 1px solid rgba(14,14,12,0.08); background: #ffffff;
+      text-align: center; font-size: 11px; font-weight: 600; color: #6b665e; cursor: pointer;
     }
-    .cal-day b { display: block; font-size: 15px; color: var(--black); margin-top: 2px; }
-    .cal-day.on { background: var(--black); border-color: var(--black); color: #cfc7b4; }
-    .cal-day.on b { color: var(--lime); }
-    .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cal-day b { display: block; font-size: 15px; font-weight: 800; color: #141218; margin-top: 3px; }
+    .cal-day.on { background: #141218; border-color: #141218; color: rgba(255,255,255,0.78); box-shadow: 0 8px 18px rgba(20,18,24,0.22); }
+    .cal-day.on b { color: #ffffff; }
+    .bk-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: #6b665e; font-weight: 600; margin: 12px 0 6px; }
+    .bk-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .bk-legend i { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .bk-group-lbl { font-size: 12px; font-weight: 600; color: #6b665e; margin: 10px 0 6px; }
+    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .time-opt {
-      min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream);
-      font-size: 12.5px; font-weight: 600; color: var(--black);
+      min-height: 38px; border-radius: 999px; border: 1px solid rgba(14,14,12,0.08); background: #ffffff;
+      font-size: 12.5px; font-weight: 600; color: #141218; cursor: pointer;
     }
-    .time-opt.on { background: var(--lime); border-color: var(--lime-ink); color: var(--black); }
+    .time-opt.on { background: linear-gradient(135deg, #fde8e8 0%, #f3e8ff 48%, #d4f53c 100%); border-color: rgba(14,14,12,0.22); font-weight: 800; box-shadow: 0 5px 14px rgba(14,14,12,0.08); }
+    .time-opt.booked { background: rgba(14,14,12,0.07); color: #8e8a80; text-decoration: line-through; cursor: not-allowed; }
+    .time-opt.passed { background: rgba(14,14,12,0.03); color: #b8b3a6; cursor: not-allowed; }
+    .bk-cta { width: 100%; height: 48px; border-radius: 999px; background: #141218; color: #ffffff; font-size: 14px; font-weight: 700; margin-top: 12px; cursor: pointer; }
     .book-ok {
-      display: none; padding: 12px; border-radius: 12px;
-      background: rgba(212, 245, 60, 0.3); border: 1px solid var(--lime-ink);
-      font-size: 13px; font-weight: 600; color: var(--black);
+      display: none; padding: 12px; border-radius: 14px;
+      background: #ecfccb; border: 1px solid #84cc16;
+      font-size: 12.5px; font-weight: 700; color: #141218;
     }
     .book-ok.show { display: block; }
 
@@ -872,39 +884,39 @@
       </div>
     </section>
 
-    <!-- 3B. BOOK LOCAL SERVICES (Salons, Spas & Appointments Calendar) -->
+    <!-- 3B. BOOK LOCAL SERVICES (Real Mauritian Malls, Spas & Smart Home Pros) -->
     <section id="services">
       <div class="row-head">
         <div>
           <h2 class="t-h2">Book Salons &amp; Services</h2>
-          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Pick a date &amp; time slot — instant confirmation.</p>
+          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Pick a date &amp; time slot — instant confirmation across Mauritius.</p>
         </div>
-        <button type="button" class="more" onclick="selectShopCategory('salons', true)">All 6 salons ↓</button>
+        <button type="button" class="more" onclick="selectShopCategory('salons', true)">All 7 salons ↓</button>
       </div>
       <div class="srv-row">
         <article class="srv-card">
           <div class="srv-top">
-            <img src="photos/shop-salons-6.jpg" alt="Lagon Beauty & Hair Salon">
-            <div><b>Lagon Beauty &amp; Hair</b><span>Grand Baie · Hair &amp; Nails · 4.9★</span></div>
+            <img src="photos/shop-salons-4.jpg" alt="Johaness Spa Bagatelle">
+            <div><b>Johaness Spa</b><span>Bagatelle Mall · Moka · 5.0★</span></div>
           </div>
           <div class="srv-slots"><span>Today 11:30</span><span>14:00</span><span>16:30</span></div>
-          <div class="srv-foot"><b>From Rs 650</b><button type="button" class="book-btn" onclick="openBooking('Lagon Beauty & Hair', 'Hair Styling & Blowout', 'Rs 650')">Book slot</button></div>
+          <div class="srv-foot"><b>From Rs 1,600</b><button type="button" class="book-btn" onclick="openBooking('Johaness Spa (Bagatelle Mall)', '60-Min Aromatherapy Massage', 'Rs 1,600')">Book slot</button></div>
         </article>
         <article class="srv-card">
           <div class="srv-top">
-            <img src="photos/shop-salons-3.jpg" alt="Atelier Cut Barber Studio">
-            <div><b>Atelier Cut Studio</b><span>Port Louis · Barber &amp; Grooming · 4.8★</span></div>
+            <img src="photos/shop-salons-6.jpg" alt="L'Occitane Caudan">
+            <div><b>L'Occitane Beauty Lounge</b><span>Le Caudan Waterfront · Port Louis · 4.9★</span></div>
           </div>
-          <div class="srv-slots"><span>Today 10:00</span><span>13:00</span><span>17:00</span></div>
-          <div class="srv-foot"><b>From Rs 350</b><button type="button" class="book-btn" onclick="openBooking('Atelier Cut Studio', 'Fade & Beard Trim', 'Rs 350')">Book slot</button></div>
+          <div class="srv-slots"><span>Today 10:00</span><span>13:30</span><span>17:00</span></div>
+          <div class="srv-foot"><b>From Rs 750</b><button type="button" class="book-btn" onclick="openBooking('L\'Occitane Beauty Lounge (Caudan)', 'Shea & Immortelle Glow Facial', 'Rs 1,850')">Book slot</button></div>
         </article>
         <article class="srv-card">
           <div class="srv-top">
-            <img src="photos/shop-salons-4.jpg" alt="Zen Wellness Spa">
-            <div><b>Zen Wellness Spa</b><span>Curepipe · Massage &amp; Facials · 5.0★</span></div>
+            <img src="photos/cat-repairs.jpg" alt="MK Smart Life Ltd Grand Baie">
+            <div><b>MK Smart Life Ltd</b><span>Grand Baie · CCTV, Alarm &amp; Gate · 5.0★</span></div>
           </div>
-          <div class="srv-slots"><span>Today 12:00</span><span>15:00</span><span>18:00</span></div>
-          <div class="srv-foot"><b>From Rs 1,400</b><button type="button" class="book-btn" onclick="openBooking('Zen Wellness Spa', '60-Min Relaxing Massage', 'Rs 1,400')">Book slot</button></div>
+          <div class="srv-slots"><span>Today 10:30</span><span>14:30</span><span>16:00</span></div>
+          <div class="srv-foot"><b>Free Survey</b><button type="button" class="book-btn" onclick="openBooking('MK Smart Life Ltd (Grand Baie)', 'On-Site CCTV & Smart Security Survey', 'Free Quote')">Book slot</button></div>
         </article>
       </div>
     </section>
@@ -1268,39 +1280,53 @@
     </div>
   </dialog>
 
-  <!-- SERVICE BOOKING & CALENDAR MODAL (For Salons, Spas & Local Pros) -->
-  <dialog id="bookingDialog" class="loc-modal" closedby="any" aria-labelledby="bookTitle">
-    <div class="loc-top">
-      <div>
-        <b id="bookTitle">Book Appointment</b>
-        <div id="bookSub" style="font-size:12px;color:var(--muted);">Select date &amp; time</div>
-      </div>
-      <button type="button" class="dlg-close" style="width:32px;height:32px" aria-label="Close booking" onclick="document.getElementById('bookingDialog').close()">✕</button>
+  <!-- SERVICE BOOKING & CALENDAR MODAL (Screenshot-matched Date and Time 2-Step Flow) -->
+  <dialog id="bookingDialog" class="loc-modal bk-sheet" closedby="any" aria-labelledby="bookHeaderLabel">
+    <div class="bk-topbar">
+      <button type="button" class="bk-circle" id="bkBackBtn" aria-label="Back" onclick="bkBackOrClose()">←</button>
+      <b id="bookHeaderLabel" style="font-size:14.5px;">Date and time</b>
+      <button type="button" class="bk-circle" aria-label="Close booking" onclick="document.getElementById('bookingDialog').close()">✕</button>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px;">
-      <div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">Select Date · Nov / Dec</div>
-        <div class="cal-days" id="calDays">
-          <button type="button" class="cal-day on" onclick="pickDay(this, 'Sat 28 Nov')">Sat<b>28</b></button>
-          <button type="button" class="cal-day" onclick="pickDay(this, 'Sun 29 Nov')">Sun<b>29</b></button>
-          <button type="button" class="cal-day" onclick="pickDay(this, 'Mon 30 Nov')">Mon<b>30</b></button>
-          <button type="button" class="cal-day" onclick="pickDay(this, 'Tue 1 Dec')">Tue<b>1</b></button>
-          <button type="button" class="cal-day" onclick="pickDay(this, 'Wed 2 Dec')">Wed<b>2</b></button>
+
+    <div id="bkStep1">
+      <div id="bookTitle" style="font-size:13px;font-weight:700;color:#496100;"></div>
+      <div id="bookSub" style="font-size:11.5px;color:#6b665e;margin-bottom:4px;"></div>
+      <div class="bk-month-row">
+        <h3 id="bkMonthLabel">November</h3>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="bk-circle" style="width:30px;height:30px;" onclick="shiftBkWeek(-1)">‹</button>
+          <button type="button" class="bk-circle" style="width:30px;height:30px;" onclick="shiftBkWeek(1)">›</button>
         </div>
       </div>
-      <div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">Available Time Slots</div>
-        <div class="time-grid" id="timeGrid">
-          <button type="button" class="time-opt" onclick="pickTime(this, '10:00')">10:00</button>
-          <button type="button" class="time-opt on" onclick="pickTime(this, '11:30')">11:30</button>
-          <button type="button" class="time-opt" onclick="pickTime(this, '13:00')">13:00</button>
-          <button type="button" class="time-opt" onclick="pickTime(this, '14:30')">14:30</button>
-          <button type="button" class="time-opt" onclick="pickTime(this, '16:00')">16:00</button>
-          <button type="button" class="time-opt" onclick="pickTime(this, '17:30')">17:30</button>
+      <div class="cal-days" id="calDays"></div>
+      <div class="bk-legend">
+        <span><i style="background:#fff;border:1px solid #ccc;"></i>Available</span>
+        <span><i style="background:linear-gradient(135deg,#fbcfe8,#d4f53c);"></i>Chosen</span>
+        <span><i style="background:#d6d3cd;"></i>Booked</span>
+        <span><i style="border:1px dashed #c7c2b8;"></i>Passed</span>
+      </div>
+      <div class="bk-group-lbl">Morning</div>
+      <div class="time-grid" id="bkMorning"></div>
+      <div class="bk-group-lbl">Afternoon</div>
+      <div class="time-grid" id="bkAfternoon"></div>
+      <div class="bk-group-lbl">Evening</div>
+      <div class="time-grid" id="bkEvening"></div>
+      <button type="button" class="bk-cta" onclick="goBkStep2()">Continue</button>
+    </div>
+
+    <div id="bkStep2" style="display:none;flex-direction:column;gap:10px;margin-top:6px;">
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;border:1px solid rgba(14,14,12,0.08);">
+        <b id="bkRevSrv" style="display:block;font-size:14px;"></b>
+        <span id="bkRevShop" style="font-size:12px;color:#6b665e;"></span>
+        <div style="border-top:1px solid #eee;margin-top:8px;padding-top:8px;font-size:12.5px;display:flex;gap:14px;">
+          <span>📅 <b id="bkRevDay"></b></span>
+          <span>🕒 <b id="bkRevTime"></b></span>
         </div>
       </div>
+      <input type="text" id="bkCustName" placeholder="Your full name" style="height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(14,14,12,0.15);background:#fff;font:inherit;font-size:13.5px;color:#141218;">
+      <input type="tel" id="bkCustPhone" placeholder="WhatsApp number (e.g. 5 712 3456)" style="height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(14,14,12,0.15);background:#fff;font:inherit;font-size:13.5px;color:#141218;">
       <div class="book-ok" id="bookOk"></div>
-      <button type="button" class="btn btn-black" onclick="confirmBooking()">Confirm Appointment</button>
+      <button type="button" class="bk-cta" id="bkConfirmBtn" onclick="confirmBooking()">Confirm Booking</button>
     </div>
   </dialog>
 
@@ -2139,29 +2165,98 @@
     }
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
 
-    // Service Booking & Calendar logic
-    var selShop = "", selDay = "Sat 28 Nov", selTime = "11:30";
+    // Service Booking & Calendar logic (Screenshot-matched 2-step Date and Time flow)
+    var selShop = "", selSrv = "", selPrice = "", selDay = "", selTime = "11:30", bkWeek = 0, bkDayIdx = 1, bkStep = 1;
+    function renderBkCalendar() {
+      var base = new Date(); base.setHours(0,0,0,0); base.setDate(base.getDate() + bkWeek * 6);
+      var daysBox = document.getElementById("calDays");
+      daysBox.innerHTML = "";
+      for (var i = 0; i < 6; i++) {
+        var d = new Date(base); d.setDate(base.getDate() + i);
+        var dow = d.toLocaleDateString("en-US", { weekday: "short" });
+        var label = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+        if (i === bkDayIdx) {
+          selDay = label;
+          document.getElementById("bkMonthLabel").textContent = d.toLocaleDateString("en-US", { month: "long" });
+        }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day" + (i === bkDayIdx ? " on" : "");
+        btn.innerHTML = dow + "<b>" + d.getDate() + "</b>";
+        (function (idx) { btn.onclick = function () { bkDayIdx = idx; renderBkCalendar(); }; })(i);
+        daysBox.appendChild(btn);
+      }
+      var booked = { "11:00": 1, "15:00": 1, "15:30": 1 };
+      var passed = (bkWeek === 0 && bkDayIdx === 0) ? { "09:00": 1, "09:30": 1 } : {};
+      function fillSlots(id, arr) {
+        var box = document.getElementById(id); box.innerHTML = "";
+        arr.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          var cls = "time-opt";
+          if (selTime === t) cls += " on";
+          else if (passed[t]) cls += " passed";
+          else if (booked[t]) cls += " booked";
+          b.className = cls;
+          b.textContent = t;
+          if (!passed[t] && !booked[t]) {
+            b.onclick = function () { selTime = t; renderBkCalendar(); };
+          }
+          box.appendChild(b);
+        });
+      }
+      fillSlots("bkMorning", ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30"]);
+      fillSlots("bkAfternoon", ["13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30"]);
+      fillSlots("bkEvening", ["17:00","17:30","18:00","18:30"]);
+    }
+    function shiftBkWeek(dir) { bkWeek = Math.max(0, bkWeek + dir); renderBkCalendar(); }
     function openBooking(shop, srv, price) {
-      selShop = shop;
+      selShop = shop; selSrv = srv; selPrice = price; bkStep = 1; bkWeek = 0; bkDayIdx = 1; selTime = "11:30";
       document.getElementById("bookTitle").textContent = shop;
       document.getElementById("bookSub").textContent = srv + " · " + price;
+      document.getElementById("bookHeaderLabel").textContent = "Date and time";
+      document.getElementById("bkStep1").style.display = "block";
+      document.getElementById("bkStep2").style.display = "none";
       document.getElementById("bookOk").classList.remove("show");
+      document.getElementById("bkConfirmBtn").style.display = "block";
+      renderBkCalendar();
       document.getElementById("bookingDialog").showModal();
     }
-    function pickDay(btn, d) {
-      selDay = d;
-      document.querySelectorAll("#calDays .cal-day").forEach(function (b) { b.classList.remove("on"); });
-      btn.classList.add("on");
+    function goBkStep2() {
+      bkStep = 2;
+      document.getElementById("bookHeaderLabel").textContent = "Review & confirm";
+      document.getElementById("bkStep1").style.display = "none";
+      document.getElementById("bkStep2").style.display = "flex";
+      document.getElementById("bkRevSrv").textContent = selSrv + " · " + selPrice;
+      document.getElementById("bkRevShop").textContent = selShop;
+      document.getElementById("bkRevDay").textContent = selDay;
+      document.getElementById("bkRevTime").textContent = selTime;
     }
-    function pickTime(btn, t) {
-      selTime = t;
-      document.querySelectorAll("#timeGrid .time-opt").forEach(function (b) { b.classList.remove("on"); });
-      btn.classList.add("on");
+    function bkBackOrClose() {
+      if (bkStep === 2) {
+        bkStep = 1;
+        document.getElementById("bookHeaderLabel").textContent = "Date and time";
+        document.getElementById("bkStep1").style.display = "block";
+        document.getElementById("bkStep2").style.display = "none";
+      } else {
+        document.getElementById("bookingDialog").close();
+      }
     }
     function confirmBooking() {
+      var cname = (document.getElementById("bkCustName").value || "Mauritius Customer").trim();
+      var cphone = (document.getElementById("bkCustPhone").value || "").trim();
+      var id = "BK-" + Date.now().toString().slice(-4);
+      try {
+        var list = JSON.parse(localStorage.getItem("bazar-bookings") || "[]");
+        if (!Array.isArray(list)) list = [];
+        list.unshift({ id: id, customer: cname, phone: cphone, service: selSrv, shop: selShop, day: selDay, time: selTime, duration: 45, price: Number(String(selPrice).replace(/[^\d]/g, "")) || 0, status: "pending" });
+        localStorage.setItem("bazar-bookings", JSON.stringify(list));
+      } catch (e) {}
+      var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on Bazar Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
       var box = document.getElementById("bookOk");
-      box.textContent = "✓ Booked with " + selShop + " for " + selDay + " at " + selTime + "!";
+      box.innerHTML = "✓ Confirmed <b>#" + id + "</b> for " + selDay + " at " + selTime + "! <a href=\"https://wa.me/?text=" + encodeURIComponent(waMsg) + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:block;margin-top:6px;text-decoration:underline;color:#141218;\">Send Booking via WhatsApp ↗</a>";
       box.classList.add("show");
+      document.getElementById("bkConfirmBtn").style.display = "none";
     }
 
     syncSavedHearts();

@@ -866,6 +866,14 @@
           <button type="button" class="pay-pill on" data-pay="Cash on Delivery" onclick="toggleAcceptedPay(this)">Cash on Delivery</button>
           <button type="button" class="pay-pill" data-pay="Card" onclick="toggleAcceptedPay(this)">Card</button>
         </div>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px;">
+          <label style="font-size:11.5px;font-weight:700;color:var(--black-2);">Business WhatsApp (Mauritius)
+            <input type="tel" id="bizWaNumber" placeholder="e.g. 5 888 4444" oninput="saveSocialChannels()" style="margin-top:4px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font:inherit;width:100%;">
+          </label>
+          <label style="font-size:11.5px;font-weight:700;color:var(--black-2);">Facebook Marketplace / Page Link
+            <input type="url" id="bizFbUrl" placeholder="https://facebook.com/marketplace/..." oninput="saveSocialChannels()" style="margin-top:4px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font:inherit;width:100%;">
+          </label>
+        </div>
         <div style="margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="pill-btn pill-btn--outline" style="min-height:38px;font-size:12px;" onclick="shareShopFromDash(this)">Copy Storefront Link</button>
           <a href="/s/chelseas" id="settingsPublicLink" class="pill-btn pill-btn--lime" style="min-height:38px;font-size:12px;text-decoration:none;">View Live Shop ↗</a>
@@ -1013,6 +1021,18 @@
           <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">gift idea</button>
           <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">custom order</button>
           <button type="button" class="tag-chip" onclick="this.classList.toggle('on')">mcb juice</button>
+        </div>
+      </div>
+
+      <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="f-label" style="margin:0;">✦ AI Listing Description (Bazar · Facebook Marketplace · WhatsApp)</span>
+          <button type="button" class="mini-pill" style="background:var(--black);color:var(--lime);border-color:var(--black);" onclick="generateProductSocialDesc()">Generate with AI</button>
+        </div>
+        <textarea id="pSocialDesc" rows="3" placeholder="AI generates one ready-to-post description with price in Rs, MCB Juice, delivery & WhatsApp contact for Facebook Marketplace and WhatsApp." style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:12px;color:var(--black);resize:vertical;"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="mini-pill" id="pCopyFbBtn" onclick="postProductToFacebookMP()">Copy &amp; Post on Facebook Marketplace ↗</button>
+          <button type="button" class="mini-pill" style="background:var(--lime);border-color:var(--lime);" onclick="shareProductToWhatsApp()">Share on WhatsApp ↗</button>
         </div>
       </div>
 
@@ -2026,6 +2046,7 @@
                   document.getElementById("pPrice").value = Math.round(res.listing.priceMur || res.listing.marketAvgMur);
                 }
                 document.getElementById("pAiHint").textContent = "✓ AI filled details from your photo — review and save.";
+                generateProductSocialDesc();
               } else {
                 document.getElementById("pAiHint").textContent = "Photo attached! Enter name & price below.";
               }
@@ -2168,11 +2189,74 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
+    // Facebook Marketplace & Business WhatsApp Cross-Posting Helpers
+    var SOCIAL_KEY = "bazar-social-channels";
+    function loadSocialChannels() {
+      try { return JSON.parse(localStorage.getItem(SOCIAL_KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function initSocialChannels() {
+      var s = loadSocialChannels();
+      var w = document.getElementById("bizWaNumber"), f = document.getElementById("bizFbUrl");
+      if (w && s.wa) w.value = s.wa;
+      if (f && s.fb) f.value = s.fb;
+    }
+    function saveSocialChannels() {
+      var w = document.getElementById("bizWaNumber"), f = document.getElementById("bizFbUrl");
+      try {
+        localStorage.setItem(SOCIAL_KEY, JSON.stringify({
+          wa: w ? w.value.trim() : "",
+          fb: f ? f.value.trim() : ""
+        }));
+      } catch (e) {}
+    }
+    function generateProductSocialDesc() {
+      var name = (document.getElementById("pName").value || "").trim() || "New Arrival";
+      var price = Number(document.getElementById("pPrice").value) || 0;
+      var cat = document.getElementById("pCat").value || "Shop";
+      var tags = Array.prototype.slice.call(document.querySelectorAll("#pTagChips .tag-chip.on")).map(function (c) { return "#" + c.textContent.trim().replace(/\s+/g, ""); }).join(" ");
+      var s = loadSocialChannels();
+      var linkEl = document.getElementById("viewPublicShopLink");
+      var shopUrl = location.origin + ((linkEl && linkEl.getAttribute("href")) || "/s/chelseas");
+      var waClean = (s.wa || "").replace(/\D/g, "");
+      var waLine = waClean ? ("📲 Order on WhatsApp: +230 " + s.wa) : "📲 Message us on WhatsApp or order directly online";
+      var pays = Array.prototype.slice.call(document.querySelectorAll("#acceptedPayPills .pay-pill.on")).map(function (b) { return b.getAttribute("data-pay"); }).join(", ") || "MCB Juice, Cash on Delivery";
+      var txt =
+        "✨ " + name + (price ? " — Rs " + price.toLocaleString("en-US") : "") + " (" + cat + ")\n" +
+        "📍 Available at " + BUSINESS.name + " (" + BUSINESS.place + ") · Island-wide delivery & pickup.\n" +
+        "💳 Accepts: " + pays + "\n" +
+        waLine + " · 🛒 Shop: " + shopUrl + (tags ? "\n" + tags : "");
+      var box = document.getElementById("pSocialDesc");
+      if (box) box.value = txt;
+      return txt;
+    }
+    function postProductToFacebookMP() {
+      var box = document.getElementById("pSocialDesc");
+      var txt = (box && box.value.trim()) ? box.value.trim() : generateProductSocialDesc();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      var btn = document.getElementById("pCopyFbBtn");
+      if (btn) {
+        var orig = btn.textContent;
+        btn.textContent = "Copied! Opening FB Marketplace ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+      var s = loadSocialChannels();
+      window.open(s.fb || "https://www.facebook.com/marketplace/create/item", "_blank", "noopener,noreferrer");
+    }
+    function shareProductToWhatsApp() {
+      var box = document.getElementById("pSocialDesc");
+      var txt = (box && box.value.trim()) ? box.value.trim() : generateProductSocialDesc();
+      var s = loadSocialChannels();
+      var waClean = (s.wa || "").replace(/\D/g, "");
+      var target = waClean ? (waClean.indexOf("230") === 0 ? waClean : "230" + waClean) : "";
+      window.open("https://wa.me/" + target + "?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+    }
+
     // Boot O1–O6 merchant modules
     renderStorefrontStatus();
     renderCatalog();
     applyAiPrivacy();
     initAcceptedPayments();
+    initSocialChannels();
 
     /* ═════════ Live Dashboard Search, Notifications & Language Menu ═════════ */
     function filterDashboard(query) {

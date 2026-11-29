@@ -1233,7 +1233,32 @@
           <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Quatre Bornes')">Quatre Bornes</button>
           <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Grand Baie')">Grand Baie</button>
           <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Curepipe')">Curepipe</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Moka')">Moka</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Bagatelle Mall')">Bagatelle Mall</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Tribeca Mall')">Tribeca Mall</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'La Croisette')">La Croisette</button>
+        </div>
+      </div>
+
+      <!-- WhatsApp Contact + Facebook Marketplace Link & 1-Tap AI Cross-Post -->
+      <div class="opt-group" style="background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="opt-label" style="margin:0;">✦ Cross-Post with AI (Facebook Marketplace &amp; WhatsApp)</span>
+          <button type="button" class="ai-fill-btn" onclick="buildResellCrossPost(true)">Generate AI Post</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
+          <div>
+            <label for="sellerWa" style="font-size:11.5px;">Your WhatsApp (Mauritius)</label>
+            <input type="tel" id="sellerWa" placeholder="e.g. 5 712 3456" oninput="buildResellCrossPost(false)">
+          </div>
+          <div>
+            <label for="sellerFbLink" style="font-size:11.5px;">Facebook Marketplace Link (optional)</label>
+            <input type="url" id="sellerFbLink" placeholder="https://facebook.com/marketplace/item/...">
+          </div>
+        </div>
+        <textarea id="crossPostPreview" class="desc-box" style="min-height:84px;font-size:12px;background:var(--card);" placeholder="Tap 'Generate AI Post' (or 'Write it for me' above) — AI writes one ready-to-paste listing for Bazar, Facebook Marketplace & WhatsApp."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="opt-pill on" id="copyFbPostBtn" onclick="copyAndOpenFacebookMP()" style="flex:1 1 190px;justify-content:center;padding:9px 12px;">Copy &amp; Post to Facebook Marketplace ↗</button>
+          <button type="button" class="opt-pill" onclick="shareListingToWhatsApp()" style="flex:1 1 150px;justify-content:center;padding:9px 12px;background:var(--lime);border-color:var(--lime);color:#0e0e0c;font-weight:800;">Share on WhatsApp ↗</button>
         </div>
       </div>
 
@@ -1974,6 +1999,53 @@
       document.querySelectorAll("#askChips .ask-chip").forEach(function (c, i) { if (i < 3) c.classList.add("added"); });
       selectBlank(box);
       updateDescMeter();
+      buildResellCrossPost(false);
+    }
+
+    function buildResellCrossPost(autoEnsureDesc) {
+      var title = (document.getElementById("itemTitle").value || "").trim() || "Item for sale";
+      var price = Number(document.getElementById("itemPrice").value) || 0;
+      var descBox = document.getElementById("itemDesc");
+      if (autoEnsureDesc && !descBox.value.trim() && document.getElementById("itemTitle").value.trim()) {
+        suggestDescription();
+      }
+      var desc = (descBox.value || "").replace(/__/g, "Verified").trim();
+      var wa = (document.getElementById("sellerWa").value || "").trim();
+      var cleanWa = wa.replace(/\D/g, "");
+      var waLine = cleanWa ? ("📲 WhatsApp: +230 " + wa + " (https://wa.me/" + (cleanWa.indexOf("230") === 0 ? cleanWa : "230" + cleanWa) + ")") : "📲 Message me on WhatsApp or Bazar";
+      var marketBadge = (sellState.market && sellState.market.isCheaper && sellState.market.savingsPct > 0)
+        ? ("🔥 " + sellState.market.savingsPct + "% below Mauritius market average!\n")
+        : "";
+      var fbText =
+        "🇲🇺 FOR SALE: " + title + " (" + sellState.cond + ")" + (price ? " — Rs " + price.toLocaleString("en-US") : "") + "\n" +
+        marketBadge +
+        (desc ? desc + "\n" : "") +
+        "📍 Meetup / Pickup: " + sellState.town + ", Mauritius (or Same-Day Delivery)\n" +
+        waLine + "\n" +
+        "🛡️ Safe checkout available on Bazar Mauritius";
+      var out = document.getElementById("crossPostPreview");
+      if (out) out.value = fbText;
+      return fbText;
+    }
+
+    function copyAndOpenFacebookMP() {
+      var text = (document.getElementById("crossPostPreview").value || "").trim() || buildResellCrossPost(true);
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      var btn = document.getElementById("copyFbPostBtn");
+      if (btn) {
+        var orig = btn.textContent;
+        btn.textContent = "Copied! Opening FB Marketplace ✓";
+        setTimeout(function () { btn.textContent = orig; }, 2000);
+      }
+      var customUrl = (document.getElementById("sellerFbLink").value || "").trim();
+      window.open(customUrl || "https://www.facebook.com/marketplace/create/item", "_blank", "noopener,noreferrer");
+    }
+
+    function shareListingToWhatsApp() {
+      var text = (document.getElementById("crossPostPreview").value || "").trim() || buildResellCrossPost(true);
+      var wa = (document.getElementById("sellerWa").value || "").replace(/\D/g, "");
+      var target = wa ? (wa.indexOf("230") === 0 ? wa : "230" + wa) : "";
+      window.open("https://wa.me/" + target + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     }
 
     // How complete is the description? Length + details covered, capped while blanks remain.

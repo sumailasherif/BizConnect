@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { BookingConfig } from "@/lib/showcase-shops";
 
 interface StorefrontActionsProps {
@@ -23,6 +23,12 @@ interface CartItem {
   shop?: string;
 }
 
+const MORNING_SLOTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
+const AFTERNOON_SLOTS = ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
+const EVENING_SLOTS = ["17:00", "17:30", "18:00", "18:30"];
+const DEFAULT_BOOKED = new Set(["11:00", "15:00", "15:30"]);
+const DEFAULT_PASSED_TODAY = new Set(["09:00", "09:30"]);
+
 export function StorefrontActions({
   shopName,
   shopSlug,
@@ -38,20 +44,49 @@ export function StorefrontActions({
   const [saved, setSaved] = useState(false);
   const [justAdded, setJustAdded] = useState<string | null>(null);
 
-  // Service booking configurator state
+  // 2-step Salon/Service Booking Flow (Date & Time -> Review & Confirm)
   const [bookingService, setBookingService] = useState<{ title: string; price: number } | null>(null);
-  const [selectedDay, setSelectedDay] = useState<string>(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return d.toISOString().slice(0, 10);
-  });
-  const [selectedSlot, setSelectedSlot] = useState<string>(
-    bookingConfig?.slots?.[0] || "10:00",
-  );
+  const [bookingStep, setBookingStep] = useState<1 | 2>(1);
+  const [weekOffset, setWeekOffset] = useState(0);
+  const [selectedDayIdx, setSelectedDayIdx] = useState(1);
+  const [selectedSlot, setSelectedSlot] = useState("11:30");
   const [custName, setCustName] = useState("");
   const [custPhone, setCustPhone] = useState("");
   const [custNote, setCustNote] = useState("");
-  const [bookingConfirmed, setBookingConfirmed] = useState<string | null>(null);
+  const [bookingConfirmed, setBookingConfirmed] = useState<{
+    id: string;
+    waText: string;
+    summary: string;
+  } | null>(null);
+
+  const weekDays = useMemo(() => {
+    const out: { iso: string; dow: string; num: number; monthName: string; label: string; isFirstDay: boolean }[] = [];
+    const base = new Date();
+    base.setHours(0, 0, 0, 0);
+    base.setDate(base.getDate() + weekOffset * 6);
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      out.push({
+        iso: d.toISOString().slice(0, 10),
+        dow: d.toLocaleDateString("en-US", { weekday: "short" }),
+        num: d.getDate(),
+        monthName: d.toLocaleDateString("en-US", { month: "long" }),
+        label: d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }),
+        isFirstDay: weekOffset === 0 && i === 0,
+      });
+    }
+    return out;
+  }, [weekOffset]);
+
+  const activeDay = weekDays[selectedDayIdx] || weekDays[0];
+
+  function getSlotState(slot: string): "passed" | "booked" | "chosen" | "available" {
+    if (selectedSlot === slot) return "chosen";
+    if (activeDay?.isFirstDay && DEFAULT_PASSED_TODAY.has(slot)) return "passed";
+    if (DEFAULT_BOOKED.has(slot)) return "booked";
+    return "available";
+  }
 
   function addItemToCart(title: string, price: number) {
     try {
@@ -78,18 +113,15 @@ export function StorefrontActions({
 
   function openBookingFor(title: string, price: number) {
     setBookingService({ title, price });
-    setSelectedSlot(bookingConfig?.slots?.[0] || "10:00");
+    setBookingStep(1);
+    setSelectedSlot("11:30");
     setBookingConfirmed(null);
   }
 
   function submitBooking(e: React.FormEvent) {
     e.preventDefault();
-    if (!bookingService || !custName.trim()) return;
+    if (!bookingService || !custName.trim() || !activeDay) return;
     const id = "BK-" + Date.now().toString().slice(-4);
-    const dayObj = new Date(selectedDay + "T00:00:00");
-    const dayLabel = isNaN(dayObj.getTime())
-      ? selectedDay
-      : dayObj.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
     const record = {
       id,
       customer: custName.trim(),
@@ -97,10 +129,10 @@ export function StorefrontActions({
       service: bookingService.title,
       shop: shopName,
       shopSlug,
-      day: dayLabel,
-      date: selectedDay,
+      day: activeDay.label,
+      date: activeDay.iso,
       time: selectedSlot,
-      duration: bookingConfig?.durationMin || 60,
+      duration: bookingConfig?.durationMin || 45,
       price: bookingService.price,
       mode: bookingConfig?.mode || "In-Shop",
       status: "pending",
@@ -117,9 +149,12 @@ export function StorefrontActions({
     } catch {
       // ignore storage errors
     }
-    setBookingConfirmed(
-      `Booking #${id} sent to ${shopName} for ${dayLabel} at ${selectedSlot} (${record.mode}). It is now live in the Business Dashboard.`,
-    );
+    const waText = `Bonzour ${shopName}! I just booked #${id} on Bazar Mauritius:\n• Service: ${record.service}${record.price > 0 ? ` (Rs ${record.price.toLocaleString()})` : ""}\n• Date: ${record.day} at ${record.time}\n• Name: ${record.customer} (${record.phone})${record.note ? `\n• Details: ${record.note}` : ""}`;
+    setBookingConfirmed({
+      id,
+      waText,
+      summary: `Booking #${id} confirmed for ${activeDay.label} at ${selectedSlot}! Synced to Business Dashboard.`,
+    });
   }
 
   function shareShopLink() {
@@ -137,30 +172,82 @@ export function StorefrontActions({
   }
 
   const cleanDigits = whatsappPhone ? whatsappPhone.replace(/\D/g, "") : "";
-  const waHref = cleanDigits
-    ? `https://wa.me/${cleanDigits.startsWith("230") ? cleanDigits : `230${cleanDigits}`}?text=${encodeURIComponent(
-        `Bonzour ${shopName}! I found your business on Bazar Mauritius (/s/${shopSlug}) and would like to enquire.`,
-      )}`
-    : null;
-  const telHref = cleanDigits
-    ? `tel:+${cleanDigits.startsWith("230") ? cleanDigits : `230${cleanDigits}`}`
-    : null;
+  const waNumber = cleanDigits
+    ? cleanDigits.startsWith("230")
+      ? cleanDigits
+      : `230${cleanDigits}`
+    : "";
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    `Bonzour ${shopName}! I found your business on Bazar Mauritius (/s/${shopSlug}) and would like to enquire.`,
+  )}`;
+  const telHref = cleanDigits ? `tel:+${waNumber}` : null;
+
+  function renderSlotGroup(label: string, slots: string[]) {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--muted)" }}>{label}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+          {slots.map((slot) => {
+            const st = getSlotState(slot);
+            const disabled = st === "booked" || st === "passed";
+            return (
+              <button
+                key={slot}
+                type="button"
+                disabled={disabled}
+                onClick={() => setSelectedSlot(slot)}
+                style={{
+                  height: 40,
+                  borderRadius: 999,
+                  fontSize: "0.82rem",
+                  fontWeight: st === "chosen" ? 800 : 600,
+                  textDecoration: st === "booked" ? "line-through" : "none",
+                  cursor: disabled ? "not-allowed" : "pointer",
+                  border:
+                    st === "chosen"
+                      ? "1.5px solid rgba(14, 14, 12, 0.25)"
+                      : "1px solid var(--line)",
+                  background:
+                    st === "chosen"
+                      ? "linear-gradient(135deg, #fde8e8 0%, #f3e8ff 48%, #d4f53c 100%)"
+                      : st === "booked"
+                        ? "rgba(14, 14, 12, 0.07)"
+                        : st === "passed"
+                          ? "rgba(14, 14, 12, 0.03)"
+                          : "#ffffff",
+                  color:
+                    st === "booked"
+                      ? "#8e8a80"
+                      : st === "passed"
+                        ? "#b8b3a6"
+                        : "#0e0e0c",
+                  boxShadow:
+                    st === "chosen" ? "0 6px 16px rgba(14, 14, 12, 0.1)" : "none",
+                  transition: "transform .15s, box-shadow .15s",
+                }}
+              >
+                {slot}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      {/* Action Bar (WhatsApp · Call · Directions · Message · Share · Save) */}
+      {/* Action Bar (WhatsApp · Message · Call · Directions · FB Share · Save) */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-        {waHref ? (
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-black"
-            style={{ flex: "1 1 150px", minBlockSize: 44 }}
-          >
-            WhatsApp ↗
-          </a>
-        ) : null}
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-black"
+          style={{ flex: "1 1 150px", minBlockSize: 44 }}
+        >
+          WhatsApp ↗
+        </a>
         <a
           href={`/index.html?drawer=messages&shop=${encodeURIComponent(shopName)}`}
           className="btn btn-lime"
@@ -230,174 +317,281 @@ export function StorefrontActions({
         </button>
       </div>
 
-      {/* Service Booking Config Summary Strip */}
-      {bookable && bookingConfig ? (
+      {/* Screenshot-Matched 2-Step "Date and time" Salon & Service Booking UI */}
+      {bookingService && bookable ? (
         <div
           style={{
-            background: "var(--cream)",
+            background: "linear-gradient(165deg, #fbf8f4 0%, #f5efe6 100%)",
+            color: "#141218",
             border: "1px solid var(--line)",
-            borderRadius: 16,
-            padding: "12px 16px",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 12,
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ fontSize: "0.82rem", color: "var(--black-2)" }}>
-            <b style={{ color: "var(--black)" }}>Booking Config:</b>{" "}
-            {bookingConfig.mode} · {bookingConfig.durationMin} min slots ·{" "}
-            {bookingConfig.days.join(", ")} ·{" "}
-            {bookingConfig.depositMur > 0
-              ? `Rs ${bookingConfig.depositMur} deposit`
-              : "No deposit required"}
-          </div>
-          <span
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              color: "var(--lime-ink)",
-            }}
-          >
-            ● {bookingConfig.slots.length} daily slots open
-          </span>
-        </div>
-      ) : null}
-
-      {/* Interactive Service Booking Panel */}
-      {bookingService && bookable ? (
-        <form
-          onSubmit={submitBooking}
-          style={{
-            background: "var(--cream)",
-            border: "2px solid var(--black)",
-            borderRadius: 20,
-            padding: 18,
+            borderRadius: 28,
+            padding: "20px 18px",
+            maxWidth: 480,
+            boxShadow: "0 20px 50px rgba(14, 14, 12, 0.12)",
             display: "flex",
             flexDirection: "column",
-            gap: 12,
+            gap: 16,
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-            <div>
-              <div style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--lime-ink)" }}>
-                Book Service · {bookingConfig?.mode || "In-Shop"}
-              </div>
-              <b style={{ fontSize: "1.05rem" }}>
-                {bookingService.title}{" "}
-                {bookingService.price > 0
-                  ? `· Rs ${bookingService.price.toLocaleString()}`
-                  : "· Free Quote"}
-              </b>
-            </div>
+          {/* Top App Header inside Booking Sheet */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <button
+              type="button"
+              onClick={() => (bookingStep === 2 ? setBookingStep(1) : setBookingService(null))}
+              aria-label="Back"
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 999,
+                background: "#ffffff",
+                border: "1px solid rgba(14,14,12,0.08)",
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 700,
+              }}
+            >
+              ←
+            </button>
+            <b style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+              {bookingStep === 1 ? "Date and time" : "Review & confirm"}
+            </b>
             <button
               type="button"
               onClick={() => setBookingService(null)}
-              style={{ width: 34, height: 34, borderRadius: 999, border: "1px solid var(--line)", background: "var(--card)" }}
-              aria-label="Close booking form"
+              aria-label="Close"
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 999,
+                background: "#ffffff",
+                border: "1px solid rgba(14,14,12,0.08)",
+                display: "grid",
+                placeItems: "center",
+                fontSize: "0.85rem",
+              }}
             >
               ✕
             </button>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-            <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.78rem", fontWeight: 700 }}>
-              Preferred Date
-              <input
-                type="date"
-                required
-                value={selectedDay}
-                onChange={(e) => setSelectedDay(e.target.value)}
-                style={{ height: 40, padding: "0 12px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", font: "inherit" }}
-              />
-            </label>
-            <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.78rem", fontWeight: 700 }}>
-              Your Name
+          {bookingStep === 1 ? (
+            <>
+              {/* Month Title + Week Arrows */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 2 }}>
+                <div style={{ fontSize: "1.6rem", fontWeight: 800, letterSpacing: "-0.03em" }}>
+                  {activeDay?.monthName}
+                </div>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <button
+                    type="button"
+                    disabled={weekOffset === 0}
+                    onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 999,
+                      background: "#ffffff",
+                      border: "1px solid rgba(14,14,12,0.1)",
+                      opacity: weekOffset === 0 ? 0.4 : 1,
+                    }}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWeekOffset((w) => w + 1)}
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 999,
+                      background: "#ffffff",
+                      border: "1px solid rgba(14,14,12,0.1)",
+                    }}
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              {/* 6 Vertical Pill Day Capsules */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8 }}>
+                {weekDays.map((d, idx) => {
+                  const active = idx === selectedDayIdx;
+                  return (
+                    <button
+                      key={d.iso}
+                      type="button"
+                      onClick={() => setSelectedDayIdx(idx)}
+                      style={{
+                        padding: "12px 4px",
+                        borderRadius: 999,
+                        border: active ? "1px solid #141218" : "1px solid rgba(14,14,12,0.08)",
+                        background: active ? "#141218" : "#ffffff",
+                        color: active ? "#ffffff" : "#141218",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 4,
+                        boxShadow: active ? "0 8px 20px rgba(20,18,24,0.22)" : "none",
+                      }}
+                    >
+                      <span style={{ fontSize: "0.72rem", opacity: active ? 0.8 : 0.55, fontWeight: 600 }}>
+                        {d.dow}
+                      </span>
+                      <b style={{ fontSize: "0.98rem", fontWeight: 800 }}>{d.num}</b>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 4-State Status Legend */}
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 12,
+                  fontSize: "0.74rem",
+                  color: "#6b665e",
+                  fontWeight: 600,
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <i style={{ width: 10, height: 10, borderRadius: 999, background: "#ffffff", border: "1px solid #ccc", display: "inline-block" }} />
+                  Available
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <i style={{ width: 10, height: 10, borderRadius: 999, background: "linear-gradient(135deg, #fbcfe8, #d4f53c)", display: "inline-block" }} />
+                  Chosen
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <i style={{ width: 10, height: 10, borderRadius: 999, background: "#d6d3cd", display: "inline-block" }} />
+                  Booked
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <i style={{ width: 10, height: 10, borderRadius: 999, border: "1px dashed #c7c2b8", display: "inline-block" }} />
+                  Passed
+                </span>
+              </div>
+
+              {/* Morning / Afternoon / Evening Grids */}
+              {renderSlotGroup("Morning", MORNING_SLOTS)}
+              {renderSlotGroup("Afternoon", AFTERNOON_SLOTS)}
+              {renderSlotGroup("Evening", EVENING_SLOTS)}
+
+              {/* Bottom Pill Continue Button */}
+              <button
+                type="button"
+                onClick={() => setBookingStep(2)}
+                style={{
+                  marginTop: 6,
+                  height: 50,
+                  width: "100%",
+                  borderRadius: 999,
+                  background: "#141218",
+                  color: "#ffffff",
+                  fontWeight: 700,
+                  fontSize: "0.95rem",
+                  boxShadow: "0 10px 24px rgba(20,18,24,0.22)",
+                }}
+              >
+                Continue
+              </button>
+            </>
+          ) : (
+            <form onSubmit={submitBooking} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {/* Service Summary Card */}
+              <div
+                style={{
+                  background: "#ffffff",
+                  borderRadius: 18,
+                  padding: 14,
+                  border: "1px solid rgba(14,14,12,0.08)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <b>{bookingService.title}</b>
+                  <b style={{ color: "#496100" }}>
+                    {bookingService.price > 0 ? `Rs ${bookingService.price.toLocaleString()}` : "Free Quote"}
+                  </b>
+                </div>
+                <div style={{ fontSize: "0.8rem", color: "#6b665e" }}>
+                  {shopName} · {bookingConfig?.durationMin || 45} min · {bookingConfig?.mode || "In-Shop"}
+                </div>
+                <div style={{ borderTop: "1px solid #eee", paddingTop: 8, fontSize: "0.82rem", display: "flex", gap: 14, flexWrap: "wrap" }}>
+                  <span>📅 <b>{activeDay?.label}</b></span>
+                  <span>🕒 <b>{selectedSlot}</b></span>
+                </div>
+              </div>
+
               <input
                 type="text"
                 required
-                placeholder="e.g. Priya S."
+                placeholder="Your full name"
                 value={custName}
                 onChange={(e) => setCustName(e.target.value)}
-                style={{ height: 40, padding: "0 12px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", font: "inherit" }}
+                style={{ height: 44, padding: "0 14px", borderRadius: 14, border: "1px solid rgba(14,14,12,0.14)", background: "#ffffff", font: "inherit", color: "#141218" }}
               />
-            </label>
-            <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.78rem", fontWeight: 700 }}>
-              WhatsApp / Mobile (Mauritius)
               <input
                 type="tel"
                 required
-                placeholder="e.g. 5 712 3456"
+                placeholder="WhatsApp / Mobile (e.g. 5 712 3456)"
                 value={custPhone}
                 onChange={(e) => setCustPhone(e.target.value)}
-                style={{ height: 40, padding: "0 12px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", font: "inherit" }}
+                style={{ height: 44, padding: "0 14px", borderRadius: 14, border: "1px solid rgba(14,14,12,0.14)", background: "#ffffff", font: "inherit", color: "#141218" }}
               />
-            </label>
-          </div>
+              <input
+                type="text"
+                required={Boolean(bookingConfig?.requiresAddress)}
+                placeholder={bookingConfig?.notePlaceholder || "Address or special notes (optional)"}
+                value={custNote}
+                onChange={(e) => setCustNote(e.target.value)}
+                style={{ height: 44, padding: "0 14px", borderRadius: 14, border: "1px solid rgba(14,14,12,0.14)", background: "#ffffff", font: "inherit", color: "#141218" }}
+              />
 
-          <div>
-            <div style={{ fontSize: "0.78rem", fontWeight: 700, marginBottom: 6 }}>
-              Choose Time Slot ({bookingConfig?.durationMin || 60} min)
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {(bookingConfig?.slots || ["09:30", "11:00", "14:00", "16:00"]).map((slot) => (
+              {bookingConfirmed ? (
+                <div style={{ padding: 12, borderRadius: 14, background: "#ecfccb", border: "1px solid #84cc16", fontSize: "0.82rem", fontWeight: 700, display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div>✓ {bookingConfirmed.summary}</div>
+                  <a
+                    href={`https://wa.me/${waNumber}?text=${encodeURIComponent(bookingConfirmed.waText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      height: 38,
+                      borderRadius: 999,
+                      background: "#141218",
+                      color: "#d4f53c",
+                      textDecoration: "none",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Send Booking via WhatsApp ↗
+                  </a>
+                </div>
+              ) : (
                 <button
-                  key={slot}
-                  type="button"
-                  onClick={() => setSelectedSlot(slot)}
+                  type="submit"
                   style={{
-                    padding: "7px 14px",
+                    height: 50,
+                    width: "100%",
                     borderRadius: 999,
-                    fontSize: "0.8rem",
+                    background: "#141218",
+                    color: "#ffffff",
                     fontWeight: 700,
-                    background: selectedSlot === slot ? "var(--black)" : "var(--card)",
-                    color: selectedSlot === slot ? "var(--lime)" : "var(--black)",
-                    border: "1px solid var(--line)",
+                    fontSize: "0.95rem",
                   }}
                 >
-                  {slot}
+                  Confirm Booking
                 </button>
-              ))}
-            </div>
-          </div>
-
-          <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.78rem", fontWeight: 700 }}>
-            {bookingConfig?.requiresAddress ? "Mauritius Address / Pickup Details" : "Notes (optional)"}
-            <input
-              type="text"
-              required={Boolean(bookingConfig?.requiresAddress)}
-              placeholder={bookingConfig?.notePlaceholder || "Any notes for the business"}
-              value={custNote}
-              onChange={(e) => setCustNote(e.target.value)}
-              style={{ height: 40, padding: "0 12px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", font: "inherit" }}
-            />
-          </label>
-
-          {bookingConfirmed ? (
-            <div style={{ padding: "10px 14px", borderRadius: 12, background: "rgba(212,245,60,0.38)", color: "var(--black)", fontSize: "0.84rem", fontWeight: 700 }}>
-              ✓ {bookingConfirmed}
-            </div>
-          ) : null}
-
-          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={() => setBookingService(null)}
-              className="btn"
-              style={{ minBlockSize: 40, padding: "0 16px", background: "var(--card)", border: "1px solid var(--line)" }}
-            >
-              Close
-            </button>
-            <button
-              type="submit"
-              className="btn btn-black"
-              style={{ minBlockSize: 40, padding: "0 20px" }}
-            >
-              Confirm Booking Slot
-            </button>
-          </div>
-        </form>
+              )}
+            </form>
+          )}
+        </div>
       ) : null}
 
       {/* Catalogue / Services Section */}
@@ -448,7 +642,7 @@ export function StorefrontActions({
                       }}
                     >
                       {bookable
-                        ? `${bookingConfig?.mode || "In-Shop"} · ${bookingConfig?.durationMin || 60} min slot`
+                        ? `${bookingConfig?.mode || "In-Shop"} · ${bookingConfig?.durationMin || 45} min`
                         : "Mauritius delivery or store pickup"}
                     </p>
                   </div>
