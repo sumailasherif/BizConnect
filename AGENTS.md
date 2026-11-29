@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Session Continuity & Handover Rule
+
+1. At the start of every new conversation/session, read `HANDOVER.md` in the repository root to load full Bazar Mauritius architecture, design rules, and recent changes.
+2. At the end of every task that modifies code, UX, or architecture, update `HANDOVER.md` (specifically **Latest Changes Completed** and any new files/state keys) so the user can start a fresh session for the next task at any time without losing context.

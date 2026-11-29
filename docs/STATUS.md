@@ -6,6 +6,9 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**29 Nov, landing page on phones:** fixed sideways overflow, added finger swipe
+on the top carousel, and stopped taps from pausing the animations. Build passes;
+not tried on a phone.
 Screens are designed as **plain HTML prototypes** (one per screen), in your
 brand. On 28 Nov we started reconnecting the **old Supabase backend** (saved on
 the git branch `backup/old-build-2026-11-27`) to these screens.

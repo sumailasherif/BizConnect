@@ -29,8 +29,10 @@
       --muted: #4b5563;
       --lime-ink: #3f6212;
     }
+    html, body { overflow-x: clip; max-width: 100%; }
     body { background: var(--cream); color: var(--black); }
     main { padding-top: 14px; padding-bottom: 104px; }
+    .hero-card > *, .bento-cats > *, .bc-wide > *, .suite-grid > *, .assist-card > * { min-width: 0; }
 
     /* Scroll reveal animations */
     .reveal {
@@ -125,6 +127,8 @@
       font-weight: 500;
     }
 
+    .m-short { display: none; }
+    .m-full { display: inline; }
     .hero-slide-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     @media (min-width: 640px) { .hero-slide-bar { flex-wrap: nowrap; } }
     .slide-pill {
@@ -140,8 +144,10 @@
       background: var(--lime); transform-origin: left center;
       animation: pillProgress 4.2s linear forwards;
     }
-    .hero-card.paused .slide-pill.on::after,
     :root[data-motion="reduce"] .slide-pill.on::after { animation-play-state: paused; }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-card.paused .slide-pill.on::after { animation-play-state: paused; }
+    }
     @keyframes pillProgress {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
@@ -937,6 +943,143 @@
     .foot-legal { display: flex; flex-wrap: wrap; gap: 18px; }
     .foot-legal a { color: var(--black-2); font-weight: 700; }
     .foot-legal a:hover { text-decoration: underline; }
+
+    /* ───── 9. PHONE SCREEN FIT & NATIVE MOBILE APP POLISH (<= 767px) ───── */
+    @media (max-width: 767px) {
+      .sneak-card { padding: 26px 14px 0; border-radius: 22px; }
+      .sneak-big { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+      .sneak-sub { font-size: 0.88rem; padding: 0 4px; }
+      .phones-row {
+        margin-top: 22px;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding: 0 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .phones-row::-webkit-scrollbar { display: none; }
+      .phone-frame {
+        flex: 0 0 84%;
+        max-width: 286px;
+        scroll-snap-align: center;
+        min-height: 292px !important;
+        padding: 12px 13px 18px;
+        border-width: 4px;
+      }
+      .ring-wrap { width: 122px; height: 122px; }
+      .ring-inner { width: 96px; height: 96px; }
+      .ring-inner b { font-size: 19px; }
+    }
+
+    @media (max-width: 639px) {
+      main { padding-top: 10px; padding-bottom: 92px; }
+      .sec-block { margin-top: 26px; }
+      .app-bar .wrap { gap: 6px; }
+      .lang-btn { height: 34px; padding: 0 8px 0 5px; font-size: 11px; }
+      .lang-btn svg { width: 19px; height: 19px; }
+      #navCta { min-block-size: 34px !important; padding: 0 11px !important; font-size: 11.5px !important; }
+
+      .hero-card { border-radius: 22px; padding: 16px 14px 0; gap: 14px; }
+      .hero-left { padding-bottom: 2px; gap: 11px; }
+      .hero-slide-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        gap: 5px;
+        padding-bottom: 2px;
+      }
+      .hero-slide-bar::-webkit-scrollbar { display: none; }
+      .m-short { display: inline; }
+      .m-full { display: none; }
+      .hero-cta-row { display: grid !important; grid-template-columns: 1.15fr 0.95fr; gap: 7px !important; }
+      .hero-cta-row .btn { min-block-size: 40px !important; padding: 0 10px !important; font-size: 12px !important; justify-content: center; white-space: nowrap; }
+      .slide-pill { flex: none; padding: 5px 9px; font-size: 10.5px; }
+      .hero-arrow-btn { width: 27px; height: 27px; font-size: 14px; flex: none; }
+
+      .hero-title { font-size: clamp(1.55rem, 6.8vw, 2rem); line-height: 1.12; }
+      .hero-title em { padding: 0 6px 1px; border-radius: 8px; }
+      .hero-sub { font-size: 0.875rem; line-height: 1.48; }
+
+      .hero-promos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 100%;
+      }
+      .promo-tile { border-radius: 16px; padding: 12px; min-height: 124px; gap: 8px; }
+      .promo-badge { font-size: 9.5px; padding: 2px 7px; }
+      .promo-tile b { font-size: 0.88rem; line-height: 1.2; }
+      .promo-tile small { font-size: 11px; line-height: 1.3; }
+      .promo-cta { padding: 6px 10px; font-size: 10.5px; }
+
+      .hero-right { min-height: 252px; }
+      .hero-slide-layer { height: 252px; max-width: 100%; border-radius: 18px 18px 0 0; }
+      .hero-slide-layer--framed { height: 236px; border-radius: 18px 18px 0 0 !important; border-width: 3px; }
+      .hero-float-pill { bottom: 10px; left: 8px; right: 8px; max-width: none; padding: 8px 11px; border-radius: 13px; }
+      .hero-float-pill b { font-size: 12px; }
+      .hero-float-pill span { font-size: 10.5px; }
+      .hero-float-tag { font-size: 10px; padding: 4px 8px; }
+
+      .trust-strip { padding: 10px 12px; font-size: 11.5px; border-radius: 14px; gap: 6px; }
+      .trust-stars { font-size: 11px; }
+
+      .bc-tall { min-height: 232px; border-radius: 20px; padding: 14px; }
+      .bc-wide { grid-template-columns: 1fr 102px; padding: 14px; border-radius: 20px; gap: 10px; }
+      .bc-wide--img-left { grid-template-columns: 102px 1fr; }
+      .bc-wide img { height: 94px; border-radius: 12px; }
+      .bc-wide h3 { font-size: 0.96rem; }
+      .bc-wide p { font-size: 11.5px; }
+
+      .statement-card { padding: 24px 14px; border-radius: 22px; }
+      .statement-lead { font-size: 1.1rem; line-height: 1.45; }
+      .inline-chip { font-size: 0.92rem; padding: 1px 8px; border-radius: 8px; margin: 2px 0; }
+      .statement-big { font-size: 2rem; margin-top: 14px; }
+      .sys-card { padding: 18px 16px; border-radius: 20px; }
+
+      .pdf-stage { padding: 14px 10px 16px; border-radius: 22px; }
+      .pdf-controls-top { gap: 6px; }
+      .pdf-period-tabs button { padding: 5px 8px; font-size: 10.5px; }
+      .pdf-printer-head { padding: 10px 11px 11px; border-radius: 14px; }
+      .pdf-printer-meta { font-size: 10px; }
+      .pdf-clip { padding: 0 2px 10px; }
+      .pdf-sheet { padding: 12px 10px; border-radius: 0 0 14px 14px; }
+      .pdf-doc-head { flex-wrap: wrap; gap: 6px; }
+      .pdf-doc-title b { font-size: 11.5px; }
+      .pdf-doc-title small { font-size: 9.5px; }
+      .pdf-pnl-row { gap: 5px; }
+      .pdf-pnl-cell { padding: 6px 6px; min-width: 0; }
+      .pdf-pnl-cell small { font-size: 8.5px; }
+      .pdf-pnl-cell b { font-size: 11.5px; }
+      .pdf-pnl-cell em { font-size: 9px; }
+      .pdf-chan-row { grid-template-columns: 92px 1fr auto; gap: 6px; font-size: 10px; }
+      .pdf-chan-row b { font-size: 10px; }
+      .pdf-vat-box { padding: 7px 8px; font-size: 10px; }
+      .pdf-vat-line--total { font-size: 10.5px; }
+      .pdf-actions { gap: 5px; }
+      .pdf-act-btn { font-size: 10.5px; padding: 9px 5px; }
+
+      .suite-card { padding: 16px 14px; border-radius: 20px; }
+      .scan-mock { padding: 11px 12px; gap: 10px; }
+      .scan-frame { width: 52px; height: 52px; border-radius: 12px; }
+      .scan-meta b { font-size: 12.5px; }
+      .scan-meta span { font-size: 11px; }
+
+      .assist-card { padding: 20px 14px; border-radius: 22px; gap: 16px; }
+      .mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-switch button { padding: 8px 8px; font-size: 12px; text-align: center; }
+      .assist-log { padding: 12px; min-height: 148px; }
+      .assist-chips { padding: 0 12px 10px; gap: 6px; }
+
+      .cta-card { padding: 28px 16px; border-radius: 22px; }
+      .cta-row a { width: 100%; justify-content: center; }
+      .clean-footer { padding: 22px 16px 18px; border-radius: 22px; margin-top: 28px; }
+    }
+    @media (max-width: 350px) {
+      .hero-promos { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -984,9 +1127,9 @@
     <section class="hero-card" id="heroCarouselCard" aria-label="Bazar Mauritius hero" style="touch-action:pan-y;">
       <div class="hero-left">
         <div class="hero-slide-bar" role="tablist" aria-label="Platform highlights">
-          <button type="button" role="tab" aria-selected="true" class="slide-pill on" onclick="setHeroSlide(0, this, 1)">1 · One-Stop Mauritius App</button>
-          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(1, this, 1)">2 · Book Services &amp; Malls</button>
-          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(2, this, 1)">3 · AI SME &amp; VAT Suite</button>
+          <button type="button" role="tab" aria-selected="true" class="slide-pill on" onclick="setHeroSlide(0, this, 1)"><span class="m-full">1 · One-Stop Mauritius App</span><span class="m-short">1 · Shops</span></button>
+          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(1, this, 1)"><span class="m-full">2 · Book Services &amp; Malls</span><span class="m-short">2 · Bookings</span></button>
+          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(2, this, 1)"><span class="m-full">3 · AI SME &amp; VAT Suite</span><span class="m-short">3 · AI &amp; VAT</span></button>
           <span class="hero-arrow-group" aria-label="Slide controls">
             <button type="button" class="hero-arrow-btn" aria-label="Previous slide" onclick="stepHeroSlide(-1)">‹</button>
             <button type="button" class="hero-arrow-btn" aria-label="Next slide" onclick="stepHeroSlide(1)">›</button>
@@ -1002,7 +1145,7 @@
           </p>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:10px;">
           <a href="index.html" class="btn btn-black" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;">Explore Marketplace →</a>
           <a href="auth.html?role=business&mode=signup" class="btn" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;background:#ffffff;border:1px solid #d1d5db;color:#111827;">Open Free Shop</a>
         </div>
@@ -1645,12 +1788,17 @@
     var heroBusy = false;
 
     function updateHeroPills(idx) {
+      var bar = document.querySelector(".hero-slide-bar");
       document.querySelectorAll(".hero-slide-bar .slide-pill").forEach(function (b, i) {
         var active = i === idx;
         b.classList.remove("on");
         if (active) {
           void b.offsetWidth; // restart progress bar animation cleanly
           b.classList.add("on");
+          if (bar && bar.scrollWidth > bar.clientWidth) {
+            var targetLeft = Math.max(0, b.offsetLeft - 12);
+            bar.scrollTo({ left: targetLeft, behavior: "smooth" });
+          }
         }
         b.setAttribute("aria-selected", String(active));
       });
@@ -1731,7 +1879,7 @@
       if (heroAutoTimer) clearInterval(heroAutoTimer);
       if (isMotionReduced()) return;
       heroAutoTimer = setInterval(function () {
-        if (!heroPaused && !document.hidden) {
+        if (!document.hidden) {
           stepHeroSlide(1);
         }
       }, 4200);
@@ -1740,31 +1888,75 @@
     (function initHeroInteractions() {
       var card = document.getElementById("heroCarouselCard");
       if (!card) return;
-      card.addEventListener("mouseenter", function () {
-        heroPaused = true;
-        card.classList.add("paused");
-      });
-      card.addEventListener("mouseleave", function () {
-        heroPaused = false;
-        card.classList.remove("paused");
-      });
 
-      // Touch & Pointer Horizontal Swipe Gesture
-      var startX = null, startY = null;
-      card.addEventListener("pointerdown", function (e) {
+      // Native Mobile Touch Swipe anywhere on Hero Card (touchstart / touchmove / touchend with live thumb follow)
+      var tStartX = null, tStartY = null, tLastDx = 0, tAxis = null;
+      var copyStage = document.getElementById("heroCopyStage");
+
+      function clearDragPreview() {
+        var activeLayer = card.querySelector(".hero-slide-layer.on");
+        if (activeLayer) { activeLayer.style.transition = ""; activeLayer.style.transform = ""; }
+        if (copyStage) { copyStage.style.transition = ""; copyStage.style.transform = ""; }
+      }
+
+      card.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        tStartX = e.touches[0].clientX;
+        tStartY = e.touches[0].clientY;
+        tLastDx = 0;
+        tAxis = null;
+      }, { passive: true });
+
+      card.addEventListener("touchmove", function (e) {
+        if (tStartX === null || e.touches.length !== 1) return;
+        var dx = e.touches[0].clientX - tStartX;
+        var dy = e.touches[0].clientY - tStartY;
+        if (!tAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          tAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+        if (tAxis === "x") {
+          if (e.cancelable) e.preventDefault();
+          tLastDx = dx;
+          var damp = Math.max(-56, Math.min(56, dx * 0.36));
+          var activeLayer = card.querySelector(".hero-slide-layer.on");
+          if (activeLayer && !heroBusy) {
+            activeLayer.style.transition = "none";
+            activeLayer.style.transform = "translateX(" + damp + "px)";
+          }
+          if (copyStage && !heroBusy) {
+            copyStage.style.transition = "none";
+            copyStage.style.transform = "translateX(" + (damp * 0.65) + "px)";
+          }
+        }
+      }, { passive: false });
+
+      function finishTouchSwipe() {
+        if (tStartX === null) return;
+        var dx = tLastDx, axis = tAxis;
+        tStartX = null; tStartY = null; tLastDx = 0; tAxis = null;
+        clearDragPreview();
+        if (axis === "x" && Math.abs(dx) > 26) {
+          stepHeroSlide(dx < 0 ? 1 : -1);
+        }
+      }
+      card.addEventListener("touchend", finishTouchSwipe, { passive: true });
+      card.addEventListener("touchcancel", finishTouchSwipe, { passive: true });
+
+      // Desktop Mouse Drag Swipe Fallback
+      var mStartX = null, mStartY = null;
+      card.addEventListener("mousedown", function (e) {
         if (e.target.closest("a, button")) return;
-        startX = e.clientX;
-        startY = e.clientY;
+        mStartX = e.clientX; mStartY = e.clientY;
       });
-      card.addEventListener("pointerup", function (e) {
-        if (startX === null) return;
-        var dx = e.clientX - startX;
-        var dy = e.clientY - startY;
-        startX = null; startY = null;
+      card.addEventListener("mouseup", function (e) {
+        if (mStartX === null) return;
+        var dx = e.clientX - mStartX, dy = e.clientY - mStartY;
+        mStartX = null; mStartY = null;
         if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           stepHeroSlide(dx < 0 ? 1 : -1);
         }
       });
+
       resetHeroAuto();
     })();
 
@@ -2029,19 +2221,37 @@
       requestAnimationFrame(tick);
     }
 
+    function triggerRevealEl(el) {
+      if (el.classList.contains("in-view")) return;
+      el.classList.add("in-view");
+      if (el.classList.contains("phones-row")) animateCounter();
+    }
+
     if (reduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) { el.classList.add("in-view"); });
+      revealEls.forEach(triggerRevealEl);
     } else {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            if (entry.target.classList.contains("phones-row")) animateCounter();
+            triggerRevealEl(entry.target);
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.16 });
+      }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
       revealEls.forEach(function (el) { io.observe(el); });
+
+      // Mobile scroll & viewport fallback so phone browsers never leave elements stuck hidden
+      function checkMobileReveals() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach(function (el) {
+          if (el.classList.contains("in-view")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh * 0.94 && r.bottom > 0) triggerRevealEl(el);
+        });
+      }
+      window.addEventListener("scroll", checkMobileReveals, { passive: true });
+      window.addEventListener("resize", checkMobileReveals, { passive: true });
+      setTimeout(checkMobileReveals, 180);
     }
 
     (function initAutoPdfCycle() {
@@ -2051,11 +2261,11 @@
       var pdfIdx = 0;
       var pdfVisible = false;
       var pdfHovered = false;
-      pdfStage.addEventListener("mouseenter", function () { pdfHovered = true; });
-      pdfStage.addEventListener("mouseleave", function () { pdfHovered = false; });
+      pdfStage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pdfHovered = true; });
+      pdfStage.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") pdfHovered = false; });
       var pdfIo = new IntersectionObserver(function (entries) {
         pdfVisible = Boolean(entries[0] && entries[0].isIntersecting);
-      }, { threshold: 0.35 });
+      }, { threshold: 0.12 });
       pdfIo.observe(pdfStage);
 
       setInterval(function () {
