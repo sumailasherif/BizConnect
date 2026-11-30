@@ -8,6 +8,10 @@ import type { NextConfig } from "next";
 const SCREENS = "account|auth|business|dashboard|home|map|preview|resell|onboarding";
 
 const nextConfig: NextConfig = {
+  // The agent reads its caption skill from disk, so ship it with the AI routes.
+  outputFileTracingIncludes: {
+    "/api/ai/*": ["src/lib/ai/skills/**/*.md"],
+  },
   turbopack: {
     // Keep Turbopack rooted here: a package-lock.json in a parent folder
     // otherwise makes Next warn and walk outside the repo.

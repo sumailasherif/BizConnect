@@ -924,7 +924,7 @@
             </div>
             <div class="r-visual">
               <div class="r-vis-back" aria-hidden="true"></div>
-              <div class="r-vis-card"><img src="photos/resell-macbook.jpg" alt="Peer to peer gadgets"></div>
+              <div class="r-vis-card" style="padding:6px;"><img src="photos/resell-real-scooter-1.jpg" alt="Real seller scooter photo" style="object-fit:cover;mix-blend-mode:normal;border-radius:16px;"></div>
             </div>
           </div>
 
@@ -1035,25 +1035,30 @@
           <span>Verified Sellers</span>
         </div>
         <div class="fab-spot" onclick="openDetail(ads[0])">
-          <img src="photos/resell-iphone.jpg" alt="iPhone 13 Pro" style="border-radius:14px;background:#f4f8eb;padding:6px;">
-          <small>iPhone 13 Pro 256GB · Escrow</small>
-          <span class="buy-pill">+ Buy Rs 24,500</span>
+          <img src="photos/resell-real-scooter-1.jpg" alt="125cc Commuter Scooter" style="width:100%;height:92px;object-fit:cover;border-radius:14px;">
+          <small>Honda 125cc Scooter · 2 Angles</small>
+          <span class="buy-pill">+ Buy Rs 46,500</span>
         </div>
       </div>
     </div>
 
-    <!-- Search + Post Free Ad Bar -->
+    <!-- Search + Voice + Post Free Ad Bar -->
     <form class="jiji-search" onsubmit="event.preventDefault(); renderAds();">
       <div class="js-box">
         <select id="areaFilter" class="js-loc" aria-label="Filter by Mauritian town" onchange="renderAds()">
           <option value="all">All Mauritius</option>
           <option value="Port Louis">Port Louis</option>
           <option value="Quatre Bornes">Quatre Bornes</option>
+          <option value="Rose Hill">Rose Hill</option>
           <option value="Grand Baie">Grand Baie</option>
           <option value="Curepipe">Curepipe</option>
           <option value="Moka">Moka</option>
+          <option value="Vacoas">Vacoas</option>
         </select>
-        <input type="search" id="adQuery" placeholder="Search sofas, fashion, appliances, phones, cars…" aria-label="Search secondhand listings" oninput="renderAds()">
+        <input type="search" id="adQuery" placeholder="Search scooters, bikes, phones, laptops, furniture…" aria-label="Search secondhand listings" oninput="renderAds()">
+        <button type="button" class="bazar-mic-btn" style="margin-right:5px;" title="Speak to search" aria-label="Voice search secondhand items" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'adQuery', function(){ renderAds(); })">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
         <button type="submit" class="js-go" aria-label="Search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -1184,11 +1189,11 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--lime-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
         <div><b>Face + ID Verified Seller · Bazar Escrow:</b> Money stays locked safely until you inspect the item and confirm handover.</div>
       </div>
-      <!-- Message, Call & Voice Interaction Options (In-App, Zero Browser Alerts) -->
+      <!-- Message, Call & Voice Interaction Options (Colored High-UI Icons) -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="document.getElementById('detailDialog').close(); openChat(currentAd);"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Message</button>
-        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="startSellerCall(currentAd)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Call</button>
-        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="sendVoiceNote(currentAd)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice</button>
+        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="document.getElementById('detailDialog').close(); openChat(currentAd);"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>Message</button>
+        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="startSellerCall(currentAd)"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0EA5E9"/><path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/></svg>Call</button>
+        <button type="button" class="opt-pill" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="sendVoiceNote(currentAd)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voice</button>
       </div>
       <div class="split-cta">
         <button type="button" class="btn-out" onclick="makeOfferInChat(currentAd)">Make Offer</button>
@@ -1392,7 +1397,7 @@
       <div class="opt-group" style="background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <span class="opt-label" style="margin:0;">✦ Cross-Post with AI (Facebook Marketplace &amp; WhatsApp)</span>
-          <button type="button" class="ai-fill-btn" onclick="buildResellCrossPost(true)">Generate AI Post</button>
+          <button type="button" class="ai-fill-btn" onclick="generateAiPost(this)">Generate AI Post</button>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
           <div>
@@ -1405,9 +1410,10 @@
           </div>
         </div>
         <textarea id="crossPostPreview" class="desc-box" style="min-height:84px;font-size:12px;background:var(--card);" placeholder="Tap 'Generate AI Post' (or 'Write it for me' above) — AI writes one ready-to-paste listing for Bazar, Facebook Marketplace & WhatsApp."></textarea>
+        <p id="crossPostNote" role="status" style="font-size:11.5px;color:var(--muted);margin:0;" hidden>AI isn't available right now, so this is a simple draft.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="opt-pill on" id="copyFbPostBtn" onclick="copyAndOpenFacebookMP()" style="flex:1 1 190px;justify-content:center;padding:9px 12px;">Copy &amp; Post to Facebook Marketplace ↗</button>
-          <button type="button" class="opt-pill" onclick="shareListingToWhatsApp()" style="flex:1 1 150px;justify-content:center;padding:9px 12px;background:var(--lime);border-color:var(--lime);color:#0e0e0c;font-weight:800;">Share on WhatsApp ↗</button>
+          <button type="button" class="opt-pill on" id="copyFbPostBtn" onclick="copyAndOpenFacebookMP()" style="flex:1 1 190px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1877F2"/><path d="M19.8 17.2l.5-3.4h-3.2v-2.2c0-.9.5-1.8 1.9-1.8h1.5V6.9s-1.3-.2-2.6-.2c-2.7 0-4.4 1.6-4.4 4.6v2.5h-3v3.4h3v8.3h3.6v-8.3h2.7Z" fill="#FFFFFF"/></svg>Copy &amp; Post to Facebook</button>
+          <button type="button" class="opt-pill" onclick="shareListingToWhatsApp()" style="flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;background:var(--lime);border-color:var(--lime);color:#0e0e0c;font-weight:800;"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>Share on WhatsApp</button>
         </div>
       </div>
 
@@ -1451,14 +1457,86 @@
 
   <script>
     var ads = [
-      { id: 1, title: "iPhone 13 Pro 256GB — Battery 92%, Unlocked", price: 24500, orig: 38000, cat: "phones", town: "Quatre Bornes", cond: "Like New", rating: "4.9", seller: "Kevin R. · Verified", img: "photos/resell-iphone.jpg" },
-      { id: 2, title: "Apple MacBook Pro 14\" Space Grey (16GB / 512GB)", price: 58000, orig: 84000, cat: "laptops", town: "Port Louis", cond: "Like New", rating: "5.0", seller: "Ebene Tech · Verified", img: "photos/resell-macbook.jpg" },
-      { id: 3, title: "Apple AirPods Max Silver — With Smart Case", price: 16500, orig: 26000, cat: "audio", town: "Grand Baie", cond: "Like New", rating: "4.9", seller: "Claire D. · Verified", img: "photos/resell-headphones.jpg" },
-      { id: 4, title: "Apple AirPods (3rd Gen) — Sealed Box", price: 6200, orig: 8900, cat: "audio", town: "Moka", cond: "Sealed", rating: "4.9", seller: "Bagatelle Deals · Verified", img: "photos/resell-earbuds.jpg" },
-      { id: 5, title: "Longines Master Collection Automatic Watch", price: 32000, orig: 48000, cat: "watches", town: "Curepipe", cond: "Like New", rating: "5.0", seller: "Marc L. · Verified", img: "photos/resell-watch.jpg" },
-      { id: 6, title: "Nike Air Jordan 1 Sneakers (EU 42 · Box Included)", price: 4800, orig: 7500, cat: "fashion", town: "Port Louis", cond: "Like New", rating: "4.8", seller: "Nadia K. · Verified", img: "photos/resell-sneakers.jpg" },
-      { id: 7, title: "Apple iPad Mini 64GB Wi-Fi — Mint Condition", price: 14900, orig: 22500, cat: "laptops", town: "Quatre Bornes", cond: "Gently Used", rating: "4.9", seller: "Dev P. · Verified", img: "photos/resell-tablet.jpg" },
-      { id: 8, title: "Toyota Yaris Hatchback 2021 — Clean Service History", price: 495000, orig: 620000, cat: "vehicles", town: "Port Louis", cond: "Gently Used", rating: "4.8", seller: "Yash Motors · Verified", img: "photos/resell-car.jpg" }
+      {
+        id: 1,
+        title: "Honda Activa 125cc Scooter (2022) — Daily Commuter, Runs Great",
+        price: 46500, orig: 68000, cat: "vehicles", town: "Quatre Bornes", cond: "Gently Used", rating: "4.9",
+        seller: "Rohan S. · Verified",
+        img: "photos/resell-real-scooter-1.jpg",
+        photos: ["photos/resell-real-scooter-1.jpg", "photos/resell-real-scooter-2.jpg"],
+        specs: ["125cc Automatic", "14,200 km", "Fitness valid 2027"],
+        desc: "Selling my personal 125cc scooter parked at home in Quatre Bornes. Starts first push, serviced every 3,000 km, minor normal bumper scuffs shown honestly in photos. Come inspect & test ride."
+      },
+      {
+        id: 2,
+        title: "iPhone 13 Pro 256GB Sierra Blue — Box, Cable & 91% Battery",
+        price: 24500, orig: 38000, cat: "phones", town: "Curepipe", cond: "Like New", rating: "4.9",
+        seller: "Kevin R. · Verified",
+        img: "photos/resell-real-iphone-1.jpg",
+        photos: ["photos/resell-real-iphone-1.jpg", "photos/resell-real-iphone-2.jpg"],
+        specs: ["256GB Unlocked", "Battery 91%", "Original Box + Cable"],
+        desc: "Personal phone upgraded this week. Taken real photos on my dining table & in hand so you can see both front screen and back cameras clearly. Never opened or repaired."
+      },
+      {
+        id: 3,
+        title: "Kawasaki 250cc Street Motorcycle — Helmet Included, Clean Papers",
+        price: 118000, orig: 165000, cat: "vehicles", town: "Rose Hill", cond: "Gently Used", rating: "5.0",
+        seller: "Tariq M. · Verified",
+        img: "photos/resell-real-moto.jpg",
+        photos: ["photos/resell-real-moto.jpg", "photos/resell-real-scooter-2.jpg"],
+        specs: ["250cc Manual", "18,500 km", "Helmet Included"],
+        desc: "Kept under carport in Rose Hill. Smooth clutch and engine, good tyres, road tax & fitness up to date. Helmet included."
+      },
+      {
+        id: 4,
+        title: "MacBook Pro 14\" Space Grey (16GB / 512GB) + MagSafe Charger",
+        price: 58000, orig: 84000, cat: "laptops", town: "Port Louis", cond: "Like New", rating: "5.0",
+        seller: "Adrien L. · Verified",
+        img: "photos/resell-real-laptop.jpg",
+        photos: ["photos/resell-real-laptop.jpg"],
+        specs: ["M-Series · 16GB RAM", "512GB SSD", "MagSafe Charger"],
+        desc: "Used on my home study desk for design work. Zero dead pixels, keyboard clean, battery cycle count 84."
+      },
+      {
+        id: 5,
+        title: "Apple AirPods Max Silver — With Smart Case (Home Use Only)",
+        price: 16500, orig: 26000, cat: "audio", town: "Grand Baie", cond: "Gently Used", rating: "4.9",
+        seller: "Claire D. · Verified",
+        img: "photos/resell-real-headphones.jpg",
+        photos: ["photos/resell-real-headphones.jpg"],
+        specs: ["Active Noise Cancelling", "Smart Case Included"],
+        desc: "Real photo on my living room table. Ear cushions freshly cleaned, noise cancellation works perfectly."
+      },
+      {
+        id: 6,
+        title: "PlayStation 5 Disc Edition + Wireless Controller",
+        price: 19500, orig: 28900, cat: "laptops", town: "Moka", cond: "Like New", rating: "4.9",
+        seller: "Dev P. · Verified",
+        img: "photos/resell-ps5.jpg",
+        photos: ["photos/resell-ps5.jpg"],
+        specs: ["Disc Edition 825GB", "DualSense Controller", "HDMI 2.1"],
+        desc: "Adult-owned living room PS5 in Moka, quiet fan, controller has zero stick drift."
+      },
+      {
+        id: 7,
+        title: "Mirrorless Camera + 18-55mm Lens — Hobbyist Owned",
+        price: 23000, orig: 34000, cat: "audio", town: "Quatre Bornes", cond: "Gently Used", rating: "4.8",
+        seller: "Nadia K. · Verified",
+        img: "photos/resell-camera.jpg",
+        photos: ["photos/resell-camera.jpg"],
+        specs: ["24MP Sensor", "Clean Lens + Strap"],
+        desc: "Great for travel and portraits around Mauritius. Sensor clean, includes battery, charger and neck strap."
+      },
+      {
+        id: 8,
+        title: "3-Seater Modern Fabric Sofa — Moving House Sale",
+        price: 12500, orig: 21000, cat: "home", town: "Vacoas", cond: "Gently Used", rating: "4.8",
+        seller: "Maya B. · Verified",
+        img: "photos/resell-sofa.jpg",
+        photos: ["photos/resell-sofa.jpg"],
+        specs: ["3-Seater · 210cm", "Smoke-Free Home"],
+        desc: "Comfortable 3-seater sofa in Vacoas, firm cushions, easy ground-floor loading."
+      }
     ];
 
     var activeCat = "all";
@@ -2577,27 +2655,44 @@
 
       list.forEach(function (a, idx) {
         var disc = a.orig ? Math.round((1 - a.price / a.orig) * 100) : 0;
+        var photosArr = (a.photos && a.photos.length) ? a.photos : [a.img];
         var card = document.createElement("article");
-        card.className = "ad-card";
+        card.className = "ad-card scroll-pop";
         card.style.animationDelay = Math.min(idx * 0.045, 0.32) + "s";
+        var angleIdx = 0;
         card.onclick = function (ev) {
           if (ev.target.closest(".ad-save")) return;
+          if (ev.target.closest(".ad-angle-btn")) return;
           if (ev.target.closest(".ad-msg")) { openChat(a); return; }
           openDetail(a);
         };
+        var angleBtnHtml = photosArr.length > 1
+          ? '<button type="button" class="ad-angle-btn" aria-label="Switch camera angle">📷 1/' + photosArr.length + ' angles ↻</button>'
+          : '<span class="ad-angle-btn" style="pointer-events:none;opacity:0.88;">📷 Real photo</span>';
         card.innerHTML =
           '<div class="ad-ph">' +
-            '<img src="' + a.img + '"' + (/^data:image\//.test(a.img) ? ' class="user-photo"' : '') + ' alt="' + a.title.replace(/"/g, "&quot;") + '" loading="lazy">' +
+            '<img src="' + photosArr[0] + '" class="user-photo" alt="' + a.title.replace(/"/g, "&quot;") + '" loading="lazy">' +
             '<span class="ad-cond">' + a.cond + '</span>' +
-            '<button type="button" class="ad-msg" aria-label="Message seller about ' + a.title.replace(/"/g, "&quot;") + '"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></button>' +
+            angleBtnHtml +
+            '<button type="button" class="ad-msg" aria-label="Message seller about ' + a.title.replace(/"/g, "&quot;") + '" style="background:#25D366;color:#fff;"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg></button>' +
             '<button type="button" class="ad-save" aria-label="Save listing ' + a.title.replace(/"/g, "&quot;") + '" onclick="this.classList.toggle(\'saved\')"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button>' +
           '</div>' +
           '<div class="ad-body">' +
             '<button type="button" class="ad-open-btn">' + a.title + '</button>' +
             '<div class="ad-price">Rs ' + a.price.toLocaleString() + '</div>' +
             (disc > 0 ? '<div class="ad-disc-row"><span class="ad-disc">-' + disc + '% cheaper</span><span class="ad-orig">Market Rs ' + a.orig.toLocaleString() + '</span></div>' : '') +
-            '<div class="ad-meta"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lime-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>★ <b>' + a.rating + '</b></span><span>•</span><span>' + a.town + '</span></div>' +
+            '<div class="ad-meta"><svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg><span>' + a.town + '</span><span>•</span><span>★ <b>' + a.rating + '</b></span></div>' +
           '</div>';
+        if (photosArr.length > 1) {
+          var ab = card.querySelector(".ad-angle-btn");
+          var imEl = card.querySelector(".ad-ph img");
+          ab.onclick = function (ev) {
+            ev.stopPropagation();
+            angleIdx = (angleIdx + 1) % photosArr.length;
+            imEl.src = photosArr[angleIdx];
+            ab.textContent = "📷 " + (angleIdx + 1) + "/" + photosArr.length + " angles ↻";
+          };
+        }
         grid.appendChild(card);
       });
     }
@@ -2855,6 +2950,48 @@
       buildResellCrossPost(false);
     }
 
+    // The last AI post, kept while the form it was written from is unchanged.
+    var aiPost = null;
+
+    function generateAiPost(btn) {
+      var title = (document.getElementById("itemTitle").value || "").trim();
+      aiPost = null;
+      var draft = buildResellCrossPost(true);
+      if (!title) return;
+      var out = document.getElementById("crossPostPreview");
+      var note = document.getElementById("crossPostNote");
+      var lang = "en";
+      try { lang = localStorage.getItem("bazar-lang") || "en"; } catch (e) {}
+      var tr = window.bazarT || function (s) { return s; };
+      var payload = {
+        lang: lang,
+        title: title.slice(0, 140),
+        price: Number(document.getElementById("itemPrice").value) || undefined,
+        category: String(sellState.cat || ""),
+        condition: String(sellState.cond || ""),
+        description: (document.getElementById("itemDesc").value || "").replace(/[^.\n]*__[^.\n]*\.?/g, "").trim().slice(0, 1200),
+        specs: getChosenSpecsList().slice(0, 12).map(function (s) { return (s.label + ": " + s.value).slice(0, 120); }),
+        town: String(sellState.town || ""),
+        savingsPct: (sellState.market && sellState.market.isCheaper && sellState.market.savingsPct > 0) ? sellState.market.savingsPct : undefined,
+        whatsapp: (document.getElementById("sellerWa").value || "").trim().slice(0, 30)
+      };
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = tr("Writing your post…");
+      note.hidden = true;
+      fetch("/api/ai/caption", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.error);
+          // Don't overwrite anything typed while waiting.
+          if (out.value !== draft) return;
+          aiPost = { draft: draft, facebook: res.facebook, whatsapp: res.whatsapp };
+          out.value = res.facebook;
+        })
+        .catch(function () { note.hidden = false; })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
+    }
+
     function buildResellCrossPost(autoEnsureDesc) {
       var title = (document.getElementById("itemTitle").value || "").trim() || "Item for sale";
       var price = Number(document.getElementById("itemPrice").value) || 0;
@@ -2882,6 +3019,8 @@
         waLine + "\n" +
         "🛡️ Safe checkout available on Bazar Mauritius";
       var out = document.getElementById("crossPostPreview");
+      if (aiPost && aiPost.draft === fbText) return out.value;
+      aiPost = null;
       if (out) out.value = fbText;
       return fbText;
     }
@@ -2901,6 +3040,7 @@
 
     function shareListingToWhatsApp() {
       var text = (document.getElementById("crossPostPreview").value || "").trim() || buildResellCrossPost(true);
+      if (aiPost && text === aiPost.facebook.trim()) text = aiPost.whatsapp;
       var wa = (document.getElementById("sellerWa").value || "").replace(/\D/g, "");
       var target = wa ? (wa.indexOf("230") === 0 ? wa : "230" + wa) : "";
       window.open("https://wa.me/" + target + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
@@ -3061,8 +3201,8 @@
 
       function resetTimer() {
         clearInterval(tmr);
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        tmr = setInterval(function () { window.goResellSlide(cur + 1); }, 5200);
+        if (document.documentElement.getAttribute("data-motion") === "reduce") return;
+        tmr = setInterval(function () { window.goResellSlide(cur + 1); }, 4800);
       }
 
       if (banner) {
@@ -3070,12 +3210,23 @@
         banner.addEventListener("pointerup", function (e) {
           if (startX === null) return;
           var dx = e.clientX - startX; startX = null;
-          if (Math.abs(dx) > 40) window.goResellSlide(cur + (dx < 0 ? 1 : -1));
+          if (Math.abs(dx) > 36) window.goResellSlide(cur + (dx < 0 ? 1 : -1));
         });
+        var tStartX = null;
+        banner.addEventListener("touchstart", function (e) {
+          if (e.touches && e.touches.length === 1) tStartX = e.touches[0].clientX;
+        }, { passive: true });
+        banner.addEventListener("touchend", function (e) {
+          if (tStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - tStartX;
+          tStartX = null;
+          if (Math.abs(dx) > 34) window.goResellSlide(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
       }
       resetTimer();
     })();
   </script>
+  <script src="bazar-ai-client.js"></script>
   <script src="doc-tools.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>

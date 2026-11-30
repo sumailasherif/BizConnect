@@ -861,6 +861,10 @@
   T("Camera is blocked. Allow it in your browser's site settings, or use the button below.", "La caméra est bloquée. Autorisez-la dans les réglages du site, ou utilisez le bouton ci-dessous.", "Kamera bloke. Permet li dan reglaz sit-la, ouswa servi bouton anba-la.");
   T("No camera found. Use the button below to choose a photo.", "Aucune caméra trouvée. Utilisez le bouton ci-dessous pour choisir une photo.", "Pena kamera. Servi bouton anba-la pou swazir enn foto.");
 
+  /* ───────────── AI captions ───────────── */
+  T("Writing your post…", "Rédaction de votre publication…", "Pe ekrir ou post…");
+  T("AI isn't available right now, so this is a simple draft.", "L'IA n'est pas disponible pour le moment : voici un brouillon simple.", "AI pa disponib aster, alor ala enn brouyon senp.");
+
   /* ───────────── Real sign-in (auth.html) ───────────── */
   T("Send code", "Recevoir un code", "Avoy mwa enn kod");
   T("Sending…", "Envoi…", "Pe avoye…");

@@ -15,6 +15,9 @@ import {
   type ChatMessage,
   type ToolCall,
 } from "@/lib/ai/deepseek-client";
+import { loadCaptionSkill, wantsCaption } from "@/lib/ai/captions";
+import { fallbackText } from "@/lib/ai/fallback-text";
+import { languageRule, type AppLang } from "@/lib/ai/language";
 import { getUser } from "@/lib/auth";
 import { ORDER_TOKENS_COOKIE, parseTrackingTokensCookie } from "@/lib/orders";
 import { getMyShop } from "@/lib/shops";
@@ -40,12 +43,6 @@ export interface BazarAgentResult {
   model: string;
   source: "deepseek" | "live-db-fallback";
 }
-
-const LANG_NAMES: Record<"en" | "fr" | "mfe", string> = {
-  en: "English",
-  fr: "French (Français)",
-  mfe: "Mauritian Kreol (Kreol Morisien)",
-};
 
 export async function resolveCallerAuth(): Promise<AgentCallerAuth> {
   let userId: string | null = null;
@@ -77,9 +74,12 @@ export async function resolveCallerAuth(): Promise<AgentCallerAuth> {
   return { userId, merchantShop, trackingTokens };
 }
 
+function appLang(ctx: AgentClientContext): AppLang {
+  return ctx.lang === "fr" || ctx.lang === "mfe" ? ctx.lang : "en";
+}
+
 function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): string {
-  const lang = ctx.lang && LANG_NAMES[ctx.lang] ? ctx.lang : "en";
-  const langName = LANG_NAMES[lang];
+  const lang = appLang(ctx);
   const mode = ctx.mode === "business" ? "business" : "customer";
   const loc = ctx.location || ctx.business?.place || "Mauritius";
   const bizName = auth.merchantShop?.name || ctx.business?.name || "Your Mauritian Shop";
@@ -87,7 +87,7 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   return [
     "You are Bazar Assist — the intelligent real-time AI Agent for Bazar Mauritius (hyperlocal marketplace, 2-step service booking, peer-to-peer Escrow resell, and AI SME + 15% MRA VAT suite).",
     `Active Mode: ${mode === "business" ? `BUSINESS / MERCHANT COPILOT for "${bizName}" (${loc})` : `CUSTOMER / SHOPPER CONCIERGE (User location: ${loc})`}.`,
-    `Language Rule: Reply naturally in ${langName} unless the user's latest message is clearly written in another one of Mauritius's three languages (English, Français, or Kreol Morisien), in which case match the user's language.`,
+    languageRule(lang),
     "Geographic Scope: Strictly Mauritius only (Bagatelle Mall, Tribeca Mall, Le Caudan Waterfront, Grand Baie La Croisette, Phoenix Mall, Cascavelle, Curepipe, Port Louis, Quatre Bornes, Rose Hill, Moka, Tamarin, Flic en Flac, Mahébourg, Blue Bay, Flacq, Goodlands). Never invent fictional shops or Rodrigues addresses.",
     "Real-Time Database & Tool Access:",
     "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% real.",
@@ -100,6 +100,8 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
     "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
   ].join("\n");
 }
+
+const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
 
 function splitWhatsappDraft(rawText: string): {
   reply: string;
@@ -129,6 +131,7 @@ export async function buildLiveDatabaseFallback(
 ): Promise<BazarAgentResult> {
   const q = question.toLowerCase();
   const mode = state.clientContext.mode ?? "customer";
+  const t = fallbackText(appLang(state.clientContext));
 
   if (mode === "business" || /vat|tva|mra|profit|margin|revenue|overdue|invoice|stock|inventory/.test(q)) {
     const data = (await executeBazarTool(
@@ -158,28 +161,18 @@ export async function buildLiveDatabaseFallback(
     let draft: string | null = null;
     if (/overdue|unpaid|remind|chase|whatsapp/.test(q) && ov.invoices.length > 0) {
       const first = ov.invoices[0]!;
-      draft = `Bonzour ${first.party}! Friendly reminder from ${data.business.name || "our shop"} regarding invoice #${first.ref} (Rs ${Math.round(first.amount).toLocaleString("en-US")}). You can settle easily via MCB Juice. Thank you!`;
+      draft = t.reminder(first.party, data.business.name || t.ourShop, first.ref, rs(first.amount));
     }
 
-    const shopTitle = data.business.name || "your shop";
-    const lines: string[] = [
-      `👋 Here is a quick, simple summary for **${shopTitle}**:`,
-      "",
-      `💰 **Total sales:** Rs ${Math.round(m.revenueMur).toLocaleString("en-US")}`,
-      `📈 **Money kept (after costs):** Rs ${Math.round(m.netProfitMur).toLocaleString("en-US")}`,
-      `🧾 **Tax to set aside (15% VAT):** Rs ${Math.round(m.estimatedNetMraVatDueMur).toLocaleString("en-US")}`,
-      ov.count > 0
-        ? `⏳ **Unpaid customer bills:** ${ov.count} bill${ov.count > 1 ? "s" : ""} waiting (Rs ${Math.round(ov.totalMur).toLocaleString("en-US")})`
-        : "✅ **Unpaid customer bills:** None — everyone has paid!",
-    ];
-    if (data.inventorySummary.lowStockAlertCount > 0) {
-      const cnt = data.inventorySummary.lowStockAlertCount;
-      lines.push(
-        `📦 **Stock check:** ${cnt} product${cnt > 1 ? "s are" : " is"} running low and may need restocking soon.`,
-      );
-    } else {
-      lines.push("📦 **Stock check:** All your products have plenty of stock.");
-    }
+    const lines = t.business({
+      shop: data.business.name || t.yourShop,
+      sales: rs(m.revenueMur),
+      kept: rs(m.netProfitMur),
+      vat: rs(m.estimatedNetMraVatDueMur),
+      unpaidCount: ov.count,
+      unpaidTotal: rs(ov.totalMur),
+      lowStock: data.inventorySummary.lowStockAlertCount,
+    });
 
     return {
       reply: lines.join("\n"),
@@ -206,21 +199,12 @@ export async function buildLiveDatabaseFallback(
     };
     const top = res.bookableProviders.slice(0, 3);
     const lines = top.length
-      ? [
-          "🗓️ **Services ready to book right now:**",
-          "",
-          ...top.map(
-            (p) =>
-              `✨ **${p.name}** (${p.location}) — Open at ${p.availableSlots.slice(0, 3).join(", ")}`,
+      ? t.services(
+          top.map(
+            (p) => `✨ **${p.name}** (${p.location}): ${p.availableSlots.slice(0, 3).join(", ")}`,
           ),
-          "",
-          "👇 Tap any service below to pick your date & time.",
-        ]
-      : [
-          "🗓️ **Book local services in 2 taps:**",
-          "",
-          "✨ Spas, salons, home repairs, smart security & airport transfers across Mauritius.",
-        ];
+        )
+      : t.noServices;
     return {
       reply: lines.join("\n"),
       whatsappDraft: null,
@@ -250,23 +234,16 @@ export async function buildLiveDatabaseFallback(
   };
 
   const topShops = shopRes.matches.slice(0, 3);
-  const reply = topShops.length
-    ? [
-        "🛍️ **Here are the best matches near you:**",
-        "",
-        ...topShops.map(
-          (s) =>
-            `📍 **${s.name}** (${s.location})${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""}`,
-        ),
-        "",
-        "🚚 Same-day delivery (free from Rs 1,500) & MCB Juice accepted.",
-      ].join("\n")
-    : [
-        "🇲🇺 **Explore 55+ Mauritian shops & services:**",
-        "",
-        "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe & more.",
-        "🚚 Same-day island-wide delivery or free store pickup.",
-      ].join("\n");
+  const reply = (
+    topShops.length
+      ? t.shops(
+          topShops.map(
+            (s) =>
+              `📍 **${s.name}** (${s.location})${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""}`,
+          ),
+        )
+      : t.noShops
+  ).join("\n");
 
   return {
     reply,
@@ -278,12 +255,20 @@ export async function buildLiveDatabaseFallback(
   };
 }
 
-function buildConversationMessages(
+async function buildConversationMessages(
   options: RunBazarAgentOptions,
   auth: AgentCallerAuth,
-): ChatMessage[] {
+): Promise<ChatMessage[]> {
   const ctx = options.context ?? {};
-  const systemPrompt = buildSystemPrompt(ctx, auth);
+  let systemPrompt = buildSystemPrompt(ctx, auth);
+
+  const captionSkill = wantsCaption(options.message) ? await loadCaptionSkill() : "";
+  if (captionSkill) {
+    systemPrompt +=
+      "\n\nThe user wants something to post. Follow the skill below instead of the short style rules. " +
+      "Put the Facebook version in your reply and the WhatsApp version inside <whatsapp_draft>...</whatsapp_draft>.\n\n" +
+      captionSkill;
+  }
 
   // Compact live context snapshot so DeepSeek immediately knows whether live metrics/orders exist
   const snapshotSummary: Record<string, unknown> = {
@@ -335,7 +320,7 @@ export async function runBazarAgentJson(
     return buildLiveDatabaseFallback(options.message, state);
   }
 
-  const messages = buildConversationMessages(options, auth);
+  const messages = await buildConversationMessages(options, auth);
   const activeModel = options.useProModel ? cfg.proModel : cfg.model;
 
   try {
@@ -454,7 +439,7 @@ export function createBazarAgentStream(
         encodeSse("status", { phase: "thinking", model: activeModel }),
       );
 
-      const messages = buildConversationMessages(options, auth);
+      const messages = await buildConversationMessages(options, auth);
 
       try {
         // Up to 2 tool-calling rounds before streaming the final grounded response
