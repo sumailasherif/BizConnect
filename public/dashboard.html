@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Business Dashboard</title>
+  <title>BizConnect — Business Dashboard</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="bazar-assist.css">
@@ -547,7 +547,7 @@
   <!-- CLEAN TOP APP BAR -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
       <nav class="top-nav">
         <a href="dashboard.html" class="on">Dashboard</a>
         <a href="#catalog" id="navCatalogLink" onclick="switchDashTab('catalog'); return false;">Products</a>
@@ -2816,7 +2816,7 @@
         .map(function (i) { return i.getAttribute("data-pay"); }).join(", ") || "MCB Juice, Cash on Delivery";
       var lines = [
         "✨ " + (BUSINESS.name || "Our shop") + " — " + (BUSINESS.categoryLabel || "local shop") + " in " + (BUSINESS.place || "Mauritius"),
-        "🛍️ Browse and order on Bazar: " + shopUrl
+        "🛍️ Browse and order on BizConnect: " + shopUrl
       ];
       if (socialWaOk(s.wa)) lines.push("📲 WhatsApp: +230 " + s.wa.slice(0, 4) + " " + s.wa.slice(4));
       lines.push("💳 Payment: " + pays);
@@ -3430,7 +3430,7 @@
     }
 
     function signOut() {
-      if (!confirm("Sign out of Bazar?")) return;
+      if (!confirm("Sign out of BizConnect?")) return;
       fetch("/api/auth/sign-out", { method: "POST" }).finally(function () { location.href = "/auth"; });
     }
 

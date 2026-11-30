@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Home</title>
+  <title>BizConnect — Home</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="bazar-assist.css">
@@ -472,7 +472,7 @@
       to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Scroll-Reveal Stagger Animation (Active on Phones, Tablets & Desktops unless Bazar motion is explicitly reduced) */
+    /* Scroll-Reveal Stagger Animation (Active on Phones, Tablets & Desktops unless BizConnect motion is explicitly reduced) */
     .reveal-up {
       opacity: 0; transform: translateY(22px) scale(0.985);
       transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1065,7 +1065,7 @@
   <!-- APP BAR (Customer View: Home, Map, Resell, Orders + Messages, Cart, Language, Profile Dropdown) -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
       <nav class="top-nav">
         <a href="index.html" class="on" data-text="nav.home">Home</a>
         <a href="map.html" data-text="nav.map">Map</a>
@@ -1122,7 +1122,7 @@
     <div class="home-greet" data-bazar-greeting aria-live="polite"></div>
 
     <!-- 1. TOP SMILING CUSTOMER HERO PICTURE -->
-    <section class="home-hero-banner" aria-label="Welcome to Bazar Mauritius">
+    <section class="home-hero-banner" aria-label="Welcome to BizConnect Mauritius">
       <img class="hero-bg" src="photos/home-smiling-customer.jpg" alt="Smiling Mauritian shopper at courtyard mall" fetchpriority="high">
       <div class="home-hero-content">
         <span class="home-hero-kicker">🇲🇺 Local Mauritian Businesses</span>
@@ -1352,7 +1352,7 @@
       <a href="business.html" class="biz">
         <div>
           <b data-text="biz.title">Own a business?</b>
-          <p class="t-body" data-text="biz.text">Open your shop on Bazar with smart invoicing, camera scan &amp; live insights. Free to start.</p>
+          <p class="t-body" data-text="biz.text">Open your shop on BizConnect with smart invoicing, camera scan &amp; live insights. Free to start.</p>
         </div>
         <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
@@ -1919,7 +1919,7 @@
         name: s.name,
         meta: (s.categoryName || "Local business") + " · " + [s.town, s.district].filter(Boolean).join(", "),
         tagline: s.description || "",
-        badge: s.unclaimed ? "Directory listing" : (s.verified ? "Verified" : "New on Bazar"),
+        badge: s.unclaimed ? "Directory listing" : (s.verified ? "Verified" : "New on BizConnect"),
         dist: 1.5,
         rating: s.rating || "New",
         revs: s.reviews || 0,
@@ -2324,7 +2324,7 @@
         var cleanPhone = s.phone ? s.phone.replace(/\D/g, "") : "";
         var waNum = cleanPhone ? (cleanPhone.indexOf("230") === 0 ? cleanPhone : "230" + cleanPhone) : "";
         var waBtnHtml = waNum
-          ? '<a href="https://wa.me/' + waNum + '?text=' + encodeURIComponent("Bonzour " + s.name + "! Found you on Bazar Mauritius.") + '" target="_blank" rel="noopener noreferrer" title="WhatsApp ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</a>'
+          ? '<a href="https://wa.me/' + waNum + '?text=' + encodeURIComponent("Bonzour " + s.name + "! Found you on BizConnect Mauritius.") + '" target="_blank" rel="noopener noreferrer" title="WhatsApp ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</a>'
           : '<button type="button" title="Message ' + s.name.replace(/"/g, "&quot;") + '" onclick="openMessages(\'' + safeName + '\', \'' + s.img + '\', \'' + s.meta.replace(/'/g, "\\'") + '\')" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</button>';
         var callBtnHtml = waNum
           ? '<a href="tel:+' + waNum + '" title="Call ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.call + '</a>'
@@ -2745,7 +2745,7 @@
           ts: ts,
           unread: ts > readAt,
           kind: "order",
-          title: "Order #" + (o.order_no || o.id) + " · " + (o.shop_name || "Bazar"),
+          title: "Order #" + (o.order_no || o.id) + " · " + (o.shop_name || "BizConnect"),
           body: (statusMap[o.status] || "Order update") + " · Rs " + Number(o.total_mur || o.total || 0).toLocaleString("en-US"),
           when: formatRelativeTime(ts)
         });
@@ -3367,7 +3367,7 @@
               id: "local-" + Date.now(),
               order_no: "BZR-" + String(Date.now()).slice(-6),
               shop_slug: payload.items[0].shopSlug || "bazar",
-              shop_name: payload.items[0].shop || "Bazar Shop",
+              shop_name: payload.items[0].shop || "BizConnect Shop",
               buyer_name: payload.buyerName,
               buyer_phone: payload.buyerPhone,
               buyer_email: payload.buyerEmail || null,
@@ -3533,7 +3533,7 @@
         }
 
         var waLines =
-          "Bonzour " + (o.shop_name || "Bazar") + "! Order #" + o.order_no + ":\n" +
+          "Bonzour " + (o.shop_name || "BizConnect") + "! Order #" + o.order_no + ":\n" +
           (o.items || []).map(function (it) { return "• " + it.qty + "× " + (it.title_snapshot || it.title); }).join("\n") +
           "\nTotal: Rs " + Number(o.total_mur || 0).toLocaleString("en-US") + " (" + payLabel + ")" +
           "\nCustomer: " + o.buyer_name + " (" + o.buyer_phone + ")" +
@@ -4024,7 +4024,7 @@
         list.unshift({ id: id, customer: cname, phone: cphone, service: selSrv, shop: selShop, day: selDay, time: selTime, duration: 45, price: Number(String(selPrice).replace(/[^\d]/g, "")) || 0, status: "pending" });
         localStorage.setItem("bazar-bookings", JSON.stringify(list));
       } catch (e) {}
-      var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on Bazar Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
+      var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on BizConnect Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
       var box = document.getElementById("bookOk");
       box.innerHTML = "✓ Confirmed <b>#" + id + "</b> for " + selDay + " at " + selTime + "! <a href=\"https://wa.me/?text=" + encodeURIComponent(waMsg) + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:block;margin-top:6px;text-decoration:underline;color:#141218;\">Send Booking via WhatsApp ↗</a>";
       box.classList.add("show");
@@ -4080,20 +4080,10 @@
         map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
         tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'
       };
-      if (window.BazarFabMenu) {
-        var cartCount = 0;
-        try { cart.forEach(function (it) { cartCount += it.qty || 0; }); } catch (e) {}
-        window.BazarFabMenu.init({
-          label: "Quick menu",
-          items: [
-            { id: "cart", label: "Cart & delivery", icon: I.cart, badge: cartCount, onClick: function () { openDeliveryDrawer("cart"); } },
-            { id: "orders", label: "My orders", icon: I.orders, onClick: function () { openDeliveryDrawer("orders"); } },
-            { id: "saved", label: "Saved items", icon: I.heart, onClick: function () { filterSavedProducts(); } },
-            { id: "map", label: "Shop map", icon: I.map, href: "map.html" },
-            { id: "resell", label: "Resell", icon: I.tag, href: "resell.html" }
-          ]
-        });
-      }
+      /* No floating quick menu on Home: it sat next to the Koudeme button and made the page noisy.
+         Cart & delivery now only appear where they matter — the cart icon in the top bar, "Add" buttons
+         on products, the Orders tab, and the checkout drawer (Grabbit Express pre-selected). */
+      void I;
       if (window.BazarWelcome) window.BazarWelcome.init({ role: "buyer" });
     })();
 </script>

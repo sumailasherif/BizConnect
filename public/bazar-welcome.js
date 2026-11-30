@@ -1,4 +1,4 @@
-/* Bazar Mauritius — Personal greetings + one-time Welcome splash (`bazar-welcome.js`)
+/* BizConnect Mauritius — Personal greetings + one-time Welcome splash (`bazar-welcome.js`)
  *
  * window.BazarWelcome.init({ role: "buyer" | "business", name?: string })
  *   - Paints every [data-bazar-greeting] element with "Good morning, <name> ☀️" (time of day,
@@ -24,7 +24,7 @@
   var WORDS = {
     en: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", welcome: "Welcome", hello: "Hello", go: "Let's go", ready: "You're in!", ask: "How can I help you today?", askBiz: "How can I help your business today?" },
     fr: { morning: "Bonjour", afternoon: "Bon après-midi", evening: "Bonsoir", welcome: "Bienvenue", hello: "Bonjour", go: "C'est parti", ready: "C'est fait !", ask: "Comment puis-je vous aider aujourd'hui ?", askBiz: "Comment puis-je aider votre commerce aujourd'hui ?" },
-    mfe: { morning: "Bonzour", afternoon: "Bonn apremidi", evening: "Bonswar", welcome: "Byenveni", hello: "Bonzour", go: "Anou ale", ready: "Ou dan Bazar!", ask: "Kouma mo kapav ed ou zordi?", askBiz: "Kouma mo kapav ed ou biznes zordi?" }
+    mfe: { morning: "Bonzour", afternoon: "Bonn apremidi", evening: "Bonswar", welcome: "Byenveni", hello: "Bonzour", go: "Anou ale", ready: "Ou dan BizConnect!", ask: "Kouma mo kapav ed ou zordi?", askBiz: "Kouma mo kapav ed ou biznes zordi?" }
   };
   var EMOJI = { morning: "☀️", afternoon: "🌤️", evening: "🌙" };
 
@@ -75,11 +75,11 @@
         points: ["🛍️ Boutik ek servis Morisien pre kot ou", "🗓️ Rezerv enn servis an 2 klik", "♻️ Revann an sekirite"] }
     },
     business: {
-      en: { text: "{shop} is now part of Bazar. We're proud to grow with you — your dashboard is ready.",
+      en: { text: "{shop} is now part of BizConnect. We're proud to grow with you — your dashboard is ready.",
         points: ["📦 Add products or upload your brochure", "🧾 Official 15% VAT invoices in seconds", "✨ Your own Koudeme, always on"] },
-      fr: { text: "{shop} fait maintenant partie de Bazar. Fiers de grandir avec vous — votre tableau de bord est prêt.",
+      fr: { text: "{shop} fait maintenant partie de BizConnect. Fiers de grandir avec vous — votre tableau de bord est prêt.",
         points: ["📦 Ajoutez vos produits ou votre brochure", "🧾 Factures TVA 15% en quelques secondes", "✨ Votre IA Business, toujours là"] },
-      mfe: { text: "{shop} aster dan Bazar. Nou fier pou grandi avek ou — ou dashboard pare.",
+      mfe: { text: "{shop} aster dan BizConnect. Nou fier pou grandi avek ou — ou dashboard pare.",
         points: ["📦 Azout prodwi ouswa ou brochure", "🧾 Fakir TVA 15% an enn sekonn", "✨ Ou prop AI Business"] }
     }
   };

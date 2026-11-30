@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Map</title>
+  <title>BizConnect — Map</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <!-- Map engine: MapLibre GL (open source). Map tiles: OpenFreeMap. No API key needed. -->
@@ -240,7 +240,7 @@
   <!-- APP BAR (same as Home) -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
       <nav class="top-nav" aria-label="Primary">
         <a href="index.html" data-text="nav.home">Home</a>
         <a href="map.html" class="on" data-text="nav.map">Map</a>
@@ -732,7 +732,7 @@
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     }
 
-    // Initialize current location from saved Bazar location (or Port Louis center) + trigger live GPS check
+    // Initialize current location from saved BizConnect location (or Port Louis center) + trigger live GPS check
     (function initStartingLocation() {
       try {
         var saved = JSON.parse(localStorage.getItem("bazar-location") || "null");
@@ -775,7 +775,7 @@
       if (waBtn) {
         if (!p.custom) {
           waBtn.style.display = "inline-flex";
-          waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via Bazar Mauritius.");
+          waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizConnect Mauritius.");
         } else {
           waBtn.style.display = "none";
         }

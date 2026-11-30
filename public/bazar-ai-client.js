@@ -1,4 +1,4 @@
-/* Bazar Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bazar-ai-client.js`)
+/* BizConnect Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bazar-ai-client.js`)
  * Connects Koudeme UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
  * to `/api/ai/agent` (SSE streaming) with simple, human-friendly formatting, voice input, and colored icons.
  */

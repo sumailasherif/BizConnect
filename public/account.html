@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Account</title>
+  <title>BizConnect — Account</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <style>
@@ -251,7 +251,7 @@
   <!-- APP BAR -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
       <nav class="top-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="map.html">Map</a>
@@ -285,7 +285,7 @@
 
     <!-- Shown when not signed in (or the backend isn't connected yet) -->
     <div class="notice" id="previewNotice" role="status">
-      <p><b>You're not signed in.</b> Your theme, language and photo still save on this device. Sign in to save your profile to your Bazar account.</p>
+      <p><b>You're not signed in.</b> Your theme, language and photo still save on this device. Sign in to save your profile to your BizConnect account.</p>
       <a class="btn btn-black btn-sm" href="auth.html?next=/account">Sign in</a>
     </div>
 
@@ -296,7 +296,7 @@
           <div class="hero-top">
             <div class="avatar" id="avatarBox" aria-hidden="true">B</div>
             <div style="min-width:0;">
-              <h2 class="hero-name" id="heroName">Bazar guest</h2>
+              <h2 class="hero-name" id="heroName">BizConnect guest</h2>
               <p class="hero-mail" id="heroMail">Not signed in</p>
               <span class="hero-role" id="heroRole">Buyer</span>
             </div>
@@ -316,7 +316,7 @@
           <div class="card-head">
             <div>
               <h2 id="detailsTitle">Profile details</h2>
-              <p class="sub">How you appear to shops and sellers on Bazar.</p>
+              <p class="sub">How you appear to shops and sellers on BizConnect.</p>
             </div>
           </div>
           <form id="detailsForm" onsubmit="saveDetails(event)" novalidate>
@@ -352,7 +352,7 @@
           </div>
 
           <div class="pref-block">
-            <div class="pref-label"><b id="themeLabel">Theme</b><span>Four Bazar looks</span></div>
+            <div class="pref-label"><b id="themeLabel">Theme</b><span>Four BizConnect looks</span></div>
             <fieldset class="themes" aria-labelledby="themeLabel">
               <label class="theme-opt">
                 <input type="radio" name="theme" value="cream">
@@ -432,7 +432,7 @@
             </form>
             <div class="row-item">
               <div>
-                <b id="shopTitle">Sell on Bazar</b>
+                <b id="shopTitle">Sell on BizConnect</b>
                 <span class="s" id="shopSub">Open a free shop and reach buyers across Mauritius.</span>
               </div>
               <a class="go" id="shopLink" href="onboarding.html">Open a shop</a>
@@ -446,8 +446,8 @@
             </div>
             <div class="row-item" id="installRow" hidden>
               <div>
-                <b>Install the Bazar app</b>
-                <span class="s" id="installSub">Add Bazar to your home screen. Opens full screen.</span>
+                <b>Install the BizConnect app</b>
+                <span class="s" id="installSub">Add BizConnect to your home screen. Opens full screen.</span>
               </div>
               <button type="button" class="go" id="installBtn" onclick="installApp()">Install</button>
             </div>
@@ -476,7 +476,7 @@
 
   <script>
     /* ───── Account screen ─────
-       Signed in  → profile, photo and language are saved to your Bazar account.
+       Signed in  → profile, photo and language are saved to your BizConnect account.
        Signed out → theme, language and photo are kept on this device only. */
     var state = { signedIn: false, me: null };
 
@@ -551,7 +551,7 @@
       var p = me.profile || {};
       var email = (me.user && me.user.email) || "";
       var name = p.full_name || (me.user && me.user.name) || (me.shop && me.shop.name) ||
-        (state.signedIn ? (email.split("@")[0] || "My account") : "Bazar guest");
+        (state.signedIn ? (email.split("@")[0] || "My account") : "BizConnect guest");
       $("heroName").textContent = name;
       $("heroMail").textContent = state.signedIn ? email : t("Not signed in");
       $("heroRole").textContent = t(me.shop ? "Seller · " + me.shop.name : (p.role === "merchant" ? "Seller" : "Buyer"));
@@ -565,7 +565,7 @@
         img.src = url;
         box.appendChild(img);
       } else {
-        box.textContent = initials(state.signedIn ? name : "Bazar");
+        box.textContent = initials(state.signedIn ? name : "BizConnect");
       }
       $("removePhotoBtn").hidden = !url;
       $("photoBtnText").textContent = t(url ? "Change photo" : "Add photo");
@@ -707,7 +707,7 @@
     }
     function installApp() {
       window.BazarShell.promptInstall().then(function (ok) {
-        if (ok) toast("Bazar installed");
+        if (ok) toast("BizConnect installed");
         syncInstall();
       });
     }

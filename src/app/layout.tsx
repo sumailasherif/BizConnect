@@ -3,11 +3,11 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: {
-    default: "Bazar Mauritius",
-    template: "%s — Bazar Mauritius",
+    default: "BizConnect Mauritius",
+    template: "%s — BizConnect Mauritius",
   },
   description:
-    "Discover verified Mauritian SMEs, order with island-wide delivery, or open your own shop in 2 minutes.",
+    "Endless possibilities for business. Discover verified Mauritian SMEs or open your own shop in 2 minutes.",
   // Installable app (PWA): same manifest and icons as the HTML screens.
   manifest: "/manifest.webmanifest",
   icons: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     ],
     apple: "/icons/apple-touch-icon.png",
   },
-  appleWebApp: { capable: true, title: "Bazar", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "BizConnect", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

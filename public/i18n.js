@@ -1,4 +1,4 @@
-/* Bazar translations — English, Français, Kreol Morisien.
+/* BizConnect translations — English, Français, Kreol Morisien.
  *
  * How it works (no page markup needs to change):
  * - Each row below is: T("English text", "French", "Kreol").
@@ -20,10 +20,10 @@
   function T(en, fr, mfe) { D.fr[en] = fr; D.mfe[en] = mfe; }
 
   /* ───────────── Page titles ───────────── */
-  T("Bazar — Every Mauritian business, one intelligent app", "Bazar — Chaque entreprise mauricienne, une seule app intelligente", "Bazar — Tou bisnis morisien, enn sel app entelizan");
-  T("Bazar — Sign in or Sign up", "Bazar — Connexion ou inscription", "Bazar — Konekte ouswa enskri");
-  T("Bazar — Home", "Bazar — Accueil", "Bazar — Lakey");
-  T("Bazar — Account", "Bazar — Compte", "Bazar — Kont");
+  T("BizConnect — Every Mauritian business, one intelligent app", "BizConnect — Chaque entreprise mauricienne, une seule app intelligente", "BizConnect — Tou bisnis morisien, enn sel app entelizan");
+  T("BizConnect — Sign in or Sign up", "BizConnect — Connexion ou inscription", "BizConnect — Konekte ouswa enskri");
+  T("BizConnect — Home", "BizConnect — Accueil", "BizConnect — Lakey");
+  T("BizConnect — Account", "BizConnect — Compte", "BizConnect — Kont");
 
   /* ───────────── Account screen + account menu ───────────── */
   T("Account & Settings", "Compte et paramètres", "Kont ek paramet");
@@ -32,9 +32,9 @@
   T("Your account", "Votre compte", "Ou kont");
   T("Manage your profile picture, details, theme, language and sign-in.", "Gérez votre photo de profil, vos informations, le thème, la langue et la connexion.", "Gere ou foto profil, ou detay, tem, lang ek koneksion.");
   T("You're not signed in.", "Vous n'êtes pas connecté.", "Ou pa konekte.");
-  T("Your theme, language and photo still save on this device. Sign in to save your profile to your Bazar account.", "Votre thème, votre langue et votre photo restent enregistrés sur cet appareil. Connectez-vous pour enregistrer votre profil sur votre compte Bazar.", "Ou tem, ou lang ek ou foto res sov lor sa aparey-la. Konekte pou sov ou profil lor ou kont Bazar.");
+  T("Your theme, language and photo still save on this device. Sign in to save your profile to your BizConnect account.", "Votre thème, votre langue et votre photo restent enregistrés sur cet appareil. Connectez-vous pour enregistrer votre profil sur votre compte BizConnect.", "Ou tem, ou lang ek ou foto res sov lor sa aparey-la. Konekte pou sov ou profil lor ou kont BizConnect.");
   T("Sign in", "Se connecter", "Konekte");
-  T("Bazar guest", "Invité Bazar", "Envite Bazar");
+  T("BizConnect guest", "Invité BizConnect", "Envite BizConnect");
   T("Not signed in", "Non connecté", "Pa konekte");
   T("Buyer", "Acheteur", "Asteter");
   T("Seller", "Vendeur", "Vander");
@@ -44,7 +44,7 @@
   T("Choose a profile picture", "Choisir une photo de profil", "Swazir enn foto profil");
   T("JPG, PNG or WebP. We crop it to a square for you.", "JPG, PNG ou WebP. Nous la recadrons en carré pour vous.", "JPG, PNG ouswa WebP. Nou koup li an kare pou ou.");
   T("Profile details", "Informations du profil", "Detay profil");
-  T("How you appear to shops and sellers on Bazar.", "Ce que voient les boutiques et les vendeurs sur Bazar.", "Kouma bann boutik ek vander trouv ou lor Bazar.");
+  T("How you appear to shops and sellers on BizConnect.", "Ce que voient les boutiques et les vendeurs sur BizConnect.", "Kouma bann boutik ek vander trouv ou lor BizConnect.");
   T("Full name", "Nom complet", "Nom konple");
   T("e.g. Aisha Ramgoolam", "ex. Aisha Ramgoolam", "egz. Aisha Ramgoolam");
   T("Phone", "Téléphone", "Telefonn");
@@ -55,7 +55,7 @@
   T("Preferences", "Préférences", "Preferans");
   T("Saved on this device straight away.", "Enregistré tout de suite sur cet appareil.", "Sov lor sa aparey-la touswit.");
   T("Theme", "Thème", "Tem");
-  T("Four Bazar looks", "Quatre styles Bazar", "Kat stil Bazar");
+  T("Four BizConnect looks", "Quatre styles BizConnect", "Kat stil BizConnect");
   T("Cream", "Crème", "Krem");
   T("Light. Cream page, black text.", "Clair. Page crème, texte noir.", "Kler. Paz krem, tex nwar.");
   T("Night", "Nuit", "Lanwit");
@@ -84,7 +84,7 @@
   T("At least 6 characters", "Au moins 6 caractères", "Omwin 6 karakter");
   T("Save password", "Enregistrer le mot de passe", "Sov modpas");
   T("Password changed", "Mot de passe changé", "Modpas finn sanze");
-  T("Sell on Bazar", "Vendre sur Bazar", "Vann lor Bazar");
+  T("Sell on BizConnect", "Vendre sur BizConnect", "Vann lor BizConnect");
   T("Open a free shop and reach buyers across Mauritius.", "Ouvrez une boutique gratuite et touchez des acheteurs dans tout Maurice.", "Ouver enn boutik gratis ek zwenn asteter partou Moris.");
   T("Open a shop", "Ouvrir une boutique", "Ouver enn boutik");
   T("Manage products, orders and invoices.", "Gérez produits, commandes et factures.", "Gere prodwi, komann ek faktir.");
@@ -109,17 +109,17 @@
   T("Something went wrong. Please try again.", "Un problème est survenu. Veuillez réessayer.", "Enn problem finn arive. Reesey silvouple.");
 
   /* ───────────── Install the app (PWA) ───────────── */
-  T("Install the Bazar app", "Installer l'app Bazar", "Instal app Bazar");
+  T("Install the BizConnect app", "Installer l'app BizConnect", "Instal app BizConnect");
   T("Faster shopping, works on a weak connection, opens full screen.", "Achats plus rapides, fonctionne avec une connexion faible, s'ouvre en plein écran.", "Aste pli vit, marse mem kan konexion feb, ouver plin ekran.");
   T("Tap the Share button, then “Add to Home Screen”.", "Touchez le bouton Partager, puis « Sur l'écran d'accueil ».", "Tap bouton Partaz, apre « Ajoute lor ekran lakey ».");
   T("Install", "Installer", "Instale");
   T("Not now", "Pas maintenant", "Pa asterla");
   T("Got it", "Compris", "Mo finn konpran");
-  T("Add Bazar to your home screen. Opens full screen.", "Ajoutez Bazar à votre écran d'accueil. S'ouvre en plein écran.", "Azout Bazar lor ou ekran lakey. Ouver plin ekran.");
-  T("Bazar installed", "Bazar installé", "Bazar finn instale");
+  T("Add BizConnect to your home screen. Opens full screen.", "Ajoutez BizConnect à votre écran d'accueil. S'ouvre en plein écran.", "Azout BizConnect lor ou ekran lakey. Ouver plin ekran.");
+  T("BizConnect installed", "BizConnect installé", "BizConnect finn instale");
 
   /* ───────────── Sign in: slides and messages ───────────── */
-  T("Buy and resell pre-loved items safely with Bazar Escrow protection.", "Achetez et revendez des articles d'occasion en toute sécurité avec la protection séquestre Bazar.", "Aste ek revann artik dezyem lame an sekirite avek proteksion eskro Bazar.");
+  T("Buy and resell pre-loved items safely with BizConnect Escrow protection.", "Achetez et revendez des articles d'occasion en toute sécurité avec la protection séquestre BizConnect.", "Aste ek revann artik dezyem lame an sekirite avek proteksion eskro BizConnect.");
   T("Auto-generate MRA invoices, scan receipts with your camera, and track live profit.", "Créez vos factures MRA automatiquement, scannez vos reçus avec la caméra et suivez votre bénéfice en direct.", "Kre faktir MRA otomatikman, scan ou reso avek kamera ek swiv ou profi an direk.");
   T("Continue to Preview Flow →", "Continuer en mode aperçu →", "Kontinie an mod laperci →");
   T("Enter the verification code sent to", "Saisissez le code envoyé à", "Met kod ki finn avoy lor");
@@ -167,7 +167,7 @@
   T("Insights & Invoices", "Analyses et factures", "Stat ek faktir");
   T("AI Assist", "Assistant IA", "Asistan AI");
   T("Marketplace", "Marketplace", "Marse");
-  T("Platform highlights", "Points forts de la plateforme", "Seki Bazar fer");
+  T("Platform highlights", "Points forts de la plateforme", "Seki BizConnect fer");
   T("Hyperlocal Discovery", "Découverte de proximité", "Dekouver pre kot ou");
   T("Port Louis · Open now", "Port Louis · Ouvert", "Port Louis · Ouver aster");
   T("Pereybere · Specialty coffee", "Pereybere · Café de spécialité", "Pereybere · Kafe spesialite");
@@ -189,9 +189,9 @@
   T("App sneak peek", "Aperçu de l'app", "Get app-la");
   T("DISCOVER.", "DÉCOUVREZ.", "DEKOUVER.");
   T("INVOICE. GROW.", "FACTUREZ. GRANDISSEZ.", "FAKTIR. PROGRESE.");
-  T("A sneak peek inside Bazar — live sales insights, automatic receipts, and 24/7 AI support in one app.",
-    "Un aperçu de Bazar — analyses en direct, factures automatiques et assistant IA 24/7 dans une seule app.",
-    "Get ki ena dan Bazar — stat bisnis an direk, faktir otomatik, ek AI 24/7 dan enn sel app.");
+  T("A sneak peek inside BizConnect — live sales insights, automatic receipts, and 24/7 AI support in one app.",
+    "Un aperçu de BizConnect — analyses en direct, factures automatiques et assistant IA 24/7 dans une seule app.",
+    "Get ki ena dan BizConnect — stat bisnis an direk, faktir otomatik, ek AI 24/7 dan enn sel app.");
   T("Monthly sales", "Ventes du mois", "Lavant sa mwa");
   T("48 Orders", "48 commandes", "48 komand");
   T("Rs 12.4K VAT", "TVA Rs 12,4K", "TVA Rs 12.4K");
@@ -216,7 +216,7 @@
   T("WhatsApp-ready Shops", "Boutiques prêtes pour WhatsApp", "Laboutik pare pou WhatsApp");
   T("built for Mauritian SMEs.", "conçue pour les PME mauriciennes.", "fer pou PME morisien.");
   T("That’s", "C'est", "Sa li");
-  T("The Bazar System", "Le système Bazar", "Sistem Bazar");
+  T("The BizConnect System", "Le système BizConnect", "Sistem BizConnect");
   T("Three engines. One seamless experience.", "Trois moteurs. Une expérience fluide.", "Trwa moter. Enn sel lexperyans fasil.");
   T("Designed for phone-first speed, zero app-store friction, and instant local trust.",
     "Pensé pour la rapidité sur mobile, sans passer par un store, et pour une confiance locale immédiate.",
@@ -253,17 +253,17 @@
   T("JUICE / CASH ON DEL.", "JUICE / ESPÈCES À LA LIVR.", "JUICE / KAS LOR LIVREZON");
   T("*** AUTOMATIC INVOICE ***", "*** FACTURE AUTOMATIQUE ***", "*** FAKTIR OTOMATIK ***");
   T("SAVED TO YOUR SHOP LEDGER", "ENREGISTRÉE DANS VOTRE REGISTRE", "SOV DAN LIV KONT OU LABOUTIK");
-  T("Every order on Bazar generates a clean digital receipt you can download, sign, or send via WhatsApp & email automatically.",
-    "Chaque commande sur Bazar génère un reçu numérique clair que vous pouvez télécharger, signer ou envoyer automatiquement par WhatsApp et e-mail.",
-    "Sak komand lor Bazar fer enn resi dizital prop ki ou kapav telesarze, signe, ouswa avoy otomatikman par WhatsApp ek email.");
+  T("Every order on BizConnect generates a clean digital receipt you can download, sign, or send via WhatsApp & email automatically.",
+    "Chaque commande sur BizConnect génère un reçu numérique clair que vous pouvez télécharger, signer ou envoyer automatiquement par WhatsApp et e-mail.",
+    "Sak komand lor BizConnect fer enn resi dizital prop ki ou kapav telesarze, signe, ouswa avoy otomatikman par WhatsApp ek email.");
   T("↓ Save", "↓ Enregistrer", "↓ Sov");
   T("⎙ Share", "⎙ Partager", "⎙ Partaz");
   T("✎ Sign", "✎ Signer", "✎ Signe");
   T("Scan paper invoices with your camera", "Scannez vos factures papier avec la caméra", "Skan ou faktir papie ar ou kamera");
   T("Camera AI", "IA caméra", "AI kamera");
-  T("Snap any supplier bill, market receipt, or handwritten invoice with your phone camera. Bazar reads the items, date, VAT, and total automatically into your books.",
-    "Prenez en photo une facture fournisseur, un reçu du marché ou une facture manuscrite. Bazar lit les articles, la date, la TVA et le total, et les ajoute automatiquement à vos comptes.",
-    "Pran foto nenport ki faktir fourniser, resi bazar ouswa faktir ekrir ar lamin. Bazar lir bann artik, dat, TVA ek total, ek met zot otomatikman dan ou kont.");
+  T("Snap any supplier bill, market receipt, or handwritten invoice with your phone camera. BizConnect reads the items, date, VAT, and total automatically into your books.",
+    "Prenez en photo une facture fournisseur, un reçu du marché ou une facture manuscrite. BizConnect lit les articles, la date, la TVA et le total, et les ajoute automatiquement à vos comptes.",
+    "Pran foto nenport ki faktir fourniser, resi bazar ouswa faktir ekrir ar lamin. BizConnect lir bann artik, dat, TVA ek total, ek met zot otomatikman dan ou kont.");
   T("Supplier Invoice #882 · Captured", "Facture fournisseur n°882 · Capturée", "Faktir fourniser #882 · Anrezistre");
   T("Flour & Packaging · Rs 4,150 · VAT Rs 541", "Farine et emballages · Rs 4,150 · TVA Rs 541", "Farinn ek anbalaz · Rs 4,150 · TVA Rs 541");
   T("✓ Recorded to Nov expenses in 1.4s", "✓ Ajoutée aux dépenses de nov. en 1,4 s", "✓ Met dan depans Novam dan 1.4 s");
@@ -326,16 +326,16 @@
     'Mo pe rod "{1}" dan laboutik verifie pre Port Louis — 4 rezilta ar livrezon parzour mem.');
   T("Get Started Today", "Commencez dès aujourd'hui", "Koumans zordi mem");
   T("Ready to run your business smarter?", "Prêt à gérer votre entreprise plus intelligemment ?", "Pare pou zer ou bisnis pli entelizan?");
-  T("Create your free Bazar account in 2 minutes. Get automatic invoices, camera receipt scanning, live business insights, and your own Mauritian storefront.",
-    "Créez votre compte Bazar gratuit en 2 minutes. Factures automatiques, scan des reçus par caméra, analyses en direct et votre propre vitrine mauricienne.",
-    "Kre ou kont Bazar gratis dan 2 minit. Gagn faktir otomatik, skan resi ar kamera, stat bisnis an direk ek ou prop laboutik morisien lor internet.");
+  T("Create your free BizConnect account in 2 minutes. Get automatic invoices, camera receipt scanning, live business insights, and your own Mauritian storefront.",
+    "Créez votre compte BizConnect gratuit en 2 minutes. Factures automatiques, scan des reçus par caméra, analyses en direct et votre propre vitrine mauricienne.",
+    "Kre ou kont BizConnect gratis dan 2 minit. Gagn faktir otomatik, skan resi ar kamera, stat bisnis an direk ek ou prop laboutik morisien lor internet.");
   T("↳ Browse marketplace", "↳ Parcourir le marketplace", "↳ Get marse-la");
   T("↳ Try Koudeme", "↳ Essayer Koudeme", "↳ Esey Koudeme");
   T("Caudan Waterfront Port Louis Mauritius", "Caudan Waterfront, Port-Louis, Maurice", "Caudan Waterfront, Port Louis, Moris");
-  T("Port Louis Central Market Mauritius", "Marché central de Port-Louis, Maurice", "Bazar Port Louis, Moris");
-  T("Port Louis Central Market · Local SMEs", "Marché central de Port-Louis · PME locales", "Bazar Port Louis · PME lokal");
+  T("Port Louis Central Market Mauritius", "Marché central de Port-Louis, Maurice", "BizConnect Port Louis, Moris");
+  T("Port Louis Central Market · Local SMEs", "Marché central de Port-Louis · PME locales", "BizConnect Port Louis · PME lokal");
   T("Ready to shop local or grow your Mauritian business with AI?", "Prêt à acheter local ou à faire grandir votre entreprise mauricienne avec l'IA ?", "Pare pou aste lokal ouswa fer ou bisnis morisien grandi ar AI?");
-  T("Enter Bazar", "Entrer dans Bazar", "Rant dan Bazar");
+  T("Enter BizConnect", "Entrer dans BizConnect", "Rant dan BizConnect");
   T("Product", "Produit", "Prodwi");
   T("Marketplace Home", "Accueil du marketplace", "Lakey marse");
   T("Discover Near Me", "Découvrir près de moi", "Dekouver pre kot mwa");
@@ -349,14 +349,14 @@
   T("Connect", "Contact", "Kontak");
   T("WhatsApp Support", "Assistance WhatsApp", "Led lor WhatsApp");
   T("Partner Program", "Programme partenaires", "Program partner");
-  T("© 2026 Bazar Mauritius. All rights reserved.", "© 2026 Bazar Mauritius. Tous droits réservés.", "© 2026 Bazar Mauritius. Tou drwa rezerve.");
+  T("© 2026 BizConnect Mauritius. All rights reserved.", "© 2026 BizConnect Mauritius. Tous droits réservés.", "© 2026 BizConnect Mauritius. Tou drwa rezerve.");
   T("Privacy Policy", "Politique de confidentialité", "Polisi konfidansialite");
   T("Terms of Use", "Conditions d'utilisation", "Kondision itilizasion");
   T("AI Data Promise", "Engagement données et IA", "Nou angazman lor done AI");
 
   /* ───────────── Sign in / Sign up (auth.html) ───────────── */
   T("← Back", "← Retour", "← Retour");
-  T("What Bazar offers", "Ce que propose Bazar", "Seki Bazar ofer");
+  T("What BizConnect offers", "Ce que propose BizConnect", "Seki BizConnect ofer");
   T("For Customers", "Pour les clients", "Pou kliyan");
   T("Discover businesses around you", "Découvrez les commerces autour de vous", "Dekouver bisnis otour ou");
   T("Explore verified local shops, food, and services nearby across Mauritius.", "Explorez boutiques, restaurants et services locaux vérifiés près de chez vous, partout à Maurice.", "Get laboutik, manze ek servis lokal verifie pre kot ou, partou Moris.");
@@ -405,9 +405,9 @@
   T("My Resell Listings", "Mes annonces de revente", "Mo bann anons revann");
   T("Sign in / Switch Account", "Se connecter / Changer de compte", "Konekte / Sanz kont");
   T("Change location", "Changer de lieu", "Sanz landrwa");
-  T("Ask Koudeme", "Demander à Bazar IA", "Demann Koudeme");
+  T("Ask Koudeme", "Demander à BizConnect IA", "Demann Koudeme");
   T("Discover shops near you, ask Koudeme in English, French or Kreol, and order with island-wide delivery.",
-    "Découvrez des boutiques près de chez vous, interrogez Bazar IA en anglais, français ou créole, et commandez avec livraison dans toute l'île.",
+    "Découvrez des boutiques près de chez vous, interrogez BizConnect IA en anglais, français ou créole, et commandez avec livraison dans toute l'île.",
     "Dekouver laboutik pre kot ou, poz kestion Koudeme an Angle, Franse ouswa Kreol, ek komande ar livrezon partou dan lil.");
   T("Search shops, products, or ask AI...", "Cherchez des boutiques, des produits ou demandez à l'IA...", "Rod laboutik, prodwi, ouswa demann AI...");
   T("Search", "Rechercher", "Rod");
@@ -466,9 +466,9 @@
   T("Fresh Tropical Juice", "Jus tropical frais", "Zi fri tropikal fre");
   T("Fresh pressed pineapple juice", "Jus d'ananas frais pressé", "Zi zannanas fre");
   T("Own a business?", "Vous avez une entreprise ?", "Ou ena enn bisnis?");
-  T("Open your shop on Bazar with 24/7 AI customer support & business insights. Free to start.",
-    "Ouvrez votre boutique sur Bazar avec un service client IA 24h/24 et des analyses business. Gratuit pour commencer.",
-    "Ouver ou laboutik lor Bazar ar servis kliyan AI 24/7 ek stat bisnis. Gratis pou koumanse.");
+  T("Open your shop on BizConnect with 24/7 AI customer support & business insights. Free to start.",
+    "Ouvrez votre boutique sur BizConnect avec un service client IA 24h/24 et des analyses business. Gratuit pour commencer.",
+    "Ouver ou laboutik lor BizConnect ar servis kliyan AI 24/7 ek stat bisnis. Gratis pou koumanse.");
   T("Open Koudeme AI", "Ouvrir l'IA Koudeme", "Ouver AI Koudeme");
   T("Close Koudeme", "Fermer Koudeme", "Ferm Koudeme");
   T("Assistant mode", "Mode de l'assistant", "Mod asistan");
@@ -530,13 +530,13 @@
     'Mo pe rod "{2}" dan laboutik pre {1} — 3 rezilta ar livrezon parzour mem.');
 
   /* ───────────── Resell & Escrow (resell.html) ───────────── */
-  T("Bazar — Resell & Escrow Dashboard", "Bazar — Revente et séquestre", "Bazar — Revann ek eskrow");
+  T("BizConnect — Resell & Escrow Dashboard", "BizConnect — Revente et séquestre", "BizConnect — Revann ek eskrow");
   T("+ List item", "+ Publier", "+ Met enn zafer");
-  T("Bazar Escrow Protected", "Protégé par Bazar Séquestre", "Proteze par Bazar Eskrow");
+  T("BizConnect Escrow Protected", "Protégé par BizConnect Séquestre", "Proteze par BizConnect Eskrow");
   T("Resell safely with built-in trust", "Revendez en toute sécurité, en toute confiance", "Revann an sekirite, ar konfians");
-  T("Buyer payments are held securely in Bazar Escrow and released to you the moment pickup or Grabbit delivery is confirmed.",
-    "Le paiement de l'acheteur est conservé en sécurité par Bazar Séquestre et vous est versé dès que le retrait ou la livraison Grabbit est confirmé.",
-    "Larzan aseter la gard an sekirite dan Bazar Eskrow, ek nou pey ou mem kan pickup ouswa livrezon Grabbit konfirme.");
+  T("Buyer payments are held securely in BizConnect Escrow and released to you the moment pickup or Grabbit delivery is confirmed.",
+    "Le paiement de l'acheteur est conservé en sécurité par BizConnect Séquestre et vous est versé dès que le retrait ou la livraison Grabbit est confirmé.",
+    "Larzan aseter la gard an sekirite dan BizConnect Eskrow, ek nou pey ou mem kan pickup ouswa livrezon Grabbit konfirme.");
   T("+ List an item", "+ Publier un article", "+ Met enn zafer pou vande");
   T("Browse deals", "Voir les bonnes affaires", "Get bon zafer");
   T("Resell overview", "Aperçu de vos reventes", "Rezime ou bann revant");
@@ -570,9 +570,9 @@
   T("Payout Sent ✓", "Paiement envoyé ✓", "Larzan finn avoye ✓");
   T("How Trust & Escrow protects you", "Comment la confiance et le séquestre vous protègent", "Kouma konfians ek eskrow protez ou");
   T("Money Locked First", "L'argent est bloqué d'abord", "Larzan bloke avan");
-  T("Buyers pay via Juice or card into Bazar Escrow before you hand over the item.",
-    "L'acheteur paie par Juice ou par carte sur Bazar Séquestre avant que vous remettiez l'article.",
-    "Aseter pey ar Juice ouswa kart dan Bazar Eskrow avan ou donn zafer-la.");
+  T("Buyers pay via Juice or card into BizConnect Escrow before you hand over the item.",
+    "L'acheteur paie par Juice ou par carte sur BizConnect Séquestre avant que vous remettiez l'article.",
+    "Aseter pey ar Juice ouswa kart dan BizConnect Eskrow avan ou donn zafer-la.");
   T("Verified Profiles", "Profils vérifiés", "Profil verifie");
   T("National ID & phone verification plus real peer reviews stop fake buyers and no-shows.",
     "La vérification de la carte d'identité et du téléphone, plus de vrais avis, écartent les faux acheteurs et les rendez-vous manqués.",
@@ -601,7 +601,7 @@
   T("Publish with Escrow Protection", "Publier avec la protection séquestre", "Met li ar proteksion eskrow");
 
   /* ───────────── Map (map.html) ───────────── */
-  T("Bazar — Map", "Bazar — Carte", "Bazar — Kart");
+  T("BizConnect — Map", "BizConnect — Carte", "BizConnect — Kart");
   T("Map of businesses", "Carte des commerces", "Kart bann bisnis");
   T("Businesses on the map", "Commerces sur la carte", "Bisnis lor kart-la");
   T("Find me", "Me localiser", "Rod kot mo ete");
@@ -626,17 +626,17 @@
   T("Plants · Moka", "Plantes · Moka", "Plant · Moka");
 
   /* ───────────── Landing: rotating trust line ───────────── */
-  T("Trusted by Mauritian SMEs & shoppers across the island", "Adopté par les PME et les clients de toute l'île", "Bann PME ek kliyan partou dan lil fer Bazar konfians");
+  T("Trusted by Mauritian SMEs & shoppers across the island", "Adopté par les PME et les clients de toute l'île", "Bann PME ek kliyan partou dan lil fer BizConnect konfians");
   T("Discover verified shops near you on a live map", "Découvrez les boutiques vérifiées près de vous sur une carte en direct", "Dekouver laboutik verifie pre kot ou lor enn kart an direk");
   T("See the distance and route to any shop", "Voyez la distance et l'itinéraire vers chaque boutique", "Get distans ek semin pou al kot nenport ki laboutik");
-  T("Buy & resell safely with Bazar Escrow", "Achetez et revendez en sécurité avec Bazar Séquestre", "Aste ek revann an sekirite ar Bazar Eskrow");
-  T("Chat with sellers without leaving Bazar", "Discutez avec les vendeurs sans quitter Bazar", "Koz ar vander san sorti dan Bazar");
+  T("Buy & resell safely with BizConnect Escrow", "Achetez et revendez en sécurité avec BizConnect Séquestre", "Aste ek revann an sekirite ar BizConnect Eskrow");
+  T("Chat with sellers without leaving BizConnect", "Discutez avec les vendeurs sans quitter BizConnect", "Koz ar vander san sorti dan BizConnect");
   T("AI helps you write better listings", "L'IA vous aide à rédiger de meilleures annonces", "AI ed ou ekrir pli bon anons");
   T("Automatic invoices, camera scan & live insights", "Factures automatiques, scan par caméra et analyses en direct", "Faktir otomatik, skan ar kamera ek stat an direk");
   T("Shop in English, Français or Kreol", "Achetez en anglais, français ou créole", "Aste an Angle, Franse ouswa Kreol");
 
   /* ───────────── Resell (new design) ───────────── */
-  T("Bazar — Resell Marketplace & Escrow", "Bazar — Revente et séquestre", "Bazar — Revann ek eskrow");
+  T("BizConnect — Resell Marketplace & Escrow", "BizConnect — Revente et séquestre", "BizConnect — Revann ek eskrow");
   T("+ Sell Item", "+ Vendre", "+ Vann enn zafer");
   T("bazar® Resell · Mauritius", "bazar® Revente · Maurice", "bazar® Revann · Moris");
   T("Browse", "Parcourir", "Get");
@@ -652,7 +652,7 @@
   T("Peer to peer gadgets", "Appareils entre particuliers", "Gadget ant dimounn");
   T("02 · Trust & Safe Payment", "02 · Confiance et paiement sûr", "02 · Konfians ek peman an sekirite");
   T("Money locked in", "L'argent est bloqué par", "Larzan bloke dan");
-  T("Bazar Escrow.", "Bazar Séquestre.", "Bazar Eskrow.");
+  T("BizConnect Escrow.", "BizConnect Séquestre.", "BizConnect Eskrow.");
   T("Payments stay protected until you inspect the item in person or via Grabbit Express and confirm handover.",
     "Le paiement reste protégé jusqu'à ce que vous vérifiiez l'article en personne ou via Grabbit Express et confirmiez la remise.",
     "Peman la reste proteze ziska ou get zafer-la ar ou prop lizie ouswa ar Grabbit Express ek konfirm livrezon.");
@@ -722,7 +722,7 @@
   T("Buyer confirms", "L'acheteur confirme", "Aseter konfirme");
   T("Confirm Handover", "Confirmer la remise", "Konfirm livrezon");
   T("Item details", "Détails de l'article", "Detay zafer-la");
-  T("✓ Face + ID Verified Seller · Bazar Escrow:", "✓ Vendeur vérifié (visage + identité) · Bazar Séquestre :", "✓ Vander verifie (figir + idantite) · Bazar Eskrow:");
+  T("✓ Face + ID Verified Seller · BizConnect Escrow:", "✓ Vendeur vérifié (visage + identité) · BizConnect Séquestre :", "✓ Vander verifie (figir + idantite) · BizConnect Eskrow:");
   T("Money stays locked safely until you inspect the item and confirm handover.", "L'argent reste bloqué en sécurité jusqu'à ce que vous vérifiiez l'article et confirmiez la remise.", "Larzan reste bloke an sekirite ziska ou get zafer-la ek konfirm livrezon.");
   T("Make Offer", "Faire une offre", "Fer enn ofer");
   T("Buy with Escrow", "Acheter avec séquestre", "Aste ar eskrow");
@@ -825,7 +825,7 @@
   T("+ Accidents", "+ Accidents", "+ Aksidan");
   T("+ Owners", "+ Propriétaires", "+ Proprieter");
   T("+ Tyres", "+ Pneus", "+ Pner");
-  T("{1} · {2}. Pickup in {3} or delivery, paid safely through Bazar Escrow.", "{1} · {2}. Retrait à {3} ou livraison, paiement sécurisé par Bazar Séquestre.", "{1} · {2}. Pickup {3} ouswa livrezon, peman an sekirite ar Bazar Eskrow.");
+  T("{1} · {2}. Pickup in {3} or delivery, paid safely through BizConnect Escrow.", "{1} · {2}. Retrait à {3} ou livraison, paiement sécurisé par BizConnect Séquestre.", "{1} · {2}. Pickup {3} ouswa livrezon, peman an sekirite ar BizConnect Eskrow.");
 
   /* Resell: in-app chat */
   T("Seller", "Vendeur", "Vander");
@@ -834,7 +834,7 @@
   T("Message the seller", "Écrire au vendeur", "Ekrir vander");
   T("Message seller", "Écrire au vendeur", "Ekrir vander");
   T("Save listing", "Enregistrer l'annonce", "Sov anons-la");
-  T("Chats stay inside Bazar. Never pay outside Bazar Escrow.", "Les discussions restent dans Bazar. Ne payez jamais en dehors de Bazar Séquestre.", "Bann diskision reste dan Bazar. Zame pey deor Bazar Eskrow.");
+  T("Chats stay inside BizConnect. Never pay outside BizConnect Escrow.", "Les discussions restent dans BizConnect. Ne payez jamais en dehors de BizConnect Séquestre.", "Bann diskision reste dan BizConnect. Zame pey deor BizConnect Eskrow.");
   T("Is it still available?", "Est-ce toujours disponible ?", "Li ankor disponib?");
   T("Can I see more photos?", "Puis-je voir plus de photos ?", "Mo kapav get plis foto?");
   T("What's your lowest price?", "Quel est votre dernier prix ?", "Ki ou dernie pri?");
@@ -842,9 +842,9 @@
   T("Can you deliver?", "Pouvez-vous livrer ?", "Ou kapav livre?");
   T("Yes, it's still available!", "Oui, c'est toujours disponible !", "Wi, li ankor disponib!");
   T("Sure, I'll send more photos in a minute.", "Bien sûr, j'envoie d'autres photos tout de suite.", "Pa gagn traka, mo avoy plis foto dan enn minit.");
-  T("I can do Rs {1} if you pay through Bazar Escrow.", "Je peux faire Rs {1} si vous payez via Bazar Séquestre.", "Mo kapav fer Rs {1} si ou pey ar Bazar Eskrow.");
+  T("I can do Rs {1} if you pay through BizConnect Escrow.", "Je peux faire Rs {1} si vous payez via BizConnect Séquestre.", "Mo kapav fer Rs {1} si ou pey ar BizConnect Eskrow.");
   T("Yes, we can meet at a public place in {1}.", "Oui, on peut se retrouver dans un lieu public à {1}.", "Wi, nou kapav zwenn dan enn plas piblik {1}.");
-  T("Yes, you can choose delivery when you pay with Bazar Escrow.", "Oui, vous pouvez choisir la livraison en payant avec Bazar Séquestre.", "Wi, ou kapav swazir livrezon kan ou pey ar Bazar Eskrow.");
+  T("Yes, you can choose delivery when you pay with BizConnect Escrow.", "Oui, vous pouvez choisir la livraison en payant avec BizConnect Séquestre.", "Wi, ou kapav swazir livrezon kan ou pey ar BizConnect Eskrow.");
   T("Thanks for your message! I'll reply shortly.", "Merci pour votre message ! Je réponds très vite.", "Mersi pou ou mesaz! Mo reponn ou byento.");
 
   /* ───────────── Camera window + listing photos (doc-tools.js, resell.html) ───────────── */
@@ -881,10 +881,10 @@
   T("No connection. Check your internet and try again.", "Pas de connexion. Vérifiez internet et réessayez.", "Pena koneksion. Get ou internet ek reesey.");
   T("Google sign-in is coming soon. Please use your email for now.", "La connexion Google arrive bientôt. Utilisez votre e-mail pour l'instant.", "Konekte ar Google pe vini byento. Servi ou email pou aster.");
   T("Demo mode — sample data. Add your Supabase keys to .env to sign in for real.", "Mode démo — données d'exemple. Ajoutez vos clés Supabase dans .env pour vous connecter.", "Mod demo — done egzanp. Met ou kle Supabase dan .env pou konekte pou vre.");
-  T("Sign out of Bazar?", "Se déconnecter de Bazar ?", "Dekonekte dan Bazar?");
+  T("Sign out of BizConnect?", "Se déconnecter de BizConnect ?", "Dekonekte dan BizConnect?");
 
   /* ───────────── Create your shop (onboarding.html) ───────────── */
-  T("Bazar — Create your shop", "Bazar — Créez votre boutique", "Bazar — Kre ou laboutik");
+  T("BizConnect — Create your shop", "BizConnect — Créez votre boutique", "BizConnect — Kre ou laboutik");
   T("Create your shop", "Créez votre boutique", "Kre ou laboutik");
   T("Three quick steps. You get your own shop link to share anywhere.", "Trois étapes rapides. Vous obtenez votre propre lien de boutique à partager partout.", "Trwa ti etap. Ou gagn ou prop lien laboutik pou partaz partou.");
   T("Step 1 of 3", "Étape 1 sur 3", "Etap 1 lor 3");
@@ -956,7 +956,7 @@
   T("Switch to light mode", "Passer au mode clair", "Met mod kler");
 
   /* ───────────── Business Dashboard (dashboard.html) ───────────── */
-  T("Bazar — Business Dashboard", "Bazar — Tableau de bord", "Bazar — Tablo bisnis");
+  T("BizConnect — Business Dashboard", "BizConnect — Tableau de bord", "BizConnect — Tablo bisnis");
   T("Dashboard", "Tableau de bord", "Tablo");
   T("Invoices", "Factures", "Faktir");
   T("Scan", "Scanner", "Skan");
@@ -1105,7 +1105,7 @@
   T("Post Verified Review", "Publier l'avis", "Met ou lavi");
   T("View my shop ↗", "Voir ma boutique ↗", "Get mo laboutik ↗");
   T("My Shop Dashboard", "Tableau de bord boutique", "Tablo mo laboutik");
-  T("Open a Shop on Bazar", "Ouvrir une boutique sur Bazar", "Ouver enn laboutik lor Bazar");
+  T("Open a Shop on BizConnect", "Ouvrir une boutique sur BizConnect", "Ouver enn laboutik lor BizConnect");
   T("My Resell & Escrow", "Mes reventes et séquestre", "Mo revann ek eskrow");
   T("Take a photo or upload", "Prenez une photo ou importez", "Pran enn foto ouswa telesarze");
   T("Take Photo", "Prendre une photo", "Pran foto");
@@ -1155,7 +1155,7 @@
   T("Shoppers see the real price, the shop and the item before they message. Owners keep every order in one place.", "Les clients voient le vrai prix, la boutique et l'article avant d'écrire. Les vendeurs gardent chaque commande au même endroit.", "Kliyan get vre pri, laboutik ek zafer avan zot ekrir. Vandeur gard sak komand dan enn landrwa.");
   T("Run the shop without spreadsheets", "Gérez la boutique sans tableur", "Zere laboutik san tabour");
   T("Snap a receipt, update stock, and see what you actually keep — in plain Rs, on your phone.", "Photographiez un reçu, mettez le stock à jour et voyez ce que vous gardez — en Rs simples, sur votre téléphone.", "Fer foto enn resi, azour stok e get ki ou garde — an Rs senp, lor ou telefonn.");
-  T("How Bazar works", "Comment Bazar marche", "Kouma Bazar marse");
+  T("How BizConnect works", "Comment BizConnect marche", "Kouma BizConnect marse");
   T("One app. Built for how Mauritius actually buys and sells.", "Une app. Pensée pour la façon dont Maurice achète et vend.", "Enn app. Fer pou kouma Moris aste ek vande.");
   T("One simple app for buyers and shop owners, with real prices, real shops and real Rs — on phone, tablet or laptop.", "Une app simple pour acheteurs et commerçants, avec vrais prix, vrais commerces et vrais Rs — sur téléphone, tablette ou ordinateur.", "Enn app senp pou asteur ek proprieter, ar vre pri, vre laboutik ek vre Rs — lor telefonn, tablet ouswa laptop.");
   T("Discover Near You", "Découvrir près de vous", "Dekouver kot ou");
@@ -1171,7 +1171,7 @@
   T("Snap a receipt. See your real profit. Zero spreadsheets.", "Photographiez un reçu. Voyez votre vrai bénéfice. Zéro tableur.", "Fer foto enn resi. Get ou vre profi. Zero tabour.");
   T("Take a photo of a supplier bill, keep stock up to date, and see what you really keep in Rs — without opening a spreadsheet.", "Photographiez une facture fournisseur, gardez le stock à jour et voyez ce que vous gardez en Rs — sans ouvrir de tableur.", "Fer foto enn bill fournisir, azour stok e get ki ou garde an Rs — san ouver tabour.");
   T("Snap a receipt, restock in seconds", "Photographiez un reçu, réapprovisionnez en quelques secondes", "Fer foto enn resi, restok dan detrwa segonn");
-  T("Snap a supplier bill, market receipt or PDF. Bazar reads the supplier, item and total, then helps you update stock and see your real cost in Rs.", "Photographiez une facture, un reçu de marché ou un PDF. Bazar lit le fournisseur, l'article et le total, puis met le stock à jour et montre le vrai coût en Rs.", "Fer foto enn bill, resi ouswa PDF. Bazar lir fournisir, zafer ek total, apre ed ou azour stok e get vre kou an Rs.");
+  T("Snap a supplier bill, market receipt or PDF. BizConnect reads the supplier, item and total, then helps you update stock and see your real cost in Rs.", "Photographiez une facture, un reçu de marché ou un PDF. BizConnect lit le fournisseur, l'article et le total, puis met le stock à jour et montre le vrai coût en Rs.", "Fer foto enn bill, resi ouswa PDF. BizConnect lir fournisir, zafer ek total, apre ed ou azour stok e get vre kou an Rs.");
   T("See your profit and stock in plain Rs", "Voyez bénéfice et stock en Rs simples", "Get profi ek stok an Rs senp");
   T("Track sales, bills, stock and what you keep, updated with every order. No accounting words, no end-of-month guesswork.", "Suivez ventes, factures, stock et ce que vous gardez, mis à jour à chaque commande. Sans mots comptables ni devinettes en fin de mois.", "Swiv lavant, bill, stok ek ki ou garde, azour ar sak komand. San mo kontab, san devin ziska fin mwa.");
   T("An assistant that speaks your language—and respects your privacy.", "Un assistant qui parle votre langue — et respecte votre vie privée.", "Enn asistan ki koz ou lang — e respe ou privat.");

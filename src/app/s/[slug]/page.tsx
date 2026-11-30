@@ -73,11 +73,11 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
             `Trusted local business in ${district}, Mauritius.`,
           description:
             dbShop.description ||
-            `Welcome to ${dbShop.name} in ${district}, Mauritius. Order directly or send us an enquiry on Bazar.`,
+            `Welcome to ${dbShop.name} in ${district}, Mauritius. Order directly or send us an enquiry on BizConnect.`,
           badge:
             dbShop.verification_status === "verified"
               ? "Verified Shop"
-              : "New on Bazar",
+              : "New on BizConnect",
           verified: dbShop.verification_status === "verified",
           rating: dbShop.rating_count > 0 ? Number(dbShop.rating_avg).toFixed(1) : "New",
           revs: dbShop.rating_count,
@@ -127,7 +127,7 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
       `Verified Mauritian SME · ${demo.meta}. Order directly or book with instant confirmation.`,
     description:
       demo.tagline ||
-      `${demo.name} (${demo.meta}) — explore featured items, check availability, and order with island-wide delivery or store pickup on Bazar Mauritius.`,
+      `${demo.name} (${demo.meta}) — explore featured items, check availability, and order with island-wide delivery or store pickup on BizConnect Mauritius.`,
     badge: demo.badge,
     verified: true,
     rating: demo.rating,
@@ -164,7 +164,7 @@ export async function generateMetadata({
     title: shop.name,
     description: shop.description,
     openGraph: {
-      title: `${shop.name} — Bazar Mauritius`,
+      title: `${shop.name} — BizConnect Mauritius`,
       description: shop.description,
       images: shop.coverUrl ? [{ url: shop.coverUrl }] : undefined,
     },
@@ -303,7 +303,7 @@ export default async function PublicShopPage({
               color: "var(--muted)",
             }}
           >
-            {isOwner ? "← Back to dashboard" : "← Back to Bazar Marketplace"}
+            {isOwner ? "← Back to dashboard" : "← Back to BizConnect Marketplace"}
           </a>
         </div>
 

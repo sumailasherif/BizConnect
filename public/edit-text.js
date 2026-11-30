@@ -369,8 +369,8 @@
       ? tr("Tap the Share button, then “Add to Home Screen”.")
       : tr("Faster shopping, works on a weak connection, opens full screen.");
     el.innerHTML =
-      '<span class="install-logo" aria-hidden="true">b</span>' +
-      '<span class="install-copy"><b id="installTitle">' + tr("Install the Bazar app") + '</b><span>' + body + '</span></span>' +
+      '<span class="install-logo" aria-hidden="true" style="background:#111111;color:#D9F933;display:grid;place-items:center;"><svg width="20" height="20" viewBox="0 0 512 512" fill="none"><path d="M96 148c74 0 116 32 162 60 36 22 68 34 158 34v38c-96 0-136-14-178-40-44-27-78-52-142-52v-40Z" fill="#D9F933"/><path d="M96 228c64 0 108 18 156 38 44 18 82 26 164 26v38c-88 0-132-9-180-29-46-19-84-34-140-34v-39Z" fill="#D9F933"/><path d="M96 344c62-12 104-28 152-28 46 0 90 12 168 12v38c-74 0-118-10-166-10-46 0-84 14-154 28v-40Z" fill="#D9F933"/></svg></span>' +
+      '<span class="install-copy"><b id="installTitle">' + tr("Install the BizConnect app") + '</b><span>' + body + '</span></span>' +
       '<span class="install-actions">' +
         (mode === "ios"
           ? '<button type="button" class="install-yes" data-act="ok">' + tr("Got it") + '</button>'
@@ -437,6 +437,27 @@
     },
     syncCartBadge: syncSharedCartBadge
   };
+
+  /* ───── Official BizConnect. Brand Lockup across every .logo / [data-text="bar.logo"] ───── */
+  var BIZCONNECT_LOCKUP_SVG =
+    '<svg viewBox="0 0 186 44" width="116" height="27" fill="none" aria-hidden="true" style="display:block;height:24px;width:auto;">' +
+      '<path d="M2 9c12 0 20 5 28 10 6 4 12 5 27 5v6c-16 0-23-2-31-7-7-4-14-8-24-8V9Z" fill="#D9F933"/>' +
+      '<path d="M2 21c11 0 18 3 26 6 7 3 14 5 29 5v6c-15 0-22-2-31-5-8-3-14-6-24-6v-6Z" fill="#D9F933"/>' +
+      '<path d="M2 37c11-2 18-5 26-5 8 0 15 2 29 2v5c-13 0-20-2-29-2-8 0-14 3-26 5v-5Z" fill="#D9F933"/>' +
+      '<text x="64" y="15" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="-0.03em">Biz</text>' +
+      '<text x="63" y="36" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="21.5" font-weight="800" letter-spacing="-0.04em">C</text>' +
+      '<path d="M88 21a6.8 6.8 0 0 0-6.8 6.8c0 4.2 6.8 11.4 6.8 11.4s6.8-7.2 6.8-11.4A6.8 6.8 0 0 0 88 21Zm0 9.4a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z" fill="#D9F933"/>' +
+      '<text x="97" y="36" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="21.5" font-weight="800" letter-spacing="-0.04em">nnect</text>' +
+      '<circle cx="164" cy="33" r="3.2" fill="#D9F933"/>' +
+    '</svg>' +
+    '<span class="visually-hidden">BizConnect</span>';
+
+  document.querySelectorAll('a.logo, [data-text="bar.logo"]').forEach(function (el) {
+    if (el.querySelector("svg")) return;
+    el.removeAttribute("data-text");
+    el.setAttribute("aria-label", "BizConnect Home");
+    el.innerHTML = BIZCONNECT_LOCKUP_SVG;
+  });
 
   /* ───── Saved Copy Overrides (always applied if previously saved) ───── */
   function KEY() {

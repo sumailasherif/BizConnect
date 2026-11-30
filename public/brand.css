@@ -1,9 +1,8 @@
-/* Bazar brand. Colours, font, screen sizes, accessible light/dark themes, and shared motion.
+/* BizConnect. brand. Colours, font, screen sizes, accessible light/dark themes, and shared motion.
    Every screen links this file. */
 
-/* Inter with its optical-size axis: big text automatically uses the
-   "Display" cut (tighter, sharper), small text uses the normal cut. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap");
+/* Display: Plus Jakarta Sans (800), Body: Inter (400/600/700), Prices & Codes: JetBrains Mono */
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap");
 
 /* ───────────────────────── SCREEN SIZES ─────────────────────────
    We design every screen at three sizes.
@@ -17,23 +16,23 @@
 :root {
   color-scheme: light dark;
 
-  /* Light-mode Brand Tokens (Bright, clean canvas + high-visibility dark ink) */
-  --lime: #d4f53c;          /* brand fill — ALWAYS paired with --on-lime (#0e0e0c) */
-  --on-lime: #0e0e0c;       /* fixed dark ink on lime fills (13.8:1 contrast) */
+  /* Light-mode Brand Tokens (BizConnect. Electric Lemon + Obsidian Black + Pure Canvas + Warm Chalk) */
+  --lime: #D9F933;          /* Electric Lemon — ALWAYS paired with --on-lime (#111111) */
+  --on-lime: #111111;       /* Obsidian Black on Electric Lemon (16.8:1 AAA contrast) */
   --lime-ink: #354b00;      /* crisp high-contrast green text on light surfaces (8.2:1) */
   --focus-ring: #354b00;    /* ≥ 3:1 focus outline on light surfaces */
-  --black: #0e0e0c;         /* primary text in light mode */
+  --black: #111111;         /* Obsidian Black primary text in light mode */
   --black-2: #1c1c18;       /* crisp dark secondary text in light mode */
-  --cream: #f9f9f5;         /* bright, airy off-white canvas */
-  --card: #ffffff;          /* pure crisp white card surface */
+  --cream: #F7F8F5;         /* Warm Chalk subtle page backdrop */
+  --card: #FFFFFF;          /* Pure Canvas crisp white card surface */
   --surface-2: #f0efe8;     /* clean light tinted well */
-  --line: #dcd9ce;          /* visible crisp border / divider */
-  --muted: #3f3d36;         /* high-visibility secondary & caption text (9.6:1 contrast) */
+  --line: #e2e4dd;          /* visible crisp border / divider */
+  --muted: #4b4d46;         /* high-visibility secondary & caption text */
 
   /* Fixed Dark Surface Tokens (for hero/feature cards that stay dark in both themes) */
-  --dark-bg: #11130e;
-  --dark-bg-2: #1c2016;
-  --on-dark: #f6f3ea;
+  --dark-bg: #111111;
+  --dark-bg-2: #1c1c1c;
+  --on-dark: #FFFFFF;
   --on-dark-muted: #cbc5b5;
 
   /* Native browser UI theming */
@@ -44,6 +43,8 @@
 
   /* Font — do NOT set a root font-size on :root or html so OS text-scale works natively */
   --font: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Layout — phone values */
   --gutter: 16px;
@@ -200,11 +201,12 @@ button:active:not(:disabled) { transform: scale(0.97); }
   white-space: nowrap !important;
 }
 
-/* Shared text styles (higher weight & contrast so text never washes out) */
-.t-hero { font-size: var(--hero); line-height: var(--hero-lh); font-weight: 700; letter-spacing: -0.04em; text-wrap: balance; }
-.t-h1   { font-size: var(--h1); line-height: var(--h1-lh); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
-.t-h2   { font-size: var(--h2); line-height: var(--h2-lh); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-.t-h3   { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 700; letter-spacing: -0.01em; }
+/* Shared text styles (Plus Jakarta Sans 800 display + Inter body + JetBrains Mono prices/codes) */
+.t-hero { font-family: var(--font-display); font-size: var(--hero); line-height: var(--hero-lh); font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
+.t-h1   { font-family: var(--font-display); font-size: var(--h1); line-height: var(--h1-lh); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.t-h2   { font-family: var(--font-display); font-size: var(--h2); line-height: var(--h2-lh); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.t-h3   { font-family: var(--font-display); font-size: var(--h3); line-height: var(--h3-lh); font-weight: 700; letter-spacing: -0.015em; }
+.mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .t-body-l { font-size: var(--body-l); line-height: var(--body-l-lh); font-weight: 500; }
 .t-body { font-size: var(--body); line-height: var(--body-lh); font-weight: 500; }
 .t-label { font-size: var(--label); line-height: 1.25; font-weight: 600; }

@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bazar">
+  <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Create your shop</title>
+  <title>BizConnect — Create your shop</title>
   <link rel="stylesheet" href="brand.css">
   <style>
     :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
@@ -25,7 +25,7 @@
     /* Top bar */
     .ob-bar { height: var(--top-bar); }
     .ob-bar .wrap { height: 100%; display: flex; align-items: center; gap: 12px; }
-    .logo { background: var(--lime); padding: 4px 10px; border-radius: 8px; font-size: 18px; font-weight: 700; letter-spacing: -0.04em; }
+    .logo { background: #111111; color: #FFFFFF; padding: 5px 12px; border-radius: 10px; font-family: var(--font-display, "Plus Jakarta Sans", sans-serif); font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; display: inline-flex; align-items: center; min-width: 110px; }
     .ob-bar .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
     /* Language switcher (same as Home) */
@@ -123,7 +123,7 @@
 
   <header class="ob-bar">
     <div class="wrap">
-      <a href="/" class="logo" data-text="bar.logo">bazar</a>
+      <a href="/" class="logo" data-text="bar.logo">BizConnect.</a>
       <div class="right">
         <div class="pop-wrap">
           <button type="button" class="lang-btn" id="langBtn" aria-label="Change language" onclick="togglePop('langMenu')">
@@ -157,7 +157,7 @@
           <span class="err" id="e-name" hidden></span>
         </label>
         <label>Your shop link
-          <span class="link-box"><span>bazar.mu/s/</span><input id="slug" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="rosies-cakes" oninput="slugTyped()"></span>
+          <span class="link-box"><span>bizconnect.mu/s/</span><input id="slug" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="rosies-cakes" oninput="slugTyped()"></span>
           <span class="hint" id="slugStatus">Letters, numbers and dashes. You can change it.</span>
         </label>
         <div class="actions"><button type="button" class="btn btn-black" onclick="goStep(2)">Next</button></div>
@@ -279,13 +279,13 @@
       if (!s) { out.className = "hint"; out.textContent = "Letters, numbers and dashes. You can change it."; return; }
       out.className = "hint"; out.textContent = "Checking…";
       slugTimer = setTimeout(function () {
-        if (!state.configured) { out.className = "hint"; out.textContent = "bazar.mu/s/" + s; state.slugOk = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/.test(s); return; }
+        if (!state.configured) { out.className = "hint"; out.textContent = "bizconnect.mu/s/" + s; state.slugOk = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/.test(s); return; }
         fetch("/api/shops/slug-check?slug=" + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (res) {
           if (document.getElementById("slug").value !== s) return;
           if (!res.ok) { out.className = "err"; out.textContent = ERRORS[res.error] || ERRORS.slugFormat; return; }
           state.slugOk = res.available;
           out.className = res.available ? "ok-tag" : "err";
-          out.textContent = res.available ? "✓ bazar.mu/s/" + res.slug + " is free" : ERRORS.slugTaken;
+          out.textContent = res.available ? "✓ bizconnect.mu/s/" + res.slug + " is free" : ERRORS.slugTaken;
         }).catch(function () { out.className = "err"; out.textContent = ERRORS.network; });
       }, 350);
     }

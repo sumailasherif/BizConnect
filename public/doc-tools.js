@@ -1,4 +1,4 @@
-/* Bazar document tools — shared by dashboard.html and resell.html.
+/* BizConnect document tools — shared by dashboard.html and resell.html.
  *
  *   BazarDocs.openCamera({ title })      live camera, returns a JPEG data URL (or null)
  *   BazarDocs.pickFiles({ accept, multiple, capture })   file picker, returns File[]
@@ -268,7 +268,7 @@
     for (var i = 1; i <= n; i++) {
       doc.setPage(i);
       doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED);
-      doc.text("Generated with Bazar" + (biz.brn ? "  |  BRN " + biz.brn : "") + (biz.vatNo ? "  |  VAT " + biz.vatNo : ""), 14, H - 8);
+      doc.text("Generated with BizConnect" + (biz.brn ? "  |  BRN " + biz.brn : "") + (biz.vatNo ? "  |  VAT " + biz.vatNo : ""), 14, H - 8);
       doc.text("Page " + i + " of " + n, W - 14, H - 8, { align: "right" });
     }
   }
@@ -376,7 +376,7 @@
       section("All transactions", ["Date", "Ref", "Type", "Customer / supplier", "Category", "Method", "Amount"],
         E.map(function (e) { return [fmtDate(e.date), e.ref, e.type === "sale" ? "Sale" : "Expense", e.party, e.category, e.method || "", (e.type === "expense" ? "-" : "") + rs(e.amount)]; }));
       footer(doc, biz);
-      doc.save("Bazar-statement-" + st.from + "-to-" + st.to + ".pdf");
+      doc.save("BizConnect-statement-" + st.from + "-to-" + st.to + ".pdf");
       return { revenue: revenue, spend: spend, netProfit: netProfit, vatDue: vatOut - vatIn, count: E.length };
     });
   }
