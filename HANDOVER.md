@@ -59,6 +59,7 @@
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **AI language + caption skill (2026-11-30)**: `src/lib/ai/language.ts` (strict app-language rule), `fallback-text.ts` (EN/FR/Kreol offline replies), `captions.ts` + `skills/social-captions/SKILL.md` (shipped via `outputFileTracingIncludes`), new `POST /api/ai/caption` used by `resell.html` (`generateAiPost`) and `dashboard.html` (`generateAiCaption`).
 - **AI cost protection (2026-11-30)**: `src/proxy.ts` + `src/lib/rate-limit.ts` limit POSTs to `/api/ai/*` to 20/min and 200/hour per IP (in memory, per server instance). `/api/ai/agent` no longer accepts `useProModel`.
 - **Simplified Merchant Dashboard, Category-Scoped Bookings vs Products, Brochure Stock Import & Logo Payment UI (2026-11-30)**:
   - **Category-Scoped Views (`src/lib/shops.ts`, `src/app/s/[slug]/page.tsx`, `public/dashboard.html`)**: `getMyShop` now joins `category:categories(*)` (`type: "product" | "service"`). Service businesses only display **Service Calendar & Bookings** (hiding product stock & delivery clutter), whereas product businesses only display **Products & Live Stock** and **Orders & Deliveries** (hiding booking widgets).

@@ -6,6 +6,10 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, AI language and captions:** the AI now follows the chosen language,
+and has its own skill for Facebook and WhatsApp posts. Tested locally. French
+and Kreol wording still needs a native speaker.
+
 **30 Nov, AI agent and resell form:** added a streaming AI agent that reads
 live shop, booking and order data, and let the resell form list any kind of
 item. Build passes; not tried in a browser.

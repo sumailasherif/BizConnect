@@ -24,6 +24,10 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
+- AI replies always use the app language. Facebook and WhatsApp captions come
+  from `/api/ai/caption`, guided by
+  `src/lib/ai/skills/social-captions/SKILL.md` (edit it to change the style).
+  Tested locally in Kreol and French; buttons not tried in a browser.
 - AI agent with live data (`/api/ai/agent`), AI on the landing, home, dashboard
   and insights pages, and a wider resell listing form. Build passes, not tried
   in a browser. AI routes now allow 20 calls a minute and 200 an hour per
