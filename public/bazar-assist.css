@@ -304,3 +304,8 @@ dialog.ai-sheet[open]::backdrop {
 .bz-fab-scrim { position: fixed; inset: 0; z-index: 33; background: rgba(14, 14, 12, 0.18); }
 .bz-fab-scrim[hidden] { display: none; }
 :root[data-motion="reduce"] .bz-fab-list { transition: none; }
+
+/* Tablets / small laptops: the bottom nav is a centred floating pill — keep ☰ and the AI launcher above it, never on top */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ai-launch, .bz-fab { bottom: 84px; }
+}

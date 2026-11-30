@@ -34,7 +34,9 @@ Latest work:
   together. The cart lists Grabbit Express first. Resell search covers every
   field and sorts by price, nearest town and category. Tested in desktop
   Chrome and in a 390px frame; the dashboard was tested in demo mode (it needs
-  sign-in). Not tried on a real phone.
+  sign-in). Not tried on a real phone. The bottom nav (Home / Map / Resell /
+  Orders) stays on every app page; on 768–1199px the ☰ and AI buttons sit
+  above the floating nav pill so they never cover it.
 
 - Home (`public/home.html`): side delivery tab `.deliv-side-tab` is `hidden`
   (its JS still updates it safely); "Delivery & Cart" tab and "Delivery
