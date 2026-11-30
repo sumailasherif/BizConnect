@@ -43,6 +43,7 @@
     opts = opts || {};
     items = (opts.items || []).slice();
     if (root && root.parentNode) root.parentNode.removeChild(root);
+    if (scrim && scrim.parentNode) scrim.parentNode.removeChild(scrim);
 
     scrim = document.createElement("div");
     scrim.className = "bz-fab-scrim";

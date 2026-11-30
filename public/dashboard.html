@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="bazar-assist.css">
+  <script src="bazar-welcome.js"></script>
+  <script src="bazar-fab-menu.js"></script>
   <style>
     :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
     [hidden] { display: none !important; }
@@ -77,6 +79,11 @@
     .dash-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dash-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
     .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* Phones: header actions live in the round ☰ quick menu (bazar-fab-menu.js) to keep the page calm */
+    @media (max-width: 719px) { .dash-actions { display: none; } }
+    /* Small personal greeting line (bazar-welcome.js) */
+    .dash-greet { margin: 2px 2px 10px; }
+    .dash-greet:empty { display: none; }
 
     .status-pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -306,8 +313,6 @@
     }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgba(14, 14, 12, 0.52); backdrop-filter: blur(3px); }
-    dialog.side-ai { margin: auto 12px 12px auto; height: min(84dvh, 620px); display: flex; flex-direction: column; }
-    dialog.side-ai:not([open]) { display: none; }
     dialog.wide-dlg { width: min(94vw, 640px); }
     .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--cream); border-bottom: 1px solid var(--line); }
     .dlg-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; max-height: calc(86dvh - 56px); }
@@ -411,7 +416,6 @@
       .profile-meta { display: block; }
       .kpi-row { grid-template-columns: repeat(4, 1fr); }
       .pay-method-grid { grid-template-columns: repeat(2, 1fr); }
-      dialog.side-ai { margin: 16px 16px 16px auto; height: calc(100dvh - 32px); max-height: none; width: 400px; }
     }
 
     :root[data-theme="dark"] .scan-found.warn,
@@ -1153,6 +1157,34 @@
       renderStorefrontStatus();
       refreshDashboardMetrics();
       syncDashTabCounts();
+      buildDashQuickMenu();
+    }
+
+    /* Round ☰ quick menu: header actions on phones + shortcuts, so the page itself stays calm */
+    var FAB_ICONS = {
+      plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+      invoice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 10h8M8 14h5"/></svg>',
+      upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>',
+      calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>',
+      orders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
+    };
+    function buildDashQuickMenu() {
+      if (!window.BazarFabMenu) return;
+      var items = [{ id: "invoice", label: "New invoice", icon: FAB_ICONS.invoice, onClick: function () { openInvoice(); } }];
+      if (isServiceBusiness) {
+        items.push({ id: "bookcfg", label: "Booking setup", icon: FAB_ICONS.calendar, onClick: function () { openBookingConfig(); } });
+        items.push({ id: "bookings", label: "Bookings", icon: FAB_ICONS.calendar, onClick: function () { switchDashTab("bookings"); },
+          badge: getBookings().length });
+      } else {
+        items.push({ id: "addprod", label: "Add product", icon: FAB_ICONS.plus, onClick: function () { openProductModal(); } });
+        items.push({ id: "brochure", label: "Upload brochure", icon: FAB_ICONS.upload, onClick: function () { openBrochureModal(); } });
+        items.push({ id: "orders", label: "Orders to deliver", icon: FAB_ICONS.orders, onClick: function () { switchDashTab("deliveries"); },
+          badge: getOrders().filter(function (o) { return o.status !== "delivered"; }).length });
+      }
+      var pub = document.getElementById("viewPublicShopLink");
+      items.push({ id: "shop", label: "View my shop", icon: FAB_ICONS.shop, href: pub ? pub.getAttribute("href") : "/s/chelseas" });
+      window.BazarFabMenu.init({ label: "Business quick menu", items: items });
     }
 
     function onActivityKpiClick() {
@@ -2603,6 +2635,7 @@
       if (me.error === "notConfigured") {
         try { localStorage.removeItem("bazar-dash-shop"); } catch (e) {}
         demoNotice();
+        if (window.BazarWelcome) window.BazarWelcome.init({ role: "business", name: BUSINESS.name });
         dashMain.style.visibility = "";
         openTabFromHash();
         return;
@@ -2620,6 +2653,8 @@
       var pubLink = document.getElementById("viewPublicShopLink");
       if (pubLink && s.slug) pubLink.href = "/s/" + encodeURIComponent(s.slug);
       goLive(s);
+      if (window.BazarWelcome) window.BazarWelcome.init({ role: "business", name: s.name });
+      buildDashQuickMenu();
       dashMain.style.visibility = "";
       openTabFromHash();
     }).catch(function (err) {
@@ -2665,8 +2700,6 @@
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>
   <script src="bazar-ai-client.js"></script>
-  <script src="bazar-welcome.js"></script>
-  <script src="bazar-fab-menu.js"></script>
   <script src="doc-tools.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>
