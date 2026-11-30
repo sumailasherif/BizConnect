@@ -10,7 +10,7 @@ import {
   SHOWCASE_SHOPS,
   type BookingConfig,
 } from "@/lib/showcase-shops";
-import { getShopBySlug } from "@/lib/shops";
+import { getShopBySlug, getShopProducts } from "@/lib/shops";
 
 interface ResolvedShopView {
   slug: string;
@@ -54,6 +54,8 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
         const district = DISTRICT_LABELS[dbShop.district] ?? "Mauritius";
         const catName = dbShop.category?.name_en ?? "Local Business";
         const isService = dbShop.category?.type === "service";
+        const products = await getShopProducts(dbShop.id).catch(() => []);
+        const bookable = isService || products.some((p) => p.kind === "service");
         const initials = dbShop.name
           .trim()
           .split(/\s+/)
@@ -88,11 +90,11 @@ async function resolveStorefront(slug: string): Promise<ResolvedShopView | null>
           address: `${district}, Mauritius`,
           hours: "Mon–Sat · 09:00–17:30",
           openNow: true,
-          types: isService ? ["Services"] : ["Shop"],
-          bookable: isService,
-          booking: isService ? DEFAULT_BOOKING_CONFIG : null,
-          hasMapPin: key in SHOWCASE_SHOPS,
-          items: SHOWCASE_SHOPS[key]?.items ?? [],
+          types: bookable ? ["Services"] : ["Shop"],
+          bookable,
+          booking: bookable ? DEFAULT_BOOKING_CONFIG : null,
+          hasMapPin: true,
+          items: products.map((p) => [p.name, Number(p.price_mur)] as [string, number]),
           ownerId: dbShop.owner_id,
         };
       }

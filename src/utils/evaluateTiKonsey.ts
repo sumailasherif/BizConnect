@@ -16,6 +16,7 @@ export interface TiKonseyTip {
   cardTitle: string;
   cardBody: string;
   actionLabel: string;
+  prompt: string;
 }
 
 const rs = (n: number) => `Rs ${Math.round(Math.abs(n)).toLocaleString("en-US")}`;
@@ -96,6 +97,7 @@ export function evaluateTiKonsey(metrics: TiKonseyMetrics, lang: TiKonseyLang = 
       cardTitle,
       cardBody,
       actionLabel,
+      prompt: book.koudemeSystemPrompt,
     });
   }
   return tips;

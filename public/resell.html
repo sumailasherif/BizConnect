@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bazar">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Bazar — Resell Marketplace &amp; Escrow</title>
+  <title>Bazar — Resell Marketplace - Cash on Meetup</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <style>
@@ -893,7 +893,7 @@
             <a href="account.html">Account &amp; Settings</a>
             <a href="index.html?filter=saved#pickedProducts">Saved Items</a>
             <a href="index.html?drawer=orders">My Orders &amp; Cart</a>
-            <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); switchView('escrow');">My Resell &amp; Escrow</button>
+            <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); switchView('escrow');">My Resell &amp; Meetups</button>
             <div class="pop-sep"></div>
             <a href="auth.html">Sign in / Switch Account</a>
           </div>
@@ -911,7 +911,7 @@
           <div style="display:flex;align-items:center;gap:6px;">
             <div class="view-tabs" role="tablist">
               <button type="button" id="v-browse" class="on" onclick="switchView('browse')">Browse</button>
-              <button type="button" id="v-escrow" onclick="switchView('escrow')">My Escrow <span class="cnt">1</span></button>
+              <button type="button" id="v-escrow" onclick="switchView('escrow')">My Meetups <span class="cnt">1</span></button>
             </div>
           </div>
         </div>
@@ -939,11 +939,11 @@
           <div class="r-slide">
             <div class="r-copy">
               <span class="r-kicker">Trust &amp; Safe Payment</span>
-              <h2>Money locked in <em>Bazar Escrow.</em></h2>
-              <p>Payments stay protected until you inspect the item in person or via Grabbit Express and confirm handover.</p>
+              <h2>Cash when you <em>meet.</em></h2>
+              <p>Meet in a public place, check the item in person, then pay cash. No delivery, no waiting for a rider.</p>
               <div class="r-pills">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Escrow Protected</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Zero-scam guarantee</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Cash on Meetup</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Inspect before paying</span>
               </div>
             </div>
             <div class="r-visual">
@@ -992,7 +992,7 @@
                       <span class="mc-time">09:52</span>
                     </div>
                     <div class="mc-row mc-row--me mc-row-2">
-                      <div class="mc-bub mc-bub--me">Meet at Caudan with Bazar Escrow?</div>
+                      <div class="mc-bub mc-bub--me">Meet at Caudan and pay cash?</div>
                       <span class="mc-time">Delivered</span>
                     </div>
                     <div class="mc-row mc-row-3">
@@ -1142,7 +1142,7 @@
           <button type="button" aria-pressed="false" onclick="setSort(this, 'near')">📍 Nearest</button>
           <button type="button" aria-pressed="false" onclick="setSort(this, 'category')">Category</button>
         </div>
-        <span class="feed-count" id="feedTitle" aria-live="polite">8 Escrow deals</span>
+        <span class="feed-count" id="feedTitle" aria-live="polite">8 Meetup deals</span>
       </div>
 
       <!-- Listings Grid -->
@@ -1152,10 +1152,10 @@
     <!-- VIEW B: MY ESCROW & ACTIVE DEALS -->
     <div id="escrowView" class="hidden">
       <div class="kpi-grid">
-        <div class="kpi-card"><small>Held in Escrow</small><b>Rs 18,500</b><em>1 active handover</em></div>
-        <div class="kpi-card"><small>Released Payouts</small><b>Rs 42,300</b><em>Paid via Juice</em></div>
+        <div class="kpi-card"><small>Cash on Meetup</small><b>Rs 18,500</b><em>1 active handover</em></div>
+        <div class="kpi-card"><small>Paid at Meetup Payouts</small><b>Rs 42,300</b><em>Paid via Juice</em></div>
         <div class="kpi-card"><small>Trust Score</small><b>4.9 ★</b><em>ID Verified · 14 sales</em></div>
-        <div class="kpi-card"><small>My Active Ads</small><b id="myAdCount">2</b><em>Escrow enabled</em></div>
+        <div class="kpi-card"><small>My Active Ads</small><b id="myAdCount">2</b><em>Cash on meetup</em></div>
       </div>
 
       <div class="escrow-card">
@@ -1165,10 +1165,10 @@
             <b>iPhone 13, 128GB (Midnight)</b>
             <div style="font-size:12px;color:var(--muted);">Buyer: Kevin R. (ID Verified) · Quatre Bornes</div>
           </div>
-          <span class="escrow-badge" id="escrowStatus">Rs 18,500 Locked</span>
+          <span class="escrow-badge" id="escrowStatus">Rs 18,500 on Meetup</span>
         </div>
         <div class="stepper">
-          <div class="step done"><small>✓ Step 1</small><b>Buyer paid Escrow</b></div>
+          <div class="step done"><small>✓ Step 1</small><b>Buyer pays cash at meetup</b></div>
           <div class="step active" id="step2"><small>● Step 2</small><b>Handover / Pickup</b></div>
           <div class="step" id="step3"><small>3 · Release</small><b>Buyer confirms</b></div>
         </div>
@@ -1201,7 +1201,7 @@
       <p class="detail-desc" id="detailDesc"></p>
       <div class="detail-trust" style="display:flex;align-items:flex-start;gap:10px;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--lime-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><b>Face + ID Verified Seller · Bazar Escrow:</b> Money stays locked safely until you inspect the item and confirm handover.</div>
+        <div><b>Face + ID Verified Seller:</b> Meet in person, check the item, then pay cash.</div>
       </div>
       <!-- Message, Call & Voice Interaction Options (Colored High-UI Icons) -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
@@ -1211,7 +1211,7 @@
       </div>
       <div class="split-cta">
         <button type="button" class="btn-out" onclick="makeOfferInChat(currentAd)">Make Offer</button>
-        <button type="button" class="btn-solid" onclick="buyWithEscrow()">Buy with Escrow</button>
+        <button type="button" class="btn-solid" onclick="buyWithEscrow()">Arrange Meetup</button>
       </div>
     </div>
   </dialog>
@@ -2732,7 +2732,7 @@
       var grid = document.getElementById("adsGrid");
       grid.innerHTML = "";
       syncResellCounts();
-      var feedTxt = list.length + (list.length === 1 ? " Escrow deal" : " Escrow deals");
+      var feedTxt = list.length + (list.length === 1 ? " Meetup deal" : " Meetup deals");
       if (origin) feedTxt += " · nearest to " + origin.label;
       document.getElementById("feedTitle").textContent = feedTxt;
 
@@ -2798,7 +2798,7 @@
     function openDetail(a) {
       currentAd = a;
       document.getElementById("detailDesc").textContent = a.desc ||
-        (a.cond + " · " + a.title + ". Pickup in " + a.town + " or delivery, paid safely through Bazar Escrow.");
+        (a.cond + " · " + a.title + ". Pickup in " + a.town + " and pay cash after you check it.");
       document.getElementById("detailTitle").textContent = a.title;
       document.getElementById("detailImg").src = a.img;
       document.getElementById("detailPrice").textContent = "Rs " + a.price.toLocaleString();
@@ -2827,8 +2827,8 @@
       document.getElementById("detailSpecs").innerHTML =
         '<span class="opt-pill on">' + a.cond + '</span>' +
         extraSpecPills +
-        '<span class="opt-pill">✓ Escrow Protected</span>' +
-        '<span class="opt-pill">Grabbit / Meetup</span>';
+        '<span class="opt-pill">✓ Cash on Meetup</span>' +
+        '<span class="opt-pill">No Delivery</span>';
       var thumbs = (a.photos && a.photos.length) ? a.photos : [a.img];
       var tw = document.getElementById("detailThumbs");
       tw.innerHTML = "";
@@ -2860,7 +2860,7 @@
       openChat(a);
       var offer = Math.round(a.price * 0.92);
       var inp = document.getElementById("chatInput");
-      inp.value = "Hi! Would you accept Rs " + offer.toLocaleString() + " via Bazar Escrow?";
+      inp.value = "Hi! Would you accept Rs " + offer.toLocaleString() + " cash at meetup?";
       inp.focus();
       inp.select();
     }
@@ -3040,7 +3040,7 @@
       box.value =
         "Selling my " + title + " in " + sellState.cond.toLowerCase() + " condition. " + (INTRO[sellState.cat] || INTRO.general) + "\n" +
         allBullets.join("\n") + "\n" +
-        "Pickup in " + sellState.town + " or delivery across Mauritius. Pay safely through Bazar Escrow: funds are only released once you inspect the item.";
+        "Meet in " + sellState.town + ". Cash on meetup only — no delivery. Check the item first, then pay.";
       document.querySelectorAll("#askChips .ask-chip").forEach(function (c, i) { if (i < extraNeed) c.classList.add("added"); });
       selectBlank(box);
       updateDescMeter();
@@ -3112,7 +3112,7 @@
         marketBadge +
         (specLine && (!desc || desc.indexOf(chosenSpecs[0].value) === -1) ? specLine : "") +
         (desc ? desc + "\n" : "") +
-        "📍 Meetup / Pickup: " + sellState.town + ", Mauritius (or Same-Day Delivery)\n" +
+        "📍 Meetup: " + sellState.town + ", Mauritius (cash on meetup, no delivery)\n" +
         waLine + "\n" +
         "🛡️ Safe checkout available on Bazar Mauritius";
       var out = document.getElementById("crossPostPreview");
@@ -3174,7 +3174,7 @@
       document.getElementById("chatImg").src = a.img;
       document.getElementById("chatItemTitle").textContent = a.title;
       document.getElementById("chatItemPrice").textContent = "Rs " + a.price.toLocaleString() + " · " + a.town;
-      if (!chats[a.id]) chats[a.id] = [{ who: "sys", text: "Chats stay inside Bazar. Never pay outside Bazar Escrow." }];
+      if (!chats[a.id]) chats[a.id] = [{ who: "sys", text: "Chats stay inside Bazar. Pay cash only after you check the item in person." }];
       drawChat();
       var quick = document.getElementById("chatQuick");
       quick.innerHTML = "";
@@ -3206,9 +3206,9 @@
       var t = text.toLowerCase(), reply;
       if (/availab/.test(t)) reply = "Yes, it's still available!";
       else if (/photo|picture|pic/.test(t)) reply = "Sure, I'll send more photos in a minute.";
-      else if (/price|lowest|offer|less|discount/.test(t)) reply = "I can do Rs " + Math.round(a.price * 0.95).toLocaleString() + " if you pay through Bazar Escrow.";
-      else if (/meet|pickup|pick up/.test(t)) reply = "Yes, we can meet at a public place in " + a.town + ".";
-      else if (/deliver/.test(t)) reply = "Yes, you can choose delivery when you pay with Bazar Escrow.";
+      else if (/price|lowest|offer|less|discount/.test(t)) reply = "I can do Rs " + Math.round(a.price * 0.95).toLocaleString() + " if we meet and you pay cash.";
+      else if (/meet|pickup|pick up/.test(t)) reply = "Yes, we can meet at a public place in " + a.town + " and you pay cash there.";
+      else if (/deliver/.test(t)) reply = "Sorry, it is cash on meetup only — no delivery.";
       else reply = "Thanks for your message! I'll reply shortly.";
       setTimeout(function () {
         chats[a.id].push({ who: "them", text: reply });
@@ -3228,8 +3228,8 @@
       document.getElementById("step2").className = "step done";
       document.getElementById("step2").querySelector("small").textContent = "✓ Step 2";
       document.getElementById("step3").className = "step done";
-      document.getElementById("step3").querySelector("small").textContent = "✓ Released";
-      document.getElementById("escrowStatus").textContent = "Rs 18,500 Released";
+      document.getElementById("step3").querySelector("small").textContent = "✓ Paid at Meetup";
+      document.getElementById("escrowStatus").textContent = "Rs 18,500 Paid at Meetup";
       var btn = document.getElementById("confirmBtn");
       btn.textContent = "Payout Sent ✓";
       btn.disabled = true;

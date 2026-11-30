@@ -85,7 +85,7 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   const loc = ctx.location || ctx.business?.place || "Mauritius";
   const bizName = auth.merchantShop?.name || ctx.business?.name || "Your Mauritian Shop";
 
-  const assistant = mode === "business" ? "Koudeme" : "Bazar Assist";
+  const assistant = mode === "business" ? "Koudeme";
   const playbook = TI_KONSEY_MASTER_PLAYBOOKS.find((p) => p.id === ctx.playbookId);
   const extraRules: string[] = [];
   if (mode === "business" && !ctx.shareNumbers) {

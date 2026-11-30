@@ -39,6 +39,35 @@ export const getShopBySlug = cache(
   },
 );
 
+export interface ShopProductRow {
+  id: string;
+  shop_id: string;
+  kind: "product" | "service";
+  name: string;
+  description: string | null;
+  price_mur: number;
+  image_url: string | null;
+  stock: number | null;
+  duration_min: number | null;
+  sort_order: number;
+}
+
+/** Visible catalogue items for a public shop page. */
+export const getShopProducts = cache(
+  async (shopId: string): Promise<ShopProductRow[]> => {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("products")
+      .select(
+        "id, shop_id, kind, name, description, price_mur, image_url, stock, duration_min, sort_order",
+      )
+      .eq("shop_id", shopId)
+      .eq("visible", true)
+      .order("sort_order");
+    return (data as ShopProductRow[] | null) ?? [];
+  },
+);
+
 export const getCategories = cache(async (): Promise<Category[]> => {
   const supabase = await createClient();
   const { data } = await supabase

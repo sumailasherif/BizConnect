@@ -25,6 +25,14 @@ export type PublicOrderView = Omit<Order, "tracking_token"> & {
 
 let ensuredBucket = false;
 
+/** A checkout item that does not match the shop's real catalogue. */
+export class OrderInputError extends Error {
+  constructor(public code: "unknownShop" | "unknownItem" | "itemNotAvailable") {
+    super(code);
+    this.name = "OrderInputError";
+  }
+}
+
 function isMissingTableError(error: { code?: string; message?: string } | null): boolean {
   if (!error) return false;
   if (error.code && ["42P01", "PGRST204", "PGRST205"].includes(error.code)) {
@@ -240,10 +248,61 @@ export async function createOrderRecord(
   const orderNo = generateOrderNumber();
   const trackingToken = randomBytes(16).toString("hex");
 
-  const resolvedItems = data.items.map((item) => ({
-    ...resolveCatalogueItem(item),
-    qty: item.qty,
-  }));
+  // Prices and shop identity always come from the database when the shop is
+  // real. A browser can no longer send its own price for a database product.
+  const resolvedItems = await Promise.all(
+    data.items.map(async (item) => {
+      const base = resolveCatalogueItem(item);
+      const slug = base.shopSlug;
+
+      const { data: dbShop, error: shopErr } = await admin
+        .from("shops")
+        .select("id, name, whatsapp_phone")
+        .eq("slug", slug)
+        .maybeSingle();
+
+      if (shopErr && !isMissingTableError(shopErr)) {
+        throw new OrderInputError("unknownShop");
+      }
+
+      if (dbShop) {
+        const { data: dbProduct, error: productErr } = await admin
+          .from("products")
+          .select("id, name, price_mur, image_url, visible, stock")
+          .eq("shop_id", dbShop.id)
+          .eq("name", item.title.trim())
+          .maybeSingle();
+
+        if (productErr || !dbProduct) throw new OrderInputError("unknownItem");
+        if (dbProduct.visible === false) throw new OrderInputError("itemNotAvailable");
+        if (
+          typeof dbProduct.stock === "number" &&
+          dbProduct.stock < item.qty
+        ) {
+          throw new OrderInputError("itemNotAvailable");
+        }
+
+        return {
+          shopSlug: slug,
+          shopName: dbShop.name as string,
+          shopWhatsapp: (dbShop.whatsapp_phone as string | null) ?? base.shopWhatsapp,
+          titleSnapshot: dbProduct.name as string,
+          unitPriceMur: Number(dbProduct.price_mur),
+          imageUrl: (dbProduct.image_url as string | null) ?? base.imageUrl,
+          qty: item.qty,
+        };
+      }
+
+      const showcase = SHOWCASE_SHOPS[slug];
+      if (!showcase) throw new OrderInputError("unknownShop");
+      const exact = showcase.items.some(
+        ([title]) => normalizeTitleKey(title) === normalizeTitleKey(item.title),
+      );
+      if (!exact) throw new OrderInputError("unknownItem");
+
+      return { ...base, qty: item.qty };
+    }),
+  );
 
   const uniqueShops = Array.from(
     new Map(resolvedItems.map((it) => [it.shopSlug, it])).values(),
@@ -521,11 +580,12 @@ export async function updateOrderStatus(params: {
     (Boolean(params.actorUserId) && existing.buyer_id === params.actorUserId) ||
     params.trackingTokens.includes(existing.tracking_token);
 
+  // Only the shop that owns the order may move it forward. A merchant who
+  // happens to sell one item in a multi-shop cart must not change the order.
   const isMerchant =
     Boolean(params.merchantShop) &&
     (existing.shop_id === params.merchantShop!.id ||
-      existing.shop_slug === params.merchantShop!.slug ||
-      (existing.items ?? []).some((i) => i.shop_slug === params.merchantShop!.slug));
+      existing.shop_slug === params.merchantShop!.slug);
 
   if (!isBuyer && !isMerchant) {
     return { ok: false, status: 403, error: "forbidden" };

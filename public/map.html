@@ -516,17 +516,51 @@
       map.setStyle(currentMapStyle());
     });
 
-    // Build all 43 shop markers
-    shops.forEach(function (s) {
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "shop-pin";
-      el.textContent = s.mono;
-      el.setAttribute("aria-label", s.name);
-      el.addEventListener("click", function (ev) { ev.stopPropagation(); select(s); });
-      pinEls[s.id] = el;
-      pinMarkers[s.id] = new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).addTo(map);
-    });
+    function buildShopPins() {
+      shops.forEach(function (s) {
+        if (typeof s.lng !== "number" || typeof s.lat !== "number") return;
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "shop-pin";
+        el.textContent = s.mono;
+        el.setAttribute("aria-label", s.name);
+        el.addEventListener("click", function (ev) { ev.stopPropagation(); select(s); });
+        pinEls[s.id] = el;
+        pinMarkers[s.id] = new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).addTo(map);
+      });
+    }
+    buildShopPins();
+
+    /* Live database shops: load the real Supabase directory and replace the
+       hard-coded example pins with it. */
+    function hydrateMapShops() {
+      fetch("/api/shops")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.ok || !Array.isArray(data.shops) || !data.shops.length) return;
+          shops = data.shops.map(function (s) {
+            return {
+              id: s.slug,
+              cat: s.cat,
+              name: s.name,
+              meta: (s.categoryName || "Local business") + " · " + [s.town, s.district].filter(Boolean).join(", "),
+              phone: s.phone || s.whatsappPhone || "",
+              mono: (s.name || "B").charAt(0).toUpperCase(),
+              lng: s.lng,
+              lat: s.lat
+            };
+          });
+          Object.keys(pinMarkers).forEach(function (id) {
+            try { pinMarkers[id].remove(); } catch (e) {}
+          });
+          pinMarkers = {};
+          pinEls = {};
+          buildShopPins();
+          renderNearby();
+        })
+        .catch(function () {});
+    }
+    hydrateMapShops();
 
     function filterMapCat(cat) {
       activeMapCat = cat;

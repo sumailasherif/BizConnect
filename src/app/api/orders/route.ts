@@ -10,6 +10,7 @@ import {
   listBuyerOrders,
   listMerchantOrders,
   ORDER_TOKENS_COOKIE,
+  OrderInputError,
   parseTrackingTokensCookie,
   toPublicOrderView,
 } from "@/lib/orders";
@@ -165,6 +166,7 @@ export async function POST(request: Request) {
       { status: 201 },
     );
   } catch (err) {
+    if (err instanceof OrderInputError) return fail(400, err.code);
     console.error("POST /api/orders failed:", err);
     return fail(500, "orderFailed");
   }
