@@ -92,8 +92,12 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
     "Real-Time Database & Tool Access:",
     "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% real.",
     "- Keep users inside Bazar: reference in-app paths like `/s/<slug>`, `/map.html`, `/resell.html`, `/dashboard.html`, or `/insights.html` — never external Google Maps URLs.",
-    "- Style: Concise, sharp, warm, and actionable (2 to 5 short sentences or clean bullet points). Format Mauritian Rupees as `Rs X,XXX`.",
-    "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing overdue invoices), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
+    "- Style & Readability Rules (CRITICAL):",
+    "  * NEVER mention 'DeepSeek', 'Live DB', 'Supabase', 'SKU', 'receivables', 'output/input VAT', or technical/accounting jargon.",
+    "  * Write in warm, everyday, super-simple language that any shopkeeper or shopper understands immediately.",
+    "  * Put EACH point or item on its OWN separate line (`\\n`) with a helpful emoji at the start (e.g., 💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒) and **bold** key labels so it is effortless to scan.",
+    "  * Keep it short (3 to 5 clean lines max). Format Mauritian Rupees as `Rs X,XXX`.",
+    "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
   ].join("\n");
 }
 
