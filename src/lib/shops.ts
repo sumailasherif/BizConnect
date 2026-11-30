@@ -9,16 +9,20 @@ import { createClient } from "@/lib/supabase/server";
 const SHOP_COLUMNS =
   "id, owner_id, name, slug, description, category_id, whatsapp_phone, district, address, logo_url, cover_url, verification_status, rating_avg, rating_count, created_at, updated_at";
 
-/** The current merchant's shop (one per account), or null. */
-export const getMyShop = cache(async (userId: string): Promise<Shop | null> => {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("shops")
-    .select(SHOP_COLUMNS)
-    .eq("owner_id", userId)
-    .maybeSingle();
-  return (data as Shop | null) ?? null;
-});
+/** The current merchant's shop (one per account), including its category type, or null. */
+export const getMyShop = cache(
+  async (
+    userId: string,
+  ): Promise<(Shop & { category: Category | null }) | null> => {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("shops")
+      .select(`${SHOP_COLUMNS}, category:categories(*)`)
+      .eq("owner_id", userId)
+      .maybeSingle();
+    return (data as (Shop & { category: Category | null }) | null) ?? null;
+  },
+);
 
 /** A public shop by its link. `cache` shares it between metadata and page. */
 export const getShopBySlug = cache(

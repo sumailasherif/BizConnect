@@ -11,7 +11,6 @@ const agentRequestSchema = z.object({
   message: z.string().trim().min(1).max(1200),
   stream: z.boolean().default(true),
   sessionId: z.string().max(80).optional(),
-  useProModel: z.boolean().optional(),
   history: z
     .array(
       z.object({
@@ -95,7 +94,6 @@ export async function POST(request: NextRequest) {
     message: data.message,
     history: data.history,
     sessionId: data.sessionId,
-    useProModel: data.useProModel,
     context: data.context as Parameters<typeof runBazarAgentJson>[0]["context"],
   };
 

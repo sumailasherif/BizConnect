@@ -196,9 +196,12 @@ export default async function PublicShopPage({
           {isOwner ? (
             <nav className="top-nav" aria-label="Business">
               <a href="/dashboard">Dashboard</a>
-              <a href="/dashboard#catalog">Products</a>
+              {shop.bookable ? (
+                <a href="/dashboard#bookings">Bookings</a>
+              ) : (
+                <a href="/dashboard#catalog">Products</a>
+              )}
               <a href="/dashboard#invoices">Invoices</a>
-              <a href="/dashboard#bookings">Bookings</a>
             </nav>
           ) : (
           <nav className="top-nav" aria-label="Primary">
@@ -542,9 +545,12 @@ export default async function PublicShopPage({
       {isOwner ? (
         <nav className="tab-bar t-caption" aria-label="Business">
           <a href="/dashboard">Dashboard</a>
-          <a href="/dashboard#catalog">Products</a>
+          {shop.bookable ? (
+            <a href="/dashboard#bookings">Bookings</a>
+          ) : (
+            <a href="/dashboard#catalog">Products</a>
+          )}
           <a href="/dashboard#invoices">Invoices</a>
-          <a href="/dashboard#bookings">Bookings</a>
         </nav>
       ) : (
       <nav className="tab-bar t-caption" aria-label="Bottom">

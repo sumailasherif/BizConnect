@@ -161,18 +161,28 @@ export async function buildLiveDatabaseFallback(
       draft = `Bonzour ${first.party}! Friendly reminder from ${data.business.name || "our shop"} regarding invoice #${first.ref} (Rs ${Math.round(first.amount).toLocaleString("en-US")}). You can settle easily via MCB Juice. Thank you!`;
     }
 
-    const reply =
-      `Live check for ${data.business.name || "your shop"}: Revenue Rs ${Math.round(m.revenueMur).toLocaleString("en-US")}, ` +
-      `Net Profit Rs ${Math.round(m.netProfitMur).toLocaleString("en-US")} (${m.marginPct}% margin), and estimated 15% MRA VAT due Rs ${Math.round(m.estimatedNetMraVatDueMur).toLocaleString("en-US")}. ` +
-      (ov.count > 0
-        ? `You have ${ov.count} overdue invoice(s) totalling Rs ${Math.round(ov.totalMur).toLocaleString("en-US")}. `
-        : "Zero overdue invoices. ") +
-      (data.inventorySummary.lowStockAlertCount > 0
-        ? `${data.inventorySummary.lowStockAlertCount} SKU(s) are running low on stock.`
-        : "");
+    const shopTitle = data.business.name || "your shop";
+    const lines: string[] = [
+      `👋 Here is a quick, simple summary for **${shopTitle}**:`,
+      "",
+      `💰 **Total sales:** Rs ${Math.round(m.revenueMur).toLocaleString("en-US")}`,
+      `📈 **Money kept (after costs):** Rs ${Math.round(m.netProfitMur).toLocaleString("en-US")}`,
+      `🧾 **Tax to set aside (15% VAT):** Rs ${Math.round(m.estimatedNetMraVatDueMur).toLocaleString("en-US")}`,
+      ov.count > 0
+        ? `⏳ **Unpaid customer bills:** ${ov.count} bill${ov.count > 1 ? "s" : ""} waiting (Rs ${Math.round(ov.totalMur).toLocaleString("en-US")})`
+        : "✅ **Unpaid customer bills:** None — everyone has paid!",
+    ];
+    if (data.inventorySummary.lowStockAlertCount > 0) {
+      const cnt = data.inventorySummary.lowStockAlertCount;
+      lines.push(
+        `📦 **Stock check:** ${cnt} product${cnt > 1 ? "s are" : " is"} running low and may need restocking soon.`,
+      );
+    } else {
+      lines.push("📦 **Stock check:** All your products have plenty of stock.");
+    }
 
     return {
-      reply: reply.trim(),
+      reply: lines.join("\n"),
       whatsappDraft: draft,
       toolsUsed: state.toolsUsed,
       shopLinks: state.shopLinks,
@@ -181,7 +191,7 @@ export async function buildLiveDatabaseFallback(
     };
   }
 
-  if (/book|spa|salon|slot|appointment|taxi|airport|cctv|repair/.test(q)) {
+  if (/book|spa|salon|slot|appointment|taxi|airport|cctv|repair|service/.test(q)) {
     const res = (await executeBazarTool(
       "check_service_bookings",
       JSON.stringify({ serviceOrShop: question }),
@@ -195,16 +205,24 @@ export async function buildLiveDatabaseFallback(
       }>;
     };
     const top = res.bookableProviders.slice(0, 3);
-    const summary = top
-      .map(
-        (p) =>
-          `${p.name} (${p.location} · open slots: ${p.availableSlots.slice(0, 3).join(", ")})`,
-      )
-      .join("; ");
+    const lines = top.length
+      ? [
+          "🗓️ **Services ready to book right now:**",
+          "",
+          ...top.map(
+            (p) =>
+              `✨ **${p.name}** (${p.location}) — Open at ${p.availableSlots.slice(0, 3).join(", ")}`,
+          ),
+          "",
+          "👇 Tap any service below to pick your date & time.",
+        ]
+      : [
+          "🗓️ **Book local services in 2 taps:**",
+          "",
+          "✨ Spas, salons, home repairs, smart security & airport transfers across Mauritius.",
+        ];
     return {
-      reply: top.length
-        ? `Available 2-tap service bookings right now: ${summary}. Tap any shop link below to lock your Date & Time slot.`
-        : "You can book verified Mauritian salons, spas, airport transfers, and home repair pros in 2 taps on Marketplace.",
+      reply: lines.join("\n"),
       whatsappDraft: null,
       toolsUsed: state.toolsUsed,
       shopLinks: state.shopLinks,
@@ -233,13 +251,22 @@ export async function buildLiveDatabaseFallback(
 
   const topShops = shopRes.matches.slice(0, 3);
   const reply = topShops.length
-    ? `Top verified Mauritian matches: ${topShops
-        .map(
+    ? [
+        "🛍️ **Here are the best matches near you:**",
+        "",
+        ...topShops.map(
           (s) =>
-            `${s.name} (${s.location}${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""})`,
-        )
-        .join("; ")}. Same-day Grabbit delivery (free from Rs 1,500) & MCB Juice available.`
-    : "Browse 55+ verified Mauritian shops across Bagatelle, Tribeca, Caudan, and Grand Baie on /index.html or /map.html.";
+            `📍 **${s.name}** (${s.location})${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""}`,
+        ),
+        "",
+        "🚚 Same-day delivery (free from Rs 1,500) & MCB Juice accepted.",
+      ].join("\n")
+    : [
+        "🇲🇺 **Explore 55+ Mauritian shops & services:**",
+        "",
+        "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe & more.",
+        "🚚 Same-day island-wide delivery or free store pickup.",
+      ].join("\n");
 
   return {
     reply,

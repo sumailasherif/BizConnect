@@ -1,16 +1,54 @@
-/* Bazar Mauritius — Shared Real-Time DeepSeek Streaming AI Client (`bazar-ai-client.js`)
+/* Bazar Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bazar-ai-client.js`)
  * Connects Bazar Assist UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
- * to `/api/ai/agent` (SSE streaming) with live localStorage + Supabase database access.
+ * to `/api/ai/agent` (SSE streaming) with simple, human-friendly formatting, voice input, and colored icons.
  */
 (function () {
   var TOOL_LABELS = {
-    query_shops_and_products: "Querying Supabase & 55 Mauritian shops…",
-    check_service_bookings: "Checking live booking slots…",
-    query_live_orders: "Reading live orders database…",
-    query_merchant_ledger_and_stock: "Reading live ledger, stock & 15% MRA VAT…",
-    check_resale_market_prices: "Checking Mauritius MUR resale market…",
-    get_mauritius_tax_and_delivery_rules: "Checking MRA VAT & Grabbit rules…"
+    query_shops_and_products: "✨ Finding the best Mauritian shops for you…",
+    check_service_bookings: "🗓️ Checking open appointment times…",
+    query_live_orders: "📦 Checking your latest orders…",
+    query_merchant_ledger_and_stock: "📊 Checking your sales, bills & stock…",
+    check_resale_market_prices: "🏷️ Comparing Mauritius second-hand prices…",
+    get_mauritius_tax_and_delivery_rules: "🧾 Checking VAT & delivery details…"
   };
+
+  /* Crisp Colored High-UI SVG Icons (WhatsApp, Call, Directions, Facebook, Location, Voice Mic) */
+  var ICONS = {
+    whatsapp:
+      '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;">' +
+        '<circle cx="16" cy="16" r="15" fill="#25D366"/>' +
+        '<path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/>' +
+      '</svg>',
+    call:
+      '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;">' +
+        '<circle cx="16" cy="16" r="15" fill="#0EA5E9"/>' +
+        '<path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/>' +
+      '</svg>',
+    directions:
+      '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;">' +
+        '<rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/>' +
+        '<path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+    facebook:
+      '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;">' +
+        '<circle cx="16" cy="16" r="15" fill="#1877F2"/>' +
+        '<path d="M19.8 17.2l.5-3.4h-3.2v-2.2c0-.9.5-1.8 1.9-1.8h1.5V6.9s-1.3-.2-2.6-.2c-2.7 0-4.4 1.6-4.4 4.6v2.5h-3v3.4h3v8.3h3.6v-8.3h2.7Z" fill="#FFFFFF"/>' +
+      '</svg>',
+    location:
+      '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;">' +
+        '<circle cx="16" cy="16" r="15" fill="#FEE2E2"/>' +
+        '<path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/>' +
+        '<circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/>' +
+      '</svg>',
+    mic:
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>' +
+        '<path d="M19 10v2a7 7 0 0 1-14 0v-2"/>' +
+        '<line x1="12" x2="12" y1="19" y2="22"/>' +
+      '</svg>'
+  };
+
+  window.BazarIcons = ICONS;
 
   var histories = { customer: [], business: [] };
 
@@ -86,22 +124,45 @@
     return ctx;
   }
 
-  /* Safe formatted text renderer (supports **bold** and line breaks without innerHTML XSS) */
+  /* Clean, jargon-free text sanitizer + line-by-line spaced DOM renderer */
+  function humanizeAiText(raw) {
+    var txt = String(raw || "")
+      .replace(/\bDeepSeek\b/gi, "Bazar Assist")
+      .replace(/✓?\s*Live DB\s*·\s*(?:Verified Data|Bazar Assist)/gi, "")
+      .replace(/^Live check for ([^:]+):\s*/i, "👋 Quick summary for **$1**:\n")
+      .replace(/\bSKU\(s\)/gi, "items")
+      .replace(/\bSKUs\b/gi, "items")
+      .replace(/\bSKU\b/gi, "item")
+      .replace(/\boverdue receivables\b/gi, "unpaid bills")
+      .trim();
+    return txt;
+  }
+
+  /* Safe formatted text renderer — spaces each line cleanly with comfortable breathing room */
   function renderSafeFormattedText(container, text) {
     container.textContent = "";
-    var lines = String(text || "").split("\n");
-    lines.forEach(function (line, lineIdx) {
-      if (lineIdx > 0) container.appendChild(document.createElement("br"));
+    container.style.cssText = "display:flex;flex-direction:column;gap:6px;line-height:1.48;";
+    var cleaned = humanizeAiText(text);
+    var lines = cleaned.split(/\r?\n/);
+
+    lines.forEach(function (rawLine) {
+      var line = rawLine.trim();
+      if (!line) return;
+      // Clean markdown bullet prefixes while keeping emojis
+      line = line.replace(/^[-*]\s+/, "");
+      var row = document.createElement("div");
+      row.style.cssText = "word-break:break-word;";
       var parts = line.split(/(\*\*[^*]+\*\*)/g);
       parts.forEach(function (part) {
         if (part.length > 4 && part.indexOf("**") === 0 && part.lastIndexOf("**") === part.length - 2) {
           var strong = document.createElement("strong");
           strong.textContent = part.slice(2, -2);
-          container.appendChild(strong);
+          row.appendChild(strong);
         } else if (part) {
-          container.appendChild(document.createTextNode(part));
+          row.appendChild(document.createTextNode(part));
         }
       });
+      container.appendChild(row);
     });
   }
 
@@ -113,8 +174,8 @@
       if (!item || !item.url || item.url.indexOf("/") !== 0) return;
       var a = document.createElement("a");
       a.href = item.url;
-      a.textContent = item.name + " ↗";
-      a.style.cssText = "display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:#d4f53c;color:#0e0e0c;text-decoration:none;border:1px solid rgba(14,14,12,0.18);";
+      a.textContent = "🛍️ " + item.name + " ↗";
+      a.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;background:#d4f53c;color:#0e0e0c;text-decoration:none;border:1px solid rgba(14,14,12,0.16);";
       row.appendChild(a);
     });
     if (row.childNodes.length) bubbleEl.appendChild(row);
@@ -123,30 +184,30 @@
   function appendWhatsappDraft(bubbleEl, draftText) {
     if (!draftText) return;
     var box = document.createElement("div");
-    box.style.cssText = "margin-top:9px;padding:10px 12px;border-radius:12px;background:rgba(212,245,60,0.18);border:1px solid rgba(63,98,18,0.35);font-size:12.5px;line-height:1.4;";
+    box.style.cssText = "margin-top:9px;padding:10px 12px;border-radius:14px;background:rgba(212,245,60,0.18);border:1px solid rgba(63,98,18,0.32);font-size:12.5px;line-height:1.45;";
     var txt = document.createElement("div");
     txt.style.cssText = "white-space:pre-wrap;margin-bottom:8px;";
     txt.textContent = draftText;
 
     var acts = document.createElement("div");
-    acts.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+    acts.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;";
 
     var copyBtn = document.createElement("button");
     copyBtn.type = "button";
-    copyBtn.textContent = "Copy Draft";
-    copyBtn.style.cssText = "padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ffffff;color:#111827;border:1px solid #d1d5db;cursor:pointer;";
+    copyBtn.textContent = "📋 Copy Message";
+    copyBtn.style.cssText = "padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ffffff;color:#111827;border:1px solid #d1d5db;cursor:pointer;";
     copyBtn.onclick = function () {
       if (navigator.clipboard) navigator.clipboard.writeText(draftText).catch(function () {});
-      copyBtn.textContent = "Copied ✓";
-      setTimeout(function () { copyBtn.textContent = "Copy Draft"; }, 1500);
+      copyBtn.textContent = "✓ Copied!";
+      setTimeout(function () { copyBtn.textContent = "📋 Copy Message"; }, 1500);
     };
 
     var waLink = document.createElement("a");
     waLink.href = "https://wa.me/?text=" + encodeURIComponent(draftText);
     waLink.target = "_blank";
     waLink.rel = "noopener noreferrer";
-    waLink.textContent = "Send on WhatsApp ↗";
-    waLink.style.cssText = "padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;background:#111827;color:#d4f53c;text-decoration:none;";
+    waLink.innerHTML = ICONS.whatsapp + " <span>Send on WhatsApp</span>";
+    waLink.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:#111827;color:#d4f53c;text-decoration:none;";
 
     acts.appendChild(copyBtn);
     acts.appendChild(waLink);
@@ -163,13 +224,19 @@
     if (!message || !bubbleEl) return;
 
     var statusLine = document.createElement("div");
-    statusLine.style.cssText = "font-size:11px;font-weight:700;opacity:0.75;margin-bottom:4px;display:flex;align-items:center;gap:5px;";
-    statusLine.textContent = "⚡ DeepSeek · Connecting to live Bazar data…";
+    statusLine.style.cssText = "font-size:11.5px;font-weight:600;color:var(--muted,#4b5563);display:flex;align-items:center;gap:6px;";
+    statusLine.textContent = mode === "business" ? "✨ Checking your shop…" : "✨ Looking right now…";
 
     var bodyNode = document.createElement("div");
     bubbleEl.textContent = "";
     bubbleEl.appendChild(statusLine);
     bubbleEl.appendChild(bodyNode);
+
+    function removeStatusCleanly() {
+      if (statusLine && statusLine.parentNode) {
+        statusLine.parentNode.removeChild(statusLine);
+      }
+    }
 
     function autoScroll() {
       if (scrollEl) scrollEl.scrollTop = scrollEl.scrollHeight;
@@ -222,12 +289,13 @@
 
           if (evName === "status") {
             if (data.phase === "tools" && Array.isArray(data.tools) && data.tools.length) {
-              statusLine.textContent = "⚡ " + (TOOL_LABELS[data.tools[0]] || "Querying live database…");
+              statusLine.textContent = TOOL_LABELS[data.tools[0]] || "✨ Checking details…";
             } else {
-              statusLine.textContent = "⚡ DeepSeek · Thinking…";
+              statusLine.textContent = "✨ Thinking…";
             }
             autoScroll();
           } else if (evName === "delta" && data.text) {
+            removeStatusCleanly();
             fullText += data.text;
             renderSafeFormattedText(bodyNode, fullText);
             autoScroll();
@@ -237,16 +305,12 @@
         });
       }
 
+      removeStatusCleanly();
+
       if (doneData && doneData.reply && !fullText) {
         fullText = doneData.reply;
       }
-      renderSafeFormattedText(bodyNode, fullText || opts.fallbackText || "Ready to help!");
-
-      if (doneData && Array.isArray(doneData.toolsUsed) && doneData.toolsUsed.length) {
-        statusLine.textContent = "✓ Live DB · " + (doneData.source === "deepseek" ? "DeepSeek" : "Verified Data");
-      } else if (statusLine.parentNode) {
-        statusLine.parentNode.removeChild(statusLine);
-      }
+      renderSafeFormattedText(bodyNode, fullText || opts.fallbackText || "👋 Ready to help!");
 
       if (doneData) {
         appendShopPills(bubbleEl, doneData.shopLinks);
@@ -260,14 +324,181 @@
       }
       autoScroll();
     } catch (err) {
-      if (statusLine.parentNode) statusLine.parentNode.removeChild(statusLine);
-      renderSafeFormattedText(bodyNode, opts.fallbackText || "Live check complete — explore shops on Marketplace or ask another question.");
+      removeStatusCleanly();
+      renderSafeFormattedText(bodyNode, opts.fallbackText || "👋 Ready! Ask me about any Mauritian shop, price, or service.");
       autoScroll();
     }
   }
 
+  /* ═════════ Shared Voice Recording & Live Transcription Tool (`window.BazarVoice`) ═════════ */
+  var activeVoiceSession = null;
+
+  function ensureVoiceStyles() {
+    if (document.getElementById("bazar-voice-styles")) return;
+    var st = document.createElement("style");
+    st.id = "bazar-voice-styles";
+    st.textContent =
+      "@keyframes bazarMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.45);}50%{box-shadow:0 0 0 8px rgba(239,68,68,0);}}" +
+      ".bazar-mic-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line,#e5e7eb);background:var(--cream,#f3f4f6);color:var(--black,#111827);cursor:pointer;flex:none;transition:background .15s,color .15s,transform .15s;}" +
+      ".bazar-mic-btn:hover{background:#d4f53c;color:#0e0e0c;border-color:#0e0e0c;}" +
+      ".bazar-mic-btn.recording{background:#ef4444 !important;color:#ffffff !important;border-color:#ef4444 !important;animation:bazarMicPulse 1.2s infinite;}" +
+      ".bazar-voice-toast{position:fixed;left:50%;bottom:calc(var(--tab-bar,64px) + 22px);transform:translateX(-50%);z-index:9999;background:#111827;color:#ffffff;border:1.5px solid #d4f53c;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:9px;box-shadow:0 14px 32px rgba(0,0,0,0.28);max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}" +
+      ".bazar-voice-dot{width:9px;height:9px;border-radius:999px;background:#ef4444;flex:none;animation:bazarMicPulse 1s infinite;}";
+    document.head.appendChild(st);
+  }
+
+  function showVoiceToast(text, isListening) {
+    ensureVoiceStyles();
+    var el = document.getElementById("bazar-voice-live-toast");
+    if (!text) {
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+      return;
+    }
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "bazar-voice-live-toast";
+      el.className = "bazar-voice-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.innerHTML = (isListening ? '<span class="bazar-voice-dot"></span>' : '<span>✨</span>') + "<span></span>";
+    el.lastChild.textContent = text;
+  }
+
+  function stopActiveVoice() {
+    if (!activeVoiceSession) return;
+    var s = activeVoiceSession;
+    activeVoiceSession = null;
+    if (s.btn) s.btn.classList.remove("recording");
+    if (s.recognition) {
+      try { s.recognition.stop(); } catch (e) {}
+    }
+    if (s.recorder && s.recorder.state !== "inactive") {
+      try { s.recorder.stop(); } catch (e) {}
+    }
+    if (s.stream) {
+      try { s.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    }
+    showVoiceToast("", false);
+  }
+
+  function toggleVoiceTranscription(btn, inputEl, onComplete) {
+    ensureVoiceStyles();
+    if (typeof inputEl === "string") inputEl = document.getElementById(inputEl);
+    if (!inputEl) return;
+
+    if (activeVoiceSession && activeVoiceSession.btn === btn) {
+      stopActiveVoice();
+      return;
+    }
+    stopActiveVoice();
+
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var lang = "en-US";
+    try {
+      var savedLang = localStorage.getItem("bazar-lang");
+      if (savedLang === "fr") lang = "fr-FR";
+      else if (savedLang === "mfe") lang = "fr-FR";
+    } catch (e) {}
+
+    if (SR) {
+      var rec = new SR();
+      rec.lang = lang;
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+
+      var baseText = inputEl.value ? inputEl.value.trim() + " " : "";
+      var finalCaptured = "";
+
+      activeVoiceSession = { btn: btn, recognition: rec };
+      if (btn) btn.classList.add("recording");
+      showVoiceToast("🎙️ Listening… speak now (tap mic to finish)", true);
+
+      rec.onresult = function (ev) {
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalCaptured += t + " ";
+          else interim += t;
+        }
+        var combined = (baseText + finalCaptured + interim).trim();
+        inputEl.value = combined;
+        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+        if (combined) {
+          showVoiceToast("🎙️ “" + combined.slice(-52) + "”", true);
+        }
+      };
+
+      rec.onerror = function (ev) {
+        var msg = ev && ev.error === "not-allowed"
+          ? "Allow microphone access in your browser to use voice input"
+          : "Couldn't hear clearly — tap the mic to try again";
+        stopActiveVoice();
+        showVoiceToast(msg, false);
+        setTimeout(function () { showVoiceToast("", false); }, 2600);
+      };
+
+      rec.onend = function () {
+        var wasActive = activeVoiceSession && activeVoiceSession.recognition === rec;
+        if (wasActive) {
+          if (btn) btn.classList.remove("recording");
+          activeVoiceSession = null;
+        }
+        var resultText = (inputEl.value || "").trim();
+        if (resultText && finalCaptured.trim()) {
+          showVoiceToast("✓ Transcribed: “" + finalCaptured.trim().slice(0, 44) + "”", false);
+          setTimeout(function () { showVoiceToast("", false); }, 1800);
+          if (typeof onComplete === "function") onComplete(resultText);
+        } else {
+          showVoiceToast("", false);
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        stopActiveVoice();
+      }
+      return;
+    }
+
+    // Fallback when browser lacks Web Speech API: record audio via MediaRecorder & focus input
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var recorder = typeof MediaRecorder !== "undefined" ? new MediaRecorder(stream) : null;
+        activeVoiceSession = { btn: btn, recorder: recorder, stream: stream };
+        if (btn) btn.classList.add("recording");
+        showVoiceToast("🎙️ Recording voice… tap mic again when done", true);
+        if (recorder) {
+          recorder.onstop = function () {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            inputEl.focus();
+            showVoiceToast("✓ Audio captured — browser speech-to-text requires Chrome/Edge/Safari", false);
+            setTimeout(function () { showVoiceToast("", false); }, 2800);
+          };
+          recorder.start();
+        }
+      }).catch(function () {
+        showVoiceToast("Allow microphone permission to record voice", false);
+        setTimeout(function () { showVoiceToast("", false); }, 2600);
+      });
+    } else {
+      inputEl.focus();
+      showVoiceToast("Voice transcription works best in Chrome, Safari, or Edge", false);
+      setTimeout(function () { showVoiceToast("", false); }, 2600);
+    }
+  }
+
+  window.BazarVoice = {
+    toggle: toggleVoiceTranscription,
+    stop: stopActiveVoice
+  };
+
   window.BazarAI = {
     streamAsk: streamAsk,
+    renderFormatted: renderSafeFormattedText,
     resetHistory: function (mode) {
       if (mode) histories[mode] = [];
       else { histories.customer = []; histories.business = []; }
