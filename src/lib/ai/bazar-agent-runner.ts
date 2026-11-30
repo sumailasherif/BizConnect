@@ -1,0 +1,617 @@
+import "server-only";
+
+import { cookies } from "next/headers";
+
+import {
+  BAZAR_REALTIME_TOOLS,
+  executeBazarTool,
+  type AgentCallerAuth,
+  type AgentClientContext,
+  type AgentExecutionState,
+} from "@/lib/ai/bazar-data-skill";
+import {
+  callDeepSeekCompletion,
+  getDeepSeekConfig,
+  type ChatMessage,
+  type ToolCall,
+} from "@/lib/ai/deepseek-client";
+import { getUser } from "@/lib/auth";
+import { ORDER_TOKENS_COOKIE, parseTrackingTokensCookie } from "@/lib/orders";
+import { getMyShop } from "@/lib/shops";
+
+export interface ConversationTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface RunBazarAgentOptions {
+  message: string;
+  history?: ConversationTurn[];
+  sessionId?: string;
+  useProModel?: boolean;
+  context?: AgentClientContext;
+}
+
+export interface BazarAgentResult {
+  reply: string;
+  whatsappDraft: string | null;
+  toolsUsed: string[];
+  shopLinks: Array<{ name: string; url: string; meta: string }>;
+  model: string;
+  source: "deepseek" | "live-db-fallback";
+}
+
+const LANG_NAMES: Record<"en" | "fr" | "mfe", string> = {
+  en: "English",
+  fr: "French (Français)",
+  mfe: "Mauritian Kreol (Kreol Morisien)",
+};
+
+export async function resolveCallerAuth(): Promise<AgentCallerAuth> {
+  let userId: string | null = null;
+  let merchantShop: { id: string; slug: string; name: string } | null = null;
+  let trackingTokens: string[] = [];
+
+  try {
+    const cookieStore = await cookies();
+    trackingTokens = parseTrackingTokensCookie(
+      cookieStore.get(ORDER_TOKENS_COOKIE)?.value,
+    );
+  } catch {
+    trackingTokens = [];
+  }
+
+  try {
+    const user = await getUser();
+    if (user) {
+      userId = user.id;
+      const shop = await getMyShop(user.id).catch(() => null);
+      if (shop) {
+        merchantShop = { id: shop.id, slug: shop.slug, name: shop.name };
+      }
+    }
+  } catch {
+    // Guest session
+  }
+
+  return { userId, merchantShop, trackingTokens };
+}
+
+function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): string {
+  const lang = ctx.lang && LANG_NAMES[ctx.lang] ? ctx.lang : "en";
+  const langName = LANG_NAMES[lang];
+  const mode = ctx.mode === "business" ? "business" : "customer";
+  const loc = ctx.location || ctx.business?.place || "Mauritius";
+  const bizName = auth.merchantShop?.name || ctx.business?.name || "Your Mauritian Shop";
+
+  return [
+    "You are Bazar Assist — the intelligent real-time AI Agent for Bazar Mauritius (hyperlocal marketplace, 2-step service booking, peer-to-peer Escrow resell, and AI SME + 15% MRA VAT suite).",
+    `Active Mode: ${mode === "business" ? `BUSINESS / MERCHANT COPILOT for "${bizName}" (${loc})` : `CUSTOMER / SHOPPER CONCIERGE (User location: ${loc})`}.`,
+    `Language Rule: Reply naturally in ${langName} unless the user's latest message is clearly written in another one of Mauritius's three languages (English, Français, or Kreol Morisien), in which case match the user's language.`,
+    "Geographic Scope: Strictly Mauritius only (Bagatelle Mall, Tribeca Mall, Le Caudan Waterfront, Grand Baie La Croisette, Phoenix Mall, Cascavelle, Curepipe, Port Louis, Quatre Bornes, Rose Hill, Moka, Tamarin, Flic en Flac, Mahébourg, Blue Bay, Flacq, Goodlands). Never invent fictional shops or Rodrigues addresses.",
+    "Real-Time Database & Tool Access:",
+    "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% real.",
+    "- Keep users inside Bazar: reference in-app paths like `/s/<slug>`, `/map.html`, `/resell.html`, `/dashboard.html`, or `/insights.html` — never external Google Maps URLs.",
+    "- Style: Concise, sharp, warm, and actionable (2 to 5 short sentences or clean bullet points). Format Mauritian Rupees as `Rs X,XXX`.",
+    "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing overdue invoices), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
+  ].join("\n");
+}
+
+function splitWhatsappDraft(rawText: string): {
+  reply: string;
+  whatsappDraft: string | null;
+} {
+  const match = rawText.match(/<whatsapp_draft>([\s\S]*?)<\/whatsapp_draft>/i);
+  if (!match) {
+    return { reply: rawText.trim(), whatsappDraft: null };
+  }
+  const draft = match[1]?.trim() || null;
+  const reply = rawText
+    .replace(/<whatsapp_draft>[\s\S]*?<\/whatsapp_draft>/gi, "")
+    .trim();
+  return {
+    reply: reply || "Here is your ready-to-send WhatsApp message:",
+    whatsappDraft: draft,
+  };
+}
+
+/**
+ * Deterministic live-database fallback if the upstream LLM is unreachable,
+ * ensuring real-time Supabase & catalogue data still answers the user accurately.
+ */
+export async function buildLiveDatabaseFallback(
+  question: string,
+  state: AgentExecutionState,
+): Promise<BazarAgentResult> {
+  const q = question.toLowerCase();
+  const mode = state.clientContext.mode ?? "customer";
+
+  if (mode === "business" || /vat|tva|mra|profit|margin|revenue|overdue|invoice|stock|inventory/.test(q)) {
+    const data = (await executeBazarTool(
+      "query_merchant_ledger_and_stock",
+      JSON.stringify({ focus: "all" }),
+      state,
+    )) as {
+      business: { name?: string };
+      liveMetrics: {
+        revenueMur: number;
+        expensesMur: number;
+        netProfitMur: number;
+        marginPct: number;
+        estimatedNetMraVatDueMur: number;
+        pendingOrders: number;
+      };
+      overdueReceivables: {
+        count: number;
+        totalMur: number;
+        invoices: Array<{ ref: string; party: string; amount: number }>;
+      };
+      inventorySummary: { lowStockAlertCount: number; outOfStockCount: number };
+    };
+
+    const m = data.liveMetrics;
+    const ov = data.overdueReceivables;
+    let draft: string | null = null;
+    if (/overdue|unpaid|remind|chase|whatsapp/.test(q) && ov.invoices.length > 0) {
+      const first = ov.invoices[0]!;
+      draft = `Bonzour ${first.party}! Friendly reminder from ${data.business.name || "our shop"} regarding invoice #${first.ref} (Rs ${Math.round(first.amount).toLocaleString("en-US")}). You can settle easily via MCB Juice. Thank you!`;
+    }
+
+    const reply =
+      `Live check for ${data.business.name || "your shop"}: Revenue Rs ${Math.round(m.revenueMur).toLocaleString("en-US")}, ` +
+      `Net Profit Rs ${Math.round(m.netProfitMur).toLocaleString("en-US")} (${m.marginPct}% margin), and estimated 15% MRA VAT due Rs ${Math.round(m.estimatedNetMraVatDueMur).toLocaleString("en-US")}. ` +
+      (ov.count > 0
+        ? `You have ${ov.count} overdue invoice(s) totalling Rs ${Math.round(ov.totalMur).toLocaleString("en-US")}. `
+        : "Zero overdue invoices. ") +
+      (data.inventorySummary.lowStockAlertCount > 0
+        ? `${data.inventorySummary.lowStockAlertCount} SKU(s) are running low on stock.`
+        : "");
+
+    return {
+      reply: reply.trim(),
+      whatsappDraft: draft,
+      toolsUsed: state.toolsUsed,
+      shopLinks: state.shopLinks,
+      model: "live-db-engine",
+      source: "live-db-fallback",
+    };
+  }
+
+  if (/book|spa|salon|slot|appointment|taxi|airport|cctv|repair/.test(q)) {
+    const res = (await executeBazarTool(
+      "check_service_bookings",
+      JSON.stringify({ serviceOrShop: question }),
+      state,
+    )) as {
+      bookableProviders: Array<{
+        name: string;
+        location: string;
+        availableSlots: string[];
+        url: string;
+      }>;
+    };
+    const top = res.bookableProviders.slice(0, 3);
+    const summary = top
+      .map(
+        (p) =>
+          `${p.name} (${p.location} · open slots: ${p.availableSlots.slice(0, 3).join(", ")})`,
+      )
+      .join("; ");
+    return {
+      reply: top.length
+        ? `Available 2-tap service bookings right now: ${summary}. Tap any shop link below to lock your Date & Time slot.`
+        : "You can book verified Mauritian salons, spas, airport transfers, and home repair pros in 2 taps on Marketplace.",
+      whatsappDraft: null,
+      toolsUsed: state.toolsUsed,
+      shopLinks: state.shopLinks,
+      model: "live-db-engine",
+      source: "live-db-fallback",
+    };
+  }
+
+  const priceMatch = q.match(/(?:under|below|less than|moins de)\s*(?:rs\.?\s*)?(\d+)/i);
+  const maxPriceMur = priceMatch ? Number(priceMatch[1]) : undefined;
+  const shopRes = (await executeBazarTool(
+    "query_shops_and_products",
+    JSON.stringify({
+      query: maxPriceMur ? "" : question,
+      location: state.clientContext.location || "",
+      maxPriceMur,
+    }),
+    state,
+  )) as {
+    matches: Array<{
+      name: string;
+      location: string;
+      sampleItems: string[];
+    }>;
+  };
+
+  const topShops = shopRes.matches.slice(0, 3);
+  const reply = topShops.length
+    ? `Top verified Mauritian matches: ${topShops
+        .map(
+          (s) =>
+            `${s.name} (${s.location}${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""})`,
+        )
+        .join("; ")}. Same-day Grabbit delivery (free from Rs 1,500) & MCB Juice available.`
+    : "Browse 55+ verified Mauritian shops across Bagatelle, Tribeca, Caudan, and Grand Baie on /index.html or /map.html.";
+
+  return {
+    reply,
+    whatsappDraft: null,
+    toolsUsed: state.toolsUsed,
+    shopLinks: state.shopLinks,
+    model: "live-db-engine",
+    source: "live-db-fallback",
+  };
+}
+
+function buildConversationMessages(
+  options: RunBazarAgentOptions,
+  auth: AgentCallerAuth,
+): ChatMessage[] {
+  const ctx = options.context ?? {};
+  const systemPrompt = buildSystemPrompt(ctx, auth);
+
+  // Compact live context snapshot so DeepSeek immediately knows whether live metrics/orders exist
+  const snapshotSummary: Record<string, unknown> = {
+    mode: ctx.mode ?? "customer",
+    userLocation: ctx.location ?? "Mauritius",
+    signedInMerchantShop: auth.merchantShop?.name ?? null,
+    hasLiveBusinessMetrics: Boolean(ctx.metrics),
+    liveProductSkuCount: ctx.products?.length ?? 0,
+    liveSessionOrdersCount: ctx.orders?.length ?? 0,
+    liveSessionBookingsCount: ctx.bookings?.length ?? 0,
+  };
+  if (ctx.metrics) {
+    snapshotSummary.quickMetrics = ctx.metrics;
+  }
+
+  const messages: ChatMessage[] = [
+    {
+      role: "system",
+      content: `${systemPrompt}\n\nLive Session Snapshot: ${JSON.stringify(snapshotSummary)}`,
+    },
+  ];
+
+  for (const turn of (options.history ?? []).slice(-8)) {
+    if (turn.content.trim()) {
+      messages.push({ role: turn.role, content: turn.content.trim() });
+    }
+  }
+
+  messages.push({ role: "user", content: options.message.trim() });
+  return messages;
+}
+
+/**
+ * Non-streaming multi-step DeepSeek Agent runner (used for JSON API callers).
+ */
+export async function runBazarAgentJson(
+  options: RunBazarAgentOptions,
+): Promise<BazarAgentResult> {
+  const auth = await resolveCallerAuth();
+  const state: AgentExecutionState = {
+    clientContext: options.context ?? {},
+    auth,
+    toolsUsed: [],
+    shopLinks: [],
+  };
+
+  const cfg = getDeepSeekConfig();
+  if (!cfg) {
+    return buildLiveDatabaseFallback(options.message, state);
+  }
+
+  const messages = buildConversationMessages(options, auth);
+  const activeModel = options.useProModel ? cfg.proModel : cfg.model;
+
+  try {
+    for (let step = 0; step < 3; step++) {
+      const res = await callDeepSeekCompletion({
+        messages,
+        tools: BAZAR_REALTIME_TOOLS,
+        toolChoice: "auto",
+        sessionId: options.sessionId,
+        useProModel: options.useProModel,
+        maxTokens: 1400,
+      });
+
+      if (!res.ok) {
+        return buildLiveDatabaseFallback(options.message, state);
+      }
+
+      const payload = (await res.json()) as {
+        model?: string;
+        choices?: Array<{
+          message?: {
+            content?: string | null;
+            reasoning_content?: string;
+            tool_calls?: ToolCall[];
+          };
+        }>;
+      };
+
+      const msg = payload.choices?.[0]?.message;
+      if (!msg) break;
+
+      if (msg.tool_calls && msg.tool_calls.length > 0) {
+        messages.push({
+          role: "assistant",
+          content: msg.content ?? "",
+          reasoning_content: msg.reasoning_content ?? "",
+          tool_calls: msg.tool_calls,
+        });
+
+        const toolResults = await Promise.all(
+          msg.tool_calls.map(async (tc) => {
+            const output = await executeBazarTool(
+              tc.function.name,
+              tc.function.arguments,
+              state,
+            );
+            return {
+              role: "tool" as const,
+              tool_call_id: tc.id,
+              name: tc.function.name,
+              content: JSON.stringify(output),
+            };
+          }),
+        );
+        messages.push(...toolResults);
+        continue;
+      }
+
+      const finalContent = (msg.content ?? "").trim();
+      if (finalContent) {
+        const { reply, whatsappDraft } = splitWhatsappDraft(finalContent);
+        return {
+          reply,
+          whatsappDraft,
+          toolsUsed: Array.from(new Set(state.toolsUsed)),
+          shopLinks: state.shopLinks.slice(0, 4),
+          model: payload.model || activeModel,
+          source: "deepseek",
+        };
+      }
+    }
+  } catch {
+    // Fall through cleanly to deterministic live database fallback
+  }
+
+  return buildLiveDatabaseFallback(options.message, state);
+}
+
+/**
+ * Real-time Server-Sent Events (SSE) streaming DeepSeek Agent runner.
+ * Emits:
+ * - `event: status` -> `{ phase: "thinking" | "tools", tools?: string[], model: string }`
+ * - `event: delta`  -> `{ text: string }` (live token stream)
+ * - `event: done`   -> `BazarAgentResult`
+ */
+export function createBazarAgentStream(
+  options: RunBazarAgentOptions,
+): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+
+  function encodeSse(event: string, data: unknown): Uint8Array {
+    return encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  }
+
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const auth = await resolveCallerAuth();
+      const state: AgentExecutionState = {
+        clientContext: options.context ?? {},
+        auth,
+        toolsUsed: [],
+        shopLinks: [],
+      };
+
+      const cfg = getDeepSeekConfig();
+      if (!cfg) {
+        const fb = await buildLiveDatabaseFallback(options.message, state);
+        controller.enqueue(encodeSse("delta", { text: fb.reply }));
+        controller.enqueue(encodeSse("done", fb));
+        controller.close();
+        return;
+      }
+
+      const activeModel = options.useProModel ? cfg.proModel : cfg.model;
+      controller.enqueue(
+        encodeSse("status", { phase: "thinking", model: activeModel }),
+      );
+
+      const messages = buildConversationMessages(options, auth);
+
+      try {
+        // Up to 2 tool-calling rounds before streaming the final grounded response
+        let directReply: string | null = null;
+        for (let round = 0; round < 2; round++) {
+          const planRes = await callDeepSeekCompletion({
+            messages,
+            tools: BAZAR_REALTIME_TOOLS,
+            toolChoice: "auto",
+            sessionId: options.sessionId,
+            useProModel: options.useProModel,
+            maxTokens: 1200,
+            stream: false,
+          });
+
+          if (!planRes.ok) {
+            throw new Error(`upstream_${planRes.status}`);
+          }
+
+          const planJson = (await planRes.json()) as {
+            choices?: Array<{
+              message?: {
+                content?: string | null;
+                reasoning_content?: string;
+                tool_calls?: ToolCall[];
+              };
+            }>;
+          };
+
+          const msg = planJson.choices?.[0]?.message;
+          if (!msg) break;
+
+          if (msg.tool_calls && msg.tool_calls.length > 0) {
+            const toolNames = msg.tool_calls.map((t) => t.function.name);
+            controller.enqueue(
+              encodeSse("status", {
+                phase: "tools",
+                tools: toolNames,
+                model: activeModel,
+              }),
+            );
+
+            messages.push({
+              role: "assistant",
+              content: msg.content ?? "",
+              reasoning_content: msg.reasoning_content ?? "",
+              tool_calls: msg.tool_calls,
+            });
+
+            const results = await Promise.all(
+              msg.tool_calls.map(async (tc) => {
+                const out = await executeBazarTool(
+                  tc.function.name,
+                  tc.function.arguments,
+                  state,
+                );
+                return {
+                  role: "tool" as const,
+                  tool_call_id: tc.id,
+                  name: tc.function.name,
+                  content: JSON.stringify(out),
+                };
+              }),
+            );
+            messages.push(...results);
+            continue;
+          }
+
+          // Model answered directly without needing another tool call
+          if (msg.content && msg.content.trim()) {
+            directReply = msg.content.trim();
+          }
+          break;
+        }
+
+        if (directReply !== null) {
+          const { reply, whatsappDraft } = splitWhatsappDraft(directReply);
+          controller.enqueue(encodeSse("delta", { text: reply }));
+          controller.enqueue(
+            encodeSse("done", {
+              reply,
+              whatsappDraft,
+              toolsUsed: Array.from(new Set(state.toolsUsed)),
+              shopLinks: state.shopLinks.slice(0, 4),
+              model: activeModel,
+              source: "deepseek",
+            } satisfies BazarAgentResult),
+          );
+          controller.close();
+          return;
+        }
+
+        // Stream the final synthesized answer in real time token-by-token!
+        const streamRes = await callDeepSeekCompletion({
+          messages,
+          sessionId: options.sessionId,
+          useProModel: options.useProModel,
+          maxTokens: 1500,
+          stream: true,
+        });
+
+        if (!streamRes.ok || !streamRes.body) {
+          throw new Error("stream_failed");
+        }
+
+        const reader = streamRes.body.getReader();
+        const decoder = new TextDecoder();
+        let sseBuffer = "";
+        let accumulated = "";
+        let emittedLen = 0;
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          sseBuffer += decoder.decode(value, { stream: true });
+
+          const lines = sseBuffer.split(/\r?\n/);
+          sseBuffer = lines.pop() ?? "";
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith("data:")) continue;
+            const rawData = trimmed.slice(5).trim();
+            if (!rawData || rawData === "[DONE]") continue;
+
+            try {
+              const parsed = JSON.parse(rawData) as {
+                choices?: Array<{
+                  delta?: { content?: string | null };
+                }>;
+              };
+              const piece = parsed.choices?.[0]?.delta?.content;
+              if (piece) {
+                accumulated += piece;
+                // Hold back streaming once `<whatsapp_draft>` tag starts so raw tags never flash
+                const tagStart = accumulated.indexOf("<whatsapp_draft>");
+                const safeEnd =
+                  tagStart > -1
+                    ? tagStart
+                    : Math.max(
+                        emittedLen,
+                        accumulated.lastIndexOf("<") > accumulated.length - 16
+                          ? accumulated.lastIndexOf("<")
+                          : accumulated.length,
+                      );
+                if (safeEnd > emittedLen) {
+                  const deltaText = accumulated.slice(emittedLen, safeEnd);
+                  emittedLen = safeEnd;
+                  controller.enqueue(encodeSse("delta", { text: deltaText }));
+                }
+              }
+            } catch {
+              // Ignore keepalive / non-JSON lines
+            }
+          }
+        }
+
+        const { reply, whatsappDraft } = splitWhatsappDraft(accumulated);
+        if (reply.length > emittedLen && accumulated.indexOf("<whatsapp_draft>") === -1) {
+          const tail = reply.slice(emittedLen);
+          if (tail) controller.enqueue(encodeSse("delta", { text: tail }));
+        }
+
+        if (!reply) {
+          const fb = await buildLiveDatabaseFallback(options.message, state);
+          controller.enqueue(encodeSse("delta", { text: fb.reply }));
+          controller.enqueue(encodeSse("done", fb));
+          controller.close();
+          return;
+        }
+
+        controller.enqueue(
+          encodeSse("done", {
+            reply,
+            whatsappDraft,
+            toolsUsed: Array.from(new Set(state.toolsUsed)),
+            shopLinks: state.shopLinks.slice(0, 4),
+            model: activeModel,
+            source: "deepseek",
+          } satisfies BazarAgentResult),
+        );
+        controller.close();
+      } catch {
+        const fb = await buildLiveDatabaseFallback(options.message, state);
+        controller.enqueue(encodeSse("delta", { text: fb.reply }));
+        controller.enqueue(encodeSse("done", fb));
+        controller.close();
+      }
+    },
+  });
+}

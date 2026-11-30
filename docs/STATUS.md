@@ -6,6 +6,10 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, AI agent and resell form:** added a streaming AI agent that reads
+live shop, booking and order data, and let the resell form list any kind of
+item. Build passes; not tried in a browser. The agent needs a rate limit.
+
 **30 Nov, email sign-in codes:** Supabase sends 8-digit codes but Bazar only
 accepted 6. It now accepts 6 to 8. Not tried end to end.
 

@@ -304,6 +304,22 @@
       var u = document.createElement("div"); u.className = "bubble bubble--user"; u.textContent = q;
       var b = document.createElement("div"); b.className = "bubble bubble--bot"; b.textContent = "Analysing…";
       log.appendChild(u); log.appendChild(b); log.scrollTop = log.scrollHeight;
+      var ovList = overdue.map(function (e) { return { ref: e.ref, party: e.party, amount: Number(e.amount) || 0 }; });
+      if (window.BazarAI) {
+        window.BazarAI.streamAsk({
+          message: q,
+          mode: "business",
+          bubbleEl: b,
+          scrollEl: log,
+          extraContext: {
+            business: { name: "Your Shop", place: "Mauritius" },
+            metrics: { revenueMur: Math.round(rev), expensesMur: Math.round(exp), netProfitMur: Math.round(profit), marginPct: margin, vatDueMur: Math.round(vatDue), invoiceCount: sales.length, pendingOrders: 0, awaitingPickup: 0, goalPct: 0 },
+            overdueInvoices: ovList
+          },
+          fallbackText: "Live summary: Revenue " + rs(rev) + ", Net Profit " + rs(profit) + " (" + margin + "%), VAT Due " + rs(vatDue) + "."
+        });
+        return;
+      }
       fetch("/api/ai/business-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -312,7 +328,7 @@
           lang: localStorage.getItem("bazar-lang") || "en",
           business: { name: "Your Shop", place: "Mauritius" },
           metrics: { revenueMur: Math.round(rev), expensesMur: Math.round(exp), netProfitMur: Math.round(profit), marginPct: margin, vatDueMur: Math.round(vatDue), invoiceCount: sales.length, pendingOrders: 0, awaitingPickup: 0, goalPct: 0 },
-          overdueInvoices: overdue.map(function (e) { return { ref: e.ref, party: e.party, amount: Number(e.amount) || 0 }; }),
+          overdueInvoices: ovList,
           bookingsCount: 0
         })
       })
@@ -329,5 +345,6 @@
       inp.value = "";
     }
   </script>
+  <script src="bazar-ai-client.js"></script>
 </body>
 </html>

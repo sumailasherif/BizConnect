@@ -8,10 +8,11 @@ import { z } from "zod";
  */
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(1),
-  // AI provider (OpenAI-compatible). Optional until M2.
-  AI_BASE_URL: z.url().default("https://opencode.ai/inference/openai/v1"),
+  // AI provider (OpenAI-compatible DeepSeek / OpenCode Go).
+  AI_BASE_URL: z.url().default("https://opencode.ai/inference/go/openai/v1"),
   AI_API_KEY: z.string().min(1).optional(),
-  AI_MODEL: z.string().min(1).optional(),
+  AI_MODEL: z.string().min(1).default("deepseek-v4.1-flash"),
+  AI_PRO_MODEL: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
 });
 
@@ -23,6 +24,7 @@ export function getServerEnv(): ServerEnv {
     AI_BASE_URL: process.env.AI_BASE_URL || undefined,
     AI_API_KEY: process.env.AI_API_KEY || undefined,
     AI_MODEL: process.env.AI_MODEL || undefined,
+    AI_PRO_MODEL: process.env.AI_PRO_MODEL || undefined,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
   });
   if (!result.success) {

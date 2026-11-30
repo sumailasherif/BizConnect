@@ -442,7 +442,64 @@
       width: 100%; min-height: 112px; padding: 12px; border-radius: 12px; resize: vertical;
       border: 1px solid var(--line); background: var(--cream); font: inherit; font-size: max(1rem, 1em); line-height: 1.45; color: var(--black);
     }
-    .desc-box:focus { outline: 0; border-color: var(--black); background: var(--card); }
+    .desc-box:focus-visible,
+    .dlg-body input:focus-visible,
+    .dlg-body select:focus-visible {
+      outline: 2px solid var(--black); outline-offset: 2px; border-color: var(--black); background: var(--card);
+    }
+    :root[data-theme="dark"] .desc-box:focus-visible,
+    :root[data-theme="dark"] .dlg-body input:focus-visible,
+    :root[data-theme="dark"] .dlg-body select:focus-visible {
+      outline-color: var(--lime); border-color: var(--lime);
+    }
+    .dlg-body input:user-invalid,
+    .dlg-body select:user-invalid,
+    .desc-box:user-invalid {
+      border-color: #b83232;
+    }
+    .dlg-body select {
+      appearance: none;
+      padding-inline-end: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+    :root[data-theme="dark"] .dlg-body select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f6f3ea' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .field-grid-2 {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    @media (min-width: 500px) {
+      .field-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .tailored-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .tailored-box select,
+    .tailored-box input {
+      background: var(--card);
+    }
+    .tailored-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .tailored-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(212, 245, 60, 0.35); color: var(--black); border: 1px solid var(--line);
+    }
+    :root[data-theme="dark"] .tailored-badge {
+      background: rgba(212, 245, 60, 0.16); color: var(--lime); border-color: rgba(212, 245, 60, 0.4);
+    }
+    .custom-type-wrap {
+      margin-top: 6px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .label-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px;
+    }
+    .label-row label { margin-bottom: 0; }
+    .label-hint { font-size: 11px; color: var(--muted); font-weight: 600; }
     .desc-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .desc-meter { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .desc-meter .bar { width: 70px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
@@ -979,7 +1036,7 @@
           <option value="Curepipe">Curepipe</option>
           <option value="Moka">Moka</option>
         </select>
-        <input type="search" id="adQuery" placeholder="Search iPhones, MacBooks, AirPods, cars..." aria-label="Search secondhand listings" oninput="renderAds()">
+        <input type="search" id="adQuery" placeholder="Search sofas, fashion, appliances, phones, cars…" aria-label="Search secondhand listings" oninput="renderAds()">
         <button type="submit" class="js-go" aria-label="Search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -1169,31 +1226,100 @@
 
         <div id="photoAiStatus" class="ai-status-box hidden" role="status" aria-live="polite"></div>
 
-        <!-- Identical-Looking Model Picker + Custom Details Option -->
-        <div id="aiModelPicker" class="ai-model-picker hidden" role="group" aria-label="Confirm detected model">
+        <!-- Identical-Looking Variant Picker + Custom Details Option -->
+        <div id="aiModelPicker" class="ai-model-picker hidden" role="group" aria-label="Confirm detected item">
           <div class="ai-model-head">
-            <span>Which model is this?</span>
-            <span style="font-size:0.7rem;color:var(--lime-ink);">Tick exact match</span>
+            <span>Which item / variant is this?</span>
+            <span style="font-size:0.7rem;color:var(--lime-ink);">Pick match or type your own</span>
           </div>
           <div class="ai-model-note" id="aiModelNote"></div>
           <div class="ai-model-opts" id="aiModelOpts"></div>
         </div>
       </div>
 
-      <div><label for="itemTitle">Item / Phone Name</label><input type="text" id="itemTitle" name="title" required placeholder="e.g. iPhone 13 Pro, MacBook Air M2" oninput="scheduleMarketCheck()"></div>
+      <!-- 1. Inclusive Category Selector (Dropdown + Quick Tap Pills) -->
+      <div class="opt-group">
+        <div class="label-row">
+          <label for="itemCategory">What are you selling?</label>
+          <span class="label-hint">Tailors options below</span>
+        </div>
+        <select id="itemCategory" name="category" onchange="onCategorySelectChange(this.value)">
+          <option value="general">All Products — General / Mixed</option>
+          <option value="home">Home, Furniture &amp; Appliances</option>
+          <option value="fashion">Clothing, Shoes &amp; Bags</option>
+          <option value="phones">Phones &amp; Tablets</option>
+          <option value="laptops">Computers, Consoles &amp; Gaming</option>
+          <option value="audio">Audio, TV &amp; Cameras</option>
+          <option value="watches">Watches &amp; Jewellery</option>
+          <option value="kids">Kids, Baby &amp; Toys</option>
+          <option value="books">Books, Sports &amp; Musical</option>
+          <option value="vehicles">Vehicles, Scooters &amp; Parts</option>
+          <option value="other">Other / Custom Category (Type your own)</option>
+        </select>
+        <div class="custom-type-wrap hidden" id="customCatWrap">
+          <label for="customCatInput" style="font-size:11.5px;">Custom Category Name</label>
+          <input type="text" id="customCatInput" name="custom_category" placeholder="e.g. Collectibles, Garden Tools, Pet Supplies, Art…">
+        </div>
+        <div class="opt-pills" id="sellCatPills" role="group" aria-label="Quick category shortcuts">
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'home')">Home &amp; Appliances</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'fashion')">Clothing &amp; Shoes</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'phones')">Phones &amp; Tablets</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'laptops')">Computers &amp; Gaming</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'audio')">Audio &amp; TV</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'watches')">Watches</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'kids')">Kids &amp; Baby</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'books')">Books &amp; Sports</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'vehicles')">Vehicles</button>
+          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'other')">Other / Type</button>
+        </div>
+      </div>
+
+      <!-- 2. Quick Product Type Dropdown + Free-Text / Autocomplete Item Name -->
+      <div class="field-grid-2">
+        <div>
+          <div class="label-row">
+            <label for="itemSubcat">Product Type</label>
+            <span class="label-hint">Pick or type</span>
+          </div>
+          <select id="itemSubcat" name="product_type" onchange="onSubcatChange(this.value)"></select>
+          <div class="custom-type-wrap hidden" id="customSubcatWrap">
+            <label for="customSubcatInput" class="visually-hidden" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;">Custom product type</label>
+            <input type="text" id="customSubcatInput" name="custom_product_type" placeholder="Type product type (e.g. Sewing Machine, Surfboard)…" oninput="buildResellCrossPost(false)">
+          </div>
+        </div>
+        <div>
+          <div class="label-row">
+            <label for="itemTitle" id="itemTitleLabel">Product / Item Name <span aria-hidden="true">*</span></label>
+            <span class="label-hint">Pick suggestion or type</span>
+          </div>
+          <input type="text" id="itemTitle" name="title" list="itemTitleList" required placeholder="e.g. 3-Seater Sofa, Air Fryer, Nike Sneakers, Guitar…" oninput="scheduleMarketCheck()">
+          <datalist id="itemTitleList"></datalist>
+        </div>
+      </div>
+
+      <!-- 3. Tailored Product Details (Dynamic Dropdowns per Product + "Type your own" on every field) -->
+      <div class="tailored-box" id="tailoredSpecsSection">
+        <div class="tailored-head">
+          <span class="opt-label" style="margin:0;">Product Details &amp; Specs</span>
+          <span class="tailored-badge" id="tailoredCatBadge">All Products · Flexible</span>
+        </div>
+        <div class="field-grid-2" id="tailoredSpecsGrid"></div>
+      </div>
+
+      <!-- 4. Asking Price + Mauritius Market Range -->
       <div>
-        <label for="itemPrice">Your Asking Price (Rs)</label>
-        <input type="number" id="itemPrice" name="price" required min="50" placeholder="e.g. 18500" oninput="scheduleMarketCheck()">
+        <label for="itemPrice">Your Asking Price (Rs) <span aria-hidden="true">*</span></label>
+        <input type="number" id="itemPrice" name="price" required min="50" placeholder="e.g. 3500" oninput="scheduleMarketCheck()">
       </div>
       <div id="marketPriceBox" class="market-check-box hidden" aria-live="polite"></div>
 
-      <!-- Smart description helper: drafts a description and suggests what buyers will ask -->
+      <!-- 5. Smart description helper: drafts a description and suggests what buyers will ask -->
       <div class="opt-group">
         <div class="desc-tools">
           <label for="itemDesc" style="margin:0">Description</label>
           <button type="button" class="ai-fill-btn" onclick="suggestDescription()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/></svg>Write it for me</button>
         </div>
-        <textarea id="itemDesc" name="description" class="desc-box" placeholder="Tell buyers about the item: how old it is, how it works, any marks, what's included…" oninput="updateDescMeter()"></textarea>
+        <textarea id="itemDesc" name="description" class="desc-box" placeholder="Tell buyers about the item: condition, size or dimensions, how old it is, and what's included…" oninput="updateDescMeter()"></textarea>
         <div class="desc-tools">
           <span class="ask-hint">Buyers usually ask about — tap to add:</span>
           <span class="desc-meter" id="descMeter"><span class="bar"><i></i></span><span id="descMeterText">Too short</span></span>
@@ -1201,20 +1327,7 @@
         <div class="opt-pills" id="askChips"></div>
       </div>
 
-      <!-- 1-Tap Category Pills -->
-      <div class="opt-group">
-        <span class="opt-label">Category</span>
-        <div class="opt-pills" id="sellCatPills">
-          <button type="button" class="opt-pill on" onclick="pickOpt(this, 'cat', 'phones')">Phones</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'laptops')">Laptops</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'audio')">Audio</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'watches')">Watches</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'fashion')">Sneakers</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'cat', 'vehicles')">Vehicles</button>
-        </div>
-      </div>
-
-      <!-- 1-Tap Condition Pills -->
+      <!-- 6. 1-Tap Condition Pills -->
       <div class="opt-group">
         <span class="opt-label">Condition</span>
         <div class="opt-pills" id="sellCondPills">
@@ -1225,17 +1338,36 @@
         </div>
       </div>
 
-      <!-- 1-Tap Location & Handover Pills -->
+      <!-- 7. Pickup Area (Dropdown of Mauritian Towns & Malls + Quick Pills + Custom Town Option) -->
       <div class="opt-group">
-        <span class="opt-label">Pickup Area</span>
-        <div class="opt-pills" id="sellTownPills">
-          <button type="button" class="opt-pill on" onclick="pickOpt(this, 'town', 'Port Louis')">Port Louis</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Quatre Bornes')">Quatre Bornes</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Grand Baie')">Grand Baie</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Curepipe')">Curepipe</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Bagatelle Mall')">Bagatelle Mall</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'Tribeca Mall')">Tribeca Mall</button>
-          <button type="button" class="opt-pill" onclick="pickOpt(this, 'town', 'La Croisette')">La Croisette</button>
+        <div class="label-row">
+          <label for="itemTownSelect">Pickup / Handover Area</label>
+          <span class="label-hint">Select town/mall or type</span>
+        </div>
+        <select id="itemTownSelect" name="pickup_town" onchange="onTownSelectChange(this.value)">
+          <option value="Port Louis">Port Louis</option>
+          <option value="Quatre Bornes">Quatre Bornes</option>
+          <option value="Grand Baie">Grand Baie</option>
+          <option value="Curepipe">Curepipe</option>
+          <option value="Rose Hill">Rose Hill</option>
+          <option value="Vacoas">Vacoas</option>
+          <option value="Moka">Moka</option>
+          <option value="Flic en Flac">Flic en Flac</option>
+          <option value="Tamarin">Tamarin</option>
+          <option value="Flacq">Centre de Flacq</option>
+          <option value="Goodlands">Goodlands</option>
+          <option value="Mahébourg">Mahébourg</option>
+          <option value="Bagatelle Mall">Bagatelle Mall</option>
+          <option value="Tribeca Mall">Tribeca Mall</option>
+          <option value="Phoenix Mall">Phoenix Mall</option>
+          <option value="Cascavelle Shopping Mall">Cascavelle Shopping Mall</option>
+          <option value="La Croisette">Grand Baie La Croisette</option>
+          <option value="Le Caudan Waterfront">Le Caudan Waterfront</option>
+          <option value="__custom__">✎ Other town / village in Mauritius (type below)…</option>
+        </select>
+        <div class="custom-type-wrap hidden" id="customTownWrap">
+          <label for="customTownInput" style="font-size:11.5px;">Town or Village in Mauritius</label>
+          <input type="text" id="customTownInput" name="custom_pickup_town" placeholder="e.g. Pereybère, Beau Bassin, Souillac, St Pierre…" oninput="onCustomTownInput(this.value)">
         </div>
       </div>
 
@@ -1314,18 +1446,684 @@
 
     var activeCat = "all";
     var activeSort = "trending";
-    var sellState = { cat: "phones", cond: "Like New", town: "Port Louis", photos: [], coverIdx: 0, market: null };
+    var sellState = {
+      cat: "general",
+      subcat: "",
+      customCat: "",
+      specs: {},
+      cond: "Like New",
+      town: "Port Louis",
+      photos: [],
+      coverIdx: 0,
+      market: null
+    };
     var marketTimer = null;
 
+    var PRODUCT_CATALOG = {
+      general: {
+        badge: "All Products · Pick or type",
+        titleLabel: "Product / Item Name",
+        titlePh: "e.g. 3-Seater Sofa, Air Fryer, Nike Sneakers, Guitar…",
+        pricePh: "e.g. 3500",
+        descPh: "Tell buyers about the item: condition, size or dimensions, how old it is, and what's included…",
+        subcats: [
+          ["", "Choose a product type (or type any item)…"],
+          ["Furniture (Sofa, Table, Bed)", "Furniture (Sofa, Table, Bed)", "home"],
+          ["Kitchen / Home Appliance", "Home / Kitchen Appliance", "home"],
+          ["Clothing, Shoes or Bag", "Clothing, Shoes or Bag", "fashion"],
+          ["Smartphone or Tablet", "Smartphone or Tablet", "phones"],
+          ["Laptop or Gaming Console", "Computer or Gaming Console", "laptops"],
+          ["Audio, Smart TV or Camera", "Headphones, Speaker, TV or Camera", "audio"],
+          ["Watch, Sunglasses or Jewellery", "Watch, Sunglasses or Jewellery", "watches"],
+          ["Baby Gear, Stroller or Toys", "Baby Gear, Stroller or Toys", "kids"],
+          ["Book, Sports or Musical Gear", "Book, Gym Gear or Musical Instrument", "books"],
+          ["Car, Scooter or Bicycle", "Car, Scooter or Bicycle", "vehicles"],
+          ["__custom__", "✎ Other — type my own product type…"]
+        ],
+        suggestions: [
+          "3-Seater Linen Sofa",
+          "Philips Air Fryer XXL",
+          "Samsung 300L Refrigerator",
+          "Nike Air Force 1 (EU 42)",
+          "Zara Linen Midi Dress (Size M)",
+          "PlayStation 5 Disc Edition",
+          "Yamaha Acoustic Guitar",
+          "Chicco Foldable Baby Stroller",
+          "Samsung Galaxy S23 256GB",
+          "iPhone 13 128GB",
+          "Toyota Vitz 2020 Automatic"
+        ],
+        specs: [
+          {
+            key: "brand",
+            label: "Brand / Maker",
+            opts: ["Unbranded / Local", "Samsung / LG", "Philips / Bosch", "Nike / Adidas", "Zara / Mango", "Apple", "Sony / JBL", "Espace Maison / IKEA"],
+            customPh: "Type brand, maker or artisan…"
+          },
+          {
+            key: "included",
+            label: "Size / What's Included",
+            opts: ["Complete with Accessories", "Original Box Included", "Receipt / Warranty Included", "Standard / Medium Size", "Item Only"],
+            customPh: "Type size, dimensions or accessories…"
+          }
+        ]
+      },
+      home: {
+        badge: "Home & Appliances · Tailored",
+        titleLabel: "Furniture / Appliance Name",
+        titlePh: "e.g. 3-Seater Teak Sofa, Philips Air Fryer, LG Washing Machine",
+        pricePh: "e.g. 8500",
+        descPh: "Share dimensions or capacity, material/brand, working condition, and pickup details…",
+        subcats: [
+          ["", "Select furniture or appliance type…"],
+          ["Sofa / Living Room Furniture", "Sofa, Couch or Armchair"],
+          ["Dining Table & Chairs", "Dining Table & Chairs"],
+          ["Bed, Mattress or Wardrobe", "Bed, Mattress or Wardrobe"],
+          ["Kitchen Appliance", "Air Fryer, Microwave or Coffee Machine"],
+          ["Major Appliance (Fridge / Washer / AC)", "Fridge, Washing Machine or AC"],
+          ["Office Desk / Chair", "Office Desk or Ergonomic Chair"],
+          ["Outdoor / Garden / Home Decor", "Outdoor, Lamps or Home Decor"],
+          ["__custom__", "✎ Other home item — type your own…"]
+        ],
+        suggestions: [
+          "3-Seater Linen Sofa",
+          "Solid Teak Dining Table (6 Chairs)",
+          "Queen Bed Frame + Orthopedic Mattress",
+          "Philips Air Fryer XXL",
+          "Nespresso Coffee Machine",
+          "Samsung 320L Frost-Free Fridge",
+          "LG 8kg Front-Load Washing Machine",
+          "12000 BTU Inverter Air Conditioner",
+          "Ergonomic Mesh Office Chair"
+        ],
+        specs: [
+          {
+            key: "material",
+            label: "Material / Brand",
+            opts: ["Solid Wood / Teak", "Fabric / Linen", "Leather / Faux Leather", "Samsung / LG", "Philips / Bosch / Tefal", "Metal & Glass", "Rattan / Outdoor"],
+            customPh: "Type material or appliance brand…"
+          },
+          {
+            key: "dimensions",
+            label: "Size / Capacity",
+            opts: ["Compact / Small Space", "Medium / Standard", "Large / Family Size", "3-Seater", "6-Seater", "Queen / King Size"],
+            customPh: "e.g. 210 × 90 cm, 300L, 8kg…"
+          }
+        ]
+      },
+      fashion: {
+        badge: "Clothing, Shoes & Bags · Tailored",
+        titleLabel: "Garment / Footwear / Bag Name",
+        titlePh: "e.g. Nike Air Jordan 1, Zara Linen Dress, Leather Crossbody Bag",
+        pricePh: "e.g. 1800",
+        descPh: "Share the size/fit, fabric or material, how often worn, and any box or tags included…",
+        subcats: [
+          ["", "Select clothing, shoe or bag type…"],
+          ["Sneakers / Footwear", "Sneakers, Heels or Shoes"],
+          ["Dress / Jumpsuit / Occasion Wear", "Dress, Jumpsuit or Occasion Wear"],
+          ["Top / Shirt / Jacket", "Shirt, Hoodie, Blazer or Jacket"],
+          ["Jeans / Trousers / Skirt", "Jeans, Trousers or Skirt"],
+          ["Handbag / Backpack / Wallet", "Handbag, Tote or Backpack"],
+          ["Activewear / Sportswear", "Sportswear, Gym or Swimwear"],
+          ["__custom__", "✎ Other fashion item — type your own…"]
+        ],
+        suggestions: [
+          "Nike Air Force 1 White",
+          "Nike Air Jordan 1 Low",
+          "Adidas Samba OG",
+          "Zara Linen Midi Dress",
+          "Levi's 501 Original Jeans",
+          "Aldo Structured Handbag",
+          "Men's Slim Fit Blazer",
+          "Embroidered Occasion Outfit"
+        ],
+        specs: [
+          {
+            key: "size",
+            label: "Size",
+            opts: ["XS / EU 36", "S / EU 38", "M / EU 40", "L / EU 42", "XL / EU 44", "XXL / EU 45+", "One Size / Bag"],
+            customPh: "e.g. EU 42.5, UK 8, Waist 32…"
+          },
+          {
+            key: "fit",
+            label: "Department / Fit",
+            opts: ["Women", "Men", "Unisex", "Kids / Youth"],
+            customPh: "Type fit, colour or brand…"
+          }
+        ]
+      },
+      phones: {
+        badge: "Phones & Tablets · Tailored",
+        titleLabel: "Phone / Tablet Name",
+        titlePh: "e.g. Samsung Galaxy S23, iPhone 13, Redmi Note 13, iPad Air",
+        pricePh: "e.g. 18500",
+        descPh: "Share storage, battery condition, network unlock status, and included accessories…",
+        subcats: [
+          ["", "Select phone or tablet brand…"],
+          ["Samsung Galaxy", "Samsung Galaxy"],
+          ["Apple iPhone", "Apple iPhone"],
+          ["Xiaomi / Redmi / Poco", "Xiaomi / Redmi / Poco"],
+          ["Google Pixel / OnePlus / Honor", "Google Pixel / OnePlus / Honor"],
+          ["iPad / Android Tablet", "iPad or Android Tablet"],
+          ["Charger / Case / Powerbank", "Phone Accessory / Powerbank"],
+          ["__custom__", "✎ Other brand/device — type your own…"]
+        ],
+        suggestions: [
+          "Samsung Galaxy S23 256GB",
+          "Samsung Galaxy A55 5G",
+          "iPhone 13 128GB",
+          "iPhone 14 Pro 256GB",
+          "Xiaomi Redmi Note 13 Pro",
+          "Google Pixel 8 128GB",
+          "Apple iPad 10th Gen 64GB",
+          "Samsung Galaxy Tab S9 FE"
+        ],
+        specs: [
+          {
+            key: "storage",
+            label: "Storage",
+            opts: ["64 GB", "128 GB", "256 GB", "512 GB", "1 TB", "Not Applicable"],
+            customPh: "e.g. 128 GB + MicroSD…"
+          },
+          {
+            key: "battery",
+            label: "Battery & Network",
+            opts: ["Unlocked · 90%+ Battery", "Unlocked · 85–89% Battery", "Unlocked · All Networks", "Brand New / Sealed", "Wi-Fi Only (Tablet)"],
+            customPh: "e.g. Battery 92%, Dual SIM…"
+          }
+        ]
+      },
+      laptops: {
+        badge: "Computers & Gaming · Tailored",
+        titleLabel: "Computer / Console / Gear Name",
+        titlePh: "e.g. PlayStation 5, Lenovo Laptop, MacBook Air M2, 27\" Monitor",
+        pricePh: "e.g. 26000",
+        descPh: "Share specs (RAM/SSD or controllers/games), screen & keyboard condition, and charger…",
+        subcats: [
+          ["", "Select computer or gaming type…"],
+          ["Laptop / Ultrabook / MacBook", "Laptop, Ultrabook or MacBook"],
+          ["Gaming Console (PS5 / Switch / Xbox)", "PlayStation, Switch or Xbox"],
+          ["Desktop PC / Gaming Rig", "Desktop PC or All-in-One"],
+          ["Monitor / Keyboard / Mouse", "Monitor, Keyboard or PC Gear"],
+          ["Video Games / Controllers", "Games, Controllers or VR"],
+          ["__custom__", "✎ Other tech/gaming — type your own…"]
+        ],
+        suggestions: [
+          "PlayStation 5 Disc Edition + 2 Controllers",
+          "Nintendo Switch OLED",
+          "MacBook Air M2 (8GB / 256GB)",
+          "Dell Inspiron 15 i7 (16GB / 512GB SSD)",
+          "ASUS TUF Gaming Laptop RTX 4050",
+          "LG 27\" 4K IPS Monitor",
+          "Logitech MX Master 3S Mouse"
+        ],
+        specs: [
+          {
+            key: "ram",
+            label: "RAM / Edition",
+            opts: ["8 GB RAM", "16 GB RAM", "32 GB RAM", "Disc Edition Console", "Digital / OLED Console", "Monitor / Peripheral"],
+            customPh: "e.g. Core i7 / Ryzen 7 / RTX 4060…"
+          },
+          {
+            key: "storage",
+            label: "Storage / Bundle",
+            opts: ["256 GB SSD", "512 GB SSD", "1 TB SSD", "2 Controllers + Games", "Original Charger Included"],
+            customPh: "Type SSD size or bundle items…"
+          }
+        ]
+      },
+      audio: {
+        badge: "Audio, TV & Cameras · Tailored",
+        titleLabel: "Audio / TV / Camera Name",
+        titlePh: "e.g. JBL Charge 5, Sony Headphones, Samsung 55\" 4K TV, Canon R50",
+        pricePh: "e.g. 9500",
+        descPh: "Describe sound/image quality, battery life or lens condition, and included cables/case…",
+        subcats: [
+          ["", "Select audio, TV or camera type…"],
+          ["Headphones / Wireless Earbuds", "Headphones or Wireless Earbuds"],
+          ["Bluetooth Speaker / Soundbar", "Bluetooth Speaker or Soundbar"],
+          ["Smart TV / Projector", "Smart TV or Projector"],
+          ["Camera / Lens / Drone", "Mirrorless / DSLR Camera, Lens or Drone"],
+          ["__custom__", "✎ Other audio/visual — type your own…"]
+        ],
+        suggestions: [
+          "Sony WH-1000XM5 Headphones",
+          "Apple AirPods Pro (2nd Gen)",
+          "JBL Charge 5 Waterproof Speaker",
+          "Samsung 55\" 4K Smart TV",
+          "Canon EOS R50 + Kit Lens",
+          "DJI Mini 3 Drone"
+        ],
+        specs: [
+          {
+            key: "connectivity",
+            label: "Type / Connectivity",
+            opts: ["Bluetooth / Wireless", "Noise Cancelling", "4K Smart TV", "Mirrorless / DSLR", "Wired / Studio"],
+            customPh: "Type screen size, mount or spec…"
+          },
+          {
+            key: "included",
+            label: "Included Accessories",
+            opts: ["Case & Charging Cable", "Remote & Stand / Bracket", "Battery, Charger & Strap", "Full Original Box"],
+            customPh: "Type included cables or lenses…"
+          }
+        ]
+      },
+      watches: {
+        badge: "Watches & Jewellery · Tailored",
+        titleLabel: "Watch / Jewellery Name",
+        titlePh: "e.g. Seiko 5 Automatic, Apple Watch Series 9, 925 Silver Bracelet",
+        pricePh: "e.g. 12000",
+        descPh: "Share case size or metal, strap condition, authenticity, and box/papers…",
+        subcats: [
+          ["", "Select watch or accessory type…"],
+          ["Automatic / Quartz Wristwatch", "Analog / Automatic Wristwatch"],
+          ["Smartwatch / Fitness Watch", "Smartwatch or GPS Fitness Watch"],
+          ["Jewellery (Ring / Chain / Bracelet)", "Necklace, Ring, Bracelet or Earrings"],
+          ["Sunglasses / Designer Frames", "Sunglasses or Eyewear"],
+          ["__custom__", "✎ Other watch/accessory — type your own…"]
+        ],
+        suggestions: [
+          "Seiko 5 Sports Automatic",
+          "Casio G-Shock GA-2100",
+          "Apple Watch Series 9 (45mm)",
+          "Garmin Forerunner 255",
+          "Tissot PRX Powermatic 80",
+          "Ray-Ban Polarized Sunglasses",
+          "925 Sterling Silver Bracelet"
+        ],
+        specs: [
+          {
+            key: "movement",
+            label: "Movement / Material",
+            opts: ["Automatic / Mechanical", "Quartz / Analog", "Smartwatch / GPS", "Sterling Silver / Gold", "Stainless Steel"],
+            customPh: "e.g. 40mm case, 18k plated…"
+          },
+          {
+            key: "papers",
+            label: "Box & Authenticity",
+            opts: ["Full Box & Papers", "Original Box + Charger", "Receipt / Proof of Purchase", "100% Authentic (Item Only)"],
+            customPh: "Type warranty or authenticity note…"
+          }
+        ]
+      },
+      kids: {
+        badge: "Kids, Baby & Toys · Tailored",
+        titleLabel: "Baby / Kids Item Name",
+        titlePh: "e.g. Chicco Foldable Stroller, Wooden Baby Cot, LEGO Set",
+        pricePh: "e.g. 2800",
+        descPh: "Mention age suitability, cleanliness, all safety straps/parts, and condition…",
+        subcats: [
+          ["", "Select baby or kids item type…"],
+          ["Stroller / Pram / Car Seat", "Stroller, Pram or Car Seat"],
+          ["Baby Cot / High Chair", "Baby Cot, Crib or High Chair"],
+          ["Toys / LEGO / Board Games", "Toys, LEGO or Board Games"],
+          ["Kids Bicycle / Scooter", "Kids Bicycle, Trike or Scooter"],
+          ["Baby Carrier / Monitor / Feeding", "Carrier, Steriliser or Monitor"],
+          ["__custom__", "✎ Other baby/kids item — type your own…"]
+        ],
+        suggestions: [
+          "Chicco Foldable Baby Stroller",
+          "Joie ISOFIX Baby Car Seat",
+          "Solid Wood Baby Cot + Mattress",
+          "Baby High Chair with Tray",
+          "LEGO Technic Complete Set",
+          "16-Inch Kids Bicycle"
+        ],
+        specs: [
+          {
+            key: "age",
+            label: "Age Suitability",
+            opts: ["Newborn (0–12m)", "Toddler (1–3 yrs)", "Kids (4–8 yrs)", "Older Kids (9+ yrs)", "All Ages"],
+            customPh: "Type age or weight range…"
+          },
+          {
+            key: "care",
+            label: "Care & Completeness",
+            opts: ["Washed & Sanitised", "All Parts & Straps Included", "Unopened / Gift Ready", "Gently Used Indoors"],
+            customPh: "Type safety or condition details…"
+          }
+        ]
+      },
+      books: {
+        badge: "Books, Sports & Musical · Tailored",
+        titleLabel: "Book / Sports / Instrument Name",
+        titlePh: "e.g. Yamaha Acoustic Guitar, Adjustable Dumbbells, Padel Racket, HSC Books",
+        pricePh: "e.g. 2200",
+        descPh: "Share edition/author, weight/size, strings or grip state, and any bag/case included…",
+        subcats: [
+          ["", "Select hobby, book or sport type…"],
+          ["Musical Instrument / Audio", "Guitar, Keyboard, Drums or DJ Gear"],
+          ["Gym & Fitness Gear", "Dumbbells, Bench, Treadmill or Yoga"],
+          ["Padel / Tennis / Outdoor / Bike", "Padel, Tennis, Surf, Bike or Camping"],
+          ["School / University Textbooks", "SC, HSC or University Textbooks"],
+          ["Novels & Non-Fiction Books", "Novels, Business or Kids Books"],
+          ["__custom__", "✎ Other hobby item — type your own…"]
+        ],
+        suggestions: [
+          "Yamaha F310 Acoustic Guitar + Bag",
+          "Casio 61-Key Portable Keyboard",
+          "20kg Adjustable Dumbbell Set",
+          "Babolat Padel Racket",
+          "Rockrider Mountain Bike 27.5\"",
+          "Cambridge HSC Textbooks Bundle"
+        ],
+        specs: [
+          {
+            key: "level",
+            label: "Level / Condition Detail",
+            opts: ["All Levels / Standard", "Beginner Friendly", "Intermediate / Pro", "Clean Pages (No Markings)", "Latest Edition"],
+            customPh: "Type weight, size or book edition…"
+          },
+          {
+            key: "extras",
+            label: "Included Extras",
+            opts: ["Carry Bag / Case Included", "Stand / Accessories Included", "Complete Bundle / Set", "Item Only"],
+            customPh: "Type included extras…"
+          }
+        ]
+      },
+      vehicles: {
+        badge: "Vehicles & Scooters · Tailored",
+        titleLabel: "Make, Model & Year",
+        titlePh: "e.g. Toyota Vitz 2020, Honda PCX 150 Scooter, 16\" Alloy Rims",
+        pricePh: "e.g. 425000",
+        descPh: "Share year, mileage (km), engine/transmission, fitness & road tax validity, and service history…",
+        subcats: [
+          ["", "Select vehicle, scooter or part…"],
+          ["Hatchback / Sedan", "Car — Hatchback or Sedan"],
+          ["SUV / 4x4 / Pickup", "SUV, Crossover or Pickup"],
+          ["Scooter / Motorcycle", "Scooter or Motorcycle"],
+          ["Bicycle / E-Bike", "Bicycle or E-Bike"],
+          ["Tyres / Rims / Spare Parts", "Tyres, Rims or Car Accessories"],
+          ["__custom__", "✎ Other vehicle/part — type your own…"]
+        ],
+        suggestions: [
+          "Toyota Vitz 1.0 Automatic (2020)",
+          "Suzuki Swift Hybrid (2021)",
+          "Toyota Aqua Hybrid",
+          "Honda PCX 150 Scooter",
+          "Yamaha NMAX 155",
+          "Set of 4 Michelin 16\" Tyres"
+        ],
+        specs: [
+          {
+            key: "trans",
+            label: "Transmission & Fuel",
+            opts: ["Automatic · Petrol", "Automatic · Hybrid", "Manual · Petrol", "Diesel", "Electric / E-Bike", "Scooter Automatic", "Parts / N/A"],
+            customPh: "e.g. 1200cc Automatic, 150cc…"
+          },
+          {
+            key: "docs",
+            label: "Fitness & History",
+            opts: ["Fitness & Road Tax Valid", "Full Service History", "Single Owner · Accident-Free", "Parts / Sold As-Is"],
+            customPh: "e.g. 58,000 km, Fitness until 2027…"
+          }
+        ]
+      },
+      other: {
+        badge: "Custom Item · Type Freely",
+        titleLabel: "Product / Item Name",
+        titlePh: "Type anything you're selling (e.g. Sewing Machine, Generator, Painting…)",
+        pricePh: "e.g. 2500",
+        descPh: "Describe what you're selling, its condition, dimensions or specs, and what is included…",
+        subcats: [
+          ["__custom__", "✎ Type custom product type below…"],
+          ["Tools & DIY Hardware", "Tools, Drill or Generator"],
+          ["Art, Crafts & Collectibles", "Art, Handmade or Collectibles"],
+          ["Garden & Plants", "Plants, Pots or Garden Gear"],
+          ["Pet Supplies", "Pet Bed, Carrier or Accessories"],
+          ["Shop / Office Equipment", "Shelving, POS or Commercial Gear"]
+        ],
+        suggestions: [
+          "Singer Heavy Duty Sewing Machine",
+          "Bosch Cordless Drill Set",
+          "Framed Mauritian Landscape Painting",
+          "Portable Inverter Generator",
+          "Commercial Stainless Prep Table"
+        ],
+        specs: [
+          {
+            key: "customBrand",
+            label: "Brand / Material / Type",
+            opts: ["__custom__", "Branded / Original", "Local / Handmade", "Heavy-Duty / Commercial"],
+            customPh: "Type brand, material or model…"
+          },
+          {
+            key: "customDetail",
+            label: "Size / Key Specification",
+            opts: ["__custom__", "Tested & Working Perfectly", "Complete with Accessories", "Easy Car Pickup"],
+            customPh: "Type size, capacity or key detail…"
+          }
+        ]
+      }
+    };
+
+    function applyCategoryUI(catKey) {
+      var cfg = PRODUCT_CATALOG[catKey] || PRODUCT_CATALOG.general;
+      sellState.cat = catKey;
+      sellState.specs = {};
+
+      var catSel = document.getElementById("itemCategory");
+      if (catSel && catSel.value !== catKey) catSel.value = catKey;
+
+      var customCatWrap = document.getElementById("customCatWrap");
+      if (customCatWrap) {
+        var isOther = catKey === "other";
+        customCatWrap.classList.toggle("hidden", !isOther);
+      }
+
+      document.querySelectorAll("#sellCatPills .opt-pill").forEach(function (b) {
+        var oc = b.getAttribute("onclick") || "";
+        b.classList.toggle("on", oc.indexOf("'" + catKey + "'") > -1);
+      });
+
+      var badge = document.getElementById("tailoredCatBadge");
+      if (badge) badge.textContent = cfg.badge;
+
+      var titleLbl = document.getElementById("itemTitleLabel");
+      if (titleLbl) titleLbl.innerHTML = cfg.titleLabel + ' <span aria-hidden="true">*</span>';
+
+      var titleInp = document.getElementById("itemTitle");
+      if (titleInp) titleInp.placeholder = cfg.titlePh;
+
+      var priceInp = document.getElementById("itemPrice");
+      if (priceInp) priceInp.placeholder = cfg.pricePh;
+
+      var descInp = document.getElementById("itemDesc");
+      if (descInp) descInp.placeholder = cfg.descPh;
+
+      // Populate Product Type dropdown
+      var subSel = document.getElementById("itemSubcat");
+      var customSubWrap = document.getElementById("customSubcatWrap");
+      if (subSel) {
+        subSel.innerHTML = "";
+        cfg.subcats.forEach(function (row) {
+          var opt = document.createElement("option");
+          opt.value = row[0];
+          opt.textContent = row[1];
+          if (row[2]) opt.setAttribute("data-jump-cat", row[2]);
+          subSel.appendChild(opt);
+        });
+        var initVal = cfg.subcats[0] ? cfg.subcats[0][0] : "";
+        subSel.value = initVal;
+        sellState.subcat = initVal === "__custom__" ? "" : initVal;
+        if (customSubWrap) customSubWrap.classList.toggle("hidden", initVal !== "__custom__");
+      }
+
+      // Populate autocomplete datalist for Item Name
+      var dl = document.getElementById("itemTitleList");
+      if (dl) {
+        dl.innerHTML = "";
+        cfg.suggestions.forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s;
+          dl.appendChild(o);
+        });
+      }
+
+      renderTailoredSpecs(cfg.specs);
+      renderAskChips();
+      scheduleMarketCheck();
+    }
+
+    function renderTailoredSpecs(specDefs) {
+      var grid = document.getElementById("tailoredSpecsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      (specDefs || []).forEach(function (def) {
+        var wrap = document.createElement("div");
+        var selId = "specSel_" + def.key;
+        var custWrapId = "specCustomWrap_" + def.key;
+        var custInpId = "specCustom_" + def.key;
+        var startsCustom = def.opts[0] === "__custom__";
+
+        var html = '<label for="' + selId + '">' + def.label + '</label>' +
+          '<select id="' + selId + '" name="spec_' + def.key + '">';
+        if (!startsCustom) {
+          html += '<option value="">Select or type…</option>';
+        }
+        def.opts.forEach(function (optVal) {
+          if (optVal === "__custom__") {
+            html += '<option value="__custom__"' + (startsCustom ? ' selected' : '') + '>✎ Type your own…</option>';
+          } else {
+            html += '<option value="' + optVal.replace(/"/g, "&quot;") + '">' + optVal + '</option>';
+          }
+        });
+        if (!startsCustom) {
+          html += '<option value="__custom__">✎ Other / Type your own…</option>';
+        }
+        html += '</select>' +
+          '<div class="custom-type-wrap' + (startsCustom ? '' : ' hidden') + '" id="' + custWrapId + '">' +
+            '<input type="text" id="' + custInpId + '" placeholder="' + (def.customPh || "Type custom detail…").replace(/"/g, "&quot;") + '">' +
+          '</div>';
+        wrap.innerHTML = html;
+        grid.appendChild(wrap);
+
+        var selEl = wrap.querySelector("select");
+        var cWrapEl = wrap.querySelector(".custom-type-wrap");
+        var cInpEl = wrap.querySelector("input");
+
+        selEl.addEventListener("change", function () {
+          var isCust = selEl.value === "__custom__";
+          cWrapEl.classList.toggle("hidden", !isCust);
+          if (isCust) {
+            sellState.specs[def.key] = { label: def.label, value: cInpEl.value.trim() };
+            cInpEl.focus();
+          } else {
+            sellState.specs[def.key] = { label: def.label, value: selEl.value };
+          }
+          buildResellCrossPost(false);
+        });
+
+        cInpEl.addEventListener("input", function () {
+          sellState.specs[def.key] = { label: def.label, value: cInpEl.value.trim() };
+          buildResellCrossPost(false);
+        });
+      });
+    }
+
+    function onCategorySelectChange(val) {
+      applyCategoryUI(val || "general");
+    }
+
+    function onSubcatChange(val) {
+      var subSel = document.getElementById("itemSubcat");
+      var customWrap = document.getElementById("customSubcatWrap");
+      var customInp = document.getElementById("customSubcatInput");
+      if (subSel && sellState.cat === "general") {
+        var chosenOpt = subSel.options[subSel.selectedIndex];
+        var jumpCat = chosenOpt && chosenOpt.getAttribute("data-jump-cat");
+        if (jumpCat && PRODUCT_CATALOG[jumpCat]) {
+          applyCategoryUI(jumpCat);
+          return;
+        }
+      }
+      var isCust = val === "__custom__";
+      if (customWrap) customWrap.classList.toggle("hidden", !isCust);
+      if (isCust) {
+        sellState.subcat = customInp ? customInp.value.trim() : "";
+        if (customInp) customInp.focus();
+      } else {
+        sellState.subcat = val;
+        var titleInp = document.getElementById("itemTitle");
+        if (titleInp && !titleInp.value.trim() && val) {
+          titleInp.placeholder = "e.g. " + val + " (add brand, size or detail)";
+        }
+      }
+      buildResellCrossPost(false);
+    }
+
+    function onTownSelectChange(val) {
+      var wrap = document.getElementById("customTownWrap");
+      var inp = document.getElementById("customTownInput");
+      var isCust = val === "__custom__";
+      if (wrap) wrap.classList.toggle("hidden", !isCust);
+      if (isCust) {
+        sellState.town = (inp && inp.value.trim()) ? inp.value.trim() : "Mauritius";
+        if (inp) inp.focus();
+      } else {
+        sellState.town = val || "Port Louis";
+      }
+      buildResellCrossPost(false);
+    }
+
+    function onCustomTownInput(val) {
+      sellState.town = (val || "").trim() || "Mauritius";
+      buildResellCrossPost(false);
+    }
+
+    function getChosenSpecsList() {
+      var list = [];
+      var customCat = document.getElementById("customCatInput");
+      if (sellState.cat === "other" && customCat && customCat.value.trim()) {
+        list.push({ label: "Category", value: customCat.value.trim() });
+      }
+      var customSub = document.getElementById("customSubcatInput");
+      var subVal = document.getElementById("itemSubcat") && document.getElementById("itemSubcat").value === "__custom__"
+        ? (customSub ? customSub.value.trim() : "")
+        : sellState.subcat;
+      if (subVal) {
+        list.push({ label: "Type", value: subVal });
+      }
+      Object.keys(sellState.specs || {}).forEach(function (k) {
+        var entry = sellState.specs[k];
+        if (entry && entry.value) list.push(entry);
+      });
+      return list;
+    }
+
+    function resolveEffectiveCategory(cat, title, subcat) {
+      if (cat && cat !== "general") return cat;
+      var low = ((title || "") + " " + (subcat || "")).toLowerCase();
+      if (/sofa|couch|table|chair|bed|mattress|fridge|washer|washing|fryer|microwave|nespresso|ac\b|decor|lamp/.test(low)) return "home";
+      if (/nike|jordan|adidas|dress|shirt|jeans|shoe|sneaker|bag|handbag|jacket|blazer|zara/.test(low)) return "fashion";
+      if (/iphone|samsung|galaxy|pixel|xiaomi|redmi|phone|ipad|tablet/.test(low)) return "phones";
+      if (/macbook|laptop|ps5|playstation|switch|xbox|monitor|pc\b|dell|lenovo|asus/.test(low)) return "laptops";
+      if (/airpod|headphone|speaker|jbl|sony|bose|earbud|tv\b|camera|canon|nikon|drone/.test(low)) return "audio";
+      if (/watch|seiko|casio|longines|garmin|rolex|tissot|silver|gold|ring|bracelet|sunglass/.test(low)) return "watches";
+      if (/stroller|pram|cot|crib|baby|lego|toy|joie|chicco/.test(low)) return "kids";
+      if (/guitar|yamaha|keyboard|piano|book|textbook|hsc|dumbbell|gym|padel|tennis|surf/.test(low)) return "books";
+      if (/toyota|honda|suzuki|nissan|bmw|yaris|vitz|swift|scooter|pcx|nmax|car\b|tyre|rim/.test(low)) return "vehicles";
+      return "other";
+    }
+
     function pickOpt(btn, key, val) {
+      if (key === "cat") {
+        applyCategoryUI(val);
+        return;
+      }
       sellState[key] = val;
       btn.parentNode.querySelectorAll(".opt-pill").forEach(function (b) { b.classList.remove("on"); });
       btn.classList.add("on");
-      if (key === "cat") renderAskChips();
-      if (key === "cat" || key === "cond") scheduleMarketCheck();
+      if (key === "cond") scheduleMarketCheck();
     }
 
     function selectOptPillByValue(groupId, key, val) {
+      if (key === "cat") {
+        applyCategoryUI(PRODUCT_CATALOG[val] ? val : "other");
+        return;
+      }
       var group = document.getElementById(groupId);
       if (!group) return;
       var btns = group.querySelectorAll(".opt-pill");
@@ -1484,7 +2282,7 @@
         return;
       }
 
-      noteEl.textContent = note || "Phones with similar cameras/frames can look identical — tick the right model or enter your own details.";
+      noteEl.textContent = note || "Similar items or sizes can look alike in photos — pick the exact match or type your own details.";
       optsEl.innerHTML = "";
 
       list.forEach(function (name) {
@@ -1512,7 +2310,7 @@
       var customBtn = document.createElement("button");
       customBtn.type = "button";
       customBtn.className = "ai-model-opt ai-model-opt--custom";
-      customBtn.textContent = "✎ Enter my own details";
+      customBtn.textContent = "✎ Type my own item name";
       customBtn.onclick = function () {
         optsEl.querySelectorAll(".ai-model-opt").forEach(function (x) {
           x.classList.remove("on");
@@ -1574,7 +2372,7 @@
       var askingRaw = Number(document.getElementById("itemPrice").value);
       var payload = {
         title: title,
-        category: sellState.cat,
+        category: resolveEffectiveCategory(sellState.cat, title, sellState.subcat),
         condition: sellState.cond
       };
       if (Number.isFinite(askingRaw) && askingRaw >= 50) payload.askingPrice = askingRaw;
@@ -1598,9 +2396,6 @@
         document.getElementById("itemPrice").value = String(Math.round(Number(draft.priceMur)));
       }
       var opts = Array.isArray(draft.modelOptions) ? draft.modelOptions : [];
-      if (!opts.length && (draft.category === "phones" || sellState.cat === "phones")) {
-        opts = [draft.title || "iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "Samsung Galaxy S23"];
-      }
       renderAiModelOptions(opts, draft.looksIdenticalNote, draft.title);
       if (draft.marketAvgMur && draft.marketMinMur && draft.marketMaxMur) {
         var askingRaw = Number(document.getElementById("itemPrice").value);
@@ -1631,36 +2426,27 @@
       }
       var summary = draft.detectedSummary ? " (" + draft.detectedSummary + ")" : "";
       showPhotoStatus(
-        "✓ " + (sourceNote || "AI identified item") + summary + " — tick the exact model or enter your own details below.",
+        "✓ " + (sourceNote || "AI identified item") + summary + " — review tailored fields or edit anything below.",
         false
       );
     }
 
     function localHeuristicDraft(ocrText, fileName) {
       var clue = ((ocrText || "") + " " + (fileName || "").replace(/[-_.\d]+/g, " ")).trim();
-      var low = clue.toLowerCase();
-      var cat = sellState.cat;
-      if (/iphone|samsung|galaxy|pixel|xiaomi|redmi|phone/.test(low)) cat = "phones";
-      else if (/macbook|laptop|ipad|tablet|dell|lenovo|asus|hp/.test(low)) cat = "laptops";
-      else if (/airpod|headphone|speaker|jbl|sony|bose|earbud/.test(low)) cat = "audio";
-      else if (/watch|seiko|casio|longines|garmin|rolex/.test(low)) cat = "watches";
-      else if (/nike|jordan|adidas|dress|shirt|shoe|sneaker|bag/.test(low)) cat = "fashion";
-      else if (/toyota|honda|suzuki|nissan|bmw|car|scooter/.test(low)) cat = "vehicles";
+      var cat = resolveEffectiveCategory("general", clue, "");
       var firstLine = (ocrText || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 3 && s.length <= 60; })[0];
       var cleanName = (fileName || "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-      var guessedTitle = firstLine || (cleanName && !/^camera photo|image|img|photo$/i.test(cleanName) ? cleanName : (cat === "phones" ? "iPhone 13 Pro" : "Pre-loved " + cat.slice(0, -1)));
+      var fallbackSuggestions = (PRODUCT_CATALOG[cat] && PRODUCT_CATALOG[cat].suggestions) || PRODUCT_CATALOG.general.suggestions;
+      var guessedTitle = firstLine || (cleanName && !/^camera photo|image|img|photo$/i.test(cleanName) ? cleanName : (fallbackSuggestions[0] || "Pre-loved Item"));
       guessedTitle = guessedTitle.charAt(0).toUpperCase() + guessedTitle.slice(1);
-      var modelOptions = cat === "phones"
-        ? (/galaxy|samsung/i.test(guessedTitle)
-            ? ["Samsung Galaxy S23", "Samsung Galaxy S24", "Samsung Galaxy S22"]
-            : ["iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "iPhone 13"])
-        : [guessedTitle];
+      var modelOptions = fallbackSuggestions.slice(0, 3);
+      if (modelOptions.indexOf(guessedTitle) === -1) modelOptions.unshift(guessedTitle);
       return {
         category: cat,
         condition: sellState.cond,
         title: guessedTitle,
-        modelOptions: modelOptions,
-        looksIdenticalNote: cat === "phones" ? "Phones with similar camera layouts look identical — tick your exact model or enter your own." : "",
+        modelOptions: modelOptions.slice(0, 4),
+        looksIdenticalNote: "Pick the closest match or tap 'Type my own item name' to enter exact details.",
         priceMur: null
       };
     }
@@ -1825,8 +2611,13 @@
             ? "✓ " + savePct + "% cheaper than the real market price (Save Rs " + saveAmt.toLocaleString() + ")"
             : "Priced at Rs " + a.price.toLocaleString() + " (Market range: Rs " + marketMin.toLocaleString() + "–Rs " + marketMax.toLocaleString() + ")") +
         '</div>';
+      var extraSpecPills = (a.specs || []).map(function (s) {
+        var safe = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return '<span class="opt-pill">' + safe + '</span>';
+      }).join("");
       document.getElementById("detailSpecs").innerHTML =
         '<span class="opt-pill on">' + a.cond + '</span>' +
+        extraSpecPills +
         '<span class="opt-pill">✓ Escrow Protected</span>' +
         '<span class="opt-pill">Grabbit / Meetup</span>';
       var thumbs = (a.photos && a.photos.length) ? a.photos : [a.img];
@@ -1892,6 +2683,7 @@
         if (firstBtn) firstBtn.focus();
         return;
       }
+      var titleVal = document.getElementById("itemTitle").value.trim();
       var price = Number(document.getElementById("itemPrice").value);
       var m = sellState.market;
       var marketAvg = (m && m.marketAvgMur) ? m.marketAvgMur : Math.round(price * 1.35);
@@ -1902,16 +2694,21 @@
           .filter(function (_, idx) { return idx !== sellState.coverIdx; })
           .map(function (p) { return p.src; })
       );
+      var chosenSpecs = getChosenSpecsList();
+      var specStrings = chosenSpecs.map(function (s) { return s.label + ": " + s.value; });
+      var effectiveCat = resolveEffectiveCategory(sellState.cat, titleVal, sellState.subcat);
+
       var item = {
         id: Date.now(),
-        title: document.getElementById("itemTitle").value.trim(),
+        title: titleVal,
         price: price,
         orig: marketAvg,
         marketMin: marketMin,
         marketMax: marketMax,
-        cat: sellState.cat,
+        cat: effectiveCat,
         town: sellState.town,
         cond: sellState.cond,
+        specs: specStrings,
         rating: "5.0",
         seller: "You · Verified",
         img: orderedPhotos[0],
@@ -1924,42 +2721,67 @@
       sellState.photos = [];
       sellState.coverIdx = 0;
       sellState.market = null;
+      sellState.town = "Port Louis";
+      var townWrap = document.getElementById("customTownWrap");
+      if (townWrap) townWrap.classList.add("hidden");
       showPhotoStatus("", false);
       document.getElementById("aiModelPicker").classList.add("hidden");
       renderMarketPriceBox(null);
       renderUploadedPhotos();
-      renderAskChips();
+      applyCategoryUI("general");
       updateDescMeter();
+      activeCat = "all";
+      document.querySelectorAll(".c-tile").forEach(function (b, idx) { b.classList.toggle("on", idx === 0); });
       switchView("browse");
       renderAds();
     }
 
-    /* ───── Smart description helper ─────
-       Prototype: drafts come from templates. In the real app this calls the AI
-       on the server (see docs/tech-stack.md). "__" marks a blank for the seller to fill. */
+    /* ───── Smart description helper (Tailored across all product categories + custom bullets) ─────
+       "__" marks a blank for the seller to fill right away. */
     var ASK = {
-      phones:   [["Battery health", "Battery health: __%"], ["Storage", "Storage: __ GB"], ["Network", "Unlocked, works on all networks"],
-                 ["Screen & body", "Screen and body: no cracks, __"], ["Box & charger", "Comes with: __"], ["Receipt / warranty", "Receipt available, warranty until __"], ["Why selling", "Selling because __"]],
-      laptops:  [["Processor & RAM", "Processor: __ · RAM: __ GB"], ["Storage", "Storage: __ GB SSD"], ["Battery", "Battery cycles: __, holds __ hours"],
-                 ["Charger", "Original charger included"], ["Keyboard & screen", "Keyboard and screen: __"], ["Receipt / warranty", "Receipt available, warranty until __"]],
-      audio:    [["Battery life", "Battery lasts about __ hours"], ["Noise cancelling", "Noise cancelling works perfectly"], ["Case & cable", "Comes with: case and cable"],
-                 ["Cleaned", "Cleaned, ear tips replaced"], ["Receipt", "Receipt available"]],
-      watches:  [["Box & papers", "Comes with box and papers"], ["Last service", "Last serviced: __"], ["Strap", "Strap condition: __"],
-                 ["Authentic", "100% authentic, proof of purchase available"], ["Size", "Case size: __ mm"]],
-      fashion:  [["Size", "Size: EU __"], ["How often worn", "Worn __ times"], ["Box", "Original box included"], ["Authentic", "100% authentic"], ["Cleaned", "Cleaned and ready to wear"]],
-      vehicles: [["Year & mileage", "Year: __ · Mileage: __ km"], ["Fitness & road tax", "Fitness and road tax valid until __"], ["Service history", "Full service history, last service __"],
-                 ["Accidents", "No accidents"], ["Owners", "Number of owners: __"], ["Tyres", "Tyres: __"]]
+      general:  [["Brand & model", "Brand / model: __"], ["Size / dimensions", "Size / dimensions: __"], ["Age & usage", "Owned for __, used __"],
+                 ["What's included", "Comes with: __"], ["Condition note", "Clean and working well, __"], ["Receipt / warranty", "Receipt / warranty: __"], ["Why selling", "Selling because __"]],
+      home:     [["Dimensions / capacity", "Dimensions / capacity: __"], ["Material / brand", "Material / brand: __"], ["Working condition", "Works 100%, clean and well kept"],
+                 ["Age", "Bought __ ago"], ["Pickup / disassembly", "Easy ground-floor pickup / can disassemble"], ["Why selling", "Selling due to moving / upgrade"]],
+      fashion:  [["Size & fit", "Size: __ (fits true to size)"], ["How often worn", "Worn __ times"], ["Material / fabric", "Material: __"],
+                 ["Box / tags", "Original box / tags: __"], ["Authentic", "100% authentic"], ["Cleaned", "Freshly washed / cleaned and ready to wear"]],
+      phones:   [["Storage", "Storage: __ GB"], ["Battery health", "Battery health: __%"], ["Network", "Unlocked, works on all networks"],
+                 ["Screen & body", "Screen and body: no cracks, __"], ["Box & charger", "Comes with: __"], ["Receipt / warranty", "Receipt / warranty until __"]],
+      laptops:  [["Processor & RAM", "Specs: __ · RAM: __ GB"], ["Storage / bundle", "Storage / included: __"], ["Screen & controls", "Screen and controls: no issues, __"],
+                 ["Charger & cables", "Original charger / cables included"], ["Battery / usage", "Lightly used, __"], ["Receipt / warranty", "Warranty until __"]],
+      audio:    [["Sound / picture", "Crystal-clear sound / picture, 100% functional"], ["Battery / hours", "Battery / usage: __"], ["Included cables & case", "Comes with: __"],
+                 ["Cleaned", "Cleaned and well maintained"], ["Receipt / box", "Original box / receipt: __"]],
+      watches:  [["Size / material", "Size / material: __"], ["Box & papers", "Comes with: __"], ["Strap / clasp", "Strap / clasp condition: __"],
+                 ["Authentic", "100% authentic, proof of purchase available"], ["Service / battery", "Keeps accurate time, __"]],
+      kids:     [["Age suitability", "Suitable for age: __"], ["Clean & sanitised", "Cleaned, sanitised and ready to use"], ["All parts included", "Complete with all straps / parts"],
+                 ["Safety / wear", "Sturdy and safe, __"], ["Why selling", "Child outgrew it"]],
+      books:    [["Edition / level", "Edition / level: __"], ["Condition detail", "Clean condition, __"], ["Extras / bag", "Includes: __"],
+                 ["Weight / size", "Size / weight: __"], ["Why selling", "Completed course / upgrading gear"]],
+      vehicles: [["Year & mileage", "Year: __ · Mileage: __ km"], ["Fitness & road tax", "Fitness and road tax valid until __"], ["Service history", "Service history: __"],
+                 ["Accidents", "Accident-free, clean paperwork"], ["Owners", "Owners: __"], ["Tyres & battery", "Tyres and battery: __"]],
+      other:    [["Specifications", "Key specs / size: __"], ["Brand / origin", "Brand / maker: __"], ["Condition", "Working / physical condition: __"],
+                 ["What's included", "Included in sale: __"], ["Why selling", "Selling because __"]]
     };
     var INTRO = {
-      phones: "Works perfectly, never repaired.", laptops: "Runs fast, no issues.", audio: "Sound is perfect, no damage.",
-      watches: "Keeps accurate time.", fashion: "Kept in great shape.", vehicles: "Drives smoothly, well maintained."
+      general: "Well cared for and ready for a new owner.",
+      home: "Clean, sturdy, and works great in any home.",
+      fashion: "Kept in great shape from a clean, smoke-free home.",
+      phones: "Works smoothly, never repaired.",
+      laptops: "Runs smoothly with zero issues.",
+      audio: "Tested and performing great, no damage.",
+      watches: "Well looked after and keeps accurate time.",
+      kids: "Clean, safe, and gently looked after.",
+      books: "Well kept and ready to use right away.",
+      vehicles: "Drives smoothly and regularly maintained.",
+      other: "In good working order and ready for inspection."
     };
 
     function renderAskChips() {
       var wrap = document.getElementById("askChips");
       if (!wrap) return;
       wrap.innerHTML = "";
-      (ASK[sellState.cat] || ASK.phones).forEach(function (pair) {
+      var pairs = ASK[sellState.cat] || ASK.general;
+      pairs.forEach(function (pair) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "opt-pill ask-chip";
@@ -1967,6 +2789,13 @@
         b.onclick = function () { addDescLine(pair[1]); b.classList.add("added"); };
         wrap.appendChild(b);
       });
+      var customChip = document.createElement("button");
+      customChip.type = "button";
+      customChip.className = "opt-pill ask-chip";
+      customChip.style.borderStyle = "dashed";
+      customChip.textContent = "+ Type custom point";
+      customChip.onclick = function () { addDescLine("__"); };
+      wrap.appendChild(customChip);
     }
 
     function addDescLine(line) {
@@ -1987,16 +2816,23 @@
       var title = document.getElementById("itemTitle").value.trim();
       var box = document.getElementById("itemDesc");
       if (!title) {
-        document.getElementById("itemTitle").focus();
-        document.getElementById("itemTitle").placeholder = "Add a title first, e.g. iPhone 13 128GB";
+        var titleEl = document.getElementById("itemTitle");
+        titleEl.focus();
+        titleEl.placeholder = "Add your item name first (e.g. 3-Seater Sofa, Nike Shoes, Air Fryer…)";
         return;
       }
-      var ask = (ASK[sellState.cat] || ASK.phones).slice(0, 3);
+      var chosenSpecs = getChosenSpecsList();
+      var specBullets = chosenSpecs.map(function (s) { return "• " + s.label + ": " + s.value; });
+      var askPool = (ASK[sellState.cat] || ASK.general);
+      var extraNeed = Math.max(1, 3 - specBullets.length);
+      var askBullets = askPool.slice(0, extraNeed).map(function (p) { return "• " + p[1]; });
+      var allBullets = specBullets.concat(askBullets);
+
       box.value =
-        "Selling my " + title + " in " + sellState.cond.toLowerCase() + " condition. " + (INTRO[sellState.cat] || "") + "\n" +
-        ask.map(function (p) { return "• " + p[1]; }).join("\n") + "\n" +
-        "Pickup in " + sellState.town + " or delivery. Pay safely through Bazar Escrow: your money is only released after you check the item.";
-      document.querySelectorAll("#askChips .ask-chip").forEach(function (c, i) { if (i < 3) c.classList.add("added"); });
+        "Selling my " + title + " in " + sellState.cond.toLowerCase() + " condition. " + (INTRO[sellState.cat] || INTRO.general) + "\n" +
+        allBullets.join("\n") + "\n" +
+        "Pickup in " + sellState.town + " or delivery across Mauritius. Pay safely through Bazar Escrow: funds are only released once you inspect the item.";
+      document.querySelectorAll("#askChips .ask-chip").forEach(function (c, i) { if (i < extraNeed) c.classList.add("added"); });
       selectBlank(box);
       updateDescMeter();
       buildResellCrossPost(false);
@@ -2009,6 +2845,10 @@
       if (autoEnsureDesc && !descBox.value.trim() && document.getElementById("itemTitle").value.trim()) {
         suggestDescription();
       }
+      var chosenSpecs = getChosenSpecsList();
+      var specLine = chosenSpecs.length
+        ? ("✨ " + chosenSpecs.map(function (s) { return s.label + ": " + s.value; }).join(" · ") + "\n")
+        : "";
       var desc = (descBox.value || "").replace(/__/g, "Verified").trim();
       var wa = (document.getElementById("sellerWa").value || "").trim();
       var cleanWa = wa.replace(/\D/g, "");
@@ -2019,6 +2859,7 @@
       var fbText =
         "🇲🇺 FOR SALE: " + title + " (" + sellState.cond + ")" + (price ? " — Rs " + price.toLocaleString("en-US") : "") + "\n" +
         marketBadge +
+        (specLine && (!desc || desc.indexOf(chosenSpecs[0].value) === -1) ? specLine : "") +
         (desc ? desc + "\n" : "") +
         "📍 Meetup / Pickup: " + sellState.town + ", Mauritius (or Same-Day Delivery)\n" +
         waLine + "\n" +
@@ -2053,10 +2894,11 @@
       var box = document.getElementById("itemDesc");
       if (!box) return;
       var text = box.value.trim(), low = text.toLowerCase();
-      var details = (ASK[sellState.cat] || ASK.phones).filter(function (p) {
+      var askSet = ASK[sellState.cat] || ASK.general;
+      var details = askSet.filter(function (p) {
         return low.indexOf(p[1].split(":")[0].toLowerCase().replace(/ __.*$/, "").slice(0, 10)) > -1;
-      }).length;
-      var score = Math.min(1, text.length / 220) * 0.5 + Math.min(1, details / 3) * 0.5;
+      }).length + getChosenSpecsList().length;
+      var score = Math.min(1, text.length / 200) * 0.5 + Math.min(1, details / 3) * 0.5;
       var blanks = text.indexOf("__") > -1;
       if (blanks) score = Math.min(score, 0.6);
       var meter = document.getElementById("descMeter");
@@ -2140,7 +2982,7 @@
     }
 
     renderAds();
-    renderAskChips();
+    applyCategoryUI("general");
     updateDescMeter();
     try {
       if (new URLSearchParams(window.location.search).get("view") === "escrow") switchView("escrow");

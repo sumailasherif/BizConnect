@@ -1,14 +1,30 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import {
+  buildDeepSeekHeaders,
+  buildReasoningParams,
+  getDeepSeekConfig,
+} from "@/lib/ai/deepseek-client";
 import { fail, ok } from "@/lib/api";
-import { getServerEnv, type ServerEnv } from "@/lib/env.server";
 
 const requestSchema = z.object({
   title: z.string().trim().min(2).max(120),
   category: z
-    .enum(["phones", "laptops", "audio", "watches", "fashion", "vehicles"])
-    .default("phones"),
+    .enum([
+      "fashion",
+      "home",
+      "phones",
+      "laptops",
+      "audio",
+      "watches",
+      "vehicles",
+      "kids",
+      "books",
+      "other",
+    ])
+    .catch("other")
+    .default("other"),
   condition: z
     .enum(["Brand New", "Like New", "Gently Used", "Fair"])
     .default("Like New"),
@@ -61,22 +77,35 @@ const MAURITIUS_MARKET_REFS: MarketRef[] = [
   { pattern: /airpods\s*pro/i, min: 8500, avg: 11200, max: 13800, note: "Mauritius market range for AirPods Pro" },
   { pattern: /airpods/i, min: 5200, avg: 7500, max: 9500, note: "Mauritius market range for Apple AirPods" },
   { pattern: /longines|rolex|omega/i, min: 36000, avg: 48000, max: 65000, note: "Mauritius luxury watch market range" },
-  { pattern: /jordan|dunk|nike/i, min: 5200, avg: 7200, max: 9800, note: "Mauritius authentic sneaker retail range" },
+  { pattern: /jordan|dunk|nike/i, min: 4500, avg: 6800, max: 9800, note: "Mauritius authentic sneaker retail range" },
+  { pattern: /dress|jacket|blazer|handbag|zara|aldo/i, min: 1200, avg: 2800, max: 5500, note: "Mauritius fashion & handbag resale range" },
+  { pattern: /sofa|couch|sectional/i, min: 12000, avg: 24000, max: 42000, note: "Mauritius living-room furniture market range" },
+  { pattern: /fridge|refrigerator|washing\s*machine|dishwasher/i, min: 11000, avg: 19500, max: 32000, note: "Mauritius major home appliance market range" },
+  { pattern: /air\s*fryer|microwave|nespresso|coffee\s*machine|blender/i, min: 2800, avg: 5400, max: 9200, note: "Mauritius kitchen appliance market range" },
+  { pattern: /ps5|playstation\s*5/i, min: 21000, avg: 26500, max: 32000, note: "Mauritius PlayStation 5 resale range" },
+  { pattern: /nintendo\s*switch|xbox/i, min: 10500, avg: 14500, max: 19500, note: "Mauritius gaming console market range" },
+  { pattern: /stroller|pram|baby\s*cot|car\s*seat/i, min: 3500, avg: 7200, max: 13500, note: "Mauritius baby & kids gear market range" },
+  { pattern: /guitar|yamaha|keyboard|padel|bicycle|mountain\s*bike/i, min: 4500, avg: 9800, max: 18500, note: "Mauritius sports & musical gear market range" },
+  { pattern: /scooter|pcx|nmax|vespa/i, min: 55000, avg: 88000, max: 135000, note: "Mauritius scooter & motorbike market range" },
   { pattern: /yaris|swift|vitz|aqua/i, min: 480000, avg: 585000, max: 680000, note: "Mauritius used vehicle market range" },
 ];
 
 const CATEGORY_FALLBACK: Record<string, { min: number; avg: number; max: number; note: string }> = {
-  phones: { min: 14000, avg: 22000, max: 32000, note: "Typical Mauritius smartphone market range" },
-  laptops: { min: 24000, avg: 38000, max: 55000, note: "Typical Mauritius laptop/tablet market range" },
-  audio: { min: 4500, avg: 9500, max: 16500, note: "Typical Mauritius audio gear market range" },
-  watches: { min: 8000, avg: 18000, max: 34000, note: "Typical Mauritius watch market range" },
-  fashion: { min: 2500, avg: 5200, max: 8500, note: "Typical Mauritius branded fashion market range" },
+  fashion: { min: 1500, avg: 3800, max: 7500, note: "Typical Mauritius clothing, shoes & bags range" },
+  home: { min: 4500, avg: 12500, max: 26000, note: "Typical Mauritius furniture & home appliance range" },
+  phones: { min: 14000, avg: 22000, max: 32000, note: "Typical Mauritius smartphone & tablet range" },
+  laptops: { min: 22000, avg: 36000, max: 54000, note: "Typical Mauritius computer & gaming range" },
+  audio: { min: 4500, avg: 9500, max: 18000, note: "Typical Mauritius audio, TV & camera range" },
+  watches: { min: 4500, avg: 14000, max: 32000, note: "Typical Mauritius watch & jewellery range" },
   vehicles: { min: 350000, avg: 520000, max: 720000, note: "Typical Mauritius used vehicle market range" },
+  kids: { min: 1800, avg: 4800, max: 9500, note: "Typical Mauritius baby, kids & toys range" },
+  books: { min: 800, avg: 2800, max: 7500, note: "Typical Mauritius books, sports & musical range" },
+  other: { min: 1500, avg: 5500, max: 14000, note: "Typical Mauritius secondhand item range" },
 };
 
 function heuristicMarketEstimate(title: string, category: string, condition: string) {
   const matched = MAURITIUS_MARKET_REFS.find((r) => r.pattern.test(title));
-  const base = matched ?? CATEGORY_FALLBACK[category] ?? CATEGORY_FALLBACK.phones;
+  const base = matched ?? CATEGORY_FALLBACK[category] ?? CATEGORY_FALLBACK.other;
   const factor =
     condition === "Brand New"
       ? 1.08
@@ -165,34 +194,24 @@ export async function POST(request: NextRequest) {
   const { title, category, condition, askingPrice } = parsed.data;
   const fallback = heuristicMarketEstimate(title, category, condition);
 
-  let env: ServerEnv | null = null;
-  try {
-    env = getServerEnv();
-  } catch {
-    env = null;
-  }
-
-  if (!env?.AI_API_KEY) {
+  const cfg = getDeepSeekConfig();
+  if (!cfg) {
     return ok({ market: buildComparison(title, fallback, askingPrice, "reference") });
   }
 
-  const apiKey = env.AI_API_KEY;
-  const baseUrl = env.AI_BASE_URL.replace(/\/$/, "");
-  const model = env.AI_MODEL || "gpt-4o-mini";
+  const { apiKey, baseUrl, model } = cfg;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8_000);
+  const timeout = setTimeout(() => controller.abort(), 10_000);
   try {
     const res = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: buildDeepSeekHeaders(apiKey),
       body: JSON.stringify({
         model,
         temperature: 0.1,
-        max_tokens: 220,
+        max_tokens: 800,
+        ...buildReasoningParams(model, "low"),
         messages: [
           {
             role: "system",

@@ -3188,20 +3188,36 @@
       }
       document.getElementById("assistDialog").showModal();
     }
-    function pushChat(q, a) {
+    function pushChat(q, fallbackAns) {
       var log = document.getElementById("chatLog");
       var u = document.createElement("div"); u.className = "bubble bubble--user"; u.textContent = q;
-      var b = document.createElement("div"); b.className = "bubble bubble--bot"; b.textContent = a;
+      var b = document.createElement("div"); b.className = "bubble bubble--bot";
       log.appendChild(u); log.appendChild(b);
       log.scrollTop = log.scrollHeight;
+
+      var cityEl = document.getElementById("loc-city");
+      var curLoc = (cityEl && cityEl.textContent.trim()) || "Mauritius";
+      if (window.BazarAI) {
+        window.BazarAI.streamAsk({
+          message: q,
+          mode: "customer",
+          location: curLoc,
+          bubbleEl: b,
+          scrollEl: log,
+          fallbackText: fallbackAns || ("Checking verified shops near " + curLoc + "…")
+        });
+      } else {
+        b.textContent = fallbackAns || ("Checking nearby shops in " + curLoc + " for \"" + q + "\".");
+      }
     }
     function submitChat(e) {
       e.preventDefault();
       var inp = document.getElementById("chatInput");
       var q = inp.value.trim();
       if (!q) return;
-      var a = "Checking nearby shops in " + document.getElementById("loc-city").textContent + " for \"" + q + "\" — 3 matches found with same-day delivery.";
-      pushChat(q, a);
+      var cityEl = document.getElementById("loc-city");
+      var curLoc = (cityEl && cityEl.textContent.trim()) || "Mauritius";
+      pushChat(q, "Checking nearby shops in " + curLoc + " for \"" + q + "\" — matches available with same-day Grabbit delivery.");
       inp.value = "";
     }
 
@@ -3373,6 +3389,7 @@
       } catch (e) {}
     })();
   </script>
+  <script src="bazar-ai-client.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>
 </body>

@@ -2010,11 +2010,29 @@
       log.appendChild(b);
       log.scrollTop = log.scrollHeight;
 
-      var lang = "en";
-      try { lang = localStorage.getItem("bazar-lang") || "en"; } catch (e) {}
       var overdue = ledger
         .filter(function (e) { return e.type === "sale" && (e.status === "overdue" || e.status === "unpaid"); })
         .map(function (e) { return { ref: e.ref, party: e.party, amount: Number(e.amount) || 0, date: e.date }; });
+
+      if (window.BazarAI) {
+        window.BazarAI.streamAsk({
+          message: q,
+          mode: "business",
+          location: BUSINESS.place,
+          bubbleEl: b,
+          scrollEl: log,
+          extraContext: {
+            business: { name: BUSINESS.name, place: BUSINESS.place },
+            metrics: liveMetricsSnapshot,
+            overdueInvoices: overdue
+          },
+          fallbackText: "Live summary: " + shortRs(liveMetricsSnapshot.revenueMur) + " revenue, " + shortRs(liveMetricsSnapshot.netProfitMur) + " net profit, " + shortRs(liveMetricsSnapshot.vatDueMur) + " VAT due."
+        });
+        return;
+      }
+
+      var lang = "en";
+      try { lang = localStorage.getItem("bazar-lang") || "en"; } catch (e) {}
 
       fetch("/api/ai/business-chat", {
         method: "POST",
@@ -2574,6 +2592,7 @@
     }
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>
+  <script src="bazar-ai-client.js"></script>
   <script src="doc-tools.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>

@@ -1089,7 +1089,6 @@
     <div class="wrap">
       <a href="business.html" class="logo" data-text="bar.logo">bazar</a>
       <nav class="top-nav" aria-label="App navigation">
-        <a href="business.html" class="on">Welcome</a>
         <a href="index.html">Marketplace</a>
         <a href="map.html">Live Map</a>
         <a href="resell.html">Resell</a>
@@ -1126,16 +1125,6 @@
     <!-- 1. BELOVED CLEAN LIGHT RETAIL-APP HERO CARD + AUTOMATIC FADE & SWIPE CAROUSEL -->
     <section class="hero-card" id="heroCarouselCard" aria-label="Bazar Mauritius hero" style="touch-action:pan-y;">
       <div class="hero-left">
-        <div class="hero-slide-bar" role="tablist" aria-label="Platform highlights">
-          <button type="button" role="tab" aria-selected="true" class="slide-pill on" onclick="setHeroSlide(0, this, 1)"><span class="m-full">1 · One-Stop Mauritius App</span><span class="m-short">1 · Shops</span></button>
-          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(1, this, 1)"><span class="m-full">2 · Book Services &amp; Malls</span><span class="m-short">2 · Bookings</span></button>
-          <button type="button" role="tab" aria-selected="false" class="slide-pill" onclick="setHeroSlide(2, this, 1)"><span class="m-full">3 · AI SME &amp; VAT Suite</span><span class="m-short">3 · AI &amp; VAT</span></button>
-          <span class="hero-arrow-group" aria-label="Slide controls">
-            <button type="button" class="hero-arrow-btn" aria-label="Previous slide" onclick="stepHeroSlide(-1)">‹</button>
-            <button type="button" class="hero-arrow-btn" aria-label="Next slide" onclick="stepHeroSlide(1)">›</button>
-          </span>
-        </div>
-
         <div class="hero-copy-stage" id="heroCopyStage">
           <h1 class="hero-title" id="heroSlideTitle">
             Your <em>One-Stop App</em> for Every Mauritian Business!
@@ -1746,7 +1735,6 @@
 
   <!-- FLOATING APP DOCK -->
   <nav class="tab-bar t-caption" aria-label="Main">
-    <a href="business.html" class="on"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/></svg></span><span>Welcome</span></a>
     <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span>Shop</span></a>
     <a href="map.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Map</span></a>
     <a href="resell.html"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span>Resell</span></a>
@@ -2101,17 +2089,40 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = item.q;
-        btn.onclick = function () { appendExchange(item.q, item.a); };
+        btn.onclick = function () { askLandingAi(item.q, item.a); };
         wrap.appendChild(btn);
       });
     }
 
-    function appendExchange(q, a) {
+    function askLandingAi(q, fallbackAns) {
       var log = document.getElementById("demo-log");
       var u = document.createElement("div"); u.className = "msg msg--user"; u.textContent = q;
-      var b = document.createElement("div"); b.className = "msg msg--bot"; b.textContent = a;
+      var b = document.createElement("div"); b.className = "msg msg--bot";
       log.appendChild(u); log.appendChild(b);
       log.scrollTop = log.scrollHeight;
+
+      if (window.BazarAI) {
+        var extra = currentMode === "biz"
+          ? {
+              business: { name: "Chelsea's Cup N Cake", place: "Curepipe, Mauritius" },
+              metrics: { revenueMur: 142000, expensesMur: 57800, netProfitMur: 84200, marginPct: 59.3, vatDueMur: 12450, outputVatMur: 18521, inputVatMur: 6071, invoiceCount: 38, pendingOrders: 3, awaitingPickup: 1, goalPct: 84 },
+              overdueInvoices: [
+                { ref: "INV-104", party: "Hotel Le Palm", amount: 4500 },
+                { ref: "INV-109", party: "Café Nord", amount: 2300 }
+              ]
+            }
+          : undefined;
+        window.BazarAI.streamAsk({
+          message: q,
+          mode: currentMode === "biz" ? "business" : "customer",
+          bubbleEl: b,
+          scrollEl: log,
+          extraContext: extra,
+          fallbackText: fallbackAns
+        });
+      } else {
+        b.textContent = fallbackAns;
+      }
     }
 
     function setDemoMode(mode) {
@@ -2134,10 +2145,10 @@
       var hit = demoData[currentMode].chips.find(function (c) {
         return val.toLowerCase().indexOf(c.q.toLowerCase().slice(0, 4)) > -1;
       });
-      var fallback = currentMode === "biz"
+      var fallback = hit ? hit.a : (currentMode === "biz"
         ? "Live ledger check for \"" + val + "\": Net profit is Rs 84,200 (59.3% margin), MRA VAT due is Rs 12,450, and PDF export is ready."
-        : "Searching 55+ verified Mauritian shops & malls for \"" + val + "\" — 4 matches open now with Grabbit delivery & MCB Juice.";
-      appendExchange(val, hit ? hit.a : fallback);
+        : "Searching 55+ verified Mauritian shops & malls for \"" + val + "\" — matches open now with Grabbit delivery & MCB Juice.");
+      askLandingAi(val, fallback);
       inp.value = "";
     }
     renderChips();
@@ -2276,6 +2287,7 @@
       }, 6500);
     })();
   </script>
+  <script src="bazar-ai-client.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>
 </body>

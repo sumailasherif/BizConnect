@@ -1,8 +1,12 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import {
+  buildDeepSeekHeaders,
+  buildReasoningParams,
+  getDeepSeekConfig,
+} from "@/lib/ai/deepseek-client";
 import { fail, ok } from "@/lib/api";
-import { getServerEnv, type ServerEnv } from "@/lib/env.server";
 
 const requestSchema = z.object({
   image: z
@@ -16,13 +20,24 @@ const requestSchema = z.object({
   town: z.string().max(80).default("Port Louis"),
 });
 
+const CATEGORY_ENUM = [
+  "fashion",
+  "home",
+  "phones",
+  "laptops",
+  "audio",
+  "watches",
+  "vehicles",
+  "kids",
+  "books",
+  "other",
+] as const;
+
 const aiListingSchema = z.object({
   title: z.string().trim().min(2).max(120),
   modelOptions: z.array(z.string().trim().min(2).max(80)).max(5).default([]),
   looksIdenticalNote: z.string().trim().max(180).optional(),
-  category: z
-    .enum(["phones", "laptops", "audio", "watches", "fashion", "vehicles"])
-    .catch("phones"),
+  category: z.enum(CATEGORY_ENUM).catch("other"),
   condition: z
     .enum(["Brand New", "Like New", "Gently Used", "Fair"])
     .catch("Like New"),
@@ -74,31 +89,23 @@ export async function POST(request: NextRequest) {
     return fail(400, "missingImage");
   }
 
-  let env: ServerEnv;
-  try {
-    env = getServerEnv();
-  } catch {
+  const cfg = getDeepSeekConfig();
+  if (!cfg) {
     return fail(503, "aiNotConfigured");
   }
 
-  if (!env.AI_API_KEY) {
-    return fail(503, "aiNotConfigured");
-  }
-
-  const apiKey = env.AI_API_KEY;
-  const baseUrl = env.AI_BASE_URL.replace(/\/$/, "");
-  const model = env.AI_MODEL || "gpt-4o-mini";
+  const { apiKey, baseUrl, model } = cfg;
   const langLabel = LANG_NAMES[lang];
 
   const systemPrompt = [
-    "You are Bazar Mauritius's AI product & phone identifier for local resellers.",
+    "You are Bazar Mauritius's AI product identifier for local resellers across all categories (furniture, home appliances, clothing/sneakers, electronics, phones, vehicles, baby gear, books, sports, etc.).",
     `Respond in ${langLabel}.`,
-    "Your ONLY job when scanning the photo is to identify the exact item/phone model name (plus lookalike options if phones look identical, and the real Mauritian market value range in MUR). Do NOT write a long sales description.",
+    "Your job when scanning the photo is to identify the product name/type (plus close variant options if visually ambiguous, and the realistic Mauritian market value range in MUR). Do NOT write a long sales description.",
     "Return ONLY a JSON object with these exact keys:",
-    '- "title": the most likely exact model name ONLY (e.g. "iPhone 13 Pro", "Samsung Galaxy S23", "MacBook Air M2", max 65 chars).',
-    '- "modelOptions": array of 2 to 4 identical-looking model names if the item is a phone or device whose visual design is shared across generations (e.g. ["iPhone 13 Pro", "iPhone 14 Pro", "iPhone 15 Pro", "iPhone 12 Pro"] or ["iPhone 13", "iPhone 14", "iPhone 15"]). Include "title" as the first option. Return [] only if there is zero ambiguity.',
-    '- "looksIdenticalNote": short 1-sentence note explaining why options are shown (e.g. "Triple-camera iPhone Pro models look nearly identical — tick the exact one you have.").',
-    '- "category": one of ["phones", "laptops", "audio", "watches", "fashion", "vehicles"].',
+    '- "title": the most likely item or model name (e.g. "3-Seater Linen Sofa", "Philips Air Fryer XXL", "Nike Air Force 1", "iPhone 13 Pro", max 65 chars).',
+    '- "modelOptions": array of 2 to 4 close product/model variants if visually similar (include "title" as the first option), or [] if unambiguous.',
+    '- "looksIdenticalNote": short 1-sentence note explaining why options are shown (e.g. "Similar sizes or generations look alike in photos — pick the exact match or type your own.").',
+    '- "category": one of ["fashion", "home", "phones", "laptops", "audio", "watches", "vehicles", "kids", "books", "other"].',
     '- "condition": one of ["Brand New", "Like New", "Gently Used", "Fair"] based on visible wear/packaging.',
     '- "marketMinMur": realistic minimum Mauritius market price in MUR (number or null).',
     '- "marketAvgMur": realistic typical Mauritius retail/market value in MUR (number or null).',
@@ -136,14 +143,12 @@ export async function POST(request: NextRequest) {
     try {
       return await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
+        headers: buildDeepSeekHeaders(apiKey),
         body: JSON.stringify({
           model,
           temperature: 0.2,
-          max_tokens: 550,
+          max_tokens: 1100,
+          ...buildReasoningParams(model, "low"),
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userContent },
