@@ -1733,9 +1733,9 @@
         net_cash_flow_rs: Math.round(revenue - spend),
         unpaid_credit_ratio: revenue > 0 ? unpaid / revenue : 0,
         cash_buffer_deficit_rs: 0,
-        gross_margin_pct: revenue > 0 ? profit / revenue : 0,
+        gross_margin_pct: revenue > 0 ? profit / revenue : null,
         item_cost_change_pct: 0,
-        opex_to_revenue_pct: revenue > 0 ? spend / revenue : 0,
+        opex_to_revenue_pct: revenue > 0 ? spend / revenue : null,
         avg_stock_days: 0,
         top_concentration_pct: 0,
         personal_draw_rs: 0,
@@ -2098,7 +2098,7 @@
             price: item.price,
             stock: item.stock,
             category: item.cat,
-            imageUrl: item.img || undefined,
+            imageUrl: item.img && item.img.indexOf("data:") !== 0 ? item.img : undefined,
             visible: item.visible,
             kind: isServiceBusiness ? "service" : "product"
           })

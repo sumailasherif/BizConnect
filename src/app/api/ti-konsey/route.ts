@@ -6,7 +6,10 @@ import { evaluateTiKonsey } from "@/utils/evaluateTiKonsey";
 
 const schema = z.object({
   lang: z.enum(["en", "fr", "mfe"]).default("en"),
-  metrics: z.record(z.string().max(60), z.union([z.number(), z.string().max(20), z.boolean()])),
+  metrics: z.record(
+    z.string().max(60),
+    z.union([z.number(), z.string().max(20), z.boolean(), z.null()]),
+  ),
 });
 
 /** Plain rules on the numbers sent: nothing is stored, logged or passed to an AI provider. */

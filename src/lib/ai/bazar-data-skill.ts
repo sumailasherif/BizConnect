@@ -105,11 +105,21 @@ export interface AgentExecutionState {
   shopLinks: Array<{ name: string; url: string; meta: string }>;
 }
 
+export interface BazarRealtimeTool {
+  [key: string]: unknown;
+  type: "function";
+  function: {
+    name: string;
+    description: string;
+    parameters: Record<string, unknown>;
+  };
+}
+
 /**
  * OpenAI-compatible Function Calling Tools ("Real-Time Data & Database Skills")
  * exposed to the DeepSeek model on every turn.
  */
-export const BAZAR_REALTIME_TOOLS: Array<Record<string, unknown>> = [
+export const BAZAR_REALTIME_TOOLS: BazarRealtimeTool[] = [
   {
     type: "function",
     function: {

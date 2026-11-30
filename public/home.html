@@ -1947,12 +1947,43 @@
       };
     }
 
+    function hydrateDbProducts(dbShops) {
+      var grid = document.querySelector("#pickedProducts .grid");
+      if (!grid) return;
+      var picks = [];
+      (dbShops || []).forEach(function (s) {
+        (s.products || []).forEach(function (p) {
+          if (p.kind !== "service" && Number(p.priceMur) > 0) picks.push({ s: s, p: p });
+        });
+      });
+      if (!picks.length) return;
+      grid.innerHTML = "";
+      picks.slice(0, 8).forEach(function (x) {
+        var s = x.s, p = x.p;
+        var card = document.createElement("div");
+        card.className = "prod";
+        card.setAttribute("data-cat", s.cat || "home");
+        var img = p.imageUrl || s.coverUrl || "photos/mu-caudan-harbour.jpg";
+        card.innerHTML =
+          '<div class="ph"><img src="' + escAttr(img) + '" alt="' + escAttr(p.name) + '" loading="lazy">' +
+          '<button type="button" class="save" aria-label="Save item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>' +
+          '<div class="name">' + escAttr(p.name) + '</div><div class="shopname">' + escAttr(s.name) + ' · ' + escAttr(s.town || "Mauritius") + '</div>' +
+          '<div class="price-row"><span class="price">Rs ' + Number(p.priceMur).toLocaleString("en-US") + '</span></div>' +
+          '<button type="button" class="add-deliv-btn" style="margin-top:8px;">+ Add</button>';
+        card.querySelector(".add-deliv-btn").onclick = function () {
+          addToDelivery(this, p.name, Number(p.priceMur), img, s.name, s.slug);
+        };
+        grid.appendChild(card);
+      });
+    }
+
     function hydrateDbShops() {
       fetch("/api/shops")
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (!data || !data.ok || !Array.isArray(data.shops) || !data.shops.length) return;
           ALL_SHOPS = data.shops.map(dbShopToCard);
+          hydrateDbProducts(data.shops);
           renderShopsDirectory();
           renderBookableServices();
         })
