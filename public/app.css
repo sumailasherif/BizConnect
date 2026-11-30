@@ -16,13 +16,14 @@
 }
 .app-bar .wrap { min-height: var(--top-bar); display: flex; align-items: center; gap: 10px; }
 .logo {
-  background: #111111; color: #FFFFFF; padding: 4px 10px; border-radius: 10px;
+  background: transparent; color: var(--black, #111111); padding: 2px 0; border-radius: 0;
   font-family: var(--font-display, "Plus Jakarta Sans", system-ui, sans-serif);
   font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; flex: none;
-  display: inline-flex; align-items: center; gap: 7px; min-width: 110px; line-height: 1;
+  display: inline-flex; align-items: center; gap: 7px; min-width: 112px; line-height: 1;
   transition: transform 0.2s var(--ease-spring);
 }
-.logo img, .logo svg { display: block; height: 24px; width: auto; flex: none; }
+.logo img, .logo svg { display: block; height: 28px; width: auto; flex: none; }
+:root[data-theme="dark"] .logo { background: #111111; padding: 4px 10px; border-radius: 10px; }
 .logo:hover { transform: scale(1.03); }
 .top-nav { display: none; }
 .app-bar .right { margin-left: auto; display: flex; align-items: center; gap: 6px; }

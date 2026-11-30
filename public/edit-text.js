@@ -419,12 +419,22 @@
   };
 
   /* ───── Official BizConnect. Brand Lockup across every .logo / .auth-logo ───── */
-  document.querySelectorAll('a.logo, .auth-logo, [data-text="bar.logo"]').forEach(function (el) {
-    if (el.querySelector("img")) return;
-    el.removeAttribute("data-text");
-    el.setAttribute("aria-label", "BizConnect Home");
-    el.innerHTML = '<img src="/icons/bizconnect-logo-dark.png" alt="BizConnect." style="height:24px;width:auto;display:block;">';
-  });
+  function syncBrandLogoImgs() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    var src = isDark ? "/icons/bizconnect-logo-dark.png" : "/icons/bizconnect-logo-light.png";
+    document.querySelectorAll('a.logo, .auth-logo, [data-text="bar.logo"]').forEach(function (el) {
+      el.removeAttribute("data-text");
+      el.setAttribute("aria-label", "BizConnect Home");
+      var img = el.querySelector("img");
+      if (img) {
+        if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      } else {
+        el.innerHTML = '<img src="' + src + '" alt="BizConnect." style="height:28px;width:auto;display:block;">';
+      }
+    });
+  }
+  syncBrandLogoImgs();
+  window.addEventListener("bazar-theme-change", syncBrandLogoImgs);
 
   /* ───── Saved Copy Overrides (always applied if previously saved) ───── */
   function KEY() {

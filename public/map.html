@@ -199,6 +199,29 @@
       width: 20px; height: 20px; border-radius: 999px; background: var(--lime);
       border: 4px solid var(--black); box-shadow: 0 0 0 8px rgba(212, 245, 60, 0.35);
     }
+    .me-dot.live {
+      animation: livePulse 1.6s ease-out infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 4px rgba(217, 249, 51, 0.75); }
+      70% { box-shadow: 0 0 0 18px rgba(217, 249, 51, 0); }
+      100% { box-shadow: 0 0 0 4px rgba(217, 249, 51, 0); }
+    }
+    .route-strip {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 14px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+    }
+    .route-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .route-row b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--black); }
+    .route-dot { width: 9px; height: 9px; border-radius: 999px; flex: none; }
+    .route-dot--from { background: var(--lime); border: 2px solid var(--black); }
+    .route-dot--to { background: var(--black); }
+    .route-eta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted);
+    }
+    .route-eta-bar strong { color: var(--black); font-weight: 800; }
+    .btn-live-on { background: var(--lime) !important; color: #111111 !important; border: 1px solid #111111 !important; }
     .maplibregl-ctrl-attrib { font-size: 10px; }
     .maplibregl-ctrl-group { border-radius: 12px !important; overflow: hidden; }
 
@@ -349,30 +372,46 @@
           </button>
         </div>
 
+        <!-- Origin -> Destination + Live ETA strip -->
+        <div class="route-strip" id="routeStrip">
+          <div class="route-row">
+            <span class="route-dot route-dot--from" aria-hidden="true"></span>
+            <b id="routeFromLabel">My location</b>
+          </div>
+          <div class="route-row">
+            <span class="route-dot route-dot--to" aria-hidden="true"></span>
+            <b id="routeToLabel">Destination</b>
+          </div>
+          <div class="route-eta-bar">
+            <span id="routeEtaWindow">Leaving now</span>
+            <strong id="routeDistBadge">Calculating…</strong>
+          </div>
+        </div>
+
         <!-- 3 Travel Modes from Current Location: Car, Walking, Train (Metro Express) -->
         <div class="mode-grid" role="tablist" aria-label="Travel mode from current location">
           <button type="button" class="mode-card on" id="modeCarBtn" onclick="switchTravelMode('car')">
             <span class="m-top">🚗 By Car</span>
-            <b id="timeCar">—</b>
+            <b id="timeCar">...</b>
             <span class="m-km" id="kmCar">Calculating…</span>
           </button>
           <button type="button" class="mode-card" id="modeWalkBtn" onclick="switchTravelMode('walk')">
             <span class="m-top">🚶 Walking</span>
-            <b id="timeWalk">—</b>
+            <b id="timeWalk">...</b>
             <span class="m-km" id="kmWalk">Calculating…</span>
           </button>
           <button type="button" class="mode-card" id="modeTrainBtn" onclick="switchTravelMode('train')">
             <span class="m-top">🚆 Train</span>
-            <b id="timeTrain">—</b>
+            <b id="timeTrain">...</b>
             <span class="m-km" id="kmTrain">Metro Express</span>
           </button>
         </div>
 
         <p class="dist-note" id="distNote">Calculating directions from your current location…</p>
         <div class="place-actions">
-          <button type="button" class="btn btn-black" id="routeBtn" onclick="getRoute(activeTravelMode)" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
-            <svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/><path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Directions</span>
+          <button type="button" class="btn btn-black" id="routeBtn" onclick="toggleLiveRouting()" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span id="routeBtnLabel">Start Live Route</span>
           </button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="placeWaBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="WhatsApp Shop">
             <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
@@ -462,6 +501,8 @@
     var pinEls = {};
     var lastRouteGeometry = null;
     var cachedModes = { car: null, walk: null, train: null };
+    var liveWatchId = null;
+    var lastLiveFetchPos = null;
 
     function currentMapStyle() {
       return document.documentElement.getAttribute("data-theme") === "dark"
@@ -796,6 +837,7 @@
     }
 
     function clearSelection() {
+      stopLiveRouting();
       selected = null;
       document.getElementById("place").classList.remove("show");
       Object.keys(pinEls).forEach(function (id) { pinEls[id].classList.remove("on"); });
@@ -804,18 +846,49 @@
       renderNearby();
     }
 
+    function fmtClock(date) {
+      var h = String(date.getHours()).padStart(2, "0");
+      var m = String(date.getMinutes()).padStart(2, "0");
+      return h + ":" + m;
+    }
+
+    function updateRouteSummaryBar(chosen) {
+      var fromEl = document.getElementById("routeFromLabel");
+      var toEl = document.getElementById("routeToLabel");
+      var etaEl = document.getElementById("routeEtaWindow");
+      var distEl = document.getElementById("routeDistBadge");
+      if (fromEl) fromEl.textContent = meLabel || "My location";
+      if (toEl && selected) toEl.textContent = selected.custom ? "Dropped pin" : selected.name;
+      if (chosen && etaEl && distEl) {
+        var now = new Date();
+        var arrive = new Date(now.getTime() + Math.round(chosen.durationSec * 1000));
+        etaEl.textContent = (liveWatchId !== null ? "Live GPS: " : "Leaving now: ") + fmtClock(now) + " to " + fmtClock(arrive);
+        distEl.textContent = fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
+      }
+    }
+
     function applyGeometryToMap(geometry, fitNow) {
       if (!geometry) return;
       lastRouteGeometry = geometry;
+      if (map.isStyleLoaded && map.isStyleLoaded() && !map.getSource("route")) {
+        setupMapLayers();
+      }
       if (map.getSource && map.getSource("route")) {
         map.getSource("route").setData({ type: "Feature", geometry: geometry });
+      } else {
+        map.once("style.load", function () {
+          setupMapLayers();
+          if (lastRouteGeometry && map.getSource("route")) {
+            map.getSource("route").setData({ type: "Feature", geometry: lastRouteGeometry });
+          }
+        });
       }
       if (fitNow && geometry.coordinates && geometry.coordinates.length > 1) {
         var b = new maplibregl.LngLatBounds();
         geometry.coordinates.forEach(function (c) { b.extend(c); });
         var laptop = window.matchMedia("(min-width: 80em)").matches;
         map.fitBounds(b, {
-          padding: laptop ? { top: 120, bottom: 60, left: 400, right: 60 } : { top: 125, bottom: 320, left: 36, right: 36 },
+          padding: laptop ? { top: 120, bottom: 60, left: 400, right: 60 } : { top: 125, bottom: 340, left: 36, right: 36 },
           maxZoom: 15
         });
       }
@@ -829,8 +902,59 @@
       var chosen = cachedModes[mode];
       if (chosen) {
         document.getElementById("distNote").textContent = chosen.note;
-        applyGeometryToMap(chosen.geometry, true);
+        updateRouteSummaryBar(chosen);
+        applyGeometryToMap(chosen.geometry, liveWatchId === null);
       }
+    }
+
+    function stopLiveRouting() {
+      if (liveWatchId !== null && "geolocation" in navigator) {
+        try { navigator.geolocation.clearWatch(liveWatchId); } catch (e) {}
+      }
+      liveWatchId = null;
+      lastLiveFetchPos = null;
+      var btn = document.getElementById("routeBtn");
+      var lbl = document.getElementById("routeBtnLabel");
+      if (btn) btn.classList.remove("btn-live-on");
+      if (lbl) lbl.textContent = "Start Live Route";
+      if (meMarker && meMarker.getElement()) meMarker.getElement().classList.remove("live");
+      if (cachedModes[activeTravelMode]) updateRouteSummaryBar(cachedModes[activeTravelMode]);
+    }
+
+    function toggleLiveRouting() {
+      if (liveWatchId !== null) {
+        stopLiveRouting();
+        return;
+      }
+      if (!selected) return;
+      calculateAllModesAndDraw();
+      if (!("geolocation" in navigator)) {
+        document.getElementById("distNote").textContent = "Live GPS is unavailable on this browser. Showing route from " + meLabel + ".";
+        return;
+      }
+      var btn = document.getElementById("routeBtn");
+      var lbl = document.getElementById("routeBtnLabel");
+      if (btn) btn.classList.add("btn-live-on");
+      if (lbl) lbl.textContent = "Live Routing On (Stop)";
+      if (meMarker && meMarker.getElement()) meMarker.getElement().classList.add("live");
+      document.getElementById("distNote").textContent = "Live GPS routing active. Updating distance and route as you move...";
+
+      liveWatchId = navigator.geolocation.watchPosition(function (pos) {
+        var nextPos = { lng: pos.coords.longitude, lat: pos.coords.latitude };
+        me = nextPos;
+        meLabel = "My live location";
+        placeMeMarker();
+        if (meMarker && meMarker.getElement()) meMarker.getElement().classList.add("live");
+        setStatus("Live GPS: " + nextPos.lat.toFixed(4) + ", " + nextPos.lng.toFixed(4));
+        if (!lastLiveFetchPos || kmBetween(lastLiveFetchPos, nextPos) > 0.02) {
+          lastLiveFetchPos = nextPos;
+          calculateAllModesAndDraw();
+        }
+        map.easeTo({ center: [nextPos.lng, nextPos.lat], zoom: Math.max(map.getZoom(), 14.5), duration: 600 });
+      }, function () {
+        document.getElementById("distNote").textContent = "Allow GPS permission for live tracking. Route line is shown from " + meLabel + ".";
+        stopLiveRouting();
+      }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 12000 });
     }
 
     function calculateAllModesAndDraw() {
@@ -902,7 +1026,8 @@
 
         if (activeTravelMode === "car" || activeTravelMode === "walk") {
           document.getElementById("distNote").textContent = cachedModes[activeTravelMode].note;
-          applyGeometryToMap(rt.geometry, true);
+          updateRouteSummaryBar(cachedModes[activeTravelMode]);
+          applyGeometryToMap(rt.geometry, liveWatchId === null);
         }
       }).catch(function () {});
     }
