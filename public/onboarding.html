@@ -402,6 +402,11 @@
       var visitBtn = document.getElementById("visitShopBtn");
       if (visitBtn) visitBtn.href = relUrl;
       document.getElementById("stepDone").hidden = false;
+      // First visit to the dashboard shows the one-time "Welcome, <shop>" splash.
+      try {
+        localStorage.setItem("bazar-welcome-pending", JSON.stringify({ role: "business", name: shop.name || "", at: Date.now() }));
+        localStorage.removeItem("bazar-welcomed-business");
+      } catch (e) {}
     }
     function copyLink(btn) {
       var t = document.getElementById("shopLink").textContent;

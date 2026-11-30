@@ -738,6 +738,19 @@
       if (label) btn.textContent = label;
     }
 
+    /* One-time "Welcome, Name" splash after registration (read by bazar-welcome.js on Home / Dashboard) */
+    function markWelcomePending() {
+      try {
+        var nm = (document.getElementById("fullName").value || "").trim().slice(0, 60);
+        localStorage.setItem("bazar-welcome-pending", JSON.stringify({
+          role: userRole === "business" ? "business" : "buyer",
+          name: nm,
+          at: Date.now()
+        }));
+        if (nm) localStorage.setItem("bazar-user-name", nm);
+      } catch (e) {}
+    }
+
     function continueDemoFlow() {
       try { localStorage.setItem("bazar-role", userRole); } catch (e) {}
       var params = new URLSearchParams(window.location.search);
@@ -856,6 +869,7 @@
       }
 
       try { localStorage.setItem("bazar-role", userRole); } catch (err) {}
+      if (authMode === "signup") markWelcomePending();
       window.location.href = res.next || (userRole === "business" ? "/onboarding" : "/index");
     }
 
@@ -884,6 +898,7 @@
       }
       if (res.recovery) { showNewPassword(); return; }
       try { localStorage.setItem("bazar-role", userRole); } catch (e) {}
+      if (authMode === "signup" && pendingPurpose !== "reset") markWelcomePending();
       var next = params.get("next") ? res.next
         : userRole === "business" ? (res.hasShop ? "/dashboard" : "/onboarding")
         : (res.hasShop ? "/dashboard" : "/index");

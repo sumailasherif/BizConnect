@@ -563,25 +563,160 @@
       return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min";
     }
 
-    function setStatus(t) { document.getElementById("locStatus").textContent = t; }
-    function findMe() {
-      if (!("geolocation" in navigator)) { setStatus("This browser can't share your location"); return; }
-      setStatus("Finding your location…");
+    function setStatus(t) {
+      var st = document.getElementById("locStatus");
+      if (st) st.textContent = t;
+      var inp = document.getElementById("locStatusInput");
+      if (inp && document.activeElement !== inp) inp.value = t;
+    }
+
+    function placeMeMarker() {
+      if (!me) return;
+      if (!meMarker) {
+        var el = document.createElement("div");
+        el.className = "me-dot";
+        el.title = "Your current location";
+        meMarker = new maplibregl.Marker({ element: el });
+      }
+      meMarker.setLngLat([me.lng, me.lat]).addTo(map);
+    }
+
+    function nearestMetroStation(pt) {
+      var best = METRO_STATIONS[0], bestKm = 9999;
+      METRO_STATIONS.forEach(function (st) {
+        var d = kmBetween(pt, st);
+        if (d < bestKm) { bestKm = d; best = st; }
+      });
+      return { station: best, distKm: bestKm };
+    }
+
+    function computeMetroTrainOption(origin, dest) {
+      var startSt = nearestMetroStation(origin);
+      var endSt = nearestMetroStation(dest);
+      var railKm = Math.max(0.8, kmBetween(startSt.station, endSt.station) * 1.18);
+      if (startSt.station.name === endSt.station.name) {
+        var directWalkKm = kmBetween(origin, dest) * 1.24;
+        return {
+          totalKm: directWalkKm,
+          durationSec: (directWalkKm / 4.8) * 3600,
+          note: "🚆 Nearest station is " + startSt.station.name + " for both — walking directly is faster.",
+          geometry: { type: "LineString", coordinates: [[origin.lng, origin.lat], [dest.lng, dest.lat]] }
+        };
+      }
+      // Build intermediate Metro Express station coordinates between startSt and endSt
+      var minIdx = Math.min(startSt.station.lineIdx, endSt.station.lineIdx);
+      var maxIdx = Math.max(startSt.station.lineIdx, endSt.station.lineIdx);
+      var railStops = METRO_STATIONS.filter(function (s) { return s.lineIdx >= minIdx && s.lineIdx <= maxIdx; });
+      if (startSt.station.lineIdx > endSt.station.lineIdx) railStops.reverse();
+      var coords = [[origin.lng, origin.lat]];
+      railStops.forEach(function (s) { coords.push([s.lng, s.lat]); });
+      coords.push([dest.lng, dest.lat]);
+
+      // Access time: walk if <= 2.2 km to station, otherwise feeder bus/taxi (~28 km/h)
+      var accessSec1 = startSt.distKm <= 2.2 ? (startSt.distKm / 4.8) * 3600 : (startSt.distKm / 26) * 3600 + 240;
+      var accessSec2 = endSt.distKm <= 2.2 ? (endSt.distKm / 4.8) * 3600 : (endSt.distKm / 26) * 3600 + 240;
+      var railSec = (railKm / 34) * 3600 + 180; // ~34 km/h Metro Express avg incl. stops + 3 min wait
+      var totalKm = startSt.distKm + railKm + endSt.distKm;
+      var feederHint = (startSt.distKm > 2.5 || endSt.distKm > 2.5) ? " (incl. feeder connection)" : "";
+      return {
+        totalKm: totalKm,
+        durationSec: accessSec1 + railSec + accessSec2,
+        note: "🚆 Metro Express: " + startSt.station.name + " → " + endSt.station.name + feederHint,
+        geometry: { type: "LineString", coordinates: coords }
+      };
+    }
+
+    function onMapLocationTyped(val) {
+      var clean = String(val || "").trim();
+      if (!clean) return;
+      var low = clean.toLowerCase();
+      // Check if user typed a shop name first
+      var matchedShop = shops.find(function (s) { return s.name.toLowerCase().indexOf(low) > -1; });
+      if (matchedShop && !MAP_TOWN_COORDS[low]) {
+        select(matchedShop);
+        setStatus("From: " + meLabel);
+        return;
+      }
+      for (var k in MAP_TOWN_COORDS) {
+        if (low.indexOf(k) > -1) {
+          me = { lat: MAP_TOWN_COORDS[k][0], lng: MAP_TOWN_COORDS[k][1] };
+          meLabel = MAP_TOWN_COORDS[k][2];
+          placeMeMarker();
+          setStatus("From: " + meLabel);
+          try {
+            localStorage.setItem("bazar-location", JSON.stringify({
+              label: meLabel,
+              town: meLabel.replace(/,\s*Mauritius$/i, ""),
+              district: "port_louis",
+              lngLat: [me.lng, me.lat]
+            }));
+          } catch (e) {}
+          renderNearby();
+          if (selected) calculateAllModesAndDraw();
+          else map.flyTo({ center: [me.lng, me.lat], zoom: 12.2 });
+          return;
+        }
+      }
+    }
+
+    function onMapVoiceOrSearch(v) {
+      onMapLocationTyped(v);
+    }
+
+    function findMe(silentAuto) {
+      if (!("geolocation" in navigator)) {
+        if (!silentAuto) setStatus("Location unavailable — type your town above");
+        return;
+      }
+      if (!silentAuto) setStatus("Locating your current position…");
       navigator.geolocation.getCurrentPosition(function (pos) {
         me = { lng: pos.coords.longitude, lat: pos.coords.latitude };
-        if (!meMarker) {
-          var el = document.createElement("div"); el.className = "me-dot";
-          meMarker = new maplibregl.Marker({ element: el });
-        }
-        meMarker.setLngLat([me.lng, me.lat]).addTo(map);
-        setStatus("You are here");
-        map.flyTo({ center: [me.lng, me.lat], zoom: Math.max(map.getZoom(), 11.5) });
+        meLabel = "Current location";
+        placeMeMarker();
+        setStatus("From: Current location");
+        try {
+          localStorage.setItem("bazar-location", JSON.stringify({
+            label: "Current location",
+            town: "Current location",
+            district: "port_louis",
+            lngLat: [me.lng, me.lat],
+            isGps: true
+          }));
+        } catch (e) {}
         renderNearby();
-        if (selected) showDistances();
+        if (selected) {
+          calculateAllModesAndDraw();
+        } else if (!silentAuto) {
+          map.flyTo({ center: [me.lng, me.lat], zoom: Math.max(map.getZoom(), 12.2) });
+        }
       }, function (err) {
-        setStatus(err.code === 1 ? "Location is blocked — allow it in your browser" : "Couldn't find your location. Try again");
-      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+        if (!silentAuto) {
+          setStatus(err.code === 1 ? "Allow GPS or type your town above" : "Using " + meLabel + " — tap Current location to retry");
+        }
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     }
+
+    // Initialize current location from saved Bazar location (or Port Louis center) + trigger live GPS check
+    (function initStartingLocation() {
+      try {
+        var saved = JSON.parse(localStorage.getItem("bazar-location") || "null");
+        if (saved && Array.isArray(saved.lngLat) && saved.lngLat.length === 2) {
+          me = { lng: Number(saved.lngLat[0]), lat: Number(saved.lngLat[1]) };
+          meLabel = saved.label || "Current location";
+        }
+      } catch (e) {}
+      if (!me) {
+        me = { lng: 57.5012, lat: -20.1609 };
+        meLabel = "Port Louis (Current location)";
+      }
+      setStatus("From: " + meLabel);
+      map.on("load", function () {
+        placeMeMarker();
+        if (selected) calculateAllModesAndDraw();
+      });
+      // Proactively refine to real GPS Current Location if granted
+      findMe(true);
+    })();
 
     function select(p) {
       selected = p;
@@ -590,17 +725,40 @@
       document.getElementById("placeMono").textContent = p.custom ? "•" : p.mono;
       document.getElementById("placeName").textContent = p.custom ? "Dropped pin" : p.name;
       document.getElementById("placeMeta").textContent = p.custom ? p.lat.toFixed(4) + ", " + p.lng.toFixed(4) : p.meta;
+
       var shopLink = document.getElementById("openShopLink");
       if (shopLink) {
         shopLink.style.display = p.custom ? "none" : "inline-flex";
         if (!p.custom) shopLink.href = "/s/" + encodeURIComponent(p.id);
       }
+
+      var waBtn = document.getElementById("placeWaBtn");
+      var callBtn = document.getElementById("placeCallBtn");
+      var cleanDigits = (!p.custom && p.phone) ? String(p.phone).replace(/\D/g, "") : "";
+      var waNum = cleanDigits ? (cleanDigits.indexOf("230") === 0 ? cleanDigits : "230" + cleanDigits) : "";
+      if (waBtn) {
+        if (!p.custom) {
+          waBtn.style.display = "inline-flex";
+          waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via Bazar Mauritius.");
+        } else {
+          waBtn.style.display = "none";
+        }
+      }
+      if (callBtn) {
+        if (waNum) {
+          callBtn.style.display = "inline-flex";
+          callBtn.href = "tel:+" + waNum;
+        } else {
+          callBtn.style.display = "none";
+        }
+      }
+
       document.getElementById("place").classList.add("show");
-      clearRoute();
-      showDistances();
       renderNearby();
-      if (!p.custom) map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 12.8) });
+      // ALWAYS calculate directions from current location to the shop automatically!
+      calculateAllModesAndDraw();
     }
+
     function clearSelection() {
       selected = null;
       document.getElementById("place").classList.remove("show");
@@ -610,42 +768,114 @@
       renderNearby();
     }
 
-    function showDistances() {
-      var s = document.getElementById("distStraight"), r = document.getElementById("distRoad");
-      var note = document.getElementById("distNote");
-      r.textContent = "—"; r.className = "wait";
-      if (!me) {
-        s.textContent = "—"; s.className = "wait";
-        note.textContent = "Turn on your location to measure the distance.";
-        return;
+    function applyGeometryToMap(geometry, fitNow) {
+      if (!geometry) return;
+      lastRouteGeometry = geometry;
+      if (map.getSource && map.getSource("route")) {
+        map.getSource("route").setData({ type: "Feature", geometry: geometry });
       }
-      s.textContent = fmtKm(kmBetween(me, selected)); s.className = "";
-      note.textContent = "Tap Show route for the distance and time by car.";
+      if (fitNow && geometry.coordinates && geometry.coordinates.length > 1) {
+        var b = new maplibregl.LngLatBounds();
+        geometry.coordinates.forEach(function (c) { b.extend(c); });
+        var laptop = window.matchMedia("(min-width: 80em)").matches;
+        map.fitBounds(b, {
+          padding: laptop ? { top: 120, bottom: 60, left: 400, right: 60 } : { top: 125, bottom: 320, left: 36, right: 36 },
+          maxZoom: 15
+        });
+      }
     }
 
-    function getRoute() {
-      if (!selected) return;
-      if (!me) { findMe(); return; }
-      var r = document.getElementById("distRoad"), note = document.getElementById("distNote");
-      r.textContent = "Calculating…"; r.className = "wait";
-      var url = "https://router.project-osrm.org/route/v1/driving/" +
-        me.lng + "," + me.lat + ";" + selected.lng + "," + selected.lat + "?overview=full&geometries=geojson";
-      fetch(url).then(function (res) { return res.json(); }).then(function (data) {
-        if (!data.routes || !data.routes.length) throw new Error("no route");
-        var route = data.routes[0];
-        lastRouteGeometry = route.geometry;
-        r.textContent = fmtKm(route.distance / 1000) + " · " + fmtMin(route.duration); r.className = "";
-        note.textContent = "Driving estimate. Real time depends on traffic.";
-        if (map.getSource("route")) map.getSource("route").setData({ type: "Feature", geometry: route.geometry });
-        var b = new maplibregl.LngLatBounds();
-        route.geometry.coordinates.forEach(function (c) { b.extend(c); });
-        var laptop = window.matchMedia("(min-width: 80em)").matches;
-        map.fitBounds(b, { padding: laptop ? { top: 110, bottom: 60, left: 400, right: 60 } : { top: 110, bottom: 300, left: 40, right: 40 }, maxZoom: 15 });
-      }).catch(function () {
-        r.textContent = "—"; r.className = "wait";
-        note.textContent = "Couldn't get the road distance. Try again.";
-      });
+    function switchTravelMode(mode) {
+      activeTravelMode = mode;
+      document.getElementById("modeCarBtn").classList.toggle("on", mode === "car");
+      document.getElementById("modeWalkBtn").classList.toggle("on", mode === "walk");
+      document.getElementById("modeTrainBtn").classList.toggle("on", mode === "train");
+      var chosen = cachedModes[mode];
+      if (chosen) {
+        document.getElementById("distNote").textContent = chosen.note;
+        applyGeometryToMap(chosen.geometry, true);
+      }
     }
+
+    function calculateAllModesAndDraw() {
+      if (!selected) return;
+      if (!me) {
+        me = { lng: 57.5012, lat: -20.1609 };
+        placeMeMarker();
+      }
+      var straightKm = kmBetween(me, selected);
+      // Instant baseline estimates so all 3 modes show immediately with zero lag
+      var estCarKm = Math.max(0.3, straightKm * 1.28);
+      var estCarSec = (estCarKm / 36) * 3600 + 60;
+      var estWalkKm = Math.max(0.2, straightKm * 1.22);
+      var estWalkSec = (estWalkKm / 4.8) * 3600;
+      var trainOpt = computeMetroTrainOption(me, selected);
+
+      var fallbackLine = { type: "LineString", coordinates: [[me.lng, me.lat], [selected.lng, selected.lat]] };
+      cachedModes.car = {
+        totalKm: estCarKm,
+        durationSec: estCarSec,
+        note: "🚗 Driving from " + meLabel + " to " + (selected.custom ? "pin" : selected.name) + ".",
+        geometry: fallbackLine
+      };
+      cachedModes.walk = {
+        totalKm: estWalkKm,
+        durationSec: estWalkSec,
+        note: "🚶 Walking route from " + meLabel + " (" + fmtKm(estWalkKm) + ").",
+        geometry: fallbackLine
+      };
+      cachedModes.train = trainOpt;
+
+      document.getElementById("timeCar").textContent = fmtMin(cachedModes.car.durationSec);
+      document.getElementById("kmCar").textContent = fmtKm(cachedModes.car.totalKm);
+      document.getElementById("timeWalk").textContent = fmtMin(cachedModes.walk.durationSec);
+      document.getElementById("kmWalk").textContent = fmtKm(cachedModes.walk.totalKm);
+      document.getElementById("timeTrain").textContent = fmtMin(trainOpt.durationSec);
+      document.getElementById("kmTrain").textContent = fmtKm(trainOpt.totalKm);
+
+      switchTravelMode(activeTravelMode);
+
+      // Fetch real road turn-by-turn geometry for Car & Walking via OSRM
+      var targetAtCall = selected;
+      var driveUrl = "https://router.project-osrm.org/route/v1/driving/" +
+        me.lng + "," + me.lat + ";" + selected.lng + "," + selected.lat + "?overview=full&geometries=geojson";
+      fetch(driveUrl).then(function (r) { return r.json(); }).then(function (data) {
+        if (selected !== targetAtCall || !data.routes || !data.routes.length) return;
+        var rt = data.routes[0];
+        var roadKm = rt.distance / 1000;
+        cachedModes.car = {
+          totalKm: roadKm,
+          durationSec: rt.duration,
+          note: "🚗 By car from " + meLabel + ": " + fmtKm(roadKm) + " (" + fmtMin(rt.duration) + ").",
+          geometry: rt.geometry
+        };
+        document.getElementById("timeCar").textContent = fmtMin(rt.duration);
+        document.getElementById("kmCar").textContent = fmtKm(roadKm);
+
+        // Also refine walking distance using actual road geometry (~4.8 km/h pedestrian pace)
+        var walkKm = Math.max(straightKm * 1.05, roadKm * 0.94);
+        var walkSec = (walkKm / 4.8) * 3600;
+        cachedModes.walk = {
+          totalKm: walkKm,
+          durationSec: walkSec,
+          note: "🚶 Walking from " + meLabel + ": " + fmtKm(walkKm) + " (" + fmtMin(walkSec) + ").",
+          geometry: rt.geometry
+        };
+        document.getElementById("timeWalk").textContent = fmtMin(walkSec);
+        document.getElementById("kmWalk").textContent = fmtKm(walkKm);
+
+        if (activeTravelMode === "car" || activeTravelMode === "walk") {
+          document.getElementById("distNote").textContent = cachedModes[activeTravelMode].note;
+          applyGeometryToMap(rt.geometry, true);
+        }
+      }).catch(function () {});
+    }
+
+    function getRoute(mode) {
+      if (mode) activeTravelMode = mode;
+      calculateAllModesAndDraw();
+    }
+
     function clearRoute() {
       lastRouteGeometry = null;
       if (map.getSource && map.getSource("route")) map.getSource("route").setData({ type: "FeatureCollection", features: [] });
@@ -671,7 +901,7 @@
     }
     renderNearby();
 
-    // Auto-select a shop when opened from Home (?shop=<id>)
+    // Auto-select & calculate directions when opened from Home or Storefront (?shop=<id>)
     try {
       var qShop = new URLSearchParams(window.location.search).get("shop");
       if (qShop) {
@@ -715,6 +945,7 @@
     }
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>
+  <script src="bazar-ai-client.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>
 </body>

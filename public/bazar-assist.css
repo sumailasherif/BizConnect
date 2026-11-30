@@ -1,0 +1,246 @@
+/* Bazar Mauritius — Shared "Bazar Assist" bottom-sheet AI UI (`bazar-assist.css`)
+ * Used by dashboard.html (Business AI) and home.html (Customer AI).
+ * Markup contract:
+ *   <dialog class="ai-sheet" closedby="any" aria-labelledby="...">
+ *     <div class="ai-sheet-top"> .ai-sheet-brand (.ai-orb.ai-orb--sm + b + small) + .ai-sheet-close </div>
+ *     <div class="ai-sheet-scroll">
+ *       <div class="ai-hero"> .ai-orb + p.ai-hello[data-ai-hello] + h1.ai-ask </div>
+ *       <div class="chat-log ai-log" aria-live="polite"></div>
+ *     </div>
+ *     <div class="chat-chips ai-chips">…</div>
+ *     <form class="chat-form ai-input"> input + .ai-mic + .ai-send </form>
+ *   </dialog>
+ * Once the log has messages, the hero collapses automatically (CSS :has()).
+ */
+
+dialog.ai-sheet {
+  /* Local dark tokens so shared children (mic button, AI status line, pills) read well */
+  --black: #ffffff;
+  --black-2: rgba(255, 255, 255, 0.86);
+  --muted: rgba(226, 232, 255, 0.62);
+  --cream: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.16);
+
+  box-sizing: border-box;
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  height: min(86dvh, 720px);
+  max-height: none;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  color: #f5f7ff;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 42% at 50% 0%, rgba(37, 99, 235, 0.32), transparent 70%),
+    linear-gradient(180deg, #03050b 0%, #060b1c 48%, #0d2160 82%, #2a63e6 118%);
+  box-shadow: 0 -24px 70px rgba(3, 7, 25, 0.55);
+  animation: none;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.34s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+dialog.ai-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateY(0);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+dialog.ai-sheet:modal { overscroll-behavior: contain; }
+dialog.ai-sheet::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(3, 6, 18, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.3s;
+  transition-behavior: allow-discrete;
+}
+dialog.ai-sheet[open]::backdrop {
+  background: rgba(3, 6, 18, 0.5);
+  backdrop-filter: blur(4px);
+  @starting-style {
+    background: rgba(3, 6, 18, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+@media (min-width: 768px) {
+  dialog.ai-sheet {
+    margin: auto auto 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    height: min(80dvh, 700px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.ai-sheet { transform: none; transition-duration: 0.1s; }
+  dialog.ai-sheet[open] { @starting-style { transform: none; } }
+}
+:root[data-motion="reduce"] dialog.ai-sheet { transform: none; transition-duration: 0.1s; }
+
+/* Top bar */
+.ai-sheet-top {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 16px 6px;
+  flex: none;
+}
+.ai-sheet-grab {
+  position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+  width: 40px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.22);
+}
+.ai-sheet-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ai-sheet-brand b { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #ffffff; }
+.ai-sheet-brand small {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: rgba(212, 245, 60, 0.16); color: #d4f53c;
+}
+.ai-sheet-close {
+  margin-left: auto; width: 36px; height: 36px; border-radius: 999px;
+  display: grid; place-items: center; color: #ffffff;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ai-sheet-close:hover { background: rgba(255, 255, 255, 0.16); }
+.ai-sheet-close:focus-visible, .ai-send:focus-visible, .ai-chips button:focus-visible {
+  outline: 2px solid #d4f53c; outline-offset: 2px;
+}
+
+/* Scroll area (hero + conversation) */
+.ai-sheet-scroll {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column;
+  padding: 0 16px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Hero: orb + "Hello Name" + "How can I help you today?" */
+.ai-hero {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin: auto 0; padding: 18px 8px 22px;
+  transition: padding 0.3s ease;
+}
+.ai-hello { margin: 22px 0 6px; font-size: 14px; font-weight: 500; color: rgba(226, 232, 255, 0.72); }
+.ai-ask {
+  margin: 0; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); line-height: 1.12;
+  font-weight: 600; letter-spacing: -0.035em; color: #ffffff; text-wrap: balance; max-width: 15ch;
+}
+.ai-hero-note { margin-top: 10px; font-size: 12.5px; color: rgba(226, 232, 255, 0.55); max-width: 34ch; line-height: 1.45; }
+
+/* Collapse the hero once a conversation starts */
+.ai-sheet:has(.ai-log > *) .ai-hero {
+  flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px;
+  margin: 4px 0 0; padding: 8px 2px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ai-sheet:has(.ai-log > *) .ai-hero .ai-orb { width: 34px; }
+.ai-sheet:has(.ai-log > *) .ai-hello { margin: 0; font-size: 12.5px; }
+.ai-sheet:has(.ai-log > *) .ai-ask,
+.ai-sheet:has(.ai-log > *) .ai-hero-note { display: none; }
+
+/* Animated orb */
+.ai-orb {
+  position: relative; display: block; flex: none;
+  width: 128px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 32% 28%, #e0f2fe 0%, #7dd3fc 10%, #3b82f6 32%, #1e3a8a 60%, #0b1030 82%);
+  box-shadow: 0 0 46px rgba(59, 130, 246, 0.6), 0 0 110px rgba(37, 99, 235, 0.35), inset 0 0 24px rgba(255, 255, 255, 0.22);
+  transition: width 0.3s ease;
+}
+.ai-orb::before {
+  content: ""; position: absolute; inset: -25%;
+  background: conic-gradient(from 0deg, transparent 0 18%, rgba(212, 245, 60, 0.55) 28%, transparent 42%,
+    rgba(56, 189, 248, 0.8) 60%, transparent 74%, rgba(167, 139, 250, 0.7) 88%, transparent 100%);
+  filter: blur(9px); mix-blend-mode: screen;
+  animation: aiOrbSpin 7s linear infinite;
+}
+.ai-orb::after {
+  content: ""; position: absolute; inset: 9%; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45); border-left-color: transparent; border-bottom-color: rgba(255, 255, 255, 0.1);
+  animation: aiOrbSpin 5s linear infinite reverse;
+}
+.ai-orb--sm { width: 30px; box-shadow: 0 0 14px rgba(59, 130, 246, 0.6); }
+@keyframes aiOrbSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ai-orb::before, .ai-orb::after { animation: none; } }
+:root[data-motion="reduce"] .ai-orb::before,
+:root[data-motion="reduce"] .ai-orb::after { animation: none; }
+
+/* Conversation */
+.ai-sheet .ai-log {
+  flex: none; max-height: none; overflow: visible;
+  padding: 12px 0 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.ai-sheet .bubble { max-width: 88%; padding: 10px 14px; border-radius: 18px; font-size: 14px; line-height: 1.48; }
+.ai-sheet .bubble--bot {
+  align-self: flex-start; color: #f5f7ff;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-left-radius: 6px; backdrop-filter: blur(8px);
+}
+.ai-sheet .bubble--user {
+  align-self: flex-end; color: #0e0e0c; background: #d4f53c; border-bottom-right-radius: 6px;
+}
+.ai-sheet .bubble a { color: inherit; }
+
+/* Suggestion chips */
+.ai-sheet .ai-chips {
+  flex: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 4px 16px 10px; flex-wrap: nowrap;
+}
+.ai-sheet .ai-chips::-webkit-scrollbar { display: none; }
+.ai-sheet .ai-chips button {
+  flex: none; padding: 8px 13px; border-radius: 999px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: #e8edff;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.ai-sheet .ai-chips button:hover { background: #d4f53c; border-color: #d4f53c; color: #0e0e0c; }
+
+/* "Ask anything…" glass input pill */
+.ai-sheet .ai-input {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  margin: 0 14px calc(14px + env(safe-area-inset-bottom)); padding: 6px 6px 6px 18px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); border-top: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 30px rgba(3, 7, 25, 0.35);
+}
+.ai-sheet .ai-input:focus-within { border-color: rgba(212, 245, 60, 0.7); }
+.ai-sheet .ai-input input {
+  flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: #ffffff; font: inherit; font-size: 15px; outline: none;
+}
+.ai-sheet .ai-input input::placeholder { color: rgba(235, 240, 255, 0.72); }
+.ai-sheet .ai-mic.bazar-mic-btn {
+  width: 40px; height: 40px; background: transparent; border: 0; color: #ffffff;
+}
+.ai-sheet .ai-mic.bazar-mic-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.ai-sheet .ai-send {
+  width: 42px; height: 42px; border-radius: 999px; flex: none;
+  display: grid; place-items: center; background: #d4f53c; color: #0e0e0c; border: 0;
+}
+
+/* Floating bottom launcher (used on dashboard) */
+.ai-launch {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--tab-bar, 64px) + env(safe-area-inset-bottom) + 14px);
+  z-index: 35; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 6px 18px 6px 7px; border-radius: 999px;
+  color: #ffffff; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  background: linear-gradient(180deg, #0b1330, #060a18);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  box-shadow: 0 12px 30px rgba(6, 12, 40, 0.45), 0 0 0 4px rgba(59, 130, 246, 0.08);
+}
+.ai-launch .ai-orb { width: 34px; }
+.ai-launch:hover { border-color: #d4f53c; }
+.ai-launch:focus-visible { outline: 2px solid #d4f53c; outline-offset: 3px; }
+@media (min-width: 768px) {
+  .ai-launch { left: auto; right: 22px; transform: none; bottom: 22px; }
+}
