@@ -1,3 +1,4 @@
+import { TI_KONSEY_MASTER_PLAYBOOKS } from "@/data/tiKonseyPlaybooks";
 import "server-only";
 
 import { cookies } from "next/headers";
@@ -84,8 +85,20 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   const loc = ctx.location || ctx.business?.place || "Mauritius";
   const bizName = auth.merchantShop?.name || ctx.business?.name || "Your Mauritian Shop";
 
+  const assistant = mode === "business" ? "Koudeme" : "Bazar Assist";
+  const playbook = TI_KONSEY_MASTER_PLAYBOOKS.find((p) => p.id === ctx.playbookId);
+  const extraRules: string[] = [];
+  if (mode === "business" && !ctx.shareNumbers) {
+    extraRules.push(
+      "The owner has NOT switched on number sharing. You cannot see their sales, bills, stock, orders or bookings: never state or guess any figure about their shop. Give general plain advice, and say they can switch on \"Let Koudeme read my shop numbers\" in Settings (menu, top left of the dashboard).",
+    );
+  }
+  if (mode === "business" && playbook) {
+    extraRules.push(`Coaching focus (${playbook.cardTitle}): ${playbook.koudemeSystemPrompt}`);
+  }
+
   return [
-    "You are Bazar Assist — the intelligent real-time AI Agent for Bazar Mauritius (hyperlocal marketplace, 2-step service booking, peer-to-peer Escrow resell, and AI SME + 15% MRA VAT suite).",
+    `You are ${assistant} — the AI helper of Bazar Mauritius (local marketplace, service booking, resell, and simple tools for small businesses).`,
     `Active Mode: ${mode === "business" ? `BUSINESS / MERCHANT COPILOT for "${bizName}" (${loc})` : `CUSTOMER / SHOPPER CONCIERGE (User location: ${loc})`}.`,
     languageRule(lang),
     "Geographic Scope: Strictly Mauritius only (Bagatelle Mall, Tribeca Mall, Le Caudan Waterfront, Grand Baie La Croisette, Phoenix Mall, Cascavelle, Curepipe, Port Louis, Quatre Bornes, Rose Hill, Moka, Tamarin, Flic en Flac, Mahébourg, Blue Bay, Flacq, Goodlands). Never invent fictional shops or Rodrigues addresses.",
@@ -98,7 +111,15 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
     "  * Put EACH point or item on its OWN separate line (`\\n`) with a helpful emoji at the start (e.g., 💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒) and **bold** key labels so it is effortless to scan.",
     "  * Keep it short (3 to 5 clean lines max). Format Mauritian Rupees as `Rs X,XXX`.",
     "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
+    ...extraRules,
   ].join("\n");
+}
+
+/** Without opt-in, the business assistant gets no tools that read the owner's records. */
+const PRIVATE_TOOLS = new Set(["query_merchant_ledger_and_stock", "query_live_orders", "check_service_bookings"]);
+function toolsFor(ctx: AgentClientContext) {
+  if (ctx.mode !== "business" || ctx.shareNumbers) return BAZAR_REALTIME_TOOLS;
+  return BAZAR_REALTIME_TOOLS.filter((t) => !PRIVATE_TOOLS.has(t.function.name));
 }
 
 const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
@@ -327,7 +348,7 @@ export async function runBazarAgentJson(
     for (let step = 0; step < 3; step++) {
       const res = await callDeepSeekCompletion({
         messages,
-        tools: BAZAR_REALTIME_TOOLS,
+        tools: toolsFor(state.clientContext),
         toolChoice: "auto",
         sessionId: options.sessionId,
         useProModel: options.useProModel,
@@ -447,7 +468,7 @@ export function createBazarAgentStream(
         for (let round = 0; round < 2; round++) {
           const planRes = await callDeepSeekCompletion({
             messages,
-            tools: BAZAR_REALTIME_TOOLS,
+            tools: toolsFor(state.clientContext),
             toolChoice: "auto",
             sessionId: options.sessionId,
             useProModel: options.useProModel,

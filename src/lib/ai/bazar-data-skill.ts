@@ -18,6 +18,8 @@ import {
 
 export interface AgentClientContext {
   mode?: "customer" | "business";
+  shareNumbers?: boolean;
+  playbookId?: string;
   lang?: "en" | "fr" | "mfe";
   location?: string;
   business?: {

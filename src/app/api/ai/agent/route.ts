@@ -33,6 +33,9 @@ const agentRequestSchema = z.object({
         })
         .optional(),
       metrics: z.record(z.string(), z.number()).optional(),
+      /** Owner switched on "let Koudeme read my shop numbers" (off by default). */
+      shareNumbers: z.boolean().optional(),
+      playbookId: z.string().max(60).optional(),
       overdueInvoices: z
         .array(
           z.object({
@@ -90,6 +93,15 @@ export async function POST(request: NextRequest) {
   }
 
   const data = parsed.data;
+  // Business numbers only reach the AI when the owner opted in, whatever the browser sent.
+  if (data.context?.mode === "business" && data.context.shareNumbers !== true) {
+    delete data.context.metrics;
+    delete data.context.overdueInvoices;
+    delete data.context.ledgerEntries;
+    delete data.context.products;
+    delete data.context.orders;
+    delete data.context.bookings;
+  }
   const normalizedOptions = {
     message: data.message,
     history: data.history,
