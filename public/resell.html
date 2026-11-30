@@ -40,10 +40,13 @@
       position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* Multi-layered Choreographed Fade + Swipe Carousel */
+    /* Multi-layered Choreographed Fade + Swipe Carousel (Visible & Animated on Phones too!) */
     .resell-slides {
-      position: relative; z-index: 3; flex: 1; min-height: 272px; margin-top: 10px;
+      position: relative; z-index: 3; flex: 1; min-height: 368px; margin-top: 10px;
       overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .resell-slides { min-height: 278px; }
     }
     .r-slide {
       position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
@@ -104,9 +107,15 @@
     }
     .r-pills svg { width: 14px; height: 14px; color: var(--lime); flex: none; }
 
-    /* Multi-card depth stack on the right of each slide */
+    /* Multi-card depth stack — NOW VISIBLE & ANIMATED ON PHONES TOO! */
     .r-visual {
-      display: none; align-items: center; justify-content: center; position: relative; height: 185px;
+      display: flex; align-items: center; justify-content: center; position: relative; height: 152px;
+    }
+    @media (max-width: 639px) {
+      .r-vis-back { width: 156px; height: 126px; }
+      .r-vis-card { width: 174px; height: 136px; padding: 11px; }
+      .iphone-pro { transform: translateX(18px) rotate(2deg) scale(0.68); transform-origin: center center; margin: -42px 0; }
+      .r-slide.active .iphone-pro { transform: translateX(0) rotate(-1.5deg) scale(0.72); }
     }
     .r-vis-back {
       position: absolute; width: 176px; height: 146px; border-radius: 20px;
@@ -218,10 +227,8 @@
       width: 44px; height: 3px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.45); margin: 0 auto 4px;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .mc-row { opacity: 1 !important; transform: none !important; animation: none !important; }
-      .iphone-pro { transition: none !important; transform: none !important; }
-    }
+    :root[data-motion="reduce"] .mc-row { opacity: 1 !important; transform: none !important; animation: none !important; }
+    :root[data-motion="reduce"] .iphone-pro { transition: none !important; transform: none !important; }
 
     /* Animated Progress Indicators along bottom of Hero Banner */
     .r-prog {
@@ -238,11 +245,12 @@
     @keyframes barFill { from { width: 0%; } to { width: 100%; } }
     @media (min-width: 640px) {
       .r-slide { grid-template-columns: 1.35fr 0.75fr; }
-      .r-visual { display: flex; }
+      .r-visual { height: 185px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .r-slide, .r-vis-card, .r-bar.on i { transition: none !important; animation: none !important; }
-      .r-bar.on i { width: 100%; }
+    :root[data-motion="reduce"] .r-slide,
+    :root[data-motion="reduce"] .r-vis-card,
+    :root[data-motion="reduce"] .r-bar.on i {
+      transition: none !important; animation: none !important;
     }
 
     /* Right Notched Column: 70+ Verified + Spotlight Quick-Buy Card (Fabrid signature) */
@@ -378,10 +386,19 @@
       transition: transform .2s, box-shadow .2s, border-color .2s; cursor: pointer;
     }
     .ad-card:hover { transform: translateY(-3px); border-color: rgba(14, 14, 12, 0.28); box-shadow: 0 12px 28px rgba(14, 14, 12, 0.08); }
-    .ad-ph { position: relative; aspect-ratio: 1; background: #ede9de; padding: 18px; overflow: hidden; display: grid; place-items: center; }
-    .ad-ph img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .ad-ph img.user-photo { object-fit: cover; mix-blend-mode: normal; border-radius: 12px; }
-    .ad-card:hover .ad-ph img { transform: scale(1.05); }
+    .ad-ph { position: relative; aspect-ratio: 4 / 3; background: #1c1f18; padding: 0; overflow: hidden; display: grid; place-items: center; }
+    .ad-ph img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ad-ph img.user-photo { object-fit: cover; mix-blend-mode: normal; }
+    .ad-card:hover .ad-ph img { transform: scale(1.04); }
+    .ad-angle-btn {
+      position: absolute; bottom: 8px; left: 8px; z-index: 2;
+      background: rgba(14, 14, 12, 0.82); color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      backdrop-filter: blur(5px); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ad-angle-btn:hover { background: var(--lime); color: #0e0e0c; border-color: #0e0e0c; }
     .ad-cond {
       position: absolute; top: 8px; left: 8px;
       background: var(--black); color: var(--card);

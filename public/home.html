@@ -407,14 +407,16 @@
       to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Scroll-Reveal Stagger Animation */
+    /* Scroll-Reveal Stagger Animation (Active on Phones, Tablets & Desktops unless Bazar motion is explicitly reduced) */
     .reveal-up {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0; transform: translateY(22px) scale(0.985);
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-up.in-view { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      dialog, dialog.side-ai[open], .reveal-up { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .reveal-up.in-view { opacity: 1; transform: translateY(0) scale(1); }
+    :root[data-motion="reduce"] dialog,
+    :root[data-motion="reduce"] dialog.side-ai[open],
+    :root[data-motion="reduce"] .reveal-up {
+      animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important;
     }
 
     /* Top Bar Counter Badges + Side Delivery Dock Tab */
@@ -575,21 +577,65 @@
       position: absolute; clip-path: inset(50%); overflow: hidden;
       width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
     }
-    .pay-radio-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pay-radio-lbl {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 36px; padding: 0 13px; border-radius: 999px; cursor: pointer;
-      background: var(--card); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--black-2);
-      transition: background .15s, color .15s, border-color .15s;
+    .pay-radio-row { display: flex; flex-direction: column; gap: 8px; }
+    .pay-method-card {
+      --pm-bg: #ffffff;
+      --pm-border: rgba(14, 14, 12, 0.1);
+      --pm-ring: #cbd5e1;
+      --pm-dot: 0;
+      display: flex; align-items: center; gap: 12px;
+      min-block-size: 58px; padding: 10px 14px; border-radius: 15px; cursor: pointer;
+      background: var(--pm-bg); border: 1.5px solid var(--pm-border);
+      box-shadow: 0 2px 6px rgba(14, 14, 12, 0.03);
+      transition: border-color .16s ease, box-shadow .16s ease;
     }
-    .pay-radio-input:checked + .pay-radio-lbl {
-      background: var(--black); border-color: var(--black); color: var(--lime);
+    :root[data-theme="dark"] .pay-method-card {
+      --pm-bg: #181b14;
+      --pm-border: rgba(255, 255, 255, 0.1);
+      --pm-ring: #4b5563;
     }
-    .pay-radio-input:focus-visible + .pay-radio-lbl {
+    .pay-method-card:hover { border-color: rgba(14, 14, 12, 0.28); }
+    .pay-method-card:has(.pay-radio-input:checked) {
+      --pm-border: var(--black);
+      --pm-ring: var(--black);
+      --pm-dot: 1;
+      box-shadow: 0 6px 16px rgba(14, 14, 12, 0.06);
+    }
+    :root[data-theme="dark"] .pay-method-card:has(.pay-radio-input:checked) {
+      --pm-border: var(--lime);
+      --pm-ring: var(--lime);
+    }
+    .pay-method-card:has(.pay-radio-input:focus-visible) {
       outline: 2px solid var(--black); outline-offset: 2px;
     }
-    :root[data-theme="dark"] .pay-radio-input:checked + .pay-radio-lbl {
-      background: var(--lime); border-color: var(--lime); color: #0e0e0c;
+    @supports not selector(:has(*)) {
+      .pay-method-card.is-selected {
+        --pm-border: var(--black);
+        --pm-ring: var(--black);
+        --pm-dot: 1;
+      }
+      :root[data-theme="dark"] .pay-method-card.is-selected {
+        --pm-border: var(--lime);
+        --pm-ring: var(--lime);
+      }
+    }
+    .pay-method-logo {
+      width: 50px; height: 34px; border-radius: 9px; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      background: #f8fafc; border: 1px solid rgba(14, 14, 12, 0.08); overflow: hidden;
+    }
+    .pay-method-info { flex: 1; min-width: 0; }
+    .pay-method-info b { display: block; font-size: 13px; font-weight: 700; color: var(--black); line-height: 1.2; }
+    .pay-method-info span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+    .pay-method-ring {
+      width: 20px; height: 20px; border-radius: 999px; flex: none;
+      border: 2px solid var(--pm-ring); display: grid; place-items: center;
+      transition: border-color .16s ease;
+    }
+    .pay-method-ring::before {
+      content: ""; width: 9px; height: 9px; border-radius: 999px;
+      background: var(--pm-ring); transform: scale(var(--pm-dot));
+      transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pay-hint-box {
       padding: 9px 11px; border-radius: 11px; background: var(--cream); border: 1px solid var(--line);
@@ -813,12 +859,6 @@
     /* ───── LAPTOP ───── */
     @media (min-width: 1280px) {
       main section { margin-top: 24px; }
-      .top-area { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 16px; align-items: stretch; margin-top: 10px; }
-      .intro { margin-top: 0; display: flex; flex-direction: column; justify-content: center; padding: 18px 52px 18px 22px; }
-      .search-stack { margin-top: 0; align-self: center; }
-      .search label { height: 50px; }
-      .search .filter { width: 50px; height: 50px; }
-      .intro.hidden + .search-stack { grid-column: 1 / -1; }
       .cats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; overflow: visible; margin: 0; padding: 0; }
       .cat { width: auto; min-height: 206px; }
       .shops-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
@@ -1012,48 +1052,94 @@
 
   <main class="wrap">
 
-    <!-- NEAR ME LOCATION BAR (Sleek lime-bordered pill matching reference) -->
-    <div class="loc-bar">
-      <button type="button" class="loc-btn" onclick="openLoc()" aria-label="Select your location">
-        <span class="pin" aria-hidden="true">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
-        </span>
-        <span id="loc-city">Port Louis, Mauritius</span>
-        <span class="rad" id="loc-rad">· 5 km</span>
-        <span class="chev" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-    </div>
+    <!-- 1. TOP SMILING CUSTOMER HERO PICTURE -->
+    <section class="home-hero-banner" aria-label="Welcome to Bazar Mauritius">
+      <img class="hero-bg" src="photos/home-smiling-customer.jpg" alt="Smiling Mauritian shopper at courtyard mall" fetchpriority="high">
+      <div class="home-hero-content">
+        <span class="home-hero-kicker">🇲🇺 55+ Verified Local Businesses</span>
+        <h1 data-text="intro.title">Every Mauritian shop &amp; service, <em>one app.</em></h1>
+        <p data-text="intro.text">Discover trusted shops near your location, book any local service in 2 taps, and enjoy island-wide delivery.</p>
+        <div class="home-hero-badges">
+          <span>🚚 Same-Day Delivery</span>
+          <span>🗓️ Instant Service Booking</span>
+          <span>💳 MCB Juice &amp; Cash</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="top-area">
-      <!-- 1. INTRO STRIP (first-time visitors; can be closed) -->
-      <div class="intro" id="intro">
-        <b data-text="intro.title">Every Mauritian business, <em>one app.</em></b>
-        <p class="t-body" data-text="intro.text">Discover local shops near you, book services, and buy or resell safely with island-wide delivery.</p>
-        <button class="close" aria-label="Close" onclick="hideIntro()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
+    <!-- 2. SEARCH + VOICE + TYPEABLE LOCATION + INCLUSIVE CATEGORY FILTER BAR (Directly below hero picture) -->
+    <div class="search-filter-card" role="search" aria-label="Search, location and category filters">
+      <span id="loc-city" style="display:none;">Port Louis, Mauritius</span>
+      <span id="loc-rad" style="display:none;">· 5 km</span>
+      <div class="sf-inputs-grid">
+        <!-- Search Input + Voice Recording & Transcription Mic -->
+        <div class="sf-pill-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="homeSearchInput" oninput="renderShopsDirectory()" placeholder="Search shops, malls, services, or products…" aria-label="Search shops, services or products">
+          <button type="button" class="bazar-mic-btn" title="Speak to search (Voice transcription)" aria-label="Voice search" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'homeSearchInput', function(){ renderShopsDirectory(); })">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </button>
+        </div>
+
+        <!-- Typeable Location Input + 1-Tap "Current location" GPS Button + Map Picker -->
+        <div class="sf-pill-box">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg>
+          <input type="text" id="inlineLocationInput" list="muLocationsList" value="Port Louis, Mauritius" placeholder="Type your location in Mauritius…" aria-label="Type your current location" oninput="onInlineLocationTyped(this.value)" onchange="commitInlineLocation(this.value)">
+          <datalist id="muLocationsList">
+            <option value="Port Louis, Mauritius"></option>
+            <option value="Bagatelle Mall, Moka"></option>
+            <option value="Tribeca Mall, Trianon"></option>
+            <option value="Curepipe, Mauritius"></option>
+            <option value="Quatre Bornes, Mauritius"></option>
+            <option value="Rose Hill, Mauritius"></option>
+            <option value="Grand Baie, Mauritius"></option>
+            <option value="Grand Baie La Croisette"></option>
+            <option value="Phoenix Mall, Phoenix"></option>
+            <option value="Cascavelle Shopping Mall"></option>
+            <option value="Le Caudan Waterfront, Port Louis"></option>
+            <option value="Flic en Flac, Mauritius"></option>
+            <option value="Tamarin, Mauritius"></option>
+            <option value="Moka, Mauritius"></option>
+            <option value="Vacoas, Mauritius"></option>
+            <option value="Centre de Flacq, Mauritius"></option>
+            <option value="Mahébourg, Mauritius"></option>
+            <option value="Goodlands, Mauritius"></option>
+          </datalist>
+          <button type="button" class="cur-loc-pill" id="homeCurLocBtn" onclick="useCurrentLocationInline()" title="Use GPS Current Location">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span>Current location</span>
+          </button>
+          <button type="button" class="map-pick-mini" onclick="openLoc()" aria-label="Pin location on map" title="Pin on map">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+          </button>
+        </div>
+
+        <!-- Inclusive Category Dropdown Filter -->
+        <div class="sf-pill-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" style="flex:none;"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <select id="homeCatSelect" aria-label="Filter by business or service category" onchange="selectShopCategory(this.value, false)">
+            <option value="all">All Categories (55)</option>
+            <option value="food">🍰 Food, Bakeries &amp; Cafés</option>
+            <option value="services">🛠️ Repairs &amp; Home Services</option>
+            <option value="salons">💆 Salons, Barbers &amp; Spas</option>
+            <option value="fashion">👗 Fashion &amp; Boutiques</option>
+            <option value="phones">💻 Phones, Laptops &amp; Tech</option>
+            <option value="home">🪴 Home, Furniture &amp; DIY</option>
+            <option value="vehicles">🚗 Vehicles, Rentals &amp; Auto Care</option>
+            <option value="travel">🚕 Airport Transfers &amp; Tours</option>
+            <option value="kids">🧸 Kids, Baby &amp; Toys</option>
+          </select>
+        </div>
       </div>
 
-      <!-- 2. SEARCH + QUICK CHIPS -->
-      <div class="search-stack">
-        <form class="search" onsubmit="return false">
-          <label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="homeSearchInput" oninput="renderShopsDirectory()" placeholder="Search 55 Mauritian shops, malls, services, or products..." aria-label="Search">
-          </label>
-          <button class="filter" type="button" aria-label="Filters" onclick="openLoc()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-          </button>
-        </form>
-        <div class="chips-row" role="group" aria-label="Quick filters">
-          <button type="button" class="chip on" onclick="setQuickFilter(this, 'all')">All</button>
-          <button type="button" class="chip" onclick="setQuickFilter(this, 'near')">Near me (&lt; 2 km)</button>
-          <button type="button" class="chip" onclick="setQuickFilter(this, 'top')">Top Rated 4.9★+</button>
-          <button type="button" class="chip" onclick="setQuickFilter(this, 'deliv')">Same-Day Delivery</button>
-          <button type="button" class="chip" onclick="window.location.href='resell.html'">Pre-loved Escrow ↗</button>
-        </div>
+      <!-- Inclusive Quick Filter Pills (Zero Escrow on Home!) -->
+      <div class="chips-row" role="group" aria-label="Quick filters">
+        <button type="button" class="chip on" onclick="setQuickFilter(this, 'all')">All</button>
+        <button type="button" class="chip" onclick="setQuickFilter(this, 'near')">📍 Near current location</button>
+        <button type="button" class="chip" onclick="setQuickFilter(this, 'bookable')">🗓️ Book Services</button>
+        <button type="button" class="chip" onclick="setQuickFilter(this, 'top')">⭐ Top Rated 4.9+</button>
+        <button type="button" class="chip" onclick="setQuickFilter(this, 'deliv')">🚚 Same-Day Delivery</button>
+        <button type="button" class="chip" onclick="setQuickFilter(this, 'open')">🟢 Open Now</button>
       </div>
     </div>
 
@@ -1062,89 +1148,74 @@
       <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-view="all" onclick="switchHomeAppTab('all', this)">Explore All</button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="categories" onclick="switchHomeAppTab('categories', this)">Categories <span class="tab-cnt">9</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="shops" onclick="switchHomeAppTab('shops', this)">Shops &amp; Malls <span class="tab-cnt">55</span></button>
-      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="services" onclick="switchHomeAppTab('services', this)">Book Services <span class="tab-cnt">18</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="services" onclick="switchHomeAppTab('services', this)">Book Services <span class="tab-cnt">20</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="products" onclick="switchHomeAppTab('products', this)">Products <span class="tab-cnt">8</span></button>
       <button type="button" class="app-tab-btn" onclick="openDeliveryDrawer('cart')">Delivery &amp; Cart</button>
     </div>
 
     <!-- 3. FEATURED CATEGORIES (9 Full-Bleed Mauritius Categories) -->
-    <section id="catsSection">
+    <section id="catsSection" class="reveal-up">
       <div class="row-head">
         <div>
           <h2 class="t-h2" data-text="cats.title">Featured categories</h2>
-          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Tap any category to explore 6–7 verified Mauritian shops with real photos.</p>
+          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Tap any category to explore verified Mauritian shops &amp; services with real photos.</p>
         </div>
-        <button type="button" class="more" onclick="selectShopCategory('all', true)" data-text="cats.more">All 55 shops ↓</button>
+        <button type="button" class="more" onclick="selectShopCategory('all', true)" data-text="cats.more">All shops ↓</button>
       </div>
       <div class="cats-row" id="featuredCatsRow">
-        <button type="button" class="cat" data-cat="food" onclick="selectShopCategory('food', true)"><div class="ph"><img src="photos/shop-chelseas.jpg" alt="Food & Cakes"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.1">Food &amp; cakes</span><small>10 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="salons" onclick="selectShopCategory('salons', true)"><div class="ph"><img src="photos/cat-beauty.jpg" alt="Beauty & Hair"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.5">Beauty &amp; hair</span><small>7 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="services" onclick="selectShopCategory('services', true)"><div class="ph"><img src="photos/cat-repairs.jpg" alt="Repairs & Installation" onerror="this.src='photos/shop-home-4.jpg'"></div><div class="cat-overlay"><span class="cat-name">Repairs &amp; installation</span><small>3 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><div class="ph"><img src="photos/cat-fashion.jpg" alt="Fashion & Boutiques"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.3">Fashion &amp; boutiques</span><small>6 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="phones" onclick="selectShopCategory('phones', true)"><div class="ph"><img src="photos/cat-electronics.jpg" alt="Phones & Tech"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.4">Phones &amp; tech</span><small>8 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="home" onclick="selectShopCategory('home', true)"><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home & Living"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.7">Home &amp; living</span><small>6 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="travel" onclick="selectShopCategory('travel', true)"><div class="ph"><img src="photos/mu-grand-baie.jpg" alt="Travel & Leisure"></div><div class="cat-overlay"><span class="cat-name">Travel &amp; leisure</span><small>2 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="vehicles" onclick="selectShopCategory('vehicles', true)"><div class="ph"><img src="photos/cat-car-rental.jpg" alt="Vehicles & Rentals"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.8">Vehicles &amp; rentals</span><small>7 businesses</small></div></button>
-        <button type="button" class="cat" data-cat="kids" onclick="selectShopCategory('kids', true)"><div class="ph"><img src="photos/cat-kids.jpg" alt="Kids & Family"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.10">Kids &amp; family</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="food" onclick="selectShopCategory('food', true)"><div class="ph"><img src="photos/shop-chelseas.jpg" alt="Food & Cakes"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.1">Food &amp; cakes</span><small>10 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="salons" onclick="selectShopCategory('salons', true)"><div class="ph"><img src="photos/cat-beauty.jpg" alt="Beauty & Hair"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.5">Beauty &amp; hair</span><small>7 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="services" onclick="selectShopCategory('services', true)"><div class="ph"><img src="photos/cat-repairs.jpg" alt="Repairs & Installation" onerror="this.src='photos/shop-home-4.jpg'"></div><div class="cat-overlay"><span class="cat-name">Repairs &amp; installation</span><small>3 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><div class="ph"><img src="photos/cat-fashion.jpg" alt="Fashion & Boutiques"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.3">Fashion &amp; boutiques</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="phones" onclick="selectShopCategory('phones', true)"><div class="ph"><img src="photos/cat-electronics.jpg" alt="Phones & Tech"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.4">Phones &amp; tech</span><small>8 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="home" onclick="selectShopCategory('home', true)"><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home & Living"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.7">Home &amp; living</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="travel" onclick="selectShopCategory('travel', true)"><div class="ph"><img src="photos/mu-grand-baie.jpg" alt="Travel & Leisure"></div><div class="cat-overlay"><span class="cat-name">Travel &amp; leisure</span><small>2 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="vehicles" onclick="selectShopCategory('vehicles', true)"><div class="ph"><img src="photos/cat-car-rental.jpg" alt="Vehicles & Rentals"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.8">Vehicles &amp; rentals</span><small>7 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="kids" onclick="selectShopCategory('kids', true)"><div class="ph"><img src="photos/cat-kids.jpg" alt="Kids & Family"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.10">Kids &amp; family</span><small>6 businesses</small></div></button>
       </div>
     </section>
 
-    <!-- 3B. BOOK LOCAL SERVICES (Real Mauritian Malls, Spas & Smart Home Pros) -->
-    <section id="services">
+    <!-- 3B. BOOK SERVICES (Inclusive of ALL Services Across Mauritius: Repairs, Taxis, Auto, Tech, Spas & Salons) -->
+    <section id="services" class="reveal-up">
       <div class="row-head">
         <div>
-          <h2 class="t-h2">Book Salons &amp; Services</h2>
-          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Pick a date &amp; time slot — instant confirmation across Mauritius.</p>
+          <h2 class="t-h2">Book Services</h2>
+          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Home repairs, smart security, airport transfers, auto servicing, tech diagnostics, salons &amp; spas — book in 2 taps.</p>
         </div>
-        <button type="button" class="more" onclick="selectShopCategory('salons', true)">All 7 salons ↓</button>
+        <button type="button" class="more" id="toggleAllServicesBtn" onclick="toggleAllBookableServices()">All 20 services ↓</button>
       </div>
-      <div class="srv-row">
-        <article class="srv-card">
-          <div class="srv-top">
-            <img src="photos/shop-salons-4.jpg" alt="Johaness Spa Bagatelle">
-            <div><b>Johaness Spa</b><span>Bagatelle Mall · Moka · 5.0★</span></div>
-          </div>
-          <div class="srv-slots"><span>Today 11:30</span><span>14:00</span><span>16:30</span></div>
-          <div class="srv-foot"><b>From Rs 1,600</b><button type="button" class="book-btn" onclick="openBooking('Johaness Spa (Bagatelle Mall)', '60-Min Aromatherapy Massage', 'Rs 1,600')">Book slot</button></div>
-        </article>
-        <article class="srv-card">
-          <div class="srv-top">
-            <img src="photos/shop-salons-6.jpg" alt="L'Occitane Caudan">
-            <div><b>L'Occitane Beauty Lounge</b><span>Le Caudan Waterfront · Port Louis · 4.9★</span></div>
-          </div>
-          <div class="srv-slots"><span>Today 10:00</span><span>13:30</span><span>17:00</span></div>
-          <div class="srv-foot"><b>From Rs 750</b><button type="button" class="book-btn" onclick="openBooking('L\'Occitane Beauty Lounge (Caudan)', 'Shea & Immortelle Glow Facial', 'Rs 1,850')">Book slot</button></div>
-        </article>
-        <article class="srv-card">
-          <div class="srv-top">
-            <img src="photos/cat-repairs.jpg" alt="MK Smart Life Ltd Grand Baie">
-            <div><b>MK Smart Life Ltd</b><span>Grand Baie · CCTV, Alarm &amp; Gate · 5.0★</span></div>
-          </div>
-          <div class="srv-slots"><span>Today 10:30</span><span>14:30</span><span>16:00</span></div>
-          <div class="srv-foot"><b>Free Survey</b><button type="button" class="book-btn" onclick="openBooking('MK Smart Life Ltd (Grand Baie)', 'On-Site CCTV & Smart Security Survey', 'Free Quote')">Book slot</button></div>
-        </article>
+      <div class="shop-cat-tabs" id="srvTypeTabs" role="tablist" aria-label="Filter bookable services">
+        <button type="button" class="shop-cat-pill on" data-srv="all" onclick="filterBookServices('all', this)">All Services <i>20</i></button>
+        <button type="button" class="shop-cat-pill" data-srv="services" onclick="filterBookServices('services', this)">🛠️ Home, AC &amp; Security</button>
+        <button type="button" class="shop-cat-pill" data-srv="vehicles" onclick="filterBookServices('vehicles', this)">🚗 Auto Care &amp; Rentals</button>
+        <button type="button" class="shop-cat-pill" data-srv="travel" onclick="filterBookServices('travel', this)">🚕 Airport Taxis &amp; Tours</button>
+        <button type="button" class="shop-cat-pill" data-srv="salons" onclick="filterBookServices('salons', this)">💆 Salons &amp; Wellness</button>
+        <button type="button" class="shop-cat-pill" data-srv="phones" onclick="filterBookServices('phones', this)">💻 PC &amp; Tech Repairs</button>
       </div>
+      <div class="srv-row" id="bookServicesGrid"></div>
     </section>
 
-    <!-- 4. SHOPS NEAR YOU (Full Interactive Mauritian Business Directory: 6–7 Real Shops per Category) -->
-    <section id="nearby">
+    <!-- 4. SHOPS NEAR YOU (Full Interactive Mauritian Business Directory: All Categories Included) -->
+    <section id="nearby" class="reveal-up">
       <div class="row-head">
         <div>
           <h2 class="t-h2" id="shopsHeading" data-text="shops.title">Businesses near you</h2>
-          <p class="t-caption" id="shopsSubCount" style="color:var(--muted);margin-top:2px;">Showing featured shops · Select any category below to view all 6–7 shops</p>
+          <p class="t-caption" id="shopsSubCount" style="color:var(--muted);margin-top:2px;">Showing featured shops · Distances calculated from your location</p>
         </div>
-        <button type="button" class="more" id="toggleAllShopsBtn" onclick="toggleShowAllInAll()">Show all 43 ↗</button>
+        <button type="button" class="more" id="toggleAllShopsBtn" onclick="toggleShowAllInAll()">Show all ↗</button>
       </div>
 
-      <!-- Category Pills for Instant 1-Tap Switching -->
+      <!-- Inclusive Category Pills for Instant 1-Tap Switching -->
       <div class="shop-cat-tabs" id="shopCatTabs" role="tablist" aria-label="Filter businesses by category">
-        <button type="button" role="tab" aria-selected="true" class="shop-cat-pill on" data-cat="all" onclick="selectShopCategory('all', false)">All Featured <i>43</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="food" onclick="selectShopCategory('food', false)">Food &amp; Cafés <i>7</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="phones" onclick="selectShopCategory('phones', false)">Phones &amp; Tech <i>6</i></button>
+        <button type="button" role="tab" aria-selected="true" class="shop-cat-pill on" data-cat="all" onclick="selectShopCategory('all', false)">All Categories <i>55</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="food" onclick="selectShopCategory('food', false)">Food &amp; Cafés <i>10</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="services" onclick="selectShopCategory('services', false)">Repairs &amp; Home <i>3</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="salons" onclick="selectShopCategory('salons', false)">Salons &amp; Spa <i>7</i></button>
         <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="fashion" onclick="selectShopCategory('fashion', false)">Fashion <i>6</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="salons" onclick="selectShopCategory('salons', false)">Salons &amp; Spa <i>6</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="phones" onclick="selectShopCategory('phones', false)">Phones &amp; Tech <i>8</i></button>
         <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="home" onclick="selectShopCategory('home', false)">Home &amp; Living <i>6</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="vehicles" onclick="selectShopCategory('vehicles', false)">Vehicles <i>6</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="vehicles" onclick="selectShopCategory('vehicles', false)">Vehicles &amp; Auto <i>7</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="travel" onclick="selectShopCategory('travel', false)">Travel &amp; Taxis <i>2</i></button>
         <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="kids" onclick="selectShopCategory('kids', false)">Kids &amp; Family <i>6</i></button>
       </div>
 
@@ -1216,13 +1287,18 @@
 
   </main>
 
-  <!-- FLOATING BAZAR ASSIST LAUNCHER (bottom-right) -->
-  <button type="button" class="assist-fab" onclick="openAssist('cust')" aria-label="Open Bazar Assist AI">
-    <span class="dot-ai" aria-hidden="true">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg>
-    </span>
-    Bazar Assist
-  </button>
+  <!-- COMPACT BOTTOM BAZAR ASSIST POP-UP LAUNCHER + MINI MESSAGE PREVIEW -->
+  <div class="assist-dock" id="assistDock">
+    <div class="assist-nudge" id="assistNudge" onclick="openAssist('cust')">
+      <button type="button" class="assist-nudge-close" aria-label="Dismiss tip" onclick="event.stopPropagation(); document.getElementById('assistNudge').classList.add('hidden');">✕</button>
+      <b><span class="compact-ai-dot" style="width:6px;height:6px;"></span> Bazar Assist</b>
+      <div>👋 Need a shop, service slot, or price? Tap or speak!</div>
+    </div>
+    <button type="button" class="assist-fab-mini" onclick="openAssist('cust')" aria-label="Open Bazar Assist AI">
+      <span class="assist-orb" aria-hidden="true">m</span>
+      <span>Ask Bazar</span>
+    </button>
+  </div>
 
   <!-- SIDE-EDGE OPT-IN DELIVERY TAB -->
   <button type="button" class="deliv-side-tab" onclick="openDeliveryDrawer('cart')" aria-label="Opt for Delivery options">
@@ -1394,18 +1470,59 @@
             </div>
           </fieldset>
 
-          <!-- Payment Method (Accessible 3-option radio group) -->
+          <!-- Payment Method (Accessible 3-option radio group with brand logos) -->
           <fieldset class="co-fieldset">
-            <legend class="co-legend">Payment</legend>
-            <div class="pay-radio-row">
-              <input type="radio" id="payCod" name="paymentMethod" value="cash_on_delivery" class="visually-hidden pay-radio-input" checked onchange="onPaymentMethodChange()">
-              <label for="payCod" class="pay-radio-lbl">Cash on Delivery</label>
+            <legend class="co-legend">Payment Option</legend>
+            <div class="pay-radio-row" id="coPayMethodList">
+              <label class="pay-method-card" for="payJuice">
+                <input type="radio" id="payJuice" name="paymentMethod" value="mcb_juice" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
+                <span class="pay-method-logo" aria-hidden="true" style="background:linear-gradient(135deg,#E30613 0%,#B80014 100%);border-color:#B80014;">
+                  <svg width="42" height="26" viewBox="0 0 92 56" fill="none">
+                    <text x="10" y="21" fill="#FFD6D9" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em">MCB</text>
+                    <text x="10" y="42" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.03em">Juice</text>
+                    <path d="M77 12c2.8 3.6 4.2 5.8 4.2 7.6a4.2 4.2 0 1 1-8.4 0c0-1.8 1.4-4 4.2-7.6Z" fill="#FFFFFF"/>
+                  </svg>
+                </span>
+                <span class="pay-method-info">
+                  <b>MCB Juice</b>
+                  <span>Instant mobile transfer · Mauritius</span>
+                </span>
+                <span class="pay-method-ring" aria-hidden="true"></span>
+              </label>
 
-              <input type="radio" id="payJuice" name="paymentMethod" value="mcb_juice" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
-              <label for="payJuice" class="pay-radio-lbl">MCB Juice</label>
+              <label class="pay-method-card" for="payCard">
+                <input type="radio" id="payCard" name="paymentMethod" value="card_on_delivery" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
+                <span class="pay-method-logo" aria-hidden="true" style="background:#ffffff;">
+                  <svg width="44" height="26" viewBox="0 0 100 60" fill="none">
+                    <text x="5" y="26" fill="#1A1F71" font-family="system-ui,-apple-system,sans-serif" font-style="italic" font-size="19" font-weight="900" letter-spacing="-0.04em">VISA</text>
+                    <path d="M6 9h10l2.5 5.5L13 9" fill="#F7B600"/>
+                    <circle cx="67" cy="39" r="12" fill="#EB001B"/>
+                    <circle cx="81" cy="39" r="12" fill="#F79E1B"/>
+                    <path d="M74 29.6a12 12 0 0 1 0 18.8 12 12 0 0 1 0-18.8Z" fill="#FF5F00"/>
+                  </svg>
+                </span>
+                <span class="pay-method-info">
+                  <b>Credit / Debit Card</b>
+                  <span>Visa &amp; Mastercard · Tap on POS</span>
+                </span>
+                <span class="pay-method-ring" aria-hidden="true"></span>
+              </label>
 
-              <input type="radio" id="payCard" name="paymentMethod" value="card_on_delivery" class="visually-hidden pay-radio-input" onchange="onPaymentMethodChange()">
-              <label for="payCard" class="pay-radio-lbl">Card (POS)</label>
+              <label class="pay-method-card is-selected" for="payCod">
+                <input type="radio" id="payCod" name="paymentMethod" value="cash_on_delivery" class="visually-hidden pay-radio-input" checked onchange="onPaymentMethodChange()">
+                <span class="pay-method-logo" aria-hidden="true" style="background:#ECFDF5;border-color:#A7F3D0;">
+                  <svg width="30" height="22" viewBox="0 0 36 26" fill="none">
+                    <rect x="2" y="3" width="32" height="20" rx="4" fill="#10B981" fill-opacity="0.16" stroke="#059669" stroke-width="2"/>
+                    <circle cx="18" cy="13" r="5" stroke="#059669" stroke-width="1.8"/>
+                    <text x="18" y="16" text-anchor="middle" fill="#047857" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" font-weight="900">Rs</text>
+                  </svg>
+                </span>
+                <span class="pay-method-info">
+                  <b>Cash on Delivery</b>
+                  <span>Pay in Rupees upon delivery or pickup</span>
+                </span>
+                <span class="pay-method-ring" aria-hidden="true"></span>
+              </label>
             </div>
             <div class="pay-hint-box" id="payMethodHint">Pay cash in Mauritian Rupees (MUR) upon delivery or collection.</div>
             <div class="co-field" id="juiceRefGroup" style="display:none;">
@@ -1498,28 +1615,27 @@
     </div>
   </dialog>
 
-  <!-- BAZAR ASSIST POP-UP SIDE AI ASSISTANT (Single retained AI launcher) -->
-  <dialog id="assistDialog" class="side-ai" closedby="any" aria-labelledby="assistDialogTitle">
-    <div class="dlg-head">
-      <span class="dlg-avatar" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg>
-      </span>
+  <!-- COMPACT BOTTOM BAZAR ASSIST POP-UP CARD (Pinterest-inspired, Brand Colors + Voice Mic) -->
+  <dialog id="assistDialog" class="compact-ai-pop" closedby="any" aria-labelledby="assistDialogTitle">
+    <div class="compact-ai-head">
+      <span class="assist-orb" aria-hidden="true">m</span>
       <div>
-        <div class="dlg-title" id="assistDialogTitle">Bazar Assist</div>
-        <div style="font-size:11px;color:var(--muted);font-weight:500;">Shopping &amp; Enquiries · EN · FR · Kreol</div>
+        <div class="compact-ai-title" id="assistDialogTitle">Bazar Assist <span class="compact-ai-dot" aria-hidden="true"></span></div>
+        <div class="compact-ai-sub">Shops · Services · Prices (EN · FR · Kreol)</div>
       </div>
-      <button type="button" class="dlg-close" aria-label="Close Bazar Assist" onclick="document.getElementById('assistDialog').close()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+      <button type="button" class="compact-ai-close" aria-label="Close Bazar Assist" onclick="document.getElementById('assistDialog').close()">✕</button>
     </div>
 
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
     <div class="chat-chips" id="chatChips"></div>
 
     <form class="chat-form" onsubmit="submitChat(event)">
-      <input type="text" id="chatInput" placeholder="Ask about shops, prices, or secondhand finds..." aria-label="Message Bazar Assist">
-      <button type="submit" aria-label="Send message">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+      <input type="text" id="chatInput" placeholder="Ask or tap mic to speak…" aria-label="Message Bazar Assist">
+      <button type="button" class="bazar-mic-btn" style="width:36px;height:36px;" title="Speak your request" aria-label="Voice input for AI" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'chatInput', function(){ document.getElementById('assistDialog').querySelector('form').requestSubmit(); })">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
+      <button type="submit" aria-label="Send message" style="width:38px;height:38px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
       </button>
     </form>
   </dialog>
@@ -1534,9 +1650,10 @@
     </div>
 
     <form class="loc-search-pill" onsubmit="searchTown(event)">
-      <input type="text" id="locSearchInput" value="Port Louis, Mauritius" placeholder="Search town or district..." aria-label="Search location">
-      <button type="button" title="Use my GPS location" aria-label="Use GPS" onclick="useMiniGps()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      <input type="text" id="locSearchInput" value="Port Louis, Mauritius" placeholder="Type town, mall or district..." aria-label="Search location">
+      <button type="button" title="Use Current Location" aria-label="Current location" onclick="useMiniGps()" style="width:auto;padding:0 10px;background:var(--black);color:var(--lime);font-size:11px;font-weight:700;gap:4px;display:inline-flex;align-items:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        <span>Current location</span>
       </button>
       <button type="submit" aria-label="Find town">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1639,7 +1756,7 @@
       <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
         <button type="button" class="btn btn-lime" style="flex:1;min-height:42px;font-size:13px;" id="sfMsgBtn">Message Shop</button>
         <a href="/s/chelseas" class="btn btn-black" style="flex:1;min-height:42px;padding:0 14px;font-size:13px;" id="sfPageLink">Shop Page ↗</a>
-        <a href="map.html" class="btn btn-black" style="flex:0 0 auto;min-height:42px;padding:0 14px;font-size:13px;" id="sfMapLink">Map ↗</a>
+        <a href="map.html" class="btn" style="flex:0 0 auto;min-height:42px;padding:0 14px;font-size:13px;background:var(--cream);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;" id="sfMapLink"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/><path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Directions</a>
       </div>
     </div>
   </dialog>
@@ -1654,20 +1771,23 @@
 
   <script src="shops-data.js"></script>
   <script>
-    // Intro persistence
-    function hideIntro() {
-      document.getElementById("intro").classList.add("hidden");
-      try { localStorage.setItem("bazar-intro-closed", "1"); } catch (e) {}
-    }
-    try { if (localStorage.getItem("bazar-intro-closed")) document.getElementById("intro").classList.add("hidden"); } catch (e) {}
-
-    // Quick filter chips & persisted saved items
+    // Quick filter chips, inclusive categories & persisted saved items
     var activeShopCat = "all";
     var activeQuickFilter = "all";
+    var activeSrvCat = "all";
+    var showAllServicesMode = false;
     var showAllInAllMode = false;
     var savedOnlyMode = false;
     var savedProducts = {};
     try { savedProducts = JSON.parse(localStorage.getItem("bazar-saved") || "{}") || {}; } catch (e) {}
+
+    // Crisp Colored High-UI Icons for Home Cards
+    var HOME_ICONS = {
+      whatsapp: '<svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>',
+      call: '<svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0EA5E9"/><path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/></svg>',
+      directions: '<svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/><path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      location: '<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg>'
+    };
 
     function setChip(btn) {
       btn.parentNode.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); });
@@ -1710,64 +1830,112 @@
       document.querySelectorAll(".pop-menu").forEach(function (m) { m.classList.remove("open"); });
       savedOnlyMode = true;
       syncSavedHearts();
-
-    function switchHomeAppTab(view, btn) {
-      document.querySelectorAll("#homeAppTabs .app-tab-btn[data-view]").forEach(function (b) {
-        var on = b === btn || (!btn && b.getAttribute("data-view") === view);
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-selected", String(on));
-      });
-      var map = {
-        categories: ["catsSection"],
-        shops: ["nearby"],
-        services: ["services", "nearby"],
-        products: ["pickedProducts"]
-      };
-      var ids = ["catsSection", "services", "nearby", "pickedProducts"];
-      ids.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
-      });
-      if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
-      if (view === "services") { selectShopCategory("salons", false); }
-    }
       var sec = document.getElementById("pickedProducts");
       if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function clearSavedFilter() {
       savedOnlyMode = false;
       syncSavedHearts();
-
-    function switchHomeAppTab(view, btn) {
-      document.querySelectorAll("#homeAppTabs .app-tab-btn[data-view]").forEach(function (b) {
-        var on = b === btn || (!btn && b.getAttribute("data-view") === view);
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-selected", String(on));
-      });
-      var map = {
-        categories: ["catsSection"],
-        shops: ["nearby"],
-        services: ["services", "nearby"],
-        products: ["pickedProducts"]
-      };
-      var ids = ["catsSection", "services", "nearby", "pickedProducts"];
-      ids.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
-      });
-      if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
-      if (view === "services") { selectShopCategory("salons", false); }
-    }
     }
 
     var SHOP_CAT_LABELS = window.BAZAR_SHOP_CAT_LABELS || { all: "Businesses near you" };
     var ALL_SHOPS = window.BAZAR_SHOPS || [];
 
+    function haversineKm(lng1, lat1, lng2, lat2) {
+      var R = 6371, toRad = Math.PI / 180;
+      var dLat = (lat2 - lat1) * toRad, dLng = (lng2 - lng1) * toRad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function shopDistKm(s) {
+      if (Array.isArray(pendingLngLat) && pendingLngLat.length === 2 && typeof s.lng === "number" && typeof s.lat === "number") {
+        return Math.max(0.2, haversineKm(pendingLngLat[0], pendingLngLat[1], s.lng, s.lat));
+      }
+      return s.dist || 1.5;
+    }
+
+    /* Inclusive Book Services Renderer (All 20 Bookable Services Across Categories) */
+    function filterBookServices(cat, btn) {
+      activeSrvCat = cat;
+      if (cat !== "all") showAllServicesMode = true;
+      document.querySelectorAll("#srvTypeTabs .shop-cat-pill").forEach(function (b) {
+        b.classList.toggle("on", b === btn || (!btn && b.getAttribute("data-srv") === cat));
+      });
+      renderBookableServices();
+    }
+
+    function toggleAllBookableServices() {
+      showAllServicesMode = !showAllServicesMode;
+      renderBookableServices();
+    }
+
+    function renderBookableServices() {
+      var box = document.getElementById("bookServicesGrid");
+      if (!box) return;
+      var bookables = ALL_SHOPS.filter(function (s) {
+        return s.bookable && (activeSrvCat === "all" || s.cat === activeSrvCat);
+      });
+      var totalAll = ALL_SHOPS.filter(function (s) { return s.bookable; }).length;
+      var btn = document.getElementById("toggleAllServicesBtn");
+      // Pick diverse default 6 across Home Repairs, Taxis, Auto, Salons, Tech when not expanded
+      var display = showAllServicesMode ? bookables : [
+        ALL_SHOPS.find(function (s) { return s.id === "mksmartlife"; }),
+        ALL_SHOPS.find(function (s) { return s.id === "noutaxi"; }),
+        ALL_SHOPS.find(function (s) { return s.id === "sosmaison"; }),
+        ALL_SHOPS.find(function (s) { return s.id === "zenspa"; }),
+        ALL_SHOPS.find(function (s) { return s.id === "garagerenaissance"; }),
+        ALL_SHOPS.find(function (s) { return s.id === "compuspeed"; })
+      ].filter(Boolean);
+
+      if (btn) {
+        btn.textContent = showAllServicesMode ? "Show top 6 ↑" : ("All " + totalAll + " services ↓");
+      }
+
+      box.innerHTML = "";
+      display.forEach(function (s) {
+        var firstItem = (s.items && s.items[0]) || ["Service Appointment", 0];
+        var srvName = firstItem[0];
+        var srvPriceNum = Number(firstItem[1]) || 0;
+        var priceLabel = srvPriceNum > 0 ? ("From Rs " + srvPriceNum.toLocaleString("en-US")) : "Free Survey / Quote";
+        var slots = (s.booking && s.booking.slots) ? s.booking.slots.slice(0, 3) : ["10:00", "13:30", "16:00"];
+        var modeBadge = (s.booking && s.booking.mode) || "In-Shop / Visit";
+        var safeShop = s.name.replace(/'/g, "\\'");
+        var safeSrv = srvName.replace(/'/g, "\\'");
+        var safePrice = (srvPriceNum > 0 ? ("Rs " + srvPriceNum.toLocaleString("en-US")) : "Free Quote").replace(/'/g, "\\'");
+
+        var art = document.createElement("article");
+        art.className = "srv-card scroll-pop";
+        art.innerHTML =
+          '<div class="srv-top">' +
+            '<img src="' + s.img + '" alt="' + s.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
+            '<div>' +
+              '<b>' + s.name + '</b>' +
+              '<span>' + s.meta + ' · ★ ' + s.rating + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="srv-slots">' +
+            '<span style="background:rgba(212,245,60,0.3);border-color:rgba(63,98,18,0.3);font-weight:700;">' + modeBadge + '</span>' +
+            slots.map(function (t, idx) { return '<span>' + (idx === 0 ? "Today " : "") + t + '</span>'; }).join("") +
+          '</div>' +
+          '<div class="srv-foot">' +
+            '<b>' + priceLabel + '</b>' +
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<a href="map.html?shop=' + encodeURIComponent(s.id) + '&autoroute=1" title="Directions from current location" style="width:34px;height:34px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.directions + '</a>' +
+              '<button type="button" class="book-btn" onclick="openBooking(\'' + safeShop + '\', \'' + safeSrv + '\', \'' + safePrice + '\')">Book service</button>' +
+            '</div>' +
+          '</div>';
+        box.appendChild(art);
+      });
+    }
+
     function selectShopCategory(cat, scrollIntoViewNow) {
       activeShopCat = cat;
       if (cat !== "all") showAllInAllMode = false;
+
+      var sel = document.getElementById("homeCatSelect");
+      if (sel && sel.value !== cat) sel.value = cat;
 
       document.querySelectorAll("#featuredCatsRow .cat").forEach(function (c) {
         c.classList.toggle("on", c.getAttribute("data-cat") === cat);
@@ -1801,45 +1969,70 @@
       var qEl = document.getElementById("homeSearchInput");
       var q = qEl ? qEl.value.trim().toLowerCase() : "";
 
-      var filtered = ALL_SHOPS.filter(function (s) {
+      var enriched = ALL_SHOPS.map(function (s) {
+        return { shop: s, dKm: shopDistKm(s) };
+      });
+
+      var filtered = enriched.filter(function (entry) {
+        var s = entry.shop;
         var catOk = activeShopCat === "all" || s.cat === activeShopCat;
-        var qOk = !q || s.name.toLowerCase().indexOf(q) > -1 || s.meta.toLowerCase().indexOf(q) > -1 || s.cat.indexOf(q) > -1;
+        var itemMatch = (s.items || []).some(function (it) { return String(it[0] || "").toLowerCase().indexOf(q) > -1; });
+        var qOk = !q || s.name.toLowerCase().indexOf(q) > -1 || s.meta.toLowerCase().indexOf(q) > -1 || s.cat.indexOf(q) > -1 || (s.tagline && s.tagline.toLowerCase().indexOf(q) > -1) || itemMatch;
         var fOk = true;
-        if (activeQuickFilter === "near") fOk = s.dist <= 2.0;
+        if (activeQuickFilter === "near") fOk = entry.dKm <= 4.5;
+        if (activeQuickFilter === "bookable") fOk = Boolean(s.bookable);
         if (activeQuickFilter === "top") fOk = parseFloat(s.rating) >= 4.9;
-        if (activeQuickFilter === "deliv") fOk = /Deliver|Open|Warranty|Escrow/i.test(s.badge);
+        if (activeQuickFilter === "deliv") fOk = /Deliver|Open|Fresh|Mall|Shop/i.test(s.badge);
+        if (activeQuickFilter === "open") fOk = s.openNow !== false;
         return catOk && qOk && fOk;
       });
 
+      if (activeQuickFilter === "near") {
+        filtered.sort(function (a, b) { return a.dKm - b.dKm; });
+      }
+
       var totalMatches = filtered.length;
       var displayList = (activeShopCat === "all" && !q && activeQuickFilter === "all" && !showAllInAllMode)
-        ? filtered.filter(function (s) { return s.featured; }).slice(0, 6)
+        ? filtered.filter(function (e) { return e.shop.featured; }).slice(0, 6)
         : filtered;
 
       document.getElementById("shopsHeading").textContent = SHOP_CAT_LABELS[activeShopCat] || "Businesses near you";
       var subEl = document.getElementById("shopsSubCount");
       if (subEl) {
         subEl.textContent = activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all"
-          ? "Showing 6 spotlight shops across categories · Tap any category tab to explore all 6–7 shops"
-          : "Showing " + displayList.length + " verified Mauritian businesses with real storefront photos";
+          ? "Showing 6 spotlight businesses · Distances from " + pendingCity
+          : "Showing " + displayList.length + " verified Mauritian businesses · Distances from " + pendingCity;
       }
       var toggleBtn = document.getElementById("toggleAllShopsBtn");
       if (toggleBtn) {
         toggleBtn.textContent = (activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all")
           ? "Show all " + totalMatches + " ↗"
-          : (activeShopCat !== "all" ? "All 43 shops" : "Show 6 spotlight");
+          : (activeShopCat !== "all" ? "All categories" : "Show 6 spotlight");
       }
 
       grid.innerHTML = "";
-      displayList.forEach(function (s, idx) {
+      displayList.forEach(function (entry, idx) {
+        var s = entry.shop;
+        var dKm = entry.dKm;
         var card = document.createElement("article");
-        card.className = "shop shop-anim";
+        card.className = "shop shop-anim scroll-pop";
         card.style.animationDelay = Math.min(idx * 0.045, 0.36) + "s";
         var initials = s.logoText || s.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
         var logoStyle = (s.logoBg ? "background:" + s.logoBg + ";" : "") + (s.logoFg ? "color:" + s.logoFg + ";" : "");
         var safeName = s.name.replace(/'/g, "\\'");
         var typesHtml = (s.openNow !== false ? '<span class="type-pill open">● Open</span>' : '') +
           (s.types || (s.bookable ? ["Services"] : ["Shop"])).map(function (t) { return '<span class="type-pill">' + t + '</span>'; }).join("");
+
+        var cleanPhone = s.phone ? s.phone.replace(/\D/g, "") : "";
+        var waNum = cleanPhone ? (cleanPhone.indexOf("230") === 0 ? cleanPhone : "230" + cleanPhone) : "";
+        var waBtnHtml = waNum
+          ? '<a href="https://wa.me/' + waNum + '?text=' + encodeURIComponent("Bonzour " + s.name + "! Found you on Bazar Mauritius.") + '" target="_blank" rel="noopener noreferrer" title="WhatsApp ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</a>'
+          : '<button type="button" title="Message ' + s.name.replace(/"/g, "&quot;") + '" onclick="openMessages(\'' + safeName + '\', \'' + s.img + '\', \'' + s.meta.replace(/'/g, "\\'") + '\')" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</button>';
+        var callBtnHtml = waNum
+          ? '<a href="tel:+' + waNum + '" title="Call ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.call + '</a>'
+          : '';
+        var dirBtnHtml = '<a href="map.html?shop=' + encodeURIComponent(s.id) + '&autoroute=1" title="Directions from current location" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.directions + '</a>';
+
         card.onclick = function (ev) {
           if (ev.target.closest("button") || ev.target.closest("a")) return;
           location.href = "/s/" + encodeURIComponent(s.id);
@@ -1848,7 +2041,7 @@
           '<div class="cover">' +
             '<img src="' + s.img + '" alt="' + s.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
             '<span class="badge">' + s.badge + '</span>' +
-            '<span class="dist">' + s.dist.toFixed(1) + ' km</span>' +
+            '<span class="dist" style="display:inline-flex;align-items:center;gap:4px;">' + HOME_ICONS.location + ' ' + dKm.toFixed(1) + ' km</span>' +
           '</div>' +
           '<div class="info">' +
             '<span class="logo-overlap" style="' + logoStyle + '">' + initials + '</span>' +
@@ -1859,8 +2052,10 @@
           '</div>' +
           '<div class="shop-foot">' +
             '<button type="button" class="rate-pill" onclick="openRatings(\'' + safeName + '\', \'' + s.rating + '\', ' + s.revs + ')"><span class="star">★</span> ' + s.rating + ' (' + s.revs + ')</button>' +
-            '<div style="display:flex;gap:6px;">' +
-              '<button type="button" class="shop-msg-btn" onclick="openMessages(\'' + safeName + '\', \'' + s.img + '\', \'' + s.meta.replace(/'/g, "\\'") + '\')">Message</button>' +
+            '<div style="display:flex;gap:5px;align-items:center;">' +
+              waBtnHtml +
+              callBtnHtml +
+              dirBtnHtml +
               '<a class="shop-open-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="/s/' + encodeURIComponent(s.id) + '">' + (s.bookable ? 'Book ↗' : 'View ↗') + '</a>' +
             '</div>' +
           '</div>';
@@ -1924,15 +2119,95 @@
     var pendingLngLat = [57.5012, -20.1609];   // [lng, lat] of the pin; the map reopens here
     var townCoords = {
       "port louis": [-20.1609, 57.5012, "Port Louis, Mauritius"],
+      "caudan": [-20.1612, 57.4981, "Le Caudan Waterfront, Port Louis"],
       "grand baie": [-20.0089, 57.5816, "Grand Baie, Mauritius"],
+      "la croisette": [-20.0174, 57.5738, "Grand Baie La Croisette"],
       "curepipe": [-20.3167, 57.5261, "Curepipe, Mauritius"],
       "quatre bornes": [-20.2638, 57.4791, "Quatre Bornes, Mauritius"],
       "rose hill": [-20.2449, 57.4694, "Rose Hill, Mauritius"],
+      "bagatelle": [-20.2245, 57.4955, "Bagatelle Mall, Moka"],
+      "tribeca": [-20.2531, 57.4895, "Tribeca Mall, Trianon"],
+      "trianon": [-20.2612, 57.4865, "Trianon, Mauritius"],
+      "phoenix": [-20.2838, 57.4978, "Phoenix Mall, Phoenix"],
+      "vacoas": [-20.2980, 57.4931, "Vacoas, Mauritius"],
+      "cascavelle": [-20.2786, 57.3985, "Cascavelle Shopping Mall"],
+      "tamarin": [-20.3264, 57.3718, "Tamarin, Mauritius"],
+      "flacq": [-20.1932, 57.7195, "Centre de Flacq, Mauritius"],
+      "goodlands": [-20.0384, 57.6505, "Goodlands, Mauritius"],
       "mahebourg": [-20.4081, 57.7000, "Mahébourg, Mauritius"],
       "mahébourg": [-20.4081, 57.7000, "Mahébourg, Mauritius"],
       "moka": [-20.2248, 57.4976, "Moka, Mauritius"],
       "flic en flac": [-20.2742, 57.3631, "Flic en Flac, Mauritius"]
     };
+
+    function syncInlineLocationDisplay(label) {
+      var inl = document.getElementById("inlineLocationInput");
+      if (inl && document.activeElement !== inl) inl.value = label;
+      var lc = document.getElementById("loc-city");
+      if (lc) lc.textContent = label;
+    }
+
+    function onInlineLocationTyped(val) {
+      var low = String(val || "").trim().toLowerCase();
+      if (!low) return;
+      for (var k in townCoords) {
+        if (low.indexOf(k) > -1) {
+          pendingCity = val.trim();
+          pendingLngLat = [townCoords[k][1], townCoords[k][0]];
+          var lc = document.getElementById("loc-city");
+          if (lc) lc.textContent = pendingCity;
+          renderShopsDirectory();
+          return;
+        }
+      }
+    }
+
+    function commitInlineLocation(val) {
+      var clean = String(val || "").trim();
+      if (!clean) return;
+      var low = clean.toLowerCase();
+      for (var k in townCoords) {
+        if (low.indexOf(k) > -1) {
+          pendingLngLat = [townCoords[k][1], townCoords[k][0]];
+          break;
+        }
+      }
+      pendingCity = clean;
+      document.getElementById("locSearchInput").value = clean;
+      applyLocation();
+      renderShopsDirectory();
+    }
+
+    function useCurrentLocationInline() {
+      var btn = document.getElementById("homeCurLocBtn");
+      var inl = document.getElementById("inlineLocationInput");
+      if (!navigator.geolocation) {
+        if (inl) inl.focus();
+        return;
+      }
+      if (btn) btn.querySelector("span").textContent = "Locating…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        pendingCity = "Current location";
+        pendingLngLat = [lng, lat];
+        if (inl) inl.value = "Current location (" + lat.toFixed(3) + ", " + lng.toFixed(3) + ")";
+        document.getElementById("locSearchInput").value = pendingCity;
+        if (btn) btn.querySelector("span").textContent = "Current location ✓";
+        try {
+          localStorage.setItem("bazar-location", JSON.stringify({
+            label: "Current location",
+            town: "Current location",
+            district: "port_louis",
+            lngLat: pendingLngLat,
+            isGps: true
+          }));
+        } catch (e) {}
+        renderShopsDirectory();
+      }, function () {
+        if (btn) btn.querySelector("span").textContent = "Current location";
+        openLoc();
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    }
 
     function miniMapStyleUrl() {
       return document.documentElement.getAttribute("data-theme") === "dark"
@@ -2003,13 +2278,15 @@
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(function (pos) {
         var lat = pos.coords.latitude, lng = pos.coords.longitude;
-        pendingCity = "My GPS Location";
+        pendingCity = "Current location";
         pendingLngLat = [lng, lat];
         document.getElementById("locSearchInput").value = pendingCity;
+        syncInlineLocationDisplay("Current location (" + lat.toFixed(3) + ", " + lng.toFixed(3) + ")");
         if (miniMap && miniPin) {
           miniMap.flyTo({ center: [lng, lat], zoom: 14, duration: 800 });
           miniPin.setLngLat([lng, lat]);
         }
+        renderShopsDirectory();
       });
     }
 
@@ -2080,6 +2357,7 @@
       var val = document.getElementById("locSearchInput").value.trim();
       var finalLoc = val || pendingCity;
       document.getElementById("loc-city").textContent = finalLoc;
+      syncInlineLocationDisplay(finalLoc);
       var cleanTown = finalLoc.replace(/,\s*Mauritius$/i, "").trim() || "Port Louis";
       var townInput = document.getElementById("coTown");
       if (townInput && !/^Pinned\s*\(/i.test(cleanTown)) townInput.value = cleanTown;
@@ -2096,7 +2374,9 @@
           lngLat: pendingLngLat
         }));
       } catch (e) {}
-      document.getElementById("locDialog").close();
+      var locDlg = document.getElementById("locDialog");
+      if (locDlg && locDlg.open) locDlg.close();
+      renderShopsDirectory();
     }
 
     function changeDeliveryLocationFromDrawer() {
@@ -2123,6 +2403,7 @@
           if (Array.isArray(savedLoc.lngLat) && savedLoc.lngLat.length === 2) pendingLngLat = savedLoc.lngLat;
           var locCity = document.getElementById("loc-city");
           if (locCity) locCity.textContent = savedLoc.label;
+          syncInlineLocationDisplay(savedLoc.label);
           var locInp = document.getElementById("locSearchInput");
           if (locInp) locInp.value = savedLoc.label;
           var dest = document.getElementById("delivDestLabel");
@@ -2519,6 +2800,10 @@
     function onPaymentMethodChange() {
       var checked = document.querySelector('input[name="paymentMethod"]:checked');
       var val = checked ? checked.value : "cash_on_delivery";
+      document.querySelectorAll("#coPayMethodList .pay-method-card").forEach(function (lbl) {
+        var inp = lbl.querySelector("input");
+        lbl.classList.toggle("is-selected", Boolean(inp && inp.checked));
+      });
       var hint = document.getElementById("payMethodHint");
       var juiceBox = document.getElementById("juiceRefGroup");
       if (val === "mcb_juice") {
@@ -3065,25 +3350,39 @@
       renderReviews();
     }
 
-    // Staggered Scroll-Reveal on Shop & Product Cards
+    // Staggered Scroll-Reveal on Mobile Phones, Tablets & Desktops
     (function initScrollReveal() {
       var els = document.querySelectorAll(".reveal-up");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      var userReduced = document.documentElement.getAttribute("data-motion") === "reduce";
+      if (userReduced || !("IntersectionObserver" in window)) {
         els.forEach(function (el) { el.classList.add("in-view"); });
         return;
       }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en, i) {
           if (en.isIntersecting) {
-            en.target.style.transitionDelay = ((i % 5) * 0.06) + "s";
+            en.target.style.transitionDelay = ((i % 4) * 0.055) + "s";
             en.target.classList.add("in-view");
             io.unobserve(en.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.06, rootMargin: "0px 0px -18px 0px" });
       els.forEach(function (el) { io.observe(el); });
+
+      // Phone scroll fallback so reveals always fire smoothly on touch scrolling
+      function checkMobileReveals() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        els.forEach(function (el) {
+          if (el.classList.contains("in-view")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add("in-view");
+        });
+      }
+      window.addEventListener("scroll", checkMobileReveals, { passive: true });
+      setTimeout(checkMobileReveals, 140);
     })();
     renderCart();
+    renderBookableServices();
     renderShopsDirectory();
 
     // Direct Customer ↔ Shop / Business Owner Messaging
@@ -3229,21 +3528,42 @@
       openShopThread(activeThreadId);
     }
 
-    // Bazar Assist AI Side Panel (Single retained AI button on Customer Dashboard)
+    // Compact Bottom Bazar Assist Pop-Up (Friendly, Simple, Spaced Lines + Voice Support)
     var customerAssist = {
-      greeting: "Bonzour! I'm Bazar Assist. Ask me to discover businesses near you, find secondhand deals, or message a shop.",
+      greeting: "👋 Bonzour! I'm **Bazar Assist**.\n\n🛍️ Ask me to find shops near your location\n🗓️ Book any service in 2 taps\n💬 Or tap the mic to speak!",
       chips: [
-        { q: "Open near me", a: "3 verified shops are open near Port Louis & Curepipe: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), and Chelsea's Cup N Cake (1.1 km)." },
-        { q: "Secondhand deals", a: "Top pre-loved finds nearby: iPhone 13 128GB (Rs 18,500 at St Jean Tech Hub) & vintage home pieces in Quatre Bornes." },
-        { q: "Under Rs 500", a: "Top picks under Rs 500: La Flore Boodhoo samoussas (Rs 180), Le Fournil butter croissants (Rs 280), Dodo Café roasted beans (Rs 420)." },
-        { q: "Ask a shop about delivery", a: "Tell me which shop or item you like and I'll send your enquiry directly (in English, French, or Kreol)." }
+        {
+          q: "Open near me",
+          a: "🟢 **Open right now near you:**\n\n📚 **Bookcourt Caudan** — Port Louis (0.5 km)\n☕ **Artisan Coffee** — Bagatelle Mall (0.8 km)\n🍰 **Chelsea's Cup N Cake** — Curepipe (1.1 km)"
+        },
+        {
+          q: "Book a service",
+          a: "🗓️ **Popular services with open slots today:**\n\n🛠️ **MK Smart Life Ltd** — CCTV & Smart Home (Free survey)\n🚕 **Nou Taxi Mauritius** — SSR Airport Transfer (Rs 1,600)\n💆 **Johaness Spa** — Bagatelle Mall (From Rs 1,600)\n🔧 **SOS Maison Ltd** — Plumbing, AC & Electrical"
+        },
+        {
+          q: "Under Rs 500",
+          a: "💸 **Top local picks under Rs 500:**\n\n🥟 **La Flore Boodhoo** — Samoussas box of 12 (Rs 180)\n🥐 **Le Fournil Bakery** — Butter croissants (Rs 280)\n☕ **Artisan Coffee** — Roasted beans 250g (Rs 420)"
+        },
+        {
+          q: "Delivery options",
+          a: "🚚 **Island-wide delivery across Mauritius:**\n\n⚡ **Express (35–45 min):** Rs 95\n📦 **Same-Day Standard:** Rs 60\n🎉 **FREE delivery** on orders from Rs 1,500!"
+        }
       ]
     };
 
     function openAssist() {
+      var nudge = document.getElementById("assistNudge");
+      if (nudge) nudge.classList.add("hidden");
       var log = document.getElementById("chatLog");
       if (!log.children.length) {
-        log.innerHTML = '<div class="bubble bubble--bot">' + customerAssist.greeting + '</div>';
+        var b0 = document.createElement("div");
+        b0.className = "bubble bubble--bot";
+        if (window.BazarAI && window.BazarAI.renderFormatted) {
+          window.BazarAI.renderFormatted(b0, customerAssist.greeting);
+        } else {
+          b0.textContent = customerAssist.greeting;
+        }
+        log.appendChild(b0);
         var chips = document.getElementById("chatChips");
         chips.innerHTML = "";
         customerAssist.chips.forEach(function (c) {
@@ -3439,7 +3759,7 @@
         el.style.display = (view === "all" || (map[view] && map[view].indexOf(id) > -1)) ? "" : "none";
       });
       if (view === "shops") { showAllInAllMode = true; renderShopsDirectory(); }
-      if (view === "services") { selectShopCategory("salons", false); }
+      if (view === "services") { showAllServicesMode = true; filterBookServices("all"); }
     }
 
     // Support cross-screen deep links (?drawer=orders|messages|notifications, ?filter=saved, ?cat=...)
