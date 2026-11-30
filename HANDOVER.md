@@ -32,6 +32,7 @@
 | `public/map.html` | **Live Mauritius Shop Map (`/map.html`)**: Interactive island-wide map & distance routing for all 55+ real shops and malls. |
 | `public/shops-data.js` | **55 Real Mauritian Shops & Services Dataset**: Synced across 9 categories (`food`, `fashion`, `salons`, `electronics`, `home`, `books`, `auto`, `kids`, `repairs`), including malls & local services (*MK Smart Life*, *Nou Taxi*, *SOS Maison*, *Fix-men*, *Johaness Spa*, *Artisan Coffee*, *Bookcourt*, *iShop*, *Galaxy*, *Espace Maison*, etc.). |
 | `public/brand.css` & `public/app.css` | Shared light/dark design tokens, segmented `.top-nav` button pills, `.app-view-tabs`, and floating `.tab-bar` dock. *(Note: `.btn-lime` / `.cat-btn--lime` enforce `#0e0e0c !important` text in `brand.css`.)* |
+| `public/bazar-assist.css`, `public/bazar-fab-menu.js`, `public/bazar-welcome.js` | Shared bottom AI sheet + launcher, round ☰ quick menu, one-time welcome splash and time-of-day greeting. |
 | `public/i18n.js` & `public/edit-text.js` | Trilingual EN/FR/Kreol dictionary + top-bar theme toggle, account avatar menu, and PWA install prompt. |
 
 ### Next.js App Router & APIs (`src/`)
@@ -54,11 +55,19 @@
 - `bazar-motion`: `"reduce"` when user explicitly disables animations inside Bazar *(Always check `document.documentElement.getAttribute("data-motion") === "reduce"` rather than OS `prefers-reduced-motion`, which Windows laptops often set when desktop window effects are disabled.)*
 - `bazar-orders`: Shared customer → merchant order & delivery queue (`home.html` ↔ `dashboard.html`)
 - `bazar-bookings` & `bazar-booking-config`: Shared 2-step service appointments & slot settings (`home.html` / `/s/[slug]` ↔ `dashboard.html`)
+- `bazar-welcome-pending` (`{role, name, at}`, set at sign-up), `bazar-welcomed-buyer` / `bazar-welcomed-business` (splash shown once), `bazar-user-name` (buyer first name for greetings)
 - `bazar-dash-ledger-v1` & `bazar-dash-products-v1`: Merchant invoices/expenses ledger & live stock manager (`dashboard.html` ↔ `insights.html`)
 
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **Calm UI, bottom AI sheet, welcome & greetings, real filters (2026-11-30)**:
+  - **Bottom pop-up AI (`public/bazar-assist.css`)**: Business AI (`dashboard.html` `#bizAiDialog`) and customer Bazar Assist (`home.html` `#assistDialog`) are now the dark `.ai-sheet` bottom sheet (glowing orb, "Hello <name>", "How can I help you today?", glass "Ask anything…" bar with mic, scrolling chips). Opened by the `.ai-launch` pill (bottom-right). The old nudge bubble, `assist-dock` and the side delivery tab were removed from home.
+  - **Round ☰ quick menu (`public/bazar-fab-menu.js` + styles in `bazar-assist.css`)**: `BazarFabMenu.init({items})` / `setBadge(id, n)`. Home: Cart & delivery (badge), My orders, Saved items, Shop map, Resell. Dashboard: New invoice, Add product / Booking setup, Upload brochure, Orders/Bookings, View my shop. On phones (<720px) the dashboard header buttons are hidden and live in this menu.
+  - **Welcome + greetings (`public/bazar-welcome.js`, now loaded in `<head>` of home + dashboard)**: one-time full-screen "Welcome, <name>" splash after sign-up (`bazar-welcome-pending` set by `auth.html` / `onboarding.html`; `bazar-welcomed-<role>` stops repeats) and a small "Good morning/afternoon/evening, <first name or shop name>" line (`[data-bazar-greeting]`) at the top of home and dashboard. EN/FR/Kreol.
+  - **Home filters (`home.html`)**: one filter state (`homeFilterState`, `shopMatchesFilters`) drives shops, bookable services and products; products have `data-cat` and matching shops' items fill in; `#filterSummary` shows counts + "Clear filters"; category counts come from `shops-data.js`. Hero is taller (≈357px on a 390px phone, 420–460px larger) with a lighter overlay.
+  - **Cart delivery (`home.html`)**: "How do you want it?" list — Grabbit Express (recommended, pre-selected) → Grabbit Same-Day → Pick up at the shop. Still sends `deliveryTier` express/standard/pickup (the API only accepts those).
+  - **Resell (`resell.html`)**: search covers title, description, specs, category, condition, seller, town; sort by Popular, Latest, Price low→high / high→low, Nearest (from the chosen town or saved `bazar-location`, shows km) and Category (grouped headings); real category counts; Home tile added; empty state; fixed sideways scroll on phones (`.fab-hero-grid > * { min-width: 0 }`).
 - **AI language + caption skill (2026-11-30)**: `src/lib/ai/language.ts` (strict app-language rule), `fallback-text.ts` (EN/FR/Kreol offline replies), `captions.ts` + `skills/social-captions/SKILL.md` (shipped via `outputFileTracingIncludes`), new `POST /api/ai/caption` used by `resell.html` (`generateAiPost`) and `dashboard.html` (`generateAiCaption`).
 - **AI cost protection (2026-11-30)**: `src/proxy.ts` + `src/lib/rate-limit.ts` limit POSTs to `/api/ai/*` to 20/min and 200/hour per IP (in memory, per server instance). `/api/ai/agent` no longer accepts `useProModel`.
 - **Simplified Merchant Dashboard, Category-Scoped Bookings vs Products, Brochure Stock Import & Logo Payment UI (2026-11-30)**:

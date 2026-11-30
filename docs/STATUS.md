@@ -6,6 +6,15 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, calm UI and AI sheet:** the Business AI and customer AI open as a
+dark bottom sheet like the reference picture. A round ☰ button holds cart,
+orders, saved items and dashboard shortcuts, so nothing else floats on the
+page. New users see "Welcome, name" once after signing up, and home and
+dashboard greet them by time of day. Home filters now work across shops,
+services and products; the cart offers Grabbit first; resell has full search
+and sorting by price, location and category. Build passes; tested in a desktop
+browser and a 390px frame, not on a real phone.
+
 **30 Nov, standard screen sizes:** home now uses small (<480px), medium
 (480–1023px) and large (1024px+) layouts. The EN label next to the flag is
 back. Tested from 320px to 1440px wide in a desktop browser: nothing overlaps

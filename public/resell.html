@@ -24,6 +24,7 @@
 
     /* ───── 1. FABRID-STYLE EDITORIAL RESELL HERO (Oversized bazar® type + notched quick-buy card) ───── */
     .fab-hero-wrap { padding-top: 14px; }
+    .fab-hero-grid > * { min-width: 0; }
     .fab-hero-grid {
       display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch;
     }
@@ -380,6 +381,12 @@
     .ads-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
     }
+    .ads-empty { grid-column: 1 / -1; padding: 22px; border-radius: 18px; border: 1px dashed var(--line); background: var(--card);
+      text-align: center; color: var(--muted); font-size: 13px; }
+    .ads-empty button { margin-top: 8px; font-weight: 800; text-decoration: underline; color: var(--black); }
+    .ads-group { grid-column: 1 / -1; margin: 8px 2px -4px; font-size: 13px; font-weight: 800; color: var(--black); letter-spacing: -0.01em; }
+    .ads-group small { font-weight: 600; color: var(--muted); margin-left: 6px; }
+    .feed-count { overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
     .ad-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 18px;
       overflow: hidden; display: flex; flex-direction: column; text-align: left;
@@ -1055,7 +1062,7 @@
           <option value="Moka">Moka</option>
           <option value="Vacoas">Vacoas</option>
         </select>
-        <input type="search" id="adQuery" placeholder="Search scooters, bikes, phones, laptops, furniture…" aria-label="Search secondhand listings" oninput="renderAds()">
+        <input type="search" id="adQuery" placeholder="Search items, brands, specs, towns or sellers…" aria-label="Search secondhand listings" oninput="renderAds()">
         <button type="button" class="bazar-mic-btn" style="margin-right:5px;" title="Speak to search" aria-label="Voice search secondhand items" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'adQuery', function(){ renderAds(); })">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
         </button>
@@ -1083,37 +1090,42 @@
       </div>
       <!-- Category Tiles (Real Isolated Studio Product Photos — Jiji / Amazon style) -->
       <div class="cat-strip" role="group" aria-label="Resell categories">
-        <button type="button" class="c-tile on" onclick="setCat(this, 'all')">
+        <button type="button" class="c-tile on" data-cat="all" onclick="setCat(this, 'all')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-earbuds.jpg" alt="All Gadgets & Deals"></span>
           <div><b>All Ads</b><br><small>142 items</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'phones')">
+        <button type="button" class="c-tile" data-cat="phones" onclick="setCat(this, 'phones')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-iphone.jpg" alt="Phones"></span>
           <div><b>Phones</b><br><small>42 ads</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'laptops')">
+        <button type="button" class="c-tile" data-cat="laptops" onclick="setCat(this, 'laptops')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-macbook.jpg" alt="Laptops & Tablets"></span>
           <div><b>Laptops</b><br><small>24 ads</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'audio')">
+        <button type="button" class="c-tile" data-cat="audio" onclick="setCat(this, 'audio')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-headphones.jpg" alt="Audio & Gadgets"></span>
           <div><b>Audio</b><br><small>28 ads</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'watches')">
+        <button type="button" class="c-tile" data-cat="watches" onclick="setCat(this, 'watches')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-watch.jpg" alt="Watches"></span>
           <div><b>Watches</b><br><small>16 ads</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'fashion')">
+        <button type="button" class="c-tile" data-cat="fashion" onclick="setCat(this, 'fashion')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-sneakers.jpg" alt="Sneakers & Fashion"></span>
           <div><b>Sneakers</b><br><small>19 ads</small></div>
         </button>
-        <button type="button" class="c-tile" onclick="setCat(this, 'vehicles')">
+        <button type="button" class="c-tile" data-cat="home" onclick="setCat(this, 'home')">
+          <span class="c-go" aria-hidden="true">↗</span>
+          <span class="c-ph"><img src="photos/resell-sofa.jpg" alt="Home &amp; Furniture"></span>
+          <div><b>Home</b><br><small>ads</small></div>
+        </button>
+        <button type="button" class="c-tile" data-cat="vehicles" onclick="setCat(this, 'vehicles')">
           <span class="c-go" aria-hidden="true">↗</span>
           <span class="c-ph"><img src="photos/resell-car.jpg" alt="Vehicles"></span>
           <div><b>Vehicles</b><br><small>13 ads</small></div>
@@ -1122,13 +1134,15 @@
 
       <!-- Shopease-Style Underline Sort Bar -->
       <div class="sort-bar">
-        <div class="sort-tabs" role="tablist">
-          <button type="button" class="on" onclick="setSort(this, 'trending')">Popular</button>
-          <button type="button" onclick="setSort(this, 'latest')">Latest</button>
-          <button type="button" onclick="setSort(this, 'low')">Price ↑</button>
-          <button type="button" onclick="setSort(this, 'high')">Price ↓</button>
+        <div class="sort-tabs" role="group" aria-label="Sort listings">
+          <button type="button" class="on" aria-pressed="true" onclick="setSort(this, 'trending')">Popular</button>
+          <button type="button" aria-pressed="false" onclick="setSort(this, 'latest')">Latest</button>
+          <button type="button" aria-pressed="false" onclick="setSort(this, 'low')">Price: low to high</button>
+          <button type="button" aria-pressed="false" onclick="setSort(this, 'high')">Price: high to low</button>
+          <button type="button" aria-pressed="false" onclick="setSort(this, 'near')">📍 Nearest</button>
+          <button type="button" aria-pressed="false" onclick="setSort(this, 'category')">Category</button>
         </div>
-        <span class="feed-count" id="feedTitle">8 Escrow deals</span>
+        <span class="feed-count" id="feedTitle" aria-live="polite">8 Escrow deals</span>
       </div>
 
       <!-- Listings Grid -->
@@ -2631,29 +2645,112 @@
 
     function setSort(btn, s) {
       activeSort = s;
-      btn.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); });
+      btn.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("on");
+      btn.setAttribute("aria-pressed", "true");
+      renderAds();
+    }
+
+    /* ── Search, category & location helpers ── */
+    var RESELL_CAT_LABELS = {
+      phones: "Phones & Tablets", laptops: "Computers & Gaming", audio: "Audio, TV & Cameras", watches: "Watches & Jewellery",
+      fashion: "Clothing, Shoes & Bags", home: "Home & Furniture", vehicles: "Vehicles & Scooters", kids: "Kids, Baby & Toys",
+      books: "Books, Sports & Musical", appliances: "Home Appliances", other: "Other"
+    };
+    function catLabel(c) { return RESELL_CAT_LABELS[c] || (c ? c.charAt(0).toUpperCase() + c.slice(1) : "Other"); }
+    // Approximate town centres [lng, lat] for "Nearest" sorting
+    var TOWN_LL = {
+      "port louis": [57.5012, -20.1609], "le caudan": [57.4977, -20.1600], "quatre bornes": [57.4790, -20.2654],
+      "rose hill": [57.4700, -20.2400], "beau bassin": [57.4670, -20.2280], "curepipe": [57.5197, -20.3163],
+      "moka": [57.4960, -20.2310], "bagatelle": [57.4950, -20.2250], "trianon": [57.4890, -20.2530], "tribeca": [57.4896, -20.2531],
+      "vacoas": [57.4783, -20.2981], "phoenix": [57.4975, -20.2840], "grand baie": [57.5800, -20.0130], "la croisette": [57.5810, -20.0060],
+      "flic en flac": [57.3710, -20.2740], "cascavelle": [57.3980, -20.2790], "tamarin": [57.3720, -20.3260], "mahebourg": [57.7000, -20.4080],
+      "mahébourg": [57.7000, -20.4080], "goodlands": [57.6430, -20.0350], "centre de flacq": [57.7140, -20.1900], "flacq": [57.7140, -20.1900],
+      "triolet": [57.5480, -20.0570], "pamplemousses": [57.5750, -20.1040], "plaine magnien": [57.6720, -20.4300]
+    };
+    function townLngLat(town) {
+      var t = String(town || "").toLowerCase();
+      var keys = Object.keys(TOWN_LL);
+      for (var i = 0; i < keys.length; i++) { if (t.indexOf(keys[i]) > -1) return TOWN_LL[keys[i]]; }
+      return null;
+    }
+    function nearOrigin() {
+      var area = document.getElementById("areaFilter").value;
+      if (area !== "all" && townLngLat(area)) return { ll: townLngLat(area), label: area };
+      try {
+        var loc = JSON.parse(localStorage.getItem("bazar-location") || "null");
+        if (loc && Array.isArray(loc.lngLat) && loc.lngLat.length === 2) return { ll: loc.lngLat, label: loc.isGps ? "your location" : (loc.town || loc.label || "your location") };
+        if (loc && townLngLat(loc.town || loc.label)) return { ll: townLngLat(loc.town || loc.label), label: loc.town || loc.label };
+      } catch (e) {}
+      return { ll: TOWN_LL["port louis"], label: "Port Louis" };
+    }
+    function kmBetween(a, b) {
+      if (!a || !b) return 999;
+      var R = 6371, r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLng = (b[0] - a[0]) * r;
+      var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    function adText(a) {
+      return [a.title, a.town, a.cat, catLabel(a.cat), a.cond, a.seller, a.desc || "", (a.specs || []).join(" "), "rs " + a.price].join(" ").toLowerCase();
+    }
+    function syncResellCounts() {
+      var counts = { all: ads.length };
+      ads.forEach(function (a) { counts[a.cat] = (counts[a.cat] || 0) + 1; });
+      document.querySelectorAll(".c-tile[data-cat]").forEach(function (t) {
+        var sm = t.querySelector("small"), n = counts[t.getAttribute("data-cat")] || 0;
+        if (sm) sm.textContent = n + (n === 1 ? " ad" : " ads");
+      });
+    }
+    function resetResellFilters() {
+      document.getElementById("adQuery").value = "";
+      document.getElementById("areaFilter").value = "all";
+      var allTile = document.querySelector('.c-tile[data-cat="all"]');
+      if (allTile) { setCat(allTile, "all"); return; }
+      activeCat = "all";
       renderAds();
     }
 
     function renderAds() {
       var q = (document.getElementById("adQuery").value || "").trim().toLowerCase();
       var area = document.getElementById("areaFilter").value;
+      var words = q.split(/\s+/).filter(Boolean);
       var list = ads.filter(function (a) {
         var cOk = activeCat === "all" || a.cat === activeCat;
-        var aOk = area === "all" || a.town === area;
-        var qOk = !q || a.title.toLowerCase().includes(q) || a.town.toLowerCase().includes(q);
+        var aOk = area === "all" || String(a.town || "").toLowerCase().indexOf(area.toLowerCase()) > -1;
+        var text = adText(a);
+        var qOk = words.every(function (w) { return text.indexOf(w) > -1; });
         return cOk && aOk && qOk;
       });
+      var origin = activeSort === "near" ? nearOrigin() : null;
+      if (origin) list.forEach(function (a) { a._km = kmBetween(origin.ll, townLngLat(a.town)); });
       if (activeSort === "low") list.sort(function (a, b) { return a.price - b.price; });
       if (activeSort === "high") list.sort(function (a, b) { return b.price - a.price; });
       if (activeSort === "latest") list.sort(function (a, b) { return b.id - a.id; });
+      if (activeSort === "near") list.sort(function (a, b) { return a._km - b._km || a.price - b.price; });
+      if (activeSort === "category") list.sort(function (a, b) { return catLabel(a.cat).localeCompare(catLabel(b.cat)) || a.price - b.price; });
 
       var grid = document.getElementById("adsGrid");
       grid.innerHTML = "";
-      document.getElementById("feedTitle").textContent = list.length + " Escrow deals";
+      syncResellCounts();
+      var feedTxt = list.length + (list.length === 1 ? " Escrow deal" : " Escrow deals");
+      if (origin) feedTxt += " · nearest to " + origin.label;
+      document.getElementById("feedTitle").textContent = feedTxt;
 
+      if (!list.length) {
+        grid.innerHTML = '<div class="ads-empty">No listings match' + (q ? ' “' + q.replace(/[<>&"]/g, "") + '”' : '') + ' with these filters.<br><button type="button" onclick="resetResellFilters()">Clear search &amp; filters</button></div>';
+        return;
+      }
+
+      var lastGroup = null;
       list.forEach(function (a, idx) {
+        if (activeSort === "category" && a.cat !== lastGroup) {
+          lastGroup = a.cat;
+          var gh = document.createElement("h3");
+          gh.className = "ads-group";
+          var n = list.filter(function (x) { return x.cat === a.cat; }).length;
+          gh.innerHTML = catLabel(a.cat).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "<small>" + n + (n === 1 ? " ad" : " ads") + "</small>";
+          grid.appendChild(gh);
+        }
         var disc = a.orig ? Math.round((1 - a.price / a.orig) * 100) : 0;
         var photosArr = (a.photos && a.photos.length) ? a.photos : [a.img];
         var card = document.createElement("article");
@@ -2681,7 +2778,7 @@
             '<button type="button" class="ad-open-btn">' + a.title + '</button>' +
             '<div class="ad-price">Rs ' + a.price.toLocaleString() + '</div>' +
             (disc > 0 ? '<div class="ad-disc-row"><span class="ad-disc">-' + disc + '% cheaper</span><span class="ad-orig">Market Rs ' + a.orig.toLocaleString() + '</span></div>' : '') +
-            '<div class="ad-meta"><svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg><span>' + a.town + '</span><span>•</span><span>★ <b>' + a.rating + '</b></span></div>' +
+            '<div class="ad-meta"><svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg><span>' + a.town + (activeSort === "near" && a._km < 900 ? ' · ' + (a._km < 1 ? '<1' : Math.round(a._km)) + ' km' : '') + '</span><span>•</span><span>★ <b>' + a.rating + '</b></span></div>' +
           '</div>';
         if (photosArr.length > 1) {
           var ab = card.querySelector(".ad-angle-btn");

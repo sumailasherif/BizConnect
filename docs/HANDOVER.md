@@ -1,6 +1,6 @@
 # Bazar handover
 
-_Last updated: 29 Nov 2026, with the landing page phone fixes (after `99841e8`)_
+_Last updated: 30 Nov 2026, with the calm UI / bottom AI sheet / filters work_
 
 Read this first in a new session. History and detail are in [STATUS.md](STATUS.md);
 the product spec is [spec.md](spec.md).
@@ -23,6 +23,18 @@ passed. **Not tried in a browser:** the live site, cart, checkout, merchant
 orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
+
+- **30 Nov, calm UI:** Business AI and customer AI are a dark bottom pop-up
+  sheet (`bazar-assist.css`), opened from an "Ask … AI" pill at the bottom
+  right. Secondary actions sit behind a round ☰ button bottom left
+  (`bazar-fab-menu.js`); no delivery tab or tips float on the page. A
+  one-time "Welcome, name" screen shows after sign-up, and home + dashboard
+  show a small "Good morning, name/shop" line (`bazar-welcome.js`). Home
+  search, category and quick filters now filter shops, services and products
+  together. The cart lists Grabbit Express first. Resell search covers every
+  field and sorts by price, nearest town and category. Tested in desktop
+  Chrome and in a 390px frame; the dashboard was tested in demo mode (it needs
+  sign-in). Not tried on a real phone.
 
 - Home (`public/home.html`): side delivery tab `.deliv-side-tab` is `hidden`
   (its JS still updates it safely); "Delivery & Cart" tab and "Delivery
@@ -58,7 +70,7 @@ Latest work:
 1. **Order security (fix first):** see the warning under "Orders and app tabs" in
    `STATUS.md`. The order code is already deployed.
 2. **Landing page claims:** "55+ verified shops", "4.9 Rated" and real business
-   names. The rule is that real brands appear only as unclaimed listings.
+   names (home hero and welcome screen no longer say "55+"). The rule is that real brands appear only as unclaimed listings.
 3. Invoices, scanned bills and dashboard products are saved on one device only.
 4. Products added in the dashboard don't appear on the public shop page.
 5. The Open/Closed switch doesn't change the shop page.
