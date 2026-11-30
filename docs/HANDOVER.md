@@ -26,8 +26,10 @@ Latest work:
 
 - Home (`public/home.html`): side delivery tab `.deliv-side-tab` is `hidden`
   (its JS still updates it safely); "Delivery & Cart" tab and "Delivery
-  options" link renamed to Cart. Compact search card under 900px, stacked under
-  380px; top bar icons shrink under 420px (overrides the i18n.js `has-code` width).
+  options" link renamed to Cart. **Breakpoints rule:** small < 480px (phones,
+  one field per row), medium 480–1023px (tablets, 2 columns), large 1024px+
+  (3 columns). Top bar keeps the EN label at all sizes; tested 320–1440px with
+  no overflow or overlap. Use these same breakpoints on other screens.
 - Resell page (`public/resell.html`): the scooter is gone from the top
   banner (now `resell-real-iphone-1.jpg`) and from the featured card (now the
   MacBook listing, `ads[3]`, Rs 58,000). Not checked in a browser.

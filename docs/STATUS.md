@@ -6,6 +6,11 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, standard screen sizes:** home now uses small (<480px), medium
+(480–1023px) and large (1024px+) layouts. The EN label next to the flag is
+back. Tested from 320px to 1440px wide in a desktop browser: nothing overlaps
+or scrolls sideways.
+
 **30 Nov, home page on phones:** the floating "Delivery · On" tab is hidden;
 delivery is chosen in the cart at checkout. The search card is smaller on
 phones (location and category share a row, GPS button is icon only) and the
