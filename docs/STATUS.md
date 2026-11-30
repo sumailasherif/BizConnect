@@ -6,6 +6,12 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, home page on phones:** the floating "Delivery · On" tab is hidden;
+delivery is chosen in the cart at checkout. The search card is smaller on
+phones (location and category share a row, GPS button is icon only) and the
+top bar no longer runs off narrow screens. Checked at 358px and 390px wide in
+a desktop browser, not on a real phone.
+
 **30 Nov, resell photos:** the resell top banner now shows the iPhone 13 Pro
 photo, and the small featured card shows the MacBook Pro listing (Rs 58,000)
 instead of the scooter. Not checked in a browser.

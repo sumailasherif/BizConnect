@@ -24,6 +24,10 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
+- Home (`public/home.html`): side delivery tab `.deliv-side-tab` is `hidden`
+  (its JS still updates it safely); "Delivery & Cart" tab and "Delivery
+  options" link renamed to Cart. Compact search card under 900px, stacked under
+  380px; top bar icons shrink under 420px (overrides the i18n.js `has-code` width).
 - Resell page (`public/resell.html`): the scooter is gone from the top
   banner (now `resell-real-iphone-1.jpg`) and from the featured card (now the
   MacBook listing, `ads[3]`, Rs 58,000). Not checked in a browser.
