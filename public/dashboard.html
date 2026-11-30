@@ -71,19 +71,104 @@
     .pop-menu svg { width: 18px; height: 18px; flex: none; }
     .pop-sep { height: 1px; background: var(--line); margin: 4px 6px; }
 
-    /* Clean, Calm Page Header */
-    .dash-head {
-      display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px;
-      padding: 18px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+    /* Merchant hero: greeting, live snapshot and the shop's own cover photo */
+    .dash-hero {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px;
+      align-items: stretch; margin-bottom: 18px; padding: 24px;
+      border-radius: 26px; border: 1px solid rgba(14, 14, 12, 0.09);
+      background: radial-gradient(130% 160% at 100% 0%, #eaff9a 0%, #f3fad8 42%, #ffffff 78%);
+      box-shadow: 0 22px 50px -42px rgba(14, 14, 12, .55);
     }
-    .dash-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .dash-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    /* Phones: header actions live in the round ☰ quick menu (bazar-fab-menu.js) to keep the page calm */
-    @media (max-width: 719px) { .dash-actions { display: none; } }
-    /* Small personal greeting line (bazar-welcome.js) */
-    .dash-greet { margin: 2px 2px 10px; }
-    .dash-greet:empty { display: none; }
+    :root[data-theme="dark"] .dash-hero {
+      border-color: rgba(255, 255, 255, .1);
+      background: radial-gradient(130% 160% at 100% 0%, #2c3608 0%, #1a1d12 46%, #111312 80%);
+    }
+    .dash-hero-copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; justify-content: center; }
+    .dash-hero-kicker {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #496100;
+    }
+    :root[data-theme="dark"] .dash-hero-kicker { color: #cdf45e; }
+    .dash-hero-kicker .status-pill-btn, .dash-hero-kicker .mode-chip { text-transform: none; letter-spacing: 0; }
+    .dash-hero-title {
+      margin: 0; font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.35rem); line-height: 1.06;
+      letter-spacing: -.045em; font-weight: 800; color: var(--black); text-wrap: balance;
+    }
+    .dash-hero-title span {
+      background: linear-gradient(transparent 62%, rgba(212, 245, 60, .85) 62%);
+      padding: 0 3px; border-radius: 2px;
+    }
+    :root[data-theme="dark"] .dash-hero-title span { background: linear-gradient(transparent 62%, rgba(212, 245, 60, .3) 62%); }
+    .dash-hero-sub { margin: 0; font-size: 14px; line-height: 1.5; color: var(--black-2); max-width: 48ch; text-wrap: pretty; }
+    .dash-hero-statusline { font-size: 11.5px; color: var(--muted); }
+    .dash-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill-btn--social { background: var(--card); border: 1px solid var(--line); color: var(--black); }
+    .pill-btn--social:hover { border-color: var(--black); }
+    .pill-btn--social svg { width: 16px; height: 16px; }
+    .dash-hero-art { position: relative; border-radius: 20px; overflow: hidden; min-height: 208px; background: #e7ead9; }
+    .dash-hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dash-hero-art::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(14, 14, 12, 0) 45%, rgba(14, 14, 12, .52) 100%);
+    }
+    .dash-hero-art-badge {
+      position: absolute; z-index: 1; left: 12px; bottom: 12px;
+      display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 24px);
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, .93); color: #0e0e0c;
+      font-size: 11.5px; font-weight: 700; backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+    }
+    .dash-hero-art-badge .live-dot { width: 7px; height: 7px; border-radius: 999px; background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, .16); }
+    .dash-hero-art-badge.closed .live-dot { background: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, .16); }
+    @media (max-width: 860px) {
+      .dash-hero { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+      .dash-hero-art { min-height: 148px; max-height: 180px; }
+    }
+    /* Phones: secondary header actions live in the round ☰ quick menu (bazar-fab-menu.js) */
+    @media (max-width: 719px) { .dash-hero-actions [data-hide-phone] { display: none; } }
+
+    /* Facebook & WhatsApp setup */
+    .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .social-card {
+      border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; background: var(--cream);
+    }
+    .social-card-head { display: flex; align-items: center; gap: 10px; }
+    .social-logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex: none; }
+    .social-logo--wa { background: #25D366; }
+    .social-logo--fb { background: #1877F2; }
+    .social-logo svg { width: 20px; height: 20px; }
+    .social-card-head b { display: block; font-size: 14px; letter-spacing: -.01em; }
+    .social-card-head small { display: block; color: var(--muted); font-size: 11.5px; }
+    .social-flag {
+      margin-left: auto; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      font-size: 10.5px; font-weight: 800; background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    }
+    .social-flag.on { background: rgba(22, 163, 74, .12); border-color: rgba(22, 163, 74, .3); color: #15803d; }
+    :root[data-theme="dark"] .social-flag.on { color: #86efac; }
+    .social-label { font-size: 11.5px; font-weight: 700; color: var(--black); }
+    .social-card input[type="tel"], .social-card input[type="url"], .social-card textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--card); font: inherit; font-size: 13px; color: var(--black);
+    }
+    .social-card textarea { resize: vertical; min-height: 62px; }
+    .social-input { height: 42px; width: 100%; background: var(--card); }
+    .social-input input { border: 0 !important; padding-left: 8px !important; background: transparent !important; }
+    .social-switch { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.4; color: var(--black-2); cursor: pointer; }
+    .social-switch input { width: 16px; height: 16px; margin-top: 1px; accent-color: #16a34a; flex: none; }
+    .pill-btn--wa { background: #25D366; color: #06301a; }
+    .pill-btn--fb { background: #1877F2; color: #fff; }
+    .social-save-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+    }
+    .social-save-bar #socialSaveNote { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .social-save-bar #socialSaveNote.ok { color: #15803d; }
+    .social-save-bar > div { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-quick-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 780px) { .social-grid { grid-template-columns: 1fr; } }
 
     .status-pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -412,7 +497,6 @@
     }
 
     @media (min-width: 720px) {
-      .dash-head { flex-direction: row; align-items: center; justify-content: space-between; }
       .profile-meta { display: block; }
       .kpi-row { grid-template-columns: repeat(4, 1fr); }
       .pay-method-grid { grid-template-columns: repeat(2, 1fr); }
@@ -554,29 +638,43 @@
 
   <main class="wrap">
 
-    <!-- PERSONAL GREETING (time of day + shop name, bazar-welcome.js) -->
-    <div class="dash-greet" data-bazar-greeting aria-live="polite"></div>
-
-    <!-- CLEAN BUSINESS HEADER -->
-    <div class="dash-head">
-      <div>
-        <div class="dash-title-row">
-          <h1 class="t-h1" id="dashShopTitle" data-text="dash.title">Dashboard</h1>
+    <!-- MERCHANT HERO: greeting, live snapshot and the shop's own cover photo -->
+    <section class="dash-hero" id="dashHero" aria-labelledby="dashHeroTitle">
+      <div class="dash-hero-copy">
+        <div class="dash-hero-kicker">
+          <span id="dashHeroDate">Today</span>
+          <span aria-hidden="true">·</span>
           <button type="button" class="status-pill-btn" id="storeToggleBtn" onclick="toggleStorefrontOpen()">
             <span class="dot" aria-hidden="true"></span>
             <span id="storeToggleLabel">Open</span>
           </button>
           <span class="mode-chip" id="bizModeBadge">Products Shop</span>
         </div>
-        <p id="storeStatusSub">Manage your products, customer orders, invoices, and accepted payment methods.</p>
+        <h1 class="dash-hero-title" id="dashHeroTitle">
+          <span id="dashHeroGreeting">Good afternoon</span>,
+          <span id="dashShopTitle" data-text="dash.title">your shop</span>
+        </h1>
+        <p class="dash-hero-sub" id="dashHeroSub">Your shop is ready — here is today at a glance.</p>
+        <span class="dash-hero-statusline" id="storeStatusSub">Accepting product orders, deliveries, invoices, and payments in Mauritius.</span>
+        <div class="dash-hero-actions">
+          <button type="button" class="pill-btn pill-btn--primary" onclick="openInvoice()">+ New Invoice</button>
+          <button type="button" class="pill-btn pill-btn--lime" id="hdrAddProdBtn" onclick="openProductModal()">+ Add Product</button>
+          <button type="button" class="pill-btn pill-btn--outline" id="hdrBrochureBtn" data-hide-phone onclick="openBrochureModal()">Upload Brochure</button>
+          <button type="button" class="pill-btn pill-btn--outline" id="hdrBookingCfgBtn" data-hide-phone hidden onclick="openBookingConfig()">⚙ Booking Setup</button>
+          <button type="button" class="pill-btn pill-btn--social" onclick="switchDashTab('social'); markSocialIntroSeen()">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+            Facebook &amp; WhatsApp
+          </button>
+        </div>
       </div>
-      <div class="dash-actions">
-        <button type="button" class="pill-btn pill-btn--lime" id="hdrAddProdBtn" onclick="openProductModal()">+ Add Product</button>
-        <button type="button" class="pill-btn pill-btn--outline" id="hdrBrochureBtn" onclick="openBrochureModal()">Upload Brochure</button>
-        <button type="button" class="pill-btn pill-btn--lime" id="hdrBookingCfgBtn" hidden onclick="openBookingConfig()">⚙ Booking Setup</button>
-        <button type="button" class="pill-btn pill-btn--primary" onclick="openInvoice()">+ New Invoice</button>
+      <div class="dash-hero-art">
+        <img id="dashHeroImg" src="photos/shop-chelseas.jpg" alt="Inside a Mauritian shop" width="1200" height="800" loading="eager" decoding="async">
+        <div class="dash-hero-art-badge" id="dashHeroArtBadge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="dashHeroArtLabel">Your shop is live</span>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- CLEAN WORKSPACE TABS (Tailored strictly to Product vs Service business) -->
     <div class="app-view-tabs" role="tablist" aria-label="Business workspace tabs" id="dashAppTabs" style="margin-bottom:16px;">
@@ -585,6 +683,7 @@
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" id="tabBtnDeliveries" data-dtab="deliveries" onclick="switchDashTab('deliveries', this)">Orders <span class="tab-cnt" id="tabCntDeliv">0</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" id="tabBtnBookings" data-dtab="bookings" hidden onclick="switchDashTab('bookings', this)">Bookings <span class="tab-cnt" id="tabCntBook">0</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="invoices" onclick="switchDashTab('invoices', this)">Invoices &amp; VAT</button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="social" onclick="switchDashTab('social', this)">Facebook &amp; WhatsApp</button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="settings" onclick="switchDashTab('settings', this)">Payments</button>
     </div>
 
@@ -802,15 +901,90 @@
 
         <div class="wa-contact-bar">
           <div class="wa-field-wrap">
-            <label for="bizWaNumber">Business WhatsApp (Mauritius)</label>
-            <div class="wa-input-box">
-              <span>+230</span>
-              <input type="tel" id="bizWaNumber" inputmode="tel" autocomplete="tel-national" placeholder="5 888 4444" oninput="saveSocialChannels()">
-            </div>
+            <b style="font-size:13px;">Facebook &amp; WhatsApp</b>
+            <span class="social-quick-sub" id="paySocialSummary">Not set up yet — add your WhatsApp number and Facebook page.</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="pill-btn pill-btn--social" onclick="switchDashTab('social')">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.36 9.36 0 0 1-1.43-4.99c0-5.18 4.22-9.39 9.41-9.39 2.51 0 4.87.98 6.65 2.76a9.33 9.33 0 0 1 2.75 6.64c0 5.18-4.22 9.39-9.41 9.39zM20.5 3.49A11.75 11.75 0 0 0 12.04 0C5.46 0 .11 5.34.11 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.94 11.94 0 0 0 5.73 1.46h.01c6.58 0 11.93-5.34 11.93-11.9 0-3.18-1.24-6.17-3.47-8.42z"/></svg>
+              Set up social
+            </button>
             <button type="button" class="pill-btn pill-btn--outline" onclick="shareShopFromDash(this)">Copy Shop Link</button>
             <a href="/s/chelseas" id="settingsPublicLink" class="pill-btn pill-btn--lime" style="text-decoration:none;">View Live Shop ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALL BUSINESSES: FACEBOOK & WHATSAPP SETUP -->
+      <section class="card" id="social" hidden aria-labelledby="socialHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="socialHeading">Facebook &amp; WhatsApp</h2>
+            <span class="card-sub">Connect your number and page once — then post products, prices and invoices in one tap.</span>
+          </div>
+          <span class="mode-chip" id="socialStatusChip">Not set up</span>
+        </div>
+
+        <div class="social-grid">
+          <!-- WhatsApp -->
+          <div class="social-card">
+            <div class="social-card-head">
+              <span class="social-logo social-logo--wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.36 9.36 0 0 1-1.43-4.99c0-5.18 4.22-9.39 9.41-9.39 2.51 0 4.87.98 6.65 2.76a9.33 9.33 0 0 1 2.75 6.64c0 5.18-4.22 9.39-9.41 9.39zM20.5 3.49A11.75 11.75 0 0 0 12.04 0C5.46 0 .11 5.34.11 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.94 11.94 0 0 0 5.73 1.46h.01c6.58 0 11.93-5.34 11.93-11.9 0-3.18-1.24-6.17-3.47-8.42z"/></svg>
+              </span>
+              <div>
+                <b>WhatsApp Business</b>
+                <small>Orders, invoices &amp; customer replies</small>
+              </div>
+              <span class="social-flag" id="waSetupFlag">Not connected</span>
+            </div>
+            <label class="social-label" for="socialWaNumber">WhatsApp number (Mauritius)</label>
+            <div class="wa-input-box social-input">
+              <span>+230</span>
+              <input type="tel" id="socialWaNumber" inputmode="tel" autocomplete="tel-national" placeholder="5 888 4444" oninput="markSocialDirty()">
+            </div>
+            <label class="social-label" for="socialWaMsg">Default message to customers</label>
+            <textarea id="socialWaMsg" rows="2" placeholder="Hello! Thanks for messaging {shop}. How can we help?" oninput="markSocialDirty()"></textarea>
+            <label class="social-switch">
+              <input type="checkbox" id="socialWaButton" checked onchange="markSocialDirty()">
+              Show a "Chat on WhatsApp" button on my shop page
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="pill-btn pill-btn--wa" onclick="testWhatsAppSetup()">Send test message ↗</button>
+              <button type="button" class="pill-btn pill-btn--outline" onclick="copyWhatsAppGreeting(this)">Copy greeting</button>
+            </div>
+          </div>
+
+          <!-- Facebook -->
+          <div class="social-card">
+            <div class="social-card-head">
+              <span class="social-logo social-logo--fb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+              </span>
+              <div>
+                <b>Facebook Page &amp; Marketplace</b>
+                <small>Post products to your page and Marketplace</small>
+              </div>
+              <span class="social-flag" id="fbSetupFlag">Not connected</span>
+            </div>
+            <label class="social-label" for="socialFbPage">Facebook Page link</label>
+            <input type="url" id="socialFbPage" placeholder="https://facebook.com/your-shop" oninput="markSocialDirty()">
+            <label class="social-switch">
+              <input type="checkbox" id="socialFbAuto" onchange="markSocialDirty()">
+              Tick "Marketplace" automatically when sharing a new product
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="pill-btn pill-btn--fb" onclick="openFacebookSetup()">Open my Facebook page ↗</button>
+              <button type="button" class="pill-btn pill-btn--outline" onclick="copyShopSocialPost(this)">Copy shop post</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-save-bar">
+          <span id="socialSaveNote">Not set up yet — add your details and save once.</span>
+          <div>
+            <button type="button" class="pill-btn pill-btn--outline" onclick="copyShopSocialPost(this)">Copy ready-made post</button>
+            <button type="button" class="pill-btn pill-btn--primary" id="socialSaveBtn" onclick="saveSocialSetup(this)">Save setup</button>
           </div>
         </div>
       </section>
@@ -1660,6 +1834,96 @@
       });
     }
 
+    /* ═════════ Merchant hero: greeting, live snapshot & real shop photo ═════════ */
+    var HERO_CAT_IMAGES = {
+      food: "photos/cat-restaurants.jpg",
+      salons: "photos/cat-beauty.jpg",
+      fashion: "photos/cat-fashion.jpg",
+      phones: "photos/cat-electronics.jpg",
+      home: "photos/cat-home-living.jpg",
+      kids: "photos/cat-kids.jpg",
+      services: "photos/cat-repairs.jpg",
+      vehicles: "photos/cat-car-rental.jpg"
+    };
+
+    function heroImageForShop(shop) {
+      if (shop && shop.cover_url) return shop.cover_url;
+      var hay = [
+        shop && shop.category && shop.category.slug,
+        shop && shop.category && shop.category.name_en,
+        shop && shop.slug,
+        shop && shop.name
+      ].join(" ").toLowerCase();
+      if (/cake|baker|patiss|pastry|snack|cater|food|restaurant|cafe|coffee|juice|grocery|epicerie/.test(hay)) return "photos/cat-restaurants.jpg";
+      if (/hair|beauty|salon|spa|barber|nail|kwafir/.test(hay)) return "photos/cat-beauty.jpg";
+      if (/fashion|cloth|tailor|boutique|shoe|bag/.test(hay)) return "photos/cat-fashion.jpg";
+      if (/phone|tech|laptop|electronic|computer/.test(hay)) return "photos/cat-electronics.jpg";
+      if (/home|garden|furniture|decor|soap|flower|gift/.test(hay)) return "photos/cat-home-living.jpg";
+      if (/kid|baby|toy/.test(hay)) return "photos/cat-kids.jpg";
+      if (/car|vehicle|rental|scooter|auto|garage/.test(hay)) return "photos/cat-car-rental.jpg";
+      if (/repair|service|plumb|clean|taxi|fix/.test(hay)) return "photos/cat-repairs.jpg";
+      return "photos/shop-chelseas.jpg";
+    }
+
+    function dashPartOfDay() {
+      var h = new Date().getHours();
+      if (h >= 5 && h < 12) return "morning";
+      if (h >= 12 && h < 17) return "afternoon";
+      return "evening";
+    }
+
+    function dashGreetingText() {
+      if (window.BazarWelcome && window.BazarWelcome.greeting) {
+        var g = window.BazarWelcome.greeting("", "business");
+        if (g) return g;
+      }
+      var pod = dashPartOfDay();
+      return pod === "morning" ? "Good morning" : pod === "afternoon" ? "Good afternoon" : "Good evening";
+    }
+
+    function dashHeroSubline() {
+      var m = liveMetricsSnapshot || {};
+      var isOpen = true;
+      try { isOpen = localStorage.getItem(STORE_OPEN_KEY) !== "closed"; } catch (e) {}
+      var lead = isOpen ? "You're open and ready" : "Your shop is paused right now";
+      var bits = [];
+      if (isServiceBusiness) {
+        var pendingBk = getBookings().filter(function (b) { return b.status !== "confirmed"; }).length;
+        bits.push(pendingBk ? pendingBk + (pendingBk === 1 ? " booking to confirm" : " bookings to confirm") : "No bookings waiting");
+      } else {
+        var active = getOrders().filter(function (o) { return o.status !== "delivered"; }).length;
+        bits.push(active ? active + (active === 1 ? " order to pack" : " orders to pack") : "No orders waiting");
+      }
+      bits.push(Number(m.revenueMur) > 0 ? shortRs(m.revenueMur) + " in sales this month" : "No sales logged yet this month");
+      if (!isServiceBusiness) bits.push(PRODUCTS.length + (PRODUCTS.length === 1 ? " product in stock" : " products in stock"));
+      return lead + " — " + bits.join(" · ") + ".";
+    }
+
+    function renderDashHero() {
+      var el;
+      var isOpen = true;
+      try { isOpen = localStorage.getItem(STORE_OPEN_KEY) !== "closed"; } catch (e) {}
+      if ((el = document.getElementById("dashHeroDate"))) {
+        var l = "en";
+        try { l = localStorage.getItem("bazar-lang") || "en"; } catch (e) {}
+        el.textContent = new Date().toLocaleDateString(l === "fr" ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
+      }
+      if ((el = document.getElementById("dashHeroGreeting"))) el.textContent = dashGreetingText();
+      if ((el = document.getElementById("dashShopTitle"))) {
+        el.textContent = BUSINESS.name || "your shop";
+        el.removeAttribute("data-text");
+      }
+      if ((el = document.getElementById("dashHeroSub"))) el.textContent = dashHeroSubline();
+      if ((el = document.getElementById("dashHeroImg"))) {
+        var src = heroImageForShop(LIVE_SHOP);
+        if (el.getAttribute("src") !== src) el.setAttribute("src", src);
+        el.alt = "Inside " + (BUSINESS.name || "a Mauritian shop");
+      }
+      if ((el = document.getElementById("dashHeroArtLabel"))) el.textContent = isOpen ? "Your shop is live" : "Your shop is paused";
+      var badge = document.getElementById("dashHeroArtBadge");
+      if (badge) badge.classList.toggle("closed", !isOpen);
+    }
+
     function refreshDashboardMetrics() {
       var now = new Date();
       var mStart = iso(new Date(now.getFullYear(), now.getMonth(), 1));
@@ -1705,6 +1969,7 @@
       }
 
       renderTiKonsey(r, orders, bookings);
+      renderDashHero();
     }
 
     /* ═════════ Ti Konsey + Koudeme drawer (plain Rs, no jargon) ═════════ */
