@@ -61,7 +61,13 @@
 
 ---
 
-## 4. Latest Changes Completed (2026-11-30)
+## 4. Latest Changes Completed (2026-12-01)
+- **Landing Page Declutter (`public/business.html`, `public/app.css`, `public/edit-text.js`) (2026-12-01)**:
+  - **Clean Hero**: Removed the 2 promo tiles (AI Cross-Post & Real Profit in Rs), top pill, and floating `#heroFloatPill` (`★ 4.9 Rated`) over the hero image so the hero is strictly Headline + 1-line subtext + 2 CTA buttons + clean hero visual. Replaced `★★★★★` in `.trust-strip` with `55+ Local Shops`.
+  - **Merged Storefronts & Categories Strip**: Replaced the separate Trending Categories Bento and bottom Mauritius Storefronts Gallery with one 4-card `.market-gallery` strip (`Bookcourt · Le Caudan`, `Artisan Coffee · Bagatelle`, `Chelsea's Cup N Cake`, `Salons, Spas & Pros`).
+  - **Removed Duplicate Sections**: Removed the 3-Phone Sneak Peek (`DISCOVER. INVOICE. GROW.`), the Platform statement card (`That's BIZCONNECT`), and `#system` (`/ 01 / 02 / 03`).
+  - **Trimmed `#insights`**: Replaced the heavy Animated A4 PDF Printer + 3 KPI grid with a single clean Camera OCR & profit preview card linking to `dashboard.html` and `insights.html`, and removed unused PDF printer/counter JS.
+  - **Phone-Ready Brand Logo**: Rendered `/icons/bizconnect-logo-dark.png` inside `.logo` in both header and footer (and across all pages via `public/edit-text.js`), with `public/app.css` keeping a compact `24px` mobile-friendly header lockup.
 - **BizConnect. Rebrand & Official Brand Identity Rollout (2026-12-01)**:
   - **Clean Header & Logo Image Lockup**: Removed the moon/sun dark-mode toggle (`#themeToggleBtn` in `public/edit-text.js`) and the `#navCta` ("Get Started →") button next to the language switcher in `public/business.html`. Every `.logo` / `.auth-logo` now renders the official `public/icons/bizconnect-logo-dark.png` lockup on Obsidian Black (`#111111`), and `public/sw.js` was bumped to `bizconnect-v2` so cached old assets (`Install the Bazar app`, `BAZAR`) clear immediately.
   - **Brand Name & Tagline**: Rebranded user-facing copy, `<title>`, PWA manifest (`public/manifest.webmanifest`), Next.js layout (`src/app/layout.tsx`), storefronts (`src/app/s/[slug]/page.tsx`), PDF/receipt exports (`public/doc-tools.js`), trilingual copy (`public/i18n.js`), AI greetings (`public/bazar-welcome.js`, `public/bazar-ai-client.js`), and all `public/*.html` screens from `Bazar` to **BizConnect.** (*"Endless possibilities for business."*), while preserving internal `bazar-*` `localStorage` keys and JS globals so existing state/APIs remain intact.
