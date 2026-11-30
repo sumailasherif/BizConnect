@@ -26,7 +26,7 @@
 | --- | --- |
 | `public/business.html` | **Welcome / Landing Page (`/`)**: Clean light retail-app hero with 4.2s automatic fade + directional swipe carousel, mobile `touchstart`/`touchmove`/`touchend` thumb-follow swipe, `‹`/`›` arrows, 2 promo cards, seamless studio portrait (`photos/hero-shopper-light.jpg`), rotating island trust bar, 3-column *Explore Trending Categories* bento, horizontal-snap 3-Phone Sneak Peek (`DISCOVER. INVOICE. GROW.`), `/01 /02 /03` Bazar System cards, **Animated A4 PDF Print Business Breakdown** (`#pdfPrintStage` with `Nov 2026` / `Oct 2026` / `Q4 Summary` + `↻ Replay PDF Print`), Camera OCR laser preview, Dual-Mode *Bazar Assist* (`Business Mode` / `Customer Mode`), 4-card Mauritius Storefronts gallery, and clean 3-column footer + Legal/NPCC/AI Data Promise modal. |
 | `public/home.html` | **Buyer Marketplace (`/index.html`)**: 3×3 full-bleed high-res category photo grid (zero icons/outer whitespace), cover-banner + overlapping square logo shop cards, 2-step screenshot-matched **`Date and time`** service booking dialog (`Month` + week arrows, 6 vertical day pills, `Available/Chosen/Booked/Passed` legend, `Morning/Afternoon/Evening` 4-column time pills, WhatsApp confirmation), cart & checkout synced with `bazar-orders`. |
-| `public/dashboard.html` | **Merchant & Business App (`/dashboard.html`)**: Clean, decluttered workspace that strictly adapts by category (`type === "service"` shows **Service Calendar & Bookings** only; `type === "product"` shows **Products & Live Stock** + **Orders & Deliveries** only), **Upload Brochure / Hardcopy Stock Auto-Fill** (`#brochureDialog` + `POST /api/ai/brochure` + OCR/PDF fallback), Camera supplier bill OCR, Official 15% VAT Invoice generator + WhatsApp share, modern logo-based **Payment Options** (**MCB Juice**, **Visa & Mastercard**, **Blink**, **Cash on Delivery**), and Business AI Copilot. |
+| `public/dashboard.html` | **Merchant & Business App (`/dashboard.html`)**: Hero card with live greeting/snapshot + shop cover photo, **Facebook & WhatsApp setup** (number, greeting, storefront chat toggle, Facebook page, Marketplace-first sharing), clean workspace that strictly adapts by category (`type === "service"` shows **Service Calendar & Bookings** only; `type === "product"` shows **Products & Live Stock** + **Orders & Deliveries** only), **Upload Brochure / Hardcopy Stock Auto-Fill** (`#brochureDialog` + `POST /api/ai/brochure` + OCR/PDF fallback), Camera supplier bill OCR, Official 15% VAT Invoice generator + WhatsApp share, modern logo-based **Payment Options** (**MCB Juice**, **Visa & Mastercard**, **Blink**, **Cash on Delivery**), and Business AI Copilot. |
 | `public/insights.html` | **AI Insights, Glossary & Mauritius Tax Guide (`/insights.html`)**: Live metric-driven AI business insights, plain-English Business Glossary with `Ask AI →` deep-dives, MRA VAT guide (`15% Standard`, `0% Zero-rated`, `Exempt`) with official `mra.mu` links, and interactive Per-Product VAT Calculator. |
 | `public/resell.html` | **Peer-to-Peer Resell & Escrow (`/resell.html`)**: Inclusive multi-category listing creator (`Home & Appliances`, `Clothing, Shoes & Bags`, `Phones & Tablets`, `Computers & Gaming`, `Audio, TV & Cameras`, `Watches & Jewellery`, `Kids, Baby & Toys`, `Books, Sports & Musical`, `Vehicles & Scooters`, `Other / Custom`), dynamic Product Type + `<datalist>` suggestions, tailored spec dropdowns with `✎ Other / Type your own…` custom inputs on every field, custom buyer-question chips, Camera/photo AI listing generator (`/api/ai/listing`), Mauritius MUR market price check (`/api/ai/market-price`), and **1-tap AI Cross-Post to Facebook Marketplace & WhatsApp**. |
 | `public/map.html` | **Live Mauritius Shop Map (`/map.html`)**: Interactive island-wide map & distance routing for all 55+ real shops and malls. |
@@ -41,8 +41,8 @@
 | `src/app/s/[slug]/page.tsx` & `StorefrontActions.tsx` | Dynamic shop storefront with cover banner + overlapping logo badge, product cart actions, and 2-step **Date & Time** service booking modal. Uses a `1500ms` timeout fallback to `src/lib/showcase-shops.ts` when Supabase tables aren't provisioned. |
 | `src/lib/showcase-shops.ts` | TypeScript mirror of the 55 real Mauritian shops for SSR storefronts & API routes. |
 | `src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-data-skill.ts`, `src/lib/ai/bazar-agent-runner.ts` | **Real-Time DeepSeek AI Agent & Database Skill Engine**: Connects `deepseek-v4.1-flash` / `deepseek-v4-pro` (`https://opencode.ai/inference/go/openai/v1` with `User-Agent: bazar-mauritius-agent/1.0` + `x-opencode-session`) to 6 live server/client tools querying Supabase (`shops`, `categories`, `orders`, `bazar-orders-private`), all 55 Mauritian storefronts, 2-step booking slots, live merchant ledger/stock/15% MRA VAT, and MUR resale market benchmarks. |
-| `src/app/api/ai/agent/route.ts`, `src/app/api/ai/chat/route.ts`, `src/app/api/ai/business-chat/route.ts` | **SSE Streaming & JSON AI Endpoints**: Multi-step tool-calling + real-time token streaming (`POST /api/ai/agent`) consumed by `public/bazar-ai-client.js` across `business.html`, `home.html`, `dashboard.html`, and `insights.html`. |
-| `src/app/api/ai/listing/route.ts`, `src/app/api/ai/brochure/route.ts` & `src/app/api/ai/market-price/route.ts` | Multimodal DeepSeek photo listing generator, multi-item brochure/hardcopy stock extractor (`POST /api/ai/brochure` with OCR fallback), & MUR market price estimator across 10 product categories. |
+| `src/app/api/shops/route.ts` | Public shop directory (`GET`), shop creation (`POST`) and owner contact updates (`PATCH whatsappPhone`). |
+| `src/app/api/ai/agent/route.ts`, `src/app/api/ai/chat/route.ts`, `src/app/api/ai/business-chat/route.ts` | **SSE Streaming & JSON AI Endpoints**: Multi-step tool-calling + real-time token streaming (`POST /api/ai/agent`) consumed by `public/bazar-ai-client.js` across `business.html`, `home.html`, `dashboard.html`, and `insights.html`. || `src/app/api/ai/listing/route.ts`, `src/app/api/ai/brochure/route.ts` & `src/app/api/ai/market-price/route.ts` | Multimodal DeepSeek photo listing generator, multi-item brochure/hardcopy stock extractor (`POST /api/ai/brochure` with OCR fallback), & MUR market price estimator across 10 product categories. |
 | `.agents/skills/bazar-realtime-ai-agent/SKILL.md` | **Workspace AI Skill & Verifier**: Runbook + `scripts/verify-agent.mjs` for testing live DeepSeek tool-calling & Supabase streaming. |
 | `src/app/layout.tsx` | Root Next.js layout (`suppressHydrationWarning` on `<body>`, `lazyOnload` for `i18n.js` / `edit-text.js` to avoid React 19 hydration mismatches). |
 
@@ -57,10 +57,17 @@
 - `bazar-bookings` & `bazar-booking-config`: Shared 2-step service appointments & slot settings (`home.html` / `/s/[slug]` ↔ `dashboard.html`)
 - `bazar-welcome-pending` (`{role, name, at}`, set at sign-up), `bazar-welcomed-buyer` / `bazar-welcomed-business` (splash shown once), `bazar-user-name` (buyer first name for greetings)
 - `bazar-dash-ledger-v1` & `bazar-dash-products-v1`: Merchant invoices/expenses ledger & live stock manager (`dashboard.html` ↔ `insights.html`)
+- `bazar-social-channels:<shopId>`: Facebook & WhatsApp setup — `{ wa, fb, msg, showWa, autoFb }` (`dashboard.html`); WhatsApp number also saved to Supabase `shops.whatsapp_phone`
 
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **Dashboard hero redesign + Facebook & WhatsApp setup (2026-11-30, this session)**:
+  - `public/dashboard.html`: replaced the plain greeting + duplicate "Dashboard" header with one **merchant hero card** — date + Open/Closed pill + category chip, live greeting ("Good afternoon, <Shop>"), a real snapshot line built from the shop's own numbers ("You're open and ready — 5 orders to pack · Rs 31.8k in sales this month · 5 products in stock"), primary actions and a large photo on the right. The photo uses the shop's `cover_url` when set, otherwise a category image (`cat-restaurants/beauty/fashion/electronics/home-living/kids/repairs/car-rental`), with `photos/shop-chelseas.jpg` as the fallback. A floating "Your shop is live / paused" badge follows the Open/Closed toggle (`renderDashHero()`).
+  - New **Facebook & WhatsApp** section (its own workspace tab, drawer row, hero button and phone quick-menu item): WhatsApp number (`+230`), default customer greeting, "Chat on WhatsApp" storefront toggle, test-message + copy-greeting actions; Facebook Page link, Marketplace-first toggle and "Open my Facebook page" / "Copy shop post" actions. Saved per shop in `bazar-social-channels:<shopId>`; the WhatsApp number is also persisted to Supabase and the public shop page.
+  - Payments tab no longer carries the hidden WhatsApp field — it now shows a compact social summary + "Set up social" button.
+  - `src/app/api/shops/route.ts`: new **PATCH** handler (auth + same-origin) updating the signed-in owner's `whatsapp_phone` via `normalizeMuMobile`.
+
 - **Dashboard design review (2026-11-30)**: reviewed a reference "Concured" analytics screenshot. Verdict + the rules we keep are in **§5 Design Review Log** so the next session does not re-litigate them.
 - **Live DB directory, Koudeme, Ti Konsey & drawer (2026-11-30, this session)**:
   - Loaded the 30 real SMEs with `node --env-file=.env scripts/seed-smes.mjs` (33 live shops now, including owner-created ones). `GET /api/shops` serves DB shops + their visible products; Home and Map replace the hard-coded example cards/pins with it; `/s/[slug]` now reads real `products`; the dashboard loads and adds products through `GET/POST /api/products`.
@@ -143,6 +150,31 @@
 
 ---
 
-## 7. Quick Starter Prompt for Any New Session
+## 7. Open Tasks from the 2026-11-30 design session
+
+### A. Dashboard analytics (agreed, not built)
+Span the agreed spec in §5: KPI comparison lines (`vs same days last month`, green = better not up), a 30d / 90d / 12m switch on the revenue trend, and a ranked-bar *Top products* card (no donuts).
+**Blocker**: `public/dashboard.html` was rewritten by another session during this conversation (two commits landed mid-task). Confirm no other agent/editor is writing that file before editing it.
+
+### B. Payment details per method (not built)
+The owner configures only the methods they enable; each card reveals its own fields.
+- **MCB Juice**: business name + Juice mobile number.
+- **Blink**: business name + Blink number.
+- **Card**: optional bank / POS name + where it is accepted (shop, delivery).
+- **Bank transfer** (new 5th card): bank, account name, account number, IBAN/SWIFT, payment reference.
+- **Cash on delivery**: short instructions note.
+Store as `bazar-pay-config-v1:<shopId>` (localStorage, same pattern as ledger/stock) and keep `bazar-accepted-payments` in sync. Show the chosen method's details in the invoice WhatsApp text. Server-side follow-up: `shops.payment_config jsonb` + an owner-authenticated `PATCH /api/shops/[slug]`.
+
+### C. Landing page copy (plan agreed, not applied)
+`public/business.html` carries ~1,177 visible words — roughly double a landing page, and about 9 phone screens.
+- **Cut the duplicate story**: §2B "Before / With Bazar" repeats §3 "How Bazar works" (same 3-card rhythm, same claims). Keep one.
+- **Remove fake proof**: `★ 4.9 Rated` and the `★★★★★` trust strip have no source and break the no-fake-reviews rule → replace with "55 real Mauritian shops" / NPCC.
+- **Kill repetition**: "no spreadsheets" ×4, "in plain Rs" ×5, "one app" ×3, "real prices" ×4.
+- **Copy budget**: headline ≤ 12 words, sub ≤ 20, card line ≤ 12.
+- **Order**: hero → categories → live storefronts (proof) → how it works → owner tools → Koudeme/privacy → CTA.
+
+---
+
+## 8. Quick Starter Prompt for Any New Session
 Copy and paste into a new chat session:
 > *"Read `HANDOVER.md` first for full project context and rules, then help me with: [describe your next task]. Update `HANDOVER.md` when done."*

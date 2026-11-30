@@ -3,7 +3,7 @@ import { fail, guardWrite, ok, readJson } from "@/lib/api";
 import { isOwnMediaUrl, shopUrl } from "@/lib/shops";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { createShopSchema } from "@/lib/validation/shop";
+import { createShopSchema, normalizeMuMobile } from "@/lib/validation/shop";
 
 const TOWN_POINTS: Record<string, [number, number]> = {
   "port louis": [57.5012, -20.1609],
@@ -210,4 +210,35 @@ export async function POST(request: Request) {
   }
 
   return ok({ shop: { ...data, url: shopUrl(data.slug) } }, { status: 201 });
+}
+
+/**
+ * PATCH /api/shops
+ * Update the signed-in merchant's own shop contact details — currently the
+ * WhatsApp number used by the dashboard, storefront and shared invoices.
+ * Body: { whatsappPhone }
+ */
+export async function PATCH(request: Request) {
+  const blocked = guardWrite(request);
+  if (blocked) return blocked;
+
+  const user = await getUser();
+  if (!user) return fail(401, "notSignedIn");
+
+  const body = await readJson(request);
+  const phone = normalizeMuMobile(String(body.whatsappPhone ?? ""));
+  if (!phone) return fail(400, "validation", { errors: { whatsappPhone: "phoneFormat" } });
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("shops")
+    .update({ whatsapp_phone: phone })
+    .eq("owner_id", user.id)
+    .select("id, slug, name, whatsapp_phone")
+    .maybeSingle();
+
+  if (error) return fail(500, "generic");
+  if (!data) return fail(404, "noShop");
+
+  return ok({ shop: { ...data, url: shopUrl(data.slug) } });
 }
