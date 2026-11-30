@@ -132,30 +132,10 @@
   } catch {}
   if (initialStored !== "dark" && initialStored !== "light") initialStored = null;
 
-  var tBtn = document.getElementById("themeToggleBtn") || document.createElement("button");
-  tBtn.id = "themeToggleBtn";
-  tBtn.type = "button";
-  tBtn.setAttribute("data-editor", "");
-  tBtn.onclick = function () {
-    var next = currentResolvedTheme() === "dark" ? "light" : "dark";
-    var sys = systemPrefersDark() ? "dark" : "light";
-    writeKey(PALETTE_KEY, null); // the quick sun/moon switch goes back to plain Cream / Night
-    try {
-      if (next === sys) localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, next);
-    } catch {}
-    applyTheme(next === sys ? null : next);
-  };
-
-  // Mount inside the header action cluster so it never overlaps page buttons or map controls.
-  var host = document.querySelector(".app-bar .right, .ob-bar .right, .nav-right, #authTopRight");
-  if (host) {
-    if (!tBtn.parentNode) host.insertBefore(tBtn, host.firstChild);
-  } else if (!tBtn.parentNode) {
-    tBtn.classList.add("theme-floating");
-    document.body.appendChild(tBtn);
-  }
-  applyTheme(initialStored);
+  // Theme toggle button removed from top bar for a cleaner, noise-free light UI.
+  var existingThemeBtn = document.getElementById("themeToggleBtn");
+  if (existingThemeBtn && existingThemeBtn.parentNode) existingThemeBtn.parentNode.removeChild(existingThemeBtn);
+  applyTheme(initialStored || "light");
 
   window.addEventListener("storage", function (ev) {
     if (ev.key === THEME_KEY || ev.key === PALETTE_KEY) {
@@ -438,25 +418,12 @@
     syncCartBadge: syncSharedCartBadge
   };
 
-  /* ───── Official BizConnect. Brand Lockup across every .logo / [data-text="bar.logo"] ───── */
-  var BIZCONNECT_LOCKUP_SVG =
-    '<svg viewBox="0 0 186 44" width="116" height="27" fill="none" aria-hidden="true" style="display:block;height:24px;width:auto;">' +
-      '<path d="M2 9c12 0 20 5 28 10 6 4 12 5 27 5v6c-16 0-23-2-31-7-7-4-14-8-24-8V9Z" fill="#D9F933"/>' +
-      '<path d="M2 21c11 0 18 3 26 6 7 3 14 5 29 5v6c-15 0-22-2-31-5-8-3-14-6-24-6v-6Z" fill="#D9F933"/>' +
-      '<path d="M2 37c11-2 18-5 26-5 8 0 15 2 29 2v5c-13 0-20-2-29-2-8 0-14 3-26 5v-5Z" fill="#D9F933"/>' +
-      '<text x="64" y="15" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="-0.03em">Biz</text>' +
-      '<text x="63" y="36" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="21.5" font-weight="800" letter-spacing="-0.04em">C</text>' +
-      '<path d="M88 21a6.8 6.8 0 0 0-6.8 6.8c0 4.2 6.8 11.4 6.8 11.4s6.8-7.2 6.8-11.4A6.8 6.8 0 0 0 88 21Zm0 9.4a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z" fill="#D9F933"/>' +
-      '<text x="97" y="36" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,system-ui,sans-serif" font-size="21.5" font-weight="800" letter-spacing="-0.04em">nnect</text>' +
-      '<circle cx="164" cy="33" r="3.2" fill="#D9F933"/>' +
-    '</svg>' +
-    '<span class="visually-hidden">BizConnect</span>';
-
-  document.querySelectorAll('a.logo, [data-text="bar.logo"]').forEach(function (el) {
-    if (el.querySelector("svg")) return;
+  /* ───── Official BizConnect. Brand Lockup across every .logo / .auth-logo ───── */
+  document.querySelectorAll('a.logo, .auth-logo, [data-text="bar.logo"]').forEach(function (el) {
+    if (el.querySelector("img")) return;
     el.removeAttribute("data-text");
     el.setAttribute("aria-label", "BizConnect Home");
-    el.innerHTML = BIZCONNECT_LOCKUP_SVG;
+    el.innerHTML = '<img src="/icons/bizconnect-logo-dark.png" alt="BizConnect." style="height:24px;width:auto;display:block;">';
   });
 
   /* ───── Saved Copy Overrides (always applied if previously saved) ───── */

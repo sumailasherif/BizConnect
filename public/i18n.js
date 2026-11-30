@@ -195,7 +195,7 @@
   T("Monthly sales", "Ventes du mois", "Lavant sa mwa");
   T("48 Orders", "48 commandes", "48 komand");
   T("Rs 12.4K VAT", "TVA Rs 12,4K", "TVA Rs 12.4K");
-  T("BAZAR RECEIPT", "REÇU BAZAR", "RESI BAZAR");
+  T("BIZCONNECT RECEIPT", "REÇU BIZCONNECT", "RESI BIZCONNECT");
   T("AUTO INVOICE · MAURITIUS", "FACTURE AUTO · MAURICE", "FAKTIR OTOMATIK · MORIS");
   T("Shop:", "Boutique :", "Laboutik:");
   T("Subtotal:", "Sous-total :", "Sou-total:");
@@ -638,7 +638,7 @@
   /* ───────────── Resell (new design) ───────────── */
   T("BizConnect — Resell Marketplace & Escrow", "BizConnect — Revente et séquestre", "BizConnect — Revann ek eskrow");
   T("+ Sell Item", "+ Vendre", "+ Vann enn zafer");
-  T("bazar® Resell · Mauritius", "bazar® Revente · Maurice", "bazar® Revann · Moris");
+  T("BizConnect® Resell · Mauritius", "BizConnect® Revente · Maurice", "BizConnect® Revann · Moris");
   T("Browse", "Parcourir", "Get");
   T("My Escrow", "Mon séquestre", "Mo eskrow");
   T("01 · Peer-to-Peer Selling", "01 · Vente entre particuliers", "01 · Vann direk ant dimounn");

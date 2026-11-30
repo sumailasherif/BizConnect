@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bazar-v1";
+const VERSION = "bizconnect-v2";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -23,12 +23,12 @@ const PRECACHE = [
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Bazar — Offline</title>
-<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0e0e0c;color:#f6f3ea;
-font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}b{background:#d4f53c;color:#0e0e0c;
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>BizConnect — Offline</title>
+<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111111;color:#FFFFFF;
+font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}b{background:#D9F933;color:#111111;
 padding:4px 10px;border-radius:8px;font-size:1.25rem}h1{font-size:1.5rem;margin:20px 0 8px}p{color:#cbc5b5;margin:0 0 20px}
-button{background:#d4f53c;color:#0e0e0c;border:0;border-radius:999px;padding:14px 24px;font:700 1rem Inter,system-ui,sans-serif}</style>
-</head><body><main><b>bazar</b><h1>You're offline</h1><p>Check your connection, then try again.</p>
+button{background:#D9F933;color:#111111;border:0;border-radius:999px;padding:14px 24px;font:700 1rem Inter,system-ui,sans-serif}</style>
+</head><body><main><b>BizConnect.</b><h1>You're offline</h1><p>Check your connection, then try again.</p>
 <button onclick="location.reload()">Try again</button></main></body></html>`;
 
 self.addEventListener("install", (event) => {
