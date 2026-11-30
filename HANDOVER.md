@@ -59,6 +59,7 @@
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **AI cost protection (2026-11-30)**: `src/proxy.ts` + `src/lib/rate-limit.ts` limit POSTs to `/api/ai/*` to 20/min and 200/hour per IP (in memory, per server instance). `/api/ai/agent` no longer accepts `useProModel`.
 - **Email sign-in codes (2026-11-30)**: `otpSchema` and `auth.html` accept 6 to 8 digits (the Supabase project sends 8); wording no longer says "6-digit". Resend still needs a verified domain to email anyone but the account owner.
 1. **Real-Time DeepSeek AI Agent & Live Database Skill (`src/lib/ai/*`, `src/app/api/ai/agent/route.ts`, `public/bazar-ai-client.js`, `.agents/skills/bazar-realtime-ai-agent/SKILL.md`)**:
    - Connected DeepSeek (`deepseek-v4.1-flash` / `deepseek-v4-pro`) via the OpenCode Go endpoint (`https://opencode.ai/inference/go/openai/v1`) with documented `User-Agent: bazar-mauritius-agent/1.0`, stable `x-opencode-session` headers, `reasoning_effort: "low"`, and `reasoning_content` preservation across multi-turn tool calls.

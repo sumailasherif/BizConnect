@@ -26,8 +26,9 @@ Latest work:
 
 - AI agent with live data (`/api/ai/agent`), AI on the landing, home, dashboard
   and insights pages, and a wider resell listing form. Build passes, not tried
-  in a browser. **`/api/ai/agent` has no rate limit**, so anyone can spend AI
-  credit. Vercel needs the new `AI_BASE_URL` (see `.env.example`).
+  in a browser. AI routes now allow 20 calls a minute and 200 an hour per
+  visitor, counted per server instance, so also cap spending with the provider.
+  Vercel needs the new `AI_BASE_URL` (see `.env.example`).
 - Email codes: Bazar now accepts 6 to 8 digits (Supabase was sending 8). Not
   tried end to end. Resend needs a verified domain to reach other people.
 - Landing page phone layout and touch swipe fixes; build passes, not tried on a
