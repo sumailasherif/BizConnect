@@ -61,7 +61,7 @@ function homeCategory(slug: string | null | undefined, type: string | null | und
   if (/flower|gift|home|garden|furniture|decor|soap/.test(s)) return "home";
   if (/craft|jewel|fashion|tailor|cloth/.test(s)) return "fashion";
   if (/phone|tech|laptop|electronic/.test(s)) return "phones";
-  if (/repair|service|plumb|clean|auto|garage/.test(s)) return "repairs";
+  if (/repair|service|plumb|clean|auto|garage/.test(s)) return "services";
   if (/kid|baby|toy/.test(s)) return "kids";
   if (/car|vehicle|rental/.test(s)) return "vehicles";
   return type === "service" ? "services" : "home";

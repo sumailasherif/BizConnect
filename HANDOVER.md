@@ -61,6 +61,17 @@
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **Dashboard design review (2026-11-30)**: reviewed a reference "Concured" analytics screenshot. Verdict + the rules we keep are in **§5 Design Review Log** so the next session does not re-litigate them.
+- **Live DB directory, Koudeme, Ti Konsey & drawer (2026-11-30, this session)**:
+  - Loaded the 30 real SMEs with `node --env-file=.env scripts/seed-smes.mjs` (33 live shops now, including owner-created ones). `GET /api/shops` serves DB shops + their visible products; Home and Map replace the hard-coded example cards/pins with it; `/s/[slug]` now reads real `products`; the dashboard loads and adds products through `GET/POST /api/products`.
+  - Order security: the server resolves each item's shop and product from Supabase, rejects unknown shops/items, ignores browser-supplied prices, checks stock, and only the order's own shop may change its status (a merchant selling one item in a multi-shop cart can no longer move the whole order).
+  - Resell is now **cash on meetup only, no delivery** (hero, detail modal, seller description, Facebook/WhatsApp draft and chat replies updated).
+  - Renamed the assistant to **Koudeme** everywhere (landing, Home, Dashboard, Insights, AI prompts). Bottom-corner `.ai-launch` remains the entry point on Dashboard/Home; it is not inside the drawer.
+  - **Ti Konsey** card on the dashboard: one live Rs/% callout, `cardTitle`, `cardBody`, primary action, Dismiss/Next, Ask Koudeme. Uses `POST /api/ti-konsey` (no AI, no storage). Dismissals live in `bazar-ti-konsey-dismissed:<shopId>`.
+  - Slide-out shop drawer on the dashboard: Settings (shop/BRN/language/status), Business Glossary (7 plain-Rs terms) and Gov Portals (the six exact MRA / SME / NPCC / EDB links). Close button, backdrop click and Escape; Ask Koudeme closes the drawer and opens the bottom sheet with a pre-filled prompt.
+  - Landing copy overhaul: new hero + trust strip, Before/With Bazar, category heading/cards, system headings, profit-led tools, Koudeme privacy section, final CTA; removed the prominent AI Tax/VAT promo, VAT guide links and badges (the PDF VAT block is kept hidden for the live demo). EN/FR/Kreol entries added in `public/i18n.js`.
+  - New/changed files: `src/app/api/shops/route.ts` (GET), `src/app/api/products/route.ts`, `src/app/api/ti-konsey/route.ts`, `src/utils/evaluateTiKonsey.ts`, `src/data/tiKonseyPlaybooks.ts`, `src/lib/shops.ts` (`getShopProducts`), `src/lib/orders.ts`, `public/home.html`, `public/map.html`, `public/dashboard.html`, `public/business.html`, `public/resell.html`, `public/i18n.js`.
+  - **Demo shop created** with its own login: `demo@bazar.mu` / `BazarDemo2026!` → shop `Bazar Demo Bakery` (`/s/demo-bakery`), 5 products and 36 orders across the last 30 days. The dashboard seeds a matching local sales ledger on first login (`seedDemoLedger`, demo slugs only) so KPI cards, Ti Konsey and Insights have history immediately. Re-run `node --env-file=.env scripts/seed-demo-shop.mjs` to refresh it.
 - **Real-data groundwork (2026-11-30, not yet live in the app)**: `supabase/setup-catalog.sql`, `scripts/seed-smes.mjs` (30 real SMEs; `--dry-run`, `--remove`), and `setup-orders.sql` now uses `bazar_set_updated_at`. SQL still has to be run by the user. Agreed rules: no Google/Facebook photo copying (library or free-stock photos, initials logos), no fake reviews, individuals shown by surname + town with no street address.
 - **Calm UI, bottom AI sheet, welcome & greetings, real filters (2026-11-30)**:
   - **Bottom pop-up AI (`public/bazar-assist.css`)**: Business AI (`dashboard.html` `#bizAiDialog`) and customer Bazar Assist (`home.html` `#assistDialog`) are now the dark `.ai-sheet` bottom sheet (glowing orb, "Hello <name>", "How can I help you today?", glass "Ask anything…" bar with mic, scrolling chips). Opened by the `.ai-launch` pill (bottom-right). The old nudge bubble, `assist-dock` and the side delivery tab were removed from home.
@@ -91,7 +102,37 @@
 
 ---
 
-## 5. Dev Environment & Verification Commands
+## 5. Design Review Log — Dashboard UI (2026-11-30)
+
+**Reference reviewed**: "Concured" project-statistics screenshot — purple line chart + 4 gradient KPI cards + *Traffic Sources* / *Share of voice* donuts.
+**Verdict**: right skeleton, wrong skin for Bazar. Keep the layout, drop the neon.
+
+**Borrow**
+- Skeleton: one primary trend chart + 4 KPI cards + 2 breakdown cards, with a range switcher (30d / 90d / 6m / 12m).
+- Self-contained KPI cards: label → one big number → one comparison line.
+- Comparison deltas — but written "vs last month" and coloured by **better/worse**, not up/down.
+
+**Do not copy**
+- Decorative cyan/lilac/orange gradients on equal-weight KPI cards: colour carries no meaning, clashes with `#ffffff` / `#f3f4f6` / `--lime`, and white-on-light-cyan fails contrast.
+- Two donuts side by side. Use horizontal ranked bars + `%` instead (readable at 360px, translates cleanly to FR/Kreol).
+- Fake precision (`42.34%`, `00:03:27`, `326.60K`). Shops get `Rs 18,400` and whole counts.
+- Numbers that do not reconcile (donut centre says `12%` while the table rows 12/24/35/45 imply ~10%). One mismatched number discredits the whole screen.
+- A tooltip as the loudest element on load; label the latest point instead.
+
+**Decision for Bazar** (`public/dashboard.html`, `public/insights.html`)
+- Keep the existing calm white 4-metric strip: Revenue (month) · Net Profit · VAT Due (15%) · Active Orders/Bookings. **One** lime accent maximum.
+- Give each KPI one comparison line, e.g. `Rs 18,400 · ▲ 12% vs last month` (green = better, red = worse; never colour by arrow direction alone).
+- Range switcher scopes the revenue trend **and** the KPI comparison together.
+- Any remaining donut/gauge → ranked bars: Top products by Rs; Orders by status (New → Confirmed → Delivered).
+- Ti Konsey remains the only "what should I do" line. No fifth metric.
+- Phone (<720px): 2×2 KPI grid, charts stack vertically, no horizontal scroll; labels must survive long shop/product names.
+- First-run empty state: "No sales yet — share your shop link" with the WhatsApp/share action.
+
+**Open tasks if we implement**: delta lines in `kpiRevFoot` / `kpiProfFoot` / `kpiVatFoot`, a 30d·90d·12m switch driving the revenue chart, and a ranked-bar *Top products* block.
+
+---
+
+## 6. Dev Environment & Verification Commands
 - **Dev Server**: `npm run dev` on `http://localhost:3000` (check if port 3000 is already running before starting a duplicate process).
 - **Typecheck**: `npm run typecheck` (or `npx tsc --noEmit`)
 - **Inline HTML `<script>` Syntax Check**:
@@ -102,6 +143,6 @@
 
 ---
 
-## 6. Quick Starter Prompt for Any New Session
+## 7. Quick Starter Prompt for Any New Session
 Copy and paste into a new chat session:
 > *"Read `HANDOVER.md` first for full project context and rules, then help me with: [describe your next task]. Update `HANDOVER.md` when done."*

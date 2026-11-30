@@ -2858,6 +2858,47 @@
     }
     window.addEventListener("hashchange", openTabFromHash);
 
+    function seedDemoLedger() {
+      var items = [
+        ["Signature Chocolate Fudge Cake", 950],
+        ["Red Velvet Cupcakes (Box of 6)", 480],
+        ["Artisan Butter Croissants (Box of 4)", 280],
+        ["Mauritian Samoussas (Box of 12)", 180],
+        ["Single-Origin Roasted Coffee 250g", 420]
+      ];
+      var people = ["Sarah M.", "Kevin R.", "Priya S.", "Maya R.", "Walk-in", "Online order"];
+      var methods = ["MCB Juice", "Cash", "Card", "MCB Juice"];
+      var out = [], refNo = 2000;
+      var today = new Date();
+      for (var day = 45; day >= 0; day -= 1) {
+        var d = new Date(today);
+        d.setDate(d.getDate() - day);
+        var count = day % 7 === 0 ? 2 : 1;
+        for (var k = 0; k < count; k += 1) {
+          var item = items[(day + k) % items.length];
+          var qty = 1 + ((day + k) % 2);
+          var amount = item[1] * qty;
+          out.push({
+            date: iso(d), ref: "BZ-DEMO-" + (++refNo), type: "sale",
+            party: people[(day + k) % people.length], category: "Cakes & Snacks",
+            item: item[0], qty: qty, amount: amount, vat: vatOf(amount, 15),
+            method: methods[(day + k) % methods.length], status: "paid"
+          });
+        }
+        if (day % 7 === 0) {
+          out.push({
+            date: iso(d), ref: "SUP-DEMO-" + (++refNo), type: "expense",
+            party: "Moulin Supplies Ltd", category: "Ingredients",
+            amount: 2600 + (day % 5) * 300, vat: vatOf(3200, 15), method: "Bank transfer"
+          });
+        }
+      }
+      // Two open customer tabs make the Ti Konsey cash tip visible on first login.
+      out.push({ date: iso(new Date(today.getTime() - 9 * 86400000)), ref: "BZ-DEMO-" + (++refNo), type: "sale", party: "Hotel Le Palm", category: "Events", item: "Celebration cake", qty: 2, amount: 4500, vat: vatOf(4500, 15), method: "Bank transfer", status: "unpaid" });
+      out.push({ date: iso(new Date(today.getTime() - 7 * 86400000)), ref: "BZ-DEMO-" + (++refNo), type: "sale", party: "Café Nord", category: "Wholesale", item: "Pastry box", qty: 3, amount: 2300, vat: vatOf(2300, 15), method: "Bank transfer", status: "unpaid" });
+      return out;
+    }
+
     function goLive(shop) {
       LIVE_SHOP = shop;
       try { localStorage.setItem("bazar-dash-shop", shop.id); } catch (e) {}
@@ -2871,6 +2912,10 @@
       SOCIAL_KEY += ":" + shop.id;
 
       ledger = readList(LEDGER_KEY);
+      if (!ledger.length && /^demo-/.test(shop.slug || "")) {
+        ledger = seedDemoLedger();
+        persistLedger();
+      }
       invSeq = ledger.reduce(function (n, e) { var m = /^BZ-(\d+)$/.exec(e.ref); return m ? Math.max(n, Number(m[1])) : n; }, 1000);
       PRODUCTS.length = 0;
       readList(CATALOG_KEY).forEach(function (p) { PRODUCTS.push(p); });

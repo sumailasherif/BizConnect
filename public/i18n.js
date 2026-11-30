@@ -149,7 +149,7 @@
   T("↳ Get Started", "↳ Commencer", "↳ Koumanse");
   T("Send", "Envoyer", "Avoy");
   T("Close", "Fermer", "Ferme");
-  T("Koudeme", "IA business", "AI bisnis");
+  T("Koudeme", "Koudeme", "Koudeme");
   T("Discover Near You", "Découvrir autour de vous", "Dekouver pre kot ou");
   T("Open near me", "Ouvert près de moi", "Ouver pre kot mwa");
   T("VAT due?", "TVA due ?", "TVA pou pey?");
@@ -171,12 +171,12 @@
   T("Hyperlocal Discovery", "Découverte de proximité", "Dekouver pre kot ou");
   T("Port Louis · Open now", "Port Louis · Ouvert", "Port Louis · Ouver aster");
   T("Pereybere · Specialty coffee", "Pereybere · Café de spécialité", "Pereybere · Kafe spesialite");
-  T("Koudeme", "Koudeme · Double IA", "Koudeme · De AI");
+  T("Koudeme", "Koudeme", "Koudeme");
   T("Customer enquiry · 2s ago", "Demande client · il y a 2 s", "Demann kliyan · ena 2 segonn");
   T("“Fresh croissants or cakes open near Curepipe or Grand Baie?”", "« Des croissants frais ou des gâteaux ouverts près de Curepipe ou Grand Baie ? »", "“Ena kroisan fre ouswa gato ouver pre Curepipe ouswa Grand Baie?”");
   T("→ 3 shops open nearby.", "→ 3 boutiques ouvertes à proximité.", "→ 3 laboutik ouver pre kot ou.");
   T("Chelsea's Cup N Cake & Le Fournil deliver today.", "Chelsea's Cup N Cake et Le Fournil livrent aujourd'hui.", "Chelsea's Cup N Cake ek Le Fournil livre zordi.");
-  T("Koudeme · Owner view", "IA business · vue propriétaire", "AI bisnis · pou proprieter");
+  T("Koudeme · Owner view", "Koudeme · vue propriétaire", "Koudeme · propryeter");
   T("“VAT due this month?”", "« TVA due ce mois-ci ? »", "“Konbien TVA pou pey sa mwa-la?”");
   T("across 48 orders · 2 overdue invoices flagged.", "sur 48 commandes · 2 factures en retard signalées.", "lor 48 komand · 2 faktir anretar signale.");
   T("Mauritius AI Commerce Platform", "Plateforme de commerce IA de Maurice", "Platform komers AI Moris");
@@ -405,10 +405,10 @@
   T("My Resell Listings", "Mes annonces de revente", "Mo bann anons revann");
   T("Sign in / Switch Account", "Se connecter / Changer de compte", "Konekte / Sanz kont");
   T("Change location", "Changer de lieu", "Sanz landrwa");
-  T("Ask Bazar AI", "Demander à Bazar IA", "Demann Bazar AI");
-  T("Discover shops near you, ask Bazar AI in English, French or Kreol, and order with island-wide delivery.",
+  T("Ask Koudeme", "Demander à Bazar IA", "Demann Koudeme");
+  T("Discover shops near you, ask Koudeme in English, French or Kreol, and order with island-wide delivery.",
     "Découvrez des boutiques près de chez vous, interrogez Bazar IA en anglais, français ou créole, et commandez avec livraison dans toute l'île.",
-    "Dekouver laboutik pre kot ou, poz kestion Bazar AI an Angle, Franse ouswa Kreol, ek komande ar livrezon partou dan lil.");
+    "Dekouver laboutik pre kot ou, poz kestion Koudeme an Angle, Franse ouswa Kreol, ek komande ar livrezon partou dan lil.");
   T("Search shops, products, or ask AI...", "Cherchez des boutiques, des produits ou demandez à l'IA...", "Rod laboutik, prodwi, ouswa demann AI...");
   T("Search", "Rechercher", "Rod");
   T("Filters", "Filtres", "Filt");
@@ -1124,6 +1124,7 @@
   /* Landing page copy (30 Nov 2026): plain Mauritian Rs language, no tax-led wording */
   T("Built for Mauritius · EN · FR · Kreol", "Pensé pour Maurice · EN · FR · Kreol", "Fer Moris · EN · FR · Kreol");
   T("Find local shops you can actually", "Trouvez des commerces locaux vraiment", "Rod bann laboutik lokal ki vreman");
+  T("trust", "de confiance", "konfians");
   T(". Run yours without the chaos.", ". Gérez le vôtre sans stress.", ". Gere ou laboutik san brouyar.");
   T("Real prices, instant bookings, and verified Mauritian businesses near you — plus one simple app for owners to manage stock, WhatsApp orders, and profit without spreadsheets.", "Des prix réels, des réservations instantanées et des commerces mauriciens vérifiés près de chez vous — plus une app simple pour gérer stock, commandes WhatsApp et bénéfice sans tableurs.", "Vre pri, rezervasyon touswit ek bann bisnis Moris verifie kot ou — plis enn app senp pou zere stok, komand WhatsApp ek profi san tabour.");
   T("Explore Local Shops →", "Explorer les commerces →", "Get bann laboutik →");

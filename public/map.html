@@ -322,7 +322,7 @@
         </button>
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
-        <button type="button" class="map-cat-btn on" data-cat="all" onclick="filterMapCat('all')">All (55)</button>
+        <button type="button" class="map-cat-btn on" data-cat="all" id="mapAllCount" onclick="filterMapCat('all')">All</button>
         <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')">Food &amp; Cafés</button>
         <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
         <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Salons &amp; Spa</button>
@@ -557,6 +557,8 @@
           pinEls = {};
           buildShopPins();
           renderNearby();
+          var allBtn = document.getElementById("mapAllCount");
+          if (allBtn) allBtn.textContent = "All (" + shops.length + ")";
         })
         .catch(function () {});
     }
