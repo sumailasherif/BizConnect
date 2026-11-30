@@ -1195,7 +1195,7 @@
       </div>
 
       <div class="bento-cats">
-        <article class="bc-tall">
+        <article class="bc-tall reveal reveal-d1 scroll-pop" data-reveal>
           <img src="photos/cat-electronics.jpg" alt="Phones, Tech & Smart Security">
           <div class="bc-tags">
             <span class="bc-tag">Phones &amp; Tech</span>
@@ -1211,7 +1211,7 @@
         </article>
 
         <div class="bc-mid-stack">
-          <article class="bc-wide bc-wide--img-left">
+          <article class="bc-wide bc-wide--img-left reveal reveal-d2 scroll-pop" data-reveal>
             <img src="photos/cat-home-living.jpg" alt="Home and Mall Essentials">
             <div>
               <h3>Home, Malls &amp; Living</h3>
@@ -1220,17 +1220,17 @@
             </div>
           </article>
 
-          <article class="bc-wide">
+          <article class="bc-wide reveal reveal-d2 scroll-pop" data-reveal>
             <div>
-              <h3>Salons, Spas &amp; Services</h3>
-              <p>2-step Date &amp; Time booking at Johaness Spa, L'Occitane &amp; home pros.</p>
-              <a href="/s/zenspa" class="explore-pill">Book a slot →</a>
+              <h3>Book Services</h3>
+              <p>2-step Date &amp; Time booking for spas, salons, repairs, taxis &amp; home pros.</p>
+              <a href="index.html?cat=services" class="explore-pill">Book a service →</a>
             </div>
-            <img src="photos/cat-beauty.jpg" alt="Salons and Beauty">
+            <img src="photos/cat-beauty.jpg" alt="Salons and Services">
           </article>
         </div>
 
-        <article class="bc-tall bc-tall--lime">
+        <article class="bc-tall bc-tall--lime reveal reveal-d3 scroll-pop" data-reveal>
           <img src="photos/shop-chelseas.jpg" alt="Food, Cakes & Specialty Coffee">
           <div class="bc-tags">
             <span class="bc-tag">Food &amp; Cakes</span>
@@ -1602,21 +1602,24 @@
           </div>
         </div>
 
-        <div class="assist-box" aria-live="polite">
+        <div class="assist-box reveal reveal-d2" data-reveal aria-live="polite">
           <div class="assist-head">
-            <div class="assist-avatar" aria-hidden="true">AI</div>
+            <div class="assist-avatar" aria-hidden="true" style="font-weight:900;">m</div>
             <b style="font-size:13.5px;color:var(--black);">Bazar Assist · Mauritius</b>
             <span class="assist-badge" id="demo-badge">Business mode</span>
           </div>
 
           <div class="assist-log" id="demo-log">
-            <div class="msg msg--bot">Bonzour! I'm Bazar Assist. Ask me anything about your shop's profit, 15% MRA VAT due, overdue invoices, or customer replies.</div>
+            <div class="msg msg--bot">👋 Bonzour! I'm Bazar Assist. Ask me anything about your shop's sales, money kept, 15% VAT, or customer replies — in simple, clear words.</div>
           </div>
 
           <div class="assist-chips" id="demo-chips"></div>
 
           <form class="assist-form" onsubmit="sendDemoMsg(event)">
-            <input type="text" id="demo-input" placeholder="Ask about your business..." aria-label="Ask Bazar Assist">
+            <input type="text" id="demo-input" placeholder="Ask or tap mic to speak…" aria-label="Ask Bazar Assist">
+            <button type="button" class="bazar-mic-btn" title="Speak your question" aria-label="Voice input" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'demo-input', function(){ document.querySelector('#assist .assist-form').requestSubmit(); })">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
             <button type="submit" aria-label="Send">→</button>
           </form>
         </div>
@@ -2058,24 +2061,24 @@
     var demoData = {
       biz: {
         badge: "Business mode",
-        placeholder: "Ask about your business...",
-        greeting: "Bonzour! I'm Bazar Assist. Ask me anything about your shop's profit, 15% MRA VAT due, overdue invoices, or customer replies.",
+        placeholder: "Ask or tap mic to speak…",
+        greeting: "👋 Bonzour! I'm **Bazar Assist**.\n\n💰 Check your sales & money kept\n🧾 See your 15% VAT in plain words\n💬 Draft instant WhatsApp customer replies!",
         chips: [
-          { q: "VAT due?", a: "Estimated net MRA VAT due for November is Rs 12,450 (Rs 18,521 output VAT minus Rs 6,071 scanned supplier input VAT). Next filing: 20 Dec." },
-          { q: "My profit", a: "This month's net profit is Rs 84,200 (59.3% margin, +18% vs October). Top seller: Signature Chocolate Fudge Cake (62 units)." },
-          { q: "Overdue invoices", a: "You have 2 overdue invoices totalling Rs 6,800 (Hotel Le Palm Rs 4,500 · Café Nord Rs 2,300). Ready-to-send MCB Juice WhatsApp reminder drafted!" },
-          { q: "FB & WhatsApp post", a: "AI wrote your product description with Mauritius MUR market price check — 1 tap copies & opens Facebook Marketplace or WhatsApp!" }
+          { q: "VAT due?", a: "🧾 **Your 15% VAT check:**\n\n💰 **VAT collected on sales:** Rs 18,521\n📉 **VAT saved from supplier bills:** Rs 6,071\n✅ **Amount to set aside:** Rs 12,450 (due by the 20th)" },
+          { q: "My profit", a: "📈 **How your shop is doing this month:**\n\n💰 **Total sales:** Rs 142,000\n✨ **Money kept after costs:** Rs 84,200 (+18% vs last month)\n🍰 **Best seller:** Signature Chocolate Fudge Cake (62 sold)" },
+          { q: "Unpaid bills", a: "⏳ **2 customer bills waiting for payment (Rs 6,800):**\n\n🏨 **Hotel Le Palm:** Rs 4,500\n☕ **Café Nord:** Rs 2,300\n📲 Tap below to send a friendly MCB Juice reminder on WhatsApp!" },
+          { q: "FB & WhatsApp post", a: "📣 **1-Tap Social Post Ready:**\n\n✨ AI writes your product post with price in Rs & delivery info\n📘 Copy & open Facebook Marketplace\n💬 Or share straight to WhatsApp!" }
         ]
       },
       cust: {
         badge: "Customer mode",
-        placeholder: "Ask about shops, malls, bookings, or prices...",
-        greeting: "Bonzour! I'm Bazar Assist. Ask me to find real Mauritian shops near you, book a service slot, or compare prices.",
+        placeholder: "Ask about shops, services, or prices…",
+        greeting: "👋 Bonzour! I'm **Bazar Assist**.\n\n🛍️ Find verified Mauritian shops near you\n🗓️ Book any service in 2 taps\n💸 Compare local prices in seconds!",
         chips: [
-          { q: "Open near me", a: "4 verified shops are open nearby: Bookcourt Le Caudan (0.5 km), Artisan Coffee Bagatelle, Chelsea's Cup N Cake (Curepipe), and Le Fournil (La Croisette)." },
-          { q: "Book a spa slot", a: "Johaness Spa (Bagatelle) and L'Occitane (Caudan) have Morning (10:30, 11:30) and Afternoon (14:00) slots open today in 2 taps." },
-          { q: "Snacks under Rs 300", a: "Top picks: La Flore Mauricienne (artisanal gateaux · Rs 180) and Le Fournil (butter croissants · Rs 280, same-day Grabbit delivery)." },
-          { q: "Ask about delivery", a: "Nearby shops offer same-day island-wide delivery via Grabbit Express (Rs 75–125) or free Store Pickup with MCB Juice & Blink." }
+          { q: "Open near me", a: "🟢 **Open right now near you:**\n\n📚 **Bookcourt Caudan** — Port Louis (0.5 km)\n☕ **Artisan Coffee** — Bagatelle Mall\n🍰 **Chelsea's Cup N Cake** — Curepipe\n🥐 **Le Fournil** — Grand Baie" },
+          { q: "Book a service", a: "🗓️ **Bookable services with slots today:**\n\n🛠️ **MK Smart Life** — CCTV & Smart Home (Free survey)\n🚕 **Nou Taxi** — SSR Airport Transfer (Rs 1,600)\n💆 **Johaness Spa** — Bagatelle (10:30, 14:00)" },
+          { q: "Snacks under Rs 300", a: "💸 **Fresh local picks under Rs 300:**\n\n🥟 **La Flore Boodhoo** — Samoussas box (Rs 180)\n🥐 **Le Fournil** — Butter croissants (Rs 280)" },
+          { q: "Delivery options", a: "🚚 **Mauritius delivery options:**\n\n⚡ **Express (35–45 min):** Rs 95\n📦 **Same-Day Standard:** Rs 60\n🎉 **FREE delivery** on orders from Rs 1,500!" }
         ]
       }
     };

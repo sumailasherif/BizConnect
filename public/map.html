@@ -83,22 +83,53 @@
     :root[data-theme="dark"] .map-cat-btn.on { background: var(--lime); color: #0e0e0c; border-color: var(--lime); }
 
     .loc-chip {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%;
-      padding: 6px 14px 6px 8px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(14, 14, 12, 0.12);
+      display: inline-flex; align-items: center; gap: 7px; min-height: 44px; flex: 1 1 210px; max-width: 420px;
+      padding: 4px 10px 4px 8px; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 6px 18px rgba(14, 14, 12, 0.12);
       font-size: var(--label); font-weight: 600;
     }
-    .loc-chip .pin {
-      width: 24px; height: 24px; border-radius: 999px; background: var(--lime); color: var(--black);
-      display: grid; place-items: center; flex: none;
+    .loc-chip:focus-within { border-color: var(--black); }
+    .loc-chip input {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--black);
     }
-    .loc-chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .loc-chip input::placeholder { color: var(--muted); font-weight: 500; }
     .find-btn {
-      margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px;
-      min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+      margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px;
+      min-height: 44px; padding: 0 15px 0 11px; border-radius: 999px;
       background: var(--black); color: var(--lime); font-size: 0.8125rem; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(14, 14, 12, 0.28);
+      box-shadow: 0 8px 24px rgba(14, 14, 12, 0.28); cursor: pointer;
     }
+
+    /* Travel Mode Grid: Car, Walking & Train */
+    .mode-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    }
+    .mode-card {
+      background: var(--cream); border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 8px 9px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .mode-card:hover { border-color: var(--black); transform: translateY(-1px); }
+    .mode-card.on {
+      background: rgba(212, 245, 60, 0.28); border-color: var(--black);
+      box-shadow: 0 4px 12px rgba(14, 14, 12, 0.08);
+    }
+    :root[data-theme="dark"] .mode-card.on {
+      background: rgba(212, 245, 60, 0.16); border-color: var(--lime);
+    }
+    .mode-card .m-top {
+      display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .mode-card.on .m-top { color: var(--black); }
+    .mode-card b {
+      display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: var(--black); line-height: 1.2; margin-top: 2px;
+    }
+    .mode-card span.m-km {
+      font-size: 11px; font-weight: 600; color: var(--lime-ink);
+    }
+    :root[data-theme="dark"] .mode-card span.m-km { color: var(--lime); }
 
     /* Bottom overlay: selected place card + nearby strip */
     .map-bottom {
@@ -258,31 +289,53 @@
   <main class="map-main">
     <div id="map" role="region" aria-label="Map of businesses"></div>
 
-    <!-- TOP: location status + find me + 7-category filter -->
+    <!-- TOP: Current location input + GPS button + inclusive category filter -->
     <div class="map-top">
-      <div class="map-top-row">
+      <div class="map-top-row" style="flex-wrap:wrap;">
         <div class="loc-chip" aria-live="polite">
-          <span class="pin" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg></span>
-          <span id="locStatus">Tap Find me to see distances</span>
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none;"><circle cx="16" cy="16" r="15" fill="#FEE2E2"/><path d="M16 24.5s6.5-5.6 6.5-10.3a6.5 6.5 0 1 0-13 0c0 4.7 6.5 10.3 6.5 10.3Z" fill="#EF4444"/><circle cx="16" cy="14" r="2.5" fill="#FFFFFF"/></svg>
+          <input type="text" id="locStatusInput" list="mapTownsList" placeholder="From: Type current location or tap GPS…" aria-label="Your current location" onchange="onMapLocationTyped(this.value)">
+          <datalist id="mapTownsList">
+            <option value="Port Louis, Mauritius"></option>
+            <option value="Bagatelle Mall, Moka"></option>
+            <option value="Tribeca Mall, Trianon"></option>
+            <option value="Curepipe, Mauritius"></option>
+            <option value="Quatre Bornes, Mauritius"></option>
+            <option value="Rose Hill, Mauritius"></option>
+            <option value="Grand Baie, Mauritius"></option>
+            <option value="Phoenix Mall, Phoenix"></option>
+            <option value="Cascavelle Shopping Mall"></option>
+            <option value="Flic en Flac, Mauritius"></option>
+            <option value="Tamarin, Mauritius"></option>
+            <option value="Vacoas, Mauritius"></option>
+            <option value="Centre de Flacq, Mauritius"></option>
+            <option value="Mahébourg, Mauritius"></option>
+          </datalist>
+          <button type="button" class="bazar-mic-btn" style="width:32px;height:32px;" title="Speak your location or shop name" aria-label="Voice input on map" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'locStatusInput', function(v){ onMapVoiceOrSearch(v); })">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </button>
         </div>
-        <button type="button" class="find-btn" onclick="findMe()">
+        <span id="locStatus" style="display:none;">Current location</span>
+        <button type="button" class="find-btn" id="curLocMapBtn" onclick="findMe()">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-          <span data-text="map.find">Find me</span>
+          <span data-text="map.find">Current location</span>
         </button>
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
-        <button type="button" class="map-cat-btn on" data-cat="all" onclick="filterMapCat('all')">All (43)</button>
+        <button type="button" class="map-cat-btn on" data-cat="all" onclick="filterMapCat('all')">All (55)</button>
         <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')">Food &amp; Cafés</button>
+        <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
+        <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Salons &amp; Spa</button>
         <button type="button" class="map-cat-btn" data-cat="phones" onclick="filterMapCat('phones')">Phones &amp; Tech</button>
         <button type="button" class="map-cat-btn" data-cat="fashion" onclick="filterMapCat('fashion')">Fashion</button>
-        <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Salons &amp; Spa</button>
         <button type="button" class="map-cat-btn" data-cat="home" onclick="filterMapCat('home')">Home &amp; Living</button>
-        <button type="button" class="map-cat-btn" data-cat="vehicles" onclick="filterMapCat('vehicles')">Vehicles</button>
+        <button type="button" class="map-cat-btn" data-cat="vehicles" onclick="filterMapCat('vehicles')">Vehicles &amp; Auto</button>
+        <button type="button" class="map-cat-btn" data-cat="travel" onclick="filterMapCat('travel')">Travel &amp; Taxis</button>
         <button type="button" class="map-cat-btn" data-cat="kids" onclick="filterMapCat('kids')">Kids &amp; Family</button>
       </div>
     </div>
 
-    <!-- BOTTOM: selected place + nearby list -->
+    <!-- BOTTOM: selected place + Car / Walking / Train distances + nearby list -->
     <div class="map-bottom">
       <section class="place" id="place" aria-live="polite">
         <div class="place-head">
@@ -295,13 +348,38 @@
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </div>
-        <div class="dist-row">
-          <div class="dist-box"><small data-text="map.straight">Straight line</small><b id="distStraight" class="wait">—</b></div>
-          <div class="dist-box"><small data-text="map.road">By road</small><b id="distRoad" class="wait">—</b></div>
+
+        <!-- 3 Travel Modes from Current Location: Car, Walking, Train (Metro Express) -->
+        <div class="mode-grid" role="tablist" aria-label="Travel mode from current location">
+          <button type="button" class="mode-card on" id="modeCarBtn" onclick="switchTravelMode('car')">
+            <span class="m-top">🚗 By Car</span>
+            <b id="timeCar">—</b>
+            <span class="m-km" id="kmCar">Calculating…</span>
+          </button>
+          <button type="button" class="mode-card" id="modeWalkBtn" onclick="switchTravelMode('walk')">
+            <span class="m-top">🚶 Walking</span>
+            <b id="timeWalk">—</b>
+            <span class="m-km" id="kmWalk">Calculating…</span>
+          </button>
+          <button type="button" class="mode-card" id="modeTrainBtn" onclick="switchTravelMode('train')">
+            <span class="m-top">🚆 Train</span>
+            <b id="timeTrain">—</b>
+            <span class="m-km" id="kmTrain">Metro Express</span>
+          </button>
         </div>
-        <p class="dist-note" id="distNote">Turn on your location to measure the distance.</p>
+
+        <p class="dist-note" id="distNote">Calculating directions from your current location…</p>
         <div class="place-actions">
-          <button type="button" class="btn btn-black" id="routeBtn" onclick="getRoute()">Show route</button>
+          <button type="button" class="btn btn-black" id="routeBtn" onclick="getRoute(activeTravelMode)" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+            <svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/><path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Directions</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="placeWaBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="WhatsApp Shop">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
+          </a>
+          <a href="#" class="btn btn-ghost" id="placeCallBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="Call Shop">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0EA5E9"/><path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/></svg>
+          </a>
           <a href="/s/chelseas" class="btn btn-lime" id="openShopLink">Open Shop ↗</a>
         </div>
       </section>
@@ -326,19 +404,64 @@
         cat: s.cat,
         name: s.name,
         meta: s.meta,
+        phone: s.phone || "",
         mono: s.name.charAt(0).toUpperCase(),
         lng: s.lng,
         lat: s.lat
       };
     });
 
+    /* Real Mauritius Metro Express Light-Rail Stations (Port Louis ↔ Rose Hill ↔ Quatre Bornes ↔ Phoenix ↔ Curepipe + Réduit Spur) */
+    var METRO_STATIONS = [
+      { name: "Port Louis Victoria", lat: -20.1636, lng: 57.4989, lineIdx: 0 },
+      { name: "Caudan", lat: -20.1615, lng: 57.4979, lineIdx: 0.4 },
+      { name: "Barkly", lat: -20.2072, lng: 57.4631, lineIdx: 2 },
+      { name: "Beau Bassin", lat: -20.2238, lng: 57.4665, lineIdx: 3 },
+      { name: "Vandermeersch", lat: -20.2345, lng: 57.4682, lineIdx: 4 },
+      { name: "Rose Hill Central", lat: -20.2449, lng: 57.4694, lineIdx: 5 },
+      { name: "Réduit / Ebène", lat: -20.2325, lng: 57.4922, lineIdx: 5.8 },
+      { name: "Belle Rose", lat: -20.2548, lng: 57.4742, lineIdx: 6 },
+      { name: "Quatre Bornes", lat: -20.2642, lng: 57.4785, lineIdx: 7 },
+      { name: "St Jean", lat: -20.2602, lng: 57.4838, lineIdx: 7.6 },
+      { name: "Trianon (La City / Tribeca)", lat: -20.2615, lng: 57.4872, lineIdx: 8.2 },
+      { name: "Phoenix Mall", lat: -20.2836, lng: 57.4975, lineIdx: 9.5 },
+      { name: "Vacoas Central", lat: -20.2982, lng: 57.4932, lineIdx: 11 },
+      { name: "Sadally", lat: -20.3065, lng: 57.5082, lineIdx: 12 },
+      { name: "Floréal", lat: -20.3118, lng: 57.5155, lineIdx: 13 },
+      { name: "Curepipe Central", lat: -20.3172, lng: 57.5258, lineIdx: 14 }
+    ];
+
+    var MAP_TOWN_COORDS = {
+      "port louis": [-20.1609, 57.5012, "Port Louis, Mauritius"],
+      "caudan": [-20.1612, 57.4981, "Le Caudan Waterfront, Port Louis"],
+      "bagatelle": [-20.2245, 57.4955, "Bagatelle Mall, Moka"],
+      "tribeca": [-20.2531, 57.4895, "Tribeca Mall, Trianon"],
+      "trianon": [-20.2612, 57.4865, "Trianon, Mauritius"],
+      "curepipe": [-20.3167, 57.5261, "Curepipe, Mauritius"],
+      "quatre bornes": [-20.2638, 57.4791, "Quatre Bornes, Mauritius"],
+      "rose hill": [-20.2449, 57.4694, "Rose Hill, Mauritius"],
+      "grand baie": [-20.0089, 57.5816, "Grand Baie, Mauritius"],
+      "phoenix": [-20.2838, 57.4978, "Phoenix Mall, Phoenix"],
+      "cascavelle": [-20.2786, 57.3985, "Cascavelle Shopping Mall"],
+      "flic en flac": [-20.2742, 57.3631, "Flic en Flac, Mauritius"],
+      "tamarin": [-20.3264, 57.3718, "Tamarin, Mauritius"],
+      "moka": [-20.2248, 57.4976, "Moka, Mauritius"],
+      "vacoas": [-20.2980, 57.4931, "Vacoas, Mauritius"],
+      "flacq": [-20.1932, 57.7195, "Centre de Flacq, Mauritius"],
+      "mahebourg": [-20.4081, 57.7000, "Mahébourg, Mauritius"],
+      "mahébourg": [-20.4081, 57.7000, "Mahébourg, Mauritius"]
+    };
+
     var activeMapCat = "all";
+    var activeTravelMode = "car";
     var me = null;
+    var meLabel = "Current location";
     var selected = null;
     var meMarker = null, dropMarker = null;
     var pinMarkers = {};
     var pinEls = {};
     var lastRouteGeometry = null;
+    var cachedModes = { car: null, walk: null, train: null };
 
     function currentMapStyle() {
       return document.documentElement.getAttribute("data-theme") === "dark"
