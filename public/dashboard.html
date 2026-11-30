@@ -18,6 +18,7 @@
   <title>Bazar — Business Dashboard</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="bazar-assist.css">
   <style>
     :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
     [hidden] { display: none !important; }
@@ -468,6 +469,9 @@
   </header>
 
   <main class="wrap">
+
+    <!-- PERSONAL GREETING (time of day + shop name, bazar-welcome.js) -->
+    <div class="dash-greet" data-bazar-greeting aria-live="polite"></div>
 
     <!-- CLEAN BUSINESS HEADER -->
     <div class="dash-head">
@@ -1018,27 +1022,47 @@
     </form>
   </dialog>
 
-  <!-- BUSINESS AI SIDE PANEL -->
-  <dialog id="bizAiDialog" class="side-ai" closedby="any" aria-labelledby="bizAiTitle">
-    <div class="dlg-head">
-      <div>
-        <b id="bizAiTitle">Bazar Assist · Business AI</b>
-        <div style="font-size:11px;color:var(--muted);">Sales, 15% VAT &amp; Customer Support</div>
+  <!-- BUSINESS AI — bottom pop-up sheet (styles: bazar-assist.css) -->
+  <button type="button" class="ai-launch" id="bizAiLaunch" onclick="openBizAI()" aria-haspopup="dialog">
+    <span class="ai-orb" aria-hidden="true"></span>
+    <span data-text="ai.launchBiz">Ask Business AI</span>
+  </button>
+  <dialog id="bizAiDialog" class="ai-sheet" closedby="any" aria-labelledby="bizAiAsk">
+    <div class="ai-sheet-top">
+      <span class="ai-sheet-grab" aria-hidden="true"></span>
+      <div class="ai-sheet-brand">
+        <span class="ai-orb ai-orb--sm" aria-hidden="true"></span>
+        <b>Bazar Assist</b>
+        <small>Business</small>
       </div>
-      <button type="button" onclick="document.getElementById('bizAiDialog').close()" aria-label="Close">✕</button>
+      <button type="button" class="ai-sheet-close" onclick="document.getElementById('bizAiDialog').close()" aria-label="Close Business AI">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-    <div class="chat-log" id="bizLog" aria-live="polite">
-      <div class="bubble bubble--bot">Hi! Ask me anything about your shop's revenue, VAT due, stock, or invoices.</div>
+    <div class="ai-sheet-scroll" id="bizScroll">
+      <div class="ai-hero">
+        <span class="ai-orb" aria-hidden="true"></span>
+        <p class="ai-hello" data-ai-hello>Hello</p>
+        <h1 class="ai-ask" id="bizAiAsk" data-ai-ask>How can I help your business today?</h1>
+        <p class="ai-hero-note">Sales, profit, 15% VAT, stock, unpaid invoices and customer replies — ask in English, French or Kreol.</p>
+      </div>
+      <div class="chat-log ai-log" id="bizLog" aria-live="polite"></div>
     </div>
-    <div class="chat-chips">
-      <button type="button" onclick="askBiz('VAT due?')">VAT due?</button>
-      <button type="button" onclick="askBiz('My profit')">My profit</button>
-      <button type="button" onclick="askBiz('Overdue invoices')">Unpaid invoices</button>
-      <button type="button" onclick="askBiz('PDF statement since 1 ' + new Date().toLocaleString('en', { month: 'short' }))">PDF statement</button>
+    <div class="chat-chips ai-chips">
+      <button type="button" onclick="askBiz('How much VAT do I owe this month?')">🧾 VAT due</button>
+      <button type="button" onclick="askBiz('What is my profit this month?')">📈 My profit</button>
+      <button type="button" onclick="askBiz('Which invoices are unpaid or overdue?')">⏰ Unpaid invoices</button>
+      <button type="button" onclick="askBiz('Which products are low on stock?')">📦 Low stock</button>
+      <button type="button" onclick="askBiz('PDF statement since 1 ' + new Date().toLocaleString('en', { month: 'short' }))">📄 PDF statement</button>
     </div>
-    <form class="chat-form" onsubmit="submitBiz(event)">
-      <input type="text" id="bizInput" placeholder="Ask about your business..." aria-label="Ask Business AI">
-      <button type="submit" aria-label="Send">→</button>
+    <form class="chat-form ai-input" onsubmit="submitBiz(event)">
+      <input type="text" id="bizInput" placeholder="Ask anything…" aria-label="Ask Business AI" autocomplete="off" enterkeyhint="send">
+      <button type="button" class="bazar-mic-btn ai-mic" title="Speak your question" aria-label="Voice input" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'bizInput', function(){ document.querySelector('#bizAiDialog form').requestSubmit(); })">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
+      <button type="submit" class="ai-send" aria-label="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
     </form>
   </dialog>
 
@@ -2385,7 +2409,13 @@
       document.getElementById("bizAiDialog").showModal();
       if (prompt) askBiz(prompt);
     }
+    function bizScrollDown() {
+      var sc = document.getElementById("bizScroll");
+      if (sc) sc.scrollTop = sc.scrollHeight;
+    }
     function askBiz(q) {
+      var dlg = document.getElementById("bizAiDialog");
+      if (dlg && !dlg.open) dlg.showModal();
       var log = document.getElementById("bizLog");
       var u = document.createElement("div"); u.className = "bubble bubble--user"; u.textContent = q;
       log.appendChild(u);
@@ -2393,13 +2423,13 @@
       var instant = agentAction(q);
       if (instant) {
         var b0 = document.createElement("div"); b0.className = "bubble bubble--bot"; b0.textContent = instant;
-        log.appendChild(b0); log.scrollTop = log.scrollHeight;
+        log.appendChild(b0); bizScrollDown();
         return;
       }
 
       var b = document.createElement("div"); b.className = "bubble bubble--bot";
       b.textContent = "Checking your business numbers…";
-      log.appendChild(b); log.scrollTop = log.scrollHeight;
+      log.appendChild(b); bizScrollDown();
 
       var overdue = ledger
         .filter(function (e) { return e.type === "sale" && (e.status === "overdue" || e.status === "unpaid"); })
@@ -2411,7 +2441,7 @@
           mode: "business",
           location: BUSINESS.place,
           bubbleEl: b,
-          scrollEl: log,
+          scrollEl: document.getElementById("bizScroll"),
           extraContext: {
             business: { name: BUSINESS.name, place: BUSINESS.place, type: isServiceBusiness ? "service" : "product" },
             metrics: liveMetricsSnapshot,
@@ -2635,6 +2665,8 @@
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>
   <script src="bazar-ai-client.js"></script>
+  <script src="bazar-welcome.js"></script>
+  <script src="bazar-fab-menu.js"></script>
   <script src="doc-tools.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>

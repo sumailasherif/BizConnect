@@ -22,9 +22,9 @@
   }
 
   var WORDS = {
-    en: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", welcome: "Welcome", hello: "Hello", go: "Let's go", ready: "You're in!" },
-    fr: { morning: "Bonjour", afternoon: "Bon après-midi", evening: "Bonsoir", welcome: "Bienvenue", hello: "Bonjour", go: "C'est parti", ready: "C'est fait !" },
-    mfe: { morning: "Bonzour", afternoon: "Bonn apremidi", evening: "Bonswar", welcome: "Byenveni", hello: "Bonzour", go: "Anou ale", ready: "Ou dan Bazar!" }
+    en: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", welcome: "Welcome", hello: "Hello", go: "Let's go", ready: "You're in!", ask: "How can I help you today?", askBiz: "How can I help your business today?" },
+    fr: { morning: "Bonjour", afternoon: "Bon après-midi", evening: "Bonsoir", welcome: "Bienvenue", hello: "Bonjour", go: "C'est parti", ready: "C'est fait !", ask: "Comment puis-je vous aider aujourd'hui ?", askBiz: "Comment puis-je aider votre commerce aujourd'hui ?" },
+    mfe: { morning: "Bonzour", afternoon: "Bonn apremidi", evening: "Bonswar", welcome: "Byenveni", hello: "Bonzour", go: "Anou ale", ready: "Ou dan Bazar!", ask: "Kouma mo kapav ed ou zordi?", askBiz: "Kouma mo kapav ed ou biznes zordi?" }
   };
   var EMOJI = { morning: "☀️", afternoon: "🌤️", evening: "🌙" };
 
@@ -68,11 +68,11 @@
   var SPLASH = {
     buyer: {
       en: { text: "We're so glad you're here. Your island marketplace is ready, made just for you.",
-        points: ["🛍️ 55+ verified Mauritian shops & services", "🗓️ Book any service in 2 taps", "♻️ Resell safely with Escrow"] },
+        points: ["🛍️ Local Mauritian shops & services near you", "🗓️ Book any service in 2 taps", "♻️ Resell safely with Escrow"] },
       fr: { text: "Nous sommes ravis de vous accueillir. Votre marché de l'île est prêt, rien que pour vous.",
-        points: ["🛍️ 55+ boutiques et services vérifiés", "🗓️ Réservez un service en 2 clics", "♻️ Revendez en toute sécurité"] },
+        points: ["🛍️ Boutiques et services mauriciens près de chez vous", "🗓️ Réservez un service en 2 clics", "♻️ Revendez en toute sécurité"] },
       mfe: { text: "Nou bien kontan ou la. Ou bazar lil-la pare, fer zis pou ou.",
-        points: ["🛍️ 55+ boutik ek servis verifye", "🗓️ Rezerv enn servis an 2 klik", "♻️ Revann an sekirite"] }
+        points: ["🛍️ Boutik ek servis Morisien pre kot ou", "🗓️ Rezerv enn servis an 2 klik", "♻️ Revann an sekirite"] }
     },
     business: {
       en: { text: "{shop} is now part of Bazar. We're proud to grow with you — your dashboard is ready.",
@@ -163,6 +163,9 @@
     });
     document.querySelectorAll("[data-ai-hello]").forEach(function (el) {
       el.textContent = w.hello + (shown ? " " + shown : "") + " " + EMOJI[pod];
+    });
+    document.querySelectorAll("[data-ai-ask]").forEach(function (el) {
+      el.textContent = role === "business" ? w.askBiz : w.ask;
     });
   }
 
