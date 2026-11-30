@@ -24,6 +24,9 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
+- Resell page (`public/resell.html`): the scooter is gone from the top
+  banner (now `resell-real-iphone-1.jpg`) and from the featured card (now the
+  MacBook listing, `ads[3]`, Rs 58,000). Not checked in a browser.
 - AI replies always use the app language. Facebook and WhatsApp captions come
   from `/api/ai/caption`, guided by
   `src/lib/ai/skills/social-captions/SKILL.md` (edit it to change the style).

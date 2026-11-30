@@ -6,6 +6,10 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, resell photos:** the resell top banner now shows the iPhone 13 Pro
+photo, and the small featured card shows the MacBook Pro listing (Rs 58,000)
+instead of the scooter. Not checked in a browser.
+
 **30 Nov, AI language and captions:** the AI now follows the chosen language,
 and has its own skill for Facebook and WhatsApp posts. Tested locally. French
 and Kreol wording still needs a native speaker.
