@@ -3,7 +3,9 @@
 
 begin;
 
-create or replace function public.set_updated_at()
+-- Uses Bazar's own trigger helper (created by setup-shops.sql). Never redefine a generic
+-- name like public.set_updated_at(): this database is shared with another app.
+create or replace function public.bazar_set_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -57,7 +59,7 @@ create index if not exists orders_shop_slug_idx on public.orders (shop_slug, cre
 drop trigger if exists orders_set_updated_at on public.orders;
 create trigger orders_set_updated_at
   before update on public.orders
-  for each row execute function public.set_updated_at();
+  for each row execute function public.bazar_set_updated_at();
 
 create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),

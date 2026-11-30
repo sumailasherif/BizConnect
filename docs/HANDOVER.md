@@ -24,6 +24,15 @@ orders, the shop owner view signed in, and AI Insights.
 
 Latest work:
 
+- **30 Nov, real shared data (waiting on the user):** `supabase/setup-catalog.sql`
+  (new: products/stock, bookings, reviews, Quick-Sell, unclaimed shops) and
+  `setup-orders.sql` must be run in the Supabase SQL Editor; they were **not yet
+  run** at last check. Then `node --env-file=.env scripts/seed-smes.mjs` loads
+  30 real SMEs (unclaimed, no ratings, example items, library photos). Next:
+  point Home, map, shop pages and dashboard at the database, replace the
+  big-brand showcase, fix order security, remove delivery/escrow from Resell
+  (cash on meetup).
+
 - **30 Nov, calm UI:** Business AI and customer AI are a dark bottom pop-up
   sheet (`bazar-assist.css`), opened from an "Ask … AI" pill at the bottom
   right. Secondary actions sit behind a round ☰ button bottom left

@@ -6,6 +6,11 @@ _Last updated: 29 Nov 2026_
 
 ## Where we are
 
+**30 Nov, real data groundwork:** wrote the database file for products, stock,
+bookings, reviews and Quick-Sell, and a script that loads 30 real small
+businesses (17 found on the web, 13 from the government SME directory plus its
+listings). Not loaded yet: the SQL still needs to be run in Supabase.
+
 **30 Nov, calm UI and AI sheet:** the Business AI and customer AI open as a
 dark bottom sheet like the reference picture. A round ☰ button holds cart,
 orders, saved items and dashboard shortcuts, so nothing else floats on the

@@ -61,6 +61,7 @@
 ---
 
 ## 4. Latest Changes Completed (2026-11-30)
+- **Real-data groundwork (2026-11-30, not yet live in the app)**: `supabase/setup-catalog.sql`, `scripts/seed-smes.mjs` (30 real SMEs; `--dry-run`, `--remove`), and `setup-orders.sql` now uses `bazar_set_updated_at`. SQL still has to be run by the user. Agreed rules: no Google/Facebook photo copying (library or free-stock photos, initials logos), no fake reviews, individuals shown by surname + town with no street address.
 - **Calm UI, bottom AI sheet, welcome & greetings, real filters (2026-11-30)**:
   - **Bottom pop-up AI (`public/bazar-assist.css`)**: Business AI (`dashboard.html` `#bizAiDialog`) and customer Bazar Assist (`home.html` `#assistDialog`) are now the dark `.ai-sheet` bottom sheet (glowing orb, "Hello <name>", "How can I help you today?", glass "Ask anything…" bar with mic, scrolling chips). Opened by the `.ai-launch` pill (bottom-right). The old nudge bubble, `assist-dock` and the side delivery tab were removed from home.
   - **Round ☰ quick menu (`public/bazar-fab-menu.js` + styles in `bazar-assist.css`)**: `BazarFabMenu.init({items})` / `setBadge(id, n)`. Home: Cart & delivery (badge), My orders, Saved items, Shop map, Resell. Dashboard: New invoice, Add product / Booking setup, Upload brochure, Orders/Bookings, View my shop. On phones (<720px) the dashboard header buttons are hidden and live in this menu.
