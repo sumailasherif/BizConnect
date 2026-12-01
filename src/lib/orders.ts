@@ -106,7 +106,7 @@ function resolveCatalogueItem(input: {
   const rawImg = input.img?.trim();
   return {
     shopSlug: slugCandidate || "bazar-marketplace",
-    shopName: input.shop?.trim() || "Bazar Marketplace",
+    shopName: input.shop?.trim() || "BizConnect Marketplace",
     shopWhatsapp: null,
     titleSnapshot: input.title.trim(),
     unitPriceMur: Math.round(input.price * 100) / 100,

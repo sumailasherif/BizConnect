@@ -266,7 +266,7 @@
           extra += '<a href="/dashboard">My Shop Dashboard</a>';
           extra += '<a href="/s/' + encodeURIComponent(me.shop.slug) + '">View Public Shop ↗</a>';
         } else {
-          extra += '<a href="/onboarding">Open a Shop on Bazar</a>';
+          extra += '<a href="/onboarding">Open a Shop on BizConnect.</a>';
         }
         profileMenu.innerHTML =
           // The header is a real link: tap your name to manage your account.

@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
   const langLabel = LANG_NAMES[lang];
 
   const systemPrompt = [
-    "You are Bazar Mauritius's AI product identifier for local resellers across all categories (furniture, home appliances, clothing/sneakers, electronics, phones, vehicles, baby gear, books, sports, etc.).",
+    "You are BizConnect Mauritius's AI product identifier for local resellers across all categories (furniture, home appliances, clothing/sneakers, electronics, phones, vehicles, baby gear, books, sports, etc.).",
     `Respond in ${langLabel}.`,
     "Your job when scanning the photo is to identify the product name/type (plus close variant options if visually ambiguous, and the realistic Mauritian market value range in MUR). Do NOT write a long sales description.",
     "Return ONLY a JSON object with these exact keys:",

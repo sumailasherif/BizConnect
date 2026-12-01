@@ -8,7 +8,7 @@ export type ResendOtpPayload = {
 };
 
 /**
- * Sends a branded Bazar verification / sign-in code via Resend REST API
+ * Sends a branded BizConnect. verification / sign-in code via Resend REST API
  * when RESEND_API_KEY is configured in environment variables.
  */
 export async function sendResendOtpEmail({
@@ -21,26 +21,26 @@ export async function sendResendOtpEmail({
   if (!apiKey) return { ok: false, error: "missingResendKey" };
 
   const from =
-    process.env.RESEND_FROM_EMAIL || "Bazar Mauritius <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL || "BizConnect Mauritius <onboarding@resend.dev>";
 
   const subjects: Record<string, string> = {
     en:
       mode === "signup"
-        ? `Welcome to Bazar — verify with code ${code}`
-        : `Your Bazar sign-in code: ${code}`,
-    fr: `Votre code Bazar : ${code}`,
-    mfe: `Ou kod Bazar : ${code}`,
+        ? `Welcome to BizConnect. — verify with code ${code}`
+        : `Your BizConnect. sign-in code: ${code}`,
+    fr: `Votre code BizConnect. : ${code}`,
+    mfe: `Ou kod BizConnect. : ${code}`,
   };
 
   const subject = subjects[lang] || subjects.en;
 
   const html = `
-  <div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:28px 24px;background:#f4f0e6;color:#0e0e0c;border-radius:18px;">
+  <div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:28px 24px;background:#f7f8f5;color:#111111;border-radius:18px;">
     <div style="margin-bottom:20px;">
-      <span style="display:inline-block;background:#d4f53c;color:#0e0e0c;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">bazar</span>
+      <span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">BizConnect.</span>
     </div>
     <p style="margin:0 0 10px;font-size:15px;font-weight:600;">
-      ${mode === "signup" ? "Welcome to Bazar! Enter this code to verify your email:" : "Enter this code to sign in to Bazar:"}
+      ${mode === "signup" ? "Welcome to BizConnect.! Enter this code to verify your email:" : "Enter this code to sign in to BizConnect.:"}
     </p>
     <div style="background:#0e0e0c;color:#d4f53c;font-size:32px;font-weight:800;letter-spacing:8px;text-align:center;padding:16px 20px;border-radius:14px;margin:14px 0 18px;">
       ${code}
@@ -103,7 +103,7 @@ export async function sendOrderConfirmationEmail(
   if (!apiKey || !payload.to) return { ok: false };
 
   const from =
-    process.env.RESEND_FROM_EMAIL || "Bazar Mauritius <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL || "BizConnect Mauritius <onboarding@resend.dev>";
 
   const rowsHtml = payload.items
     .map(
@@ -118,8 +118,8 @@ export async function sendOrderConfirmationEmail(
   const html = `
   <div style="font-family:Inter,Arial,sans-serif;max-width:500px;margin:0 auto;padding:28px 24px;background:#f4f0e6;color:#0e0e0c;border-radius:18px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-      <span style="display:inline-block;background:#d4f53c;color:#0e0e0c;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">bazar</span>
-      <span style="font-size:12px;font-weight:700;color:#496100;">Order #${escHtml(payload.orderNo)}</span>
+      <span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;font-size:18px;letter-spacing:-0.03em;padding:5px 12px;border-radius:8px;">BizConnect.</span>
+      <span style="font-size:12px;font-weight:700;color:#354b00;">Order #${escHtml(payload.orderNo)}</span>
     </div>
     <h2 style="margin:0 0 8px;font-size:19px;">Merci ${escHtml(payload.buyerName)}! Your order is confirmed.</h2>
     <p style="margin:0 0 16px;font-size:13.5px;color:#4a463d;">
@@ -142,7 +142,7 @@ export async function sendOrderConfirmationEmail(
         </tr>
       </table>
     </div>
-    <p style="margin:0;font-size:12px;color:#6b665a;">You can track live order updates anytime inside Bazar → Orders.</p>
+    <p style="margin:0;font-size:12px;color:#6b665a;">You can track live order updates anytime inside BizConnect. → Orders.</p>
   </div>`;
 
   try {
@@ -155,7 +155,7 @@ export async function sendOrderConfirmationEmail(
       body: JSON.stringify({
         from,
         to: [payload.to],
-        subject: `Bazar Order #${payload.orderNo} Confirmed — Rs ${payload.totalMur.toLocaleString("en-US")}`,
+        subject: `BizConnect. Order #${payload.orderNo} Confirmed — Rs ${payload.totalMur.toLocaleString("en-US")}`,
         html,
       }),
     });

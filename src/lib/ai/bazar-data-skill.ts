@@ -125,7 +125,7 @@ export const BAZAR_REALTIME_TOOLS: BazarRealtimeTool[] = [
     function: {
       name: "query_shops_and_products",
       description:
-        "Search live Mauritian shops, shopping malls, products, and services across Supabase (public.shops, public.categories) and the 55 verified Bazar Mauritius storefronts. Use whenever the user asks about shops, items, food, fashion, electronics, salons, repairs, malls, prices in Rs, or nearby places.",
+        "Search live Mauritian shops, shopping malls, products, and services across Supabase (public.shops, public.categories) and the 55 verified BizConnect Mauritius storefronts. Use whenever the user asks about shops, items, food, fashion, electronics, salons, repairs, malls, prices in Rs, or nearby places.",
       parameters: {
         type: "object",
         properties: {
@@ -217,7 +217,7 @@ export const BAZAR_REALTIME_TOOLS: BazarRealtimeTool[] = [
     function: {
       name: "check_resale_market_prices",
       description:
-        "Check real Mauritian Rupee (MUR) secondhand / retail market value ranges and active Bazar Escrow peer-to-peer resell listings for any item (furniture, appliances, clothes, sneakers, phones, laptops, consoles, watches, vehicles, etc.).",
+        "Check real Mauritian Rupee (MUR) secondhand / retail market value ranges and active BizConnect Escrow peer-to-peer resell listings for any item (furniture, appliances, clothes, sneakers, phones, laptops, consoles, watches, vehicles, etc.).",
       parameters: {
         type: "object",
         properties: {
@@ -240,7 +240,7 @@ export const BAZAR_REALTIME_TOOLS: BazarRealtimeTool[] = [
     function: {
       name: "get_mauritius_tax_and_delivery_rules",
       description:
-        "Retrieve authoritative Mauritius Revenue Authority (MRA) VAT rules (15% standard, 0% zero-rated, exempt, Rs 6M threshold, 20th monthly filing), Grabbit island-wide delivery fees, MCB Juice/Blink payments, and Bazar 3-step Escrow protection rules.",
+        "Retrieve authoritative Mauritius Revenue Authority (MRA) VAT rules (15% standard, 0% zero-rated, exempt, Rs 6M threshold, 20th monthly filing), Grabbit island-wide delivery fees, MCB Juice/Blink payments, and BizConnect 3-step Escrow protection rules.",
       parameters: {
         type: "object",
         properties: {
@@ -649,7 +649,7 @@ export async function executeBazarTool(
         })),
         ...clientOrders.map((o) => ({
           orderNo: o.orderNo || o.id || "Local-Order",
-          shop: o.shop || "Bazar Shop",
+          shop: o.shop || "BizConnect Shop",
           buyer: o.buyer || "Customer",
           status: o.status || "new",
           paymentMethod: o.payment || "MCB Juice",
@@ -771,7 +771,7 @@ export async function executeBazarTool(
             },
         matchingEscrowListingsOnBazar: resellAds.slice(0, 6),
         escrowNote:
-          "All peer-to-peer deals on /resell.html hold buyer funds in Bazar Escrow until in-person or Grabbit handover is confirmed.",
+          "All peer-to-peer deals on /resell.html hold buyer funds in BizConnect Escrow until in-person or Grabbit handover is confirmed.",
       };
     }
 
@@ -818,7 +818,7 @@ export async function executeBazarTool(
         paymentsAndEscrow: {
           supportedPayments: ["MCB Juice", "Emtel / My.T Blink", "Cash on Delivery (COD)", "Card POS on Delivery"],
           bazarEscrowSteps: [
-            "1. Buyer pays into Bazar Escrow (funds locked safely)",
+            "1. Buyer pays into BizConnect Escrow (funds locked safely)",
             "2. Handover via meetup at a Mauritian mall/town or Grabbit Express",
             "3. Buyer inspects item & confirms handover -> instant MCB Juice payout to seller",
           ],

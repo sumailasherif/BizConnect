@@ -199,6 +199,21 @@
     }
     .near-chip .mono.verified { background: #D9F933; color: #111111; border: 1.5px solid #111111; }
     .near-chip .mono.public { background: #111111; color: #FFFFFF; }
+    .route-eta-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: #111111; color: #D9F933; border: 2px solid #D9F933;
+      font: 800 12px/1.1 var(--font); white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(17, 17, 17, 0.35); pointer-events: none;
+    }
+    .route-eta-pill.live::before {
+      content: ""; width: 8px; height: 8px; border-radius: 999px; background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+    }
+    .dest-pin {
+      width: 28px; height: 28px; border-radius: 999px; background: #111111; color: #D9F933;
+      border: 3px solid #D9F933; display: grid; place-items: center; font: 800 11px/1 var(--font);
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.4); pointer-events: none;
+    }
     /* Map pins */
     .shop-pin {
       width: 36px; height: 36px; border-radius: 999px; background: var(--black); color: var(--lime);
@@ -513,12 +528,14 @@
     var me = null;
     var meLabel = "Current location";
     var selected = null;
-    var meMarker = null, dropMarker = null;
+    var meMarker = null, dropMarker = null, destMarker = null, routeEtaMarker = null;
     var pinMarkers = {};
     var pinEls = {};
     var lastRouteGeometry = null;
     var cachedModes = { car: null, walk: null, train: null };
     var liveWatchId = null;
+    var liveActive = false;
+    var liveEtaTimer = null;
     var lastLiveFetchPos = null;
 
     function currentMapStyle() {
@@ -763,6 +780,8 @@
     map.on("click", function (e) {
       var hit = map.queryRenderedFeatures(e.point, { layers: ["shop-pins", "shop-clusters"] });
       if (hit && hit.length) return;
+      // Keep an open shop popup / active live route from closing on accidental map taps
+      if (selected || liveActive) return;
       var p = { custom: true, lng: e.lngLat.lng, lat: e.lngLat.lat };
       if (!dropMarker) {
         var d = document.createElement("div"); d.className = "drop-pin";
@@ -1014,6 +1033,38 @@
       return h + ":" + m;
     }
 
+    function updateRouteEtaMarker(geometry, chosen) {
+      if (!geometry || !geometry.coordinates || geometry.coordinates.length < 2 || !chosen) {
+        if (routeEtaMarker) routeEtaMarker.remove();
+        return;
+      }
+      var coords = geometry.coordinates;
+      var mid = coords[Math.floor(coords.length / 2)];
+      if (!routeEtaMarker) {
+        var pill = document.createElement("div");
+        pill.className = "route-eta-pill";
+        routeEtaMarker = new maplibregl.Marker({ element: pill, anchor: "center" });
+      }
+      var el = routeEtaMarker.getElement();
+      el.classList.toggle("live", liveActive);
+      el.textContent = (liveActive ? "LIVE · " : "") + fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
+      routeEtaMarker.setLngLat(mid).addTo(map);
+    }
+
+    function updateDestMarker() {
+      if (!selected) {
+        if (destMarker) destMarker.remove();
+        return;
+      }
+      if (!destMarker) {
+        var el = document.createElement("div");
+        el.className = "dest-pin";
+        destMarker = new maplibregl.Marker({ element: el });
+      }
+      destMarker.getElement().textContent = selected.custom ? "•" : selected.mono;
+      destMarker.setLngLat([selected.lng, selected.lat]).addTo(map);
+    }
+
     function updateRouteSummaryBar(chosen) {
       var fromEl = document.getElementById("routeFromLabel");
       var toEl = document.getElementById("routeToLabel");
@@ -1024,7 +1075,7 @@
       if (chosen && etaEl && distEl) {
         var now = new Date();
         var arrive = new Date(now.getTime() + Math.round(chosen.durationSec * 1000));
-        etaEl.textContent = (liveWatchId !== null ? "Live GPS: " : "Leaving now: ") + fmtClock(now) + " to " + fmtClock(arrive);
+        etaEl.textContent = (liveActive ? "Live Route: " : "Leaving now: ") + fmtClock(now) + " to " + fmtClock(arrive);
         distEl.textContent = fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
       }
     }
@@ -1045,6 +1096,8 @@
           }
         });
       }
+      updateDestMarker();
+      updateRouteEtaMarker(geometry, cachedModes[activeTravelMode]);
       if (fitNow && geometry.coordinates && geometry.coordinates.length > 1) {
         var b = new maplibregl.LngLatBounds();
         geometry.coordinates.forEach(function (c) { b.extend(c); });
@@ -1065,11 +1118,13 @@
       if (chosen) {
         document.getElementById("distNote").textContent = chosen.note;
         updateRouteSummaryBar(chosen);
-        applyGeometryToMap(chosen.geometry, liveWatchId === null);
+        applyGeometryToMap(chosen.geometry, true);
       }
     }
 
     function stopLiveRouting() {
+      liveActive = false;
+      if (liveEtaTimer) { clearInterval(liveEtaTimer); liveEtaTimer = null; }
       if (liveWatchId !== null && "geolocation" in navigator) {
         try { navigator.geolocation.clearWatch(liveWatchId); } catch (e) {}
       }
@@ -1080,28 +1135,41 @@
       if (btn) btn.classList.remove("btn-live-on");
       if (lbl) lbl.textContent = "Start Live Route";
       if (meMarker && meMarker.getElement()) meMarker.getElement().classList.remove("live");
-      if (cachedModes[activeTravelMode]) updateRouteSummaryBar(cachedModes[activeTravelMode]);
+      if (cachedModes[activeTravelMode]) {
+        updateRouteSummaryBar(cachedModes[activeTravelMode]);
+        updateRouteEtaMarker(lastRouteGeometry, cachedModes[activeTravelMode]);
+      }
     }
 
     function toggleLiveRouting() {
-      if (liveWatchId !== null) {
+      if (liveActive) {
         stopLiveRouting();
         return;
       }
       if (!selected) return;
-      calculateAllModesAndDraw();
-      if (!("geolocation" in navigator)) {
-        document.getElementById("distNote").textContent = "Live GPS is unavailable on this browser. Showing route from " + meLabel + ".";
-        return;
-      }
+      liveActive = true;
       var btn = document.getElementById("routeBtn");
       var lbl = document.getElementById("routeBtnLabel");
       if (btn) btn.classList.add("btn-live-on");
       if (lbl) lbl.textContent = "Live Routing On (Stop)";
       if (meMarker && meMarker.getElement()) meMarker.getElement().classList.add("live");
-      document.getElementById("distNote").textContent = "Live GPS routing active. Updating distance and route as you move...";
+
+      calculateAllModesAndDraw();
+      liveEtaTimer = setInterval(function () {
+        if (cachedModes[activeTravelMode]) {
+          updateRouteSummaryBar(cachedModes[activeTravelMode]);
+          updateRouteEtaMarker(lastRouteGeometry, cachedModes[activeTravelMode]);
+        }
+      }, 5000);
+
+      if (!("geolocation" in navigator)) {
+        document.getElementById("distNote").textContent = "Live route active from " + meLabel + ".";
+        return;
+      }
+      document.getElementById("distNote").textContent = "Live GPS routing active. Updating route & ETA as you move...";
 
       liveWatchId = navigator.geolocation.watchPosition(function (pos) {
+        if (!liveActive) return;
         var nextPos = { lng: pos.coords.longitude, lat: pos.coords.latitude };
         me = nextPos;
         meLabel = "My live location";
@@ -1112,11 +1180,11 @@
           lastLiveFetchPos = nextPos;
           calculateAllModesAndDraw();
         }
-        map.easeTo({ center: [nextPos.lng, nextPos.lat], zoom: Math.max(map.getZoom(), 14.5), duration: 600 });
       }, function () {
-        document.getElementById("distNote").textContent = "Allow GPS permission for live tracking. Route line is shown from " + meLabel + ".";
-        stopLiveRouting();
-      }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 12000 });
+        // Keep Live Route active from current meLabel instead of shutting down the popup/route
+        if (!liveActive) return;
+        document.getElementById("distNote").textContent = "Live route active from " + meLabel + " (enable GPS for moving updates).";
+      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
     }
 
     function calculateAllModesAndDraw() {
@@ -1189,7 +1257,7 @@
         if (activeTravelMode === "car" || activeTravelMode === "walk") {
           document.getElementById("distNote").textContent = cachedModes[activeTravelMode].note;
           updateRouteSummaryBar(cachedModes[activeTravelMode]);
-          applyGeometryToMap(rt.geometry, liveWatchId === null);
+          applyGeometryToMap(rt.geometry, !liveActive || !lastLiveFetchPos);
         }
       }).catch(function () {});
     }
@@ -1201,6 +1269,8 @@
 
     function clearRoute() {
       lastRouteGeometry = null;
+      if (routeEtaMarker) routeEtaMarker.remove();
+      if (destMarker) destMarker.remove();
       if (map.getSource && map.getSource("route")) map.getSource("route").setData({ type: "FeatureCollection", features: [] });
     }
 
