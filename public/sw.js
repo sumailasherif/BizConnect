@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bizconnect-v2";
+const VERSION = "bizconnect-v3";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 

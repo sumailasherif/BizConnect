@@ -5,15 +5,14 @@
 (function () {
   window.BAZAR_SHOP_CAT_LABELS = {
     all: "Businesses near you",
-    food: "Food, Bakeries & Cafés",
-    services: "Repairs & Professional Services",
-    travel: "Travel, Taxis & Tours",
-    phones: "Phones, Laptops & Tech",
-    fashion: "Fashion & Island Boutiques",
-    salons: "Salons, Barbers & Wellness Spas",
-    home: "Home, Furniture & Living",
-    vehicles: "Vehicles & Island Car Rentals",
-    kids: "Kids, Baby & Toy Boutiques"
+    food: "Food & Cakes",
+    fashion: "Fashion & Boutiques",
+    salons: "Beauty & Wellness",
+    artisan: "Artisan & Gifts",
+    phones: "Phones & Tech",
+    home: "Home & Living",
+    services: "Repairs & Home",
+    auto: "Auto & Transport"
   };
 
   window.BAZAR_SHOPS = [
@@ -31,12 +30,12 @@
       items: [["Hikvision 4-Cam CCTV Kit + Install", 14500], ["Smart Alarm System Setup", 8900], ["Centurion Gate Automation", 18500], ["Intercom & Access Control", 6200], ["On-Site Security Survey", 0]]
     },
     {
-      id: "noutaxi", cat: "travel", featured: true, bookable: true,
+      id: "noutaxi", cat: "auto", featured: true, bookable: true,
       name: "Nou Taxi Mauritius",
-      meta: "Travel & Leisure · Blue Bay, Grand Port",
+      meta: "Auto & Transport · Blue Bay, Grand Port",
       tagline: "Local drivers. Real care. No tourist traps. Private SSR airport transfers & bespoke island sightseeing tours.",
       badge: "24/7 Booking", dist: 2.2, rating: "5.0", revs: 148, lng: 57.7168, lat: -20.4436,
-      img: "photos/mu-grand-baie.jpg", logoBg: "#0e0e0c", logoFg: "#f59e0b", logoText: "NT",
+      img: "photos/cat-car-rental.jpg", logoBg: "#0e0e0c", logoFg: "#f59e0b", logoText: "NT",
       phone: "5740 8820", address: "Coastal Road, Blue Bay",
       hours: "Daily · 24/7 Pickup", openNow: true, types: ["Services"],
       booking: { mode: "Airport / Pickup", durationMin: 120, depositMur: 0, days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], slots: ["06:00","08:30","10:00","13:30","16:00","19:00"], requiresAddress: true, notePlaceholder: "Flight number / hotel pickup & drop-off location" },
@@ -67,9 +66,9 @@
       items: [["General Handyman (2 Hours)", 1200], ["Water Pump & Plumbing Install", 2400], ["Split AC Servicing", 1500]]
     },
     {
-      id: "flavorsmu", cat: "travel", featured: false, bookable: true,
+      id: "flavorsmu", cat: "food", featured: false, bookable: true,
       name: "Flavors of Mauritius Food Tours",
-      meta: "Street Food & Cultural Walks · Port Louis",
+      meta: "Food & Cakes · Port Louis",
       tagline: "Small-group guided food walks through Port Louis Central Market — dholl puri, gato pima & island stories.",
       badge: "Top Rated", dist: 0.5, rating: "5.0", revs: 215, lng: 57.5022, lat: -20.1608,
       img: "photos/mu-portlouis-market.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "FM",
@@ -130,9 +129,9 @@
       items: [["Full Laptop Diagnostics & Cleanup", 950], ["NVMe SSD 1TB + OS Migration", 4600], ["Custom Workstation Consultation", 0]]
     },
     {
-      id: "garagerenaissance", cat: "vehicles", featured: false, bookable: true,
+      id: "garagerenaissance", cat: "auto", featured: false, bookable: true,
       name: "Garage Renaissance Ltd",
-      meta: "Auto Servicing & Diagnostics · Quatre Bornes",
+      meta: "Auto & Transport · Quatre Bornes, Plaines Wilhems",
       tagline: "Independent Mauritian automotive specialists for full servicing, brakes, AC & OBD diagnostics.",
       badge: "Book Service", dist: 1.8, rating: "4.9", revs: 118, lng: 57.4760, lat: -20.2682,
       img: "photos/shop-vehicles-5.jpg", logoBg: "#0e0e0c", logoFg: "#d4f53c", logoText: "GR",
@@ -173,7 +172,7 @@
     { id: "goyco", cat: "fashion", featured: true, name: "My Pop-Up Store", meta: "Bagatelle Mall · Moka", tagline: "Concept boutique showcasing 100+ local Mauritian designers, resort wear & jewellery.", badge: "100% Local Designers", dist: 1.2, rating: "4.9", revs: 218, lng: 57.4955, lat: -20.2242, img: "photos/shop-goyco.jpg", items: [["Mauritian Artisan Gold Drop Earrings", 650], ["Linen Wrap Resort Dress", 1850]] },
     { id: "tropique", cat: "fashion", featured: false, name: "Body & Soul Mauritius", meta: "Grand Baie La Croisette · Grand Baie", tagline: "Iconic Mauritian island lifestyle & cotton resort wear at La Croisette.", badge: "La Croisette", dist: 2.8, rating: "4.9", revs: 194, lng: 57.5741, lat: -20.0172, img: "photos/shop-fashion-1.jpg", items: [["Pure Linen Breeze Shirt", 1650], ["Tailored Island Chino Shorts", 1290]] },
     { id: "filcoton", cat: "fashion", featured: false, name: "Maille Street", meta: "So'flo Mall · Floreal, Curepipe", tagline: "Heritage Mauritian knitwear, linen & womenswear at So'flo Mall.", badge: "So'flo Mall", dist: 1.7, rating: "4.8", revs: 134, lng: 57.5088, lat: -20.3118, img: "photos/shop-fashion-2.jpg", items: [["Fine Cotton Knit Cardigan", 1590], ["Handwoven Raffia Belt", 580]] },
-    { id: "rueroyale", cat: "fashion", featured: false, name: "Le Craft Market Caudan", meta: "Le Caudan Waterfront · Port Louis", tagline: "Authentic Mauritian textiles, hand-woven bags & artisan apparel at Caudan.", badge: "Caudan Craft", dist: 0.6, rating: "4.9", revs: 262, lng: 57.4979, lat: -20.1615, img: "photos/shop-fashion-3.jpg", items: [["Handwoven Vacacoas Tote Bag", 790], ["Embroidered Cotton Tunic", 1450]] },
+    { id: "rueroyale", cat: "artisan", featured: true, name: "Le Craft Market Caudan", meta: "Le Caudan Waterfront · Port Louis", tagline: "Authentic Mauritian textiles, hand-woven bags & artisan apparel at Caudan.", badge: "Caudan Craft", dist: 0.6, rating: "4.9", revs: 262, lng: 57.4979, lat: -20.1615, img: "photos/shop-fashion-3.jpg", items: [["Handwoven Vacacoas Tote Bag", 790], ["Embroidered Cotton Tunic", 1450]] },
     { id: "sablesoie", cat: "fashion", featured: false, name: "Island Haze", meta: "Cascavelle Shopping Mall · Flic en Flac", tagline: "Surf, beach & casual island apparel at Cascavelle Shopping Mall.", badge: "Cascavelle Mall", dist: 3.6, rating: "4.8", revs: 143, lng: 57.3985, lat: -20.2786, img: "photos/shop-fashion-4.jpg", items: [["UV Beach Shirt", 1390], ["Polarized Island Sunglasses", 950]] },
     { id: "phoenixloft", cat: "fashion", featured: false, name: "Woolworths Mauritius", meta: "Phoenix Mall · Phoenix", tagline: "Quality everyday menswear, womenswear & organic cotton basics at Phoenix Mall.", badge: "Phoenix Mall", dist: 2.2, rating: "4.8", revs: 211, lng: 57.4980, lat: -20.2835, img: "photos/shop-fashion-5.jpg", items: [["Pure Cotton Crew Tee (3-Pack)", 1350], ["Oxford Button-Down Shirt", 1650]] },
 
@@ -193,20 +192,20 @@
     { id: "villaveranda", cat: "home", featured: false, name: "Conforama Mauritius", meta: "Bagatelle Mall · Moka", tagline: "Sofas, bedroom sets, rugs & island living furniture at Bagatelle Mall.", badge: "Bagatelle Mall", dist: 2.1, rating: "4.8", revs: 209, lng: 57.4945, lat: -20.2262, img: "photos/shop-home-3.jpg", items: [["Handwoven Jute Area Rug", 3900], ["Scented Vanilla Cane Candle", 590]] },
     { id: "qbhomeloft", cat: "home", featured: false, name: "Manjoo Home", meta: "Phoenix Mall & Tribeca Mall", tagline: "Trusted Mauritian family brand for curtains, bedding, rugs & storage.", badge: "Phoenix Mall", dist: 1.5, rating: "4.8", revs: 167, lng: 57.4975, lat: -20.2840, img: "photos/shop-home-4.jpg", items: [["Woven Seagrass Basket Set", 980], ["Cotton Percale Sheet Set", 1450]] },
 
-    // 6. VEHICLES & RENTALS (Real Mauritian Car Rentals & Dealerships — Bookable)
-    { id: "lagonauto", cat: "vehicles", featured: true, bookable: true, name: "Maki Car Rental", meta: "Grand Baie & SSR Airport", tagline: "Top-rated local Mauritius car hire with hotel delivery & zero hidden fees.", badge: "Instant Book", dist: 1.8, rating: "4.9", revs: 262, lng: 57.5680, lat: -20.0085, img: "photos/cat-car-rental.jpg", items: [["Compact Automatic (Per Day)", 1450], ["SSR Airport Delivery Add-On", 600]] },
-    { id: "plcitycars", cat: "vehicles", featured: false, bookable: true, name: "Sixt Car Rental (Leal)", meta: "Pailles · Port Louis & SSR Airport", tagline: "Hybrid, compact & executive fleet backed by Leal Group across Mauritius.", badge: "24/7 Support", dist: 1.2, rating: "4.8", revs: 198, lng: 57.4820, lat: -20.1920, img: "photos/shop-vehicles-1.jpg", items: [["City Hatchback Rental (Day)", 1550], ["3-Day Island Explorer Package", 4200]] },
-    { id: "mokaprestige", cat: "vehicles", featured: false, bookable: true, name: "ABC Motors Servicing", meta: "Port Louis & Moka", tagline: "Authorised vehicle servicing, diagnostics & certified pre-owned inspections.", badge: "Verified Dealer", dist: 1.5, rating: "4.9", revs: 215, lng: 57.5032, lat: -20.1720, img: "photos/shop-vehicles-2.jpg", items: [["Full Vehicle Inspection & Diag", 1800], ["Scheduled Periodic Maintenance", 3900]] },
-    { id: "island4x4", cat: "vehicles", featured: false, bookable: true, name: "First Car Rental Mauritius", meta: "Cascavelle · Flic en Flac & Airport", tagline: "7-seater family SUVs & automatic hatchbacks on the west coast and airport.", badge: "Free Child Seat", dist: 3.5, rating: "4.8", revs: 154, lng: 57.3980, lat: -20.2790, img: "photos/shop-vehicles-3.jpg", items: [["7-Seater Family SUV (Per Day)", 2600], ["Compact Crossover (Per Day)", 1850]] },
-    { id: "plaisancedrive", cat: "vehicles", featured: false, bookable: true, name: "Pingouin Car Rental", meta: "SSR International Airport · Plaine Magnien", tagline: "Direct Counter 9 pickup at SSR Airport — 24/7 airport handovers.", badge: "SSR Airport Desk", dist: 4.2, rating: "4.9", revs: 285, lng: 57.6830, lat: -20.4300, img: "photos/shop-vehicles-4.jpg", items: [["Airport Counter Automatic (Day)", 1500], ["7-Day Unlimited Km Hire", 9500]] },
-    { id: "phoenixauto", cat: "vehicles", featured: false, bookable: true, name: "Axess Auto Care", meta: "Bagatelle · Moka & Pailles", tagline: "Professional auto detailing, tyre alignment & mechanical checks near Bagatelle.", badge: "Bagatelle Area", dist: 2.0, rating: "4.9", revs: 144, lng: 57.4880, lat: -20.2150, img: "photos/shop-vehicles-5.jpg", items: [["Ceramic Coat & Interior Detail", 2900], ["Pre-Purchase Mechanical Check", 1500]] },
+    // 6. AUTO & TRANSPORT (Real Mauritian Car Rentals & Dealerships — Bookable)
+    { id: "lagonauto", cat: "auto", featured: true, bookable: true, name: "Maki Car Rental", meta: "Grand Baie & SSR Airport", tagline: "Top-rated local Mauritius car hire with hotel delivery & zero hidden fees.", badge: "Instant Book", dist: 1.8, rating: "4.9", revs: 262, lng: 57.5680, lat: -20.0085, img: "photos/cat-car-rental.jpg", items: [["Compact Automatic (Per Day)", 1450], ["SSR Airport Delivery Add-On", 600]] },
+    { id: "plcitycars", cat: "auto", featured: false, bookable: true, name: "Sixt Car Rental (Leal)", meta: "Pailles · Port Louis & SSR Airport", tagline: "Hybrid, compact & executive fleet backed by Leal Group across Mauritius.", badge: "24/7 Support", dist: 1.2, rating: "4.8", revs: 198, lng: 57.4820, lat: -20.1920, img: "photos/shop-vehicles-1.jpg", items: [["City Hatchback Rental (Day)", 1550], ["3-Day Island Explorer Package", 4200]] },
+    { id: "mokaprestige", cat: "auto", featured: false, bookable: true, name: "ABC Motors Servicing", meta: "Port Louis & Moka", tagline: "Authorised vehicle servicing, diagnostics & certified pre-owned inspections.", badge: "Verified Dealer", dist: 1.5, rating: "4.9", revs: 215, lng: 57.5032, lat: -20.1720, img: "photos/shop-vehicles-2.jpg", items: [["Full Vehicle Inspection & Diag", 1800], ["Scheduled Periodic Maintenance", 3900]] },
+    { id: "island4x4", cat: "auto", featured: false, bookable: true, name: "First Car Rental Mauritius", meta: "Cascavelle · Flic en Flac & Airport", tagline: "7-seater family SUVs & automatic hatchbacks on the west coast and airport.", badge: "Free Child Seat", dist: 3.5, rating: "4.8", revs: 154, lng: 57.3980, lat: -20.2790, img: "photos/shop-vehicles-3.jpg", items: [["7-Seater Family SUV (Per Day)", 2600], ["Compact Crossover (Per Day)", 1850]] },
+    { id: "plaisancedrive", cat: "auto", featured: false, bookable: true, name: "Pingouin Car Rental", meta: "SSR International Airport · Plaine Magnien", tagline: "Direct Counter 9 pickup at SSR Airport — 24/7 airport handovers.", badge: "SSR Airport Desk", dist: 4.2, rating: "4.9", revs: 285, lng: 57.6830, lat: -20.4300, img: "photos/shop-vehicles-4.jpg", items: [["Airport Counter Automatic (Day)", 1500], ["7-Day Unlimited Km Hire", 9500]] },
+    { id: "phoenixauto", cat: "auto", featured: false, bookable: true, name: "Axess Auto Care", meta: "Bagatelle · Moka & Pailles", tagline: "Professional auto detailing, tyre alignment & mechanical checks near Bagatelle.", badge: "Bagatelle Area", dist: 2.0, rating: "4.9", revs: 144, lng: 57.4880, lat: -20.2150, img: "photos/shop-vehicles-5.jpg", items: [["Ceramic Coat & Interior Detail", 2900], ["Pre-Purchase Mechanical Check", 1500]] },
 
-    // 7. KIDS & FAMILY (Real Mauritian Mall Toy & Kids Boutiques)
-    { id: "petitdodo", cat: "kids", featured: true, name: "Tape à l'Oeil", meta: "Tribeca Mall · Trianon", tagline: "Stylish baby & kids fashion from newborn to 16 years at Tribeca Mall.", badge: "Tribeca Mall", dist: 1.7, rating: "4.9", revs: 169, lng: 57.4896, lat: -20.2531, img: "photos/shop-kids-1.jpg", items: [["Organic Cotton Kids Outfit", 890], ["Toddler Denim & Tee Set", 950]] },
-    { id: "boisjeux", cat: "kids", featured: false, name: "Meem Baby & Kids", meta: "Cascavelle Shopping Mall · Flic en Flac", tagline: "Curated wooden educational toys, nursery essentials & baby gifts at Cascavelle.", badge: "Cascavelle Mall", dist: 3.4, rating: "5.0", revs: 112, lng: 57.3982, lat: -20.2784, img: "photos/shop-kids-2.jpg", items: [["Wooden Montessori Train Set", 1450], ["Rainbow Stacking Blocks", 690]] },
-    { id: "playbox", cat: "kids", featured: false, name: "Toys \"R\" Us Mauritius", meta: "Bagatelle Mall & Phoenix Mall", tagline: "Mauritius's biggest selection of LEGO, board games, puzzles & outdoor play.", badge: "Bagatelle & Phoenix", dist: 1.9, rating: "4.9", revs: 247, lng: 57.4954, lat: -20.2246, img: "photos/shop-kids-3.jpg", items: [["Creative Building Bricks Box", 1250], ["Family Classic Board Game", 950]] },
-    { id: "cocondoux", cat: "kids", featured: false, name: "Orchestra Mauritius", meta: "Bagatelle Mall · Moka", tagline: "Maternity, baby layette, strollers & children's shoes at Bagatelle Mall.", badge: "Bagatelle Mall", dist: 2.0, rating: "4.9", revs: 153, lng: 57.4951, lat: -20.2249, img: "photos/shop-kids-4.jpg", items: [["Newborn Cotton Romper Duo", 980], ["Organic Muslin Swaddle (2-Pack)", 720]] },
-    { id: "lagonkids", cat: "kids", featured: false, name: "Decathlon Kids & Swim", meta: "Bagatelle Mall & La Croisette", tagline: "UV 50+ kids swimwear, snorkel masks, scooters & bicycles across Mauritius.", badge: "Bagatelle & North", dist: 2.1, rating: "4.9", revs: 318, lng: 57.4962, lat: -20.2255, img: "photos/shop-kids-5.jpg", items: [["UV 50+ Kids Swim Set & Goggles", 850], ["Easybreath Kids Snorkel Mask", 1190]] },
-    { id: "explorateurs", cat: "kids", featured: false, name: "Miniso Mauritius", meta: "Tribeca Mall & Grand Baie La Croisette", tagline: "Plushies, stationery, school accessories & lifestyle gifts.", badge: "Tribeca & La Croisette", dist: 1.8, rating: "4.8", revs: 208, lng: 57.4893, lat: -20.2529, img: "photos/cat-kids.jpg", items: [["Soft Plush Companion", 590], ["Junior School Backpack", 990]] }
+    // 7. ARTISAN, GIFTS & FAMILY BOUTIQUES
+    { id: "petitdodo", cat: "fashion", featured: false, name: "Tape à l'Oeil", meta: "Tribeca Mall · Trianon", tagline: "Stylish baby & kids fashion from newborn to 16 years at Tribeca Mall.", badge: "Tribeca Mall", dist: 1.7, rating: "4.9", revs: 169, lng: 57.4896, lat: -20.2531, img: "photos/shop-kids-1.jpg", items: [["Organic Cotton Kids Outfit", 890], ["Toddler Denim & Tee Set", 950]] },
+    { id: "boisjeux", cat: "artisan", featured: true, name: "Meem Baby & Kids", meta: "Cascavelle Shopping Mall · Flic en Flac", tagline: "Curated wooden educational toys, nursery essentials & baby gifts at Cascavelle.", badge: "Cascavelle Mall", dist: 3.4, rating: "5.0", revs: 112, lng: 57.3982, lat: -20.2784, img: "photos/shop-kids-2.jpg", items: [["Wooden Montessori Train Set", 1450], ["Rainbow Stacking Blocks", 690]] },
+    { id: "playbox", cat: "artisan", featured: false, name: "Toys \"R\" Us Mauritius", meta: "Bagatelle Mall & Phoenix Mall", tagline: "Mauritius's biggest selection of LEGO, board games, puzzles & outdoor play.", badge: "Bagatelle & Phoenix", dist: 1.9, rating: "4.9", revs: 247, lng: 57.4954, lat: -20.2246, img: "photos/shop-kids-3.jpg", items: [["Creative Building Bricks Box", 1250], ["Family Classic Board Game", 950]] },
+    { id: "cocondoux", cat: "fashion", featured: false, name: "Orchestra Mauritius", meta: "Bagatelle Mall · Moka", tagline: "Maternity, baby layette, strollers & children's shoes at Bagatelle Mall.", badge: "Bagatelle Mall", dist: 2.0, rating: "4.9", revs: 153, lng: 57.4951, lat: -20.2249, img: "photos/shop-kids-4.jpg", items: [["Newborn Cotton Romper Duo", 980], ["Organic Muslin Swaddle (2-Pack)", 720]] },
+    { id: "lagonkids", cat: "fashion", featured: false, name: "Decathlon Kids & Swim", meta: "Bagatelle Mall & La Croisette", tagline: "UV 50+ kids swimwear, snorkel masks, scooters & bicycles across Mauritius.", badge: "Bagatelle & North", dist: 2.1, rating: "4.9", revs: 318, lng: 57.4962, lat: -20.2255, img: "photos/shop-kids-5.jpg", items: [["UV 50+ Kids Swim Set & Goggles", 850], ["Easybreath Kids Snorkel Mask", 1190]] },
+    { id: "explorateurs", cat: "artisan", featured: false, name: "Miniso Mauritius", meta: "Tribeca Mall & Grand Baie La Croisette", tagline: "Plushies, stationery, school accessories & lifestyle gifts.", badge: "Tribeca & La Croisette", dist: 1.8, rating: "4.8", revs: 208, lng: 57.4893, lat: -20.2529, img: "photos/cat-kids.jpg", items: [["Soft Plush Companion", 590], ["Junior School Backpack", 990]] }
   ];
 })();

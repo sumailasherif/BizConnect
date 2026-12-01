@@ -53,17 +53,64 @@ function pointOf(value: unknown): { lng: number; lat: number } | null {
   return null;
 }
 
-/** Home/map category key from the database category slug. */
-function homeCategory(slug: string | null | undefined, type: string | null | undefined): string {
+const DISTRICT_LABELS: Record<string, string> = {
+  port_louis: "Port Louis",
+  plaines_wilhems: "Plaines Wilhems",
+  moka: "Moka",
+  pamplemousses: "Pamplemousses",
+  riviere_du_rempart: "Rivière du Rempart",
+  black_river: "Black River",
+  flacq: "Flacq",
+  grand_port: "Grand Port",
+  savanne: "Savanne",
+};
+
+function formatDistrictName(raw: string | null | undefined): string {
+  if (!raw) return "";
+  const key = raw.trim().toLowerCase().replace(/\s+/g, "_");
+  if (DISTRICT_LABELS[key]) return DISTRICT_LABELS[key];
+  return raw
+    .trim()
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+const UNIFIED_CATEGORY_NAMES: Record<string, string> = {
+  food: "Food & Cakes",
+  fashion: "Fashion & Boutiques",
+  salons: "Beauty & Wellness",
+  artisan: "Artisan & Gifts",
+  phones: "Phones & Tech",
+  home: "Home & Living",
+  services: "Repairs & Home",
+  auto: "Auto & Transport",
+};
+
+/** Product-only boutiques that should appear under Fashion & Boutiques (not Book Services). */
+const PRODUCT_ONLY_SLUGS = new Set(["a-modo-mio"]);
+
+/** Home/map unified 8-category key from the database category slug and shop metadata. */
+function homeCategory(
+  slug: string | null | undefined,
+  type: string | null | undefined,
+  shopSlug?: string | null,
+  shopName?: string | null,
+): string {
   const s = (slug ?? "").toLowerCase();
+  const ident = `${shopSlug ?? ""} ${shopName ?? ""}`.toLowerCase();
+  if (/auto|garage|panel|paint|taxi|rental|car|vehicle|transport/.test(ident)) return "auto";
   if (/cake|baker|food|cater|snack|restaurant|cafe|coffee/.test(s)) return "food";
-  if (/hair|beauty|salon|spa|barber/.test(s)) return "salons";
-  if (/flower|gift|home|garden|furniture|decor|soap/.test(s)) return "home";
-  if (/craft|jewel|fashion|tailor|cloth/.test(s)) return "fashion";
+  if (/hair|beauty|salon|spa|barber|wellness/.test(s)) {
+    if (/soap|candle/.test(ident)) return "artisan";
+    return "salons";
+  }
+  if (/flower|gift|craft|jewel|artisan|soap|candle/.test(s)) return "artisan";
+  if (/fashion|tailor|cloth|boutique/.test(s)) return "fashion";
   if (/phone|tech|laptop|electronic/.test(s)) return "phones";
-  if (/repair|service|plumb|clean|auto|garage/.test(s)) return "services";
-  if (/kid|baby|toy/.test(s)) return "kids";
-  if (/car|vehicle|rental/.test(s)) return "vehicles";
+  if (/home|garden|furniture|decor|living/.test(s)) return "home";
+  if (/car|vehicle|rental|auto|garage|taxi|transport/.test(s)) return "auto";
+  if (/repair|service|plumb|clean/.test(s)) return "services";
+  if (/kid|baby|toy/.test(s)) return "artisan";
   return type === "service" ? "services" : "home";
 }
 
@@ -76,24 +123,48 @@ function homeCategory(slug: string | null | undefined, type: string | null | und
 export async function GET() {
   try {
     const admin = createAdminClient();
-    const { data: rows, error } = await admin
-      .from("shops")
-      .select(
-        "id, slug, name, description, category_id, whatsapp_phone, phone, district, town, address, logo_url, cover_url, verification_status, rating_avg, rating_count, business_type, is_open, owner_id, location, category:categories(slug,name_en,name_fr,name_mfe,type)",
-      )
-      .order("name");
+    type ShopRow = {
+      id: string;
+      slug: string;
+      name: string;
+      description: string | null;
+      category_id: string | null;
+      whatsapp_phone: string | null;
+      phone: string | null;
+      district: string;
+      town: string | null;
+      address: string | null;
+      logo_url: string | null;
+      cover_url: string | null;
+      verification_status: string;
+      rating_avg: number;
+      rating_count: number;
+      business_type: string;
+      is_open: boolean;
+      owner_id: string | null;
+      location: unknown;
+      category: unknown;
+    };
+    const shops: ShopRow[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data: page, error } = await admin
+        .from("shops")
+        .select(
+          "id, slug, name, description, category_id, whatsapp_phone, phone, district, town, address, logo_url, cover_url, verification_status, rating_avg, rating_count, business_type, is_open, owner_id, location, category:categories(slug,name_en,name_fr,name_mfe,type)",
+        )
+        .order("name")
+        .range(from, from + 999);
+      if (error) return fail(500, "loadFailed");
+      if (!page || page.length === 0) break;
+      shops.push(...(page as ShopRow[]));
+      if (page.length < 1000) break;
+    }
 
-    if (error) return fail(500, "loadFailed");
-    const shops = rows ?? [];
-    const ids = shops.map((s) => s.id);
-    const { data: productRows } = ids.length
-      ? await admin
-          .from("products")
-          .select("id, shop_id, kind, name, description, price_mur, image_url, stock, duration_min")
-          .in("shop_id", ids)
-          .eq("visible", true)
-          .order("sort_order")
-      : { data: [] as Record<string, unknown>[] };
+    const { data: productRows } = await admin
+      .from("products")
+      .select("id, shop_id, kind, name, description, price_mur, image_url, stock, duration_min")
+      .eq("visible", true)
+      .order("sort_order");
 
     const productsByShop = new Map<string, Record<string, unknown>[]>();
     for (const product of productRows ?? []) {
@@ -111,18 +182,22 @@ export async function GET() {
         const townKey = String(shop.town ?? "").toLowerCase();
         const fallback = TOWN_POINTS[townKey] ?? [57.5012, -20.1609];
         const point = pointOf(shop.location) ?? { lng: fallback[0], lat: fallback[1] };
-        const type = category?.type ?? "product";
+        const cat = homeCategory(category?.slug, category?.type ?? "product", shop.slug, shop.name);
+        const isProductOnly = PRODUCT_ONLY_SLUGS.has(String(shop.slug ?? "").toLowerCase());
+        const type = isProductOnly ? "product" : (category?.type ?? "product");
+        const businessType = isProductOnly ? "products" : (shop.business_type ?? "products");
         return {
           id: shop.id,
           slug: shop.slug,
           name: shop.name,
           description: shop.description,
           categorySlug: category?.slug ?? null,
-          categoryName: category?.name_en ?? "Local Business",
-          cat: homeCategory(category?.slug, type),
-          businessType: shop.business_type ?? "products",
+          categoryName: UNIFIED_CATEGORY_NAMES[cat] ?? category?.name_en ?? "Local Business",
+          cat,
+          businessType,
           type,
-          district: shop.district,
+          district: formatDistrictName(shop.district),
+          districtCode: shop.district,
           town: shop.town,
           address: shop.address,
           phone: shop.phone ?? shop.whatsapp_phone ?? null,

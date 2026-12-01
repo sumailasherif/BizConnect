@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/icons/favicon-32.png?v=3", sizes: "32x32", type: "image/png" },
     ],
-    apple: "/icons/apple-touch-icon.png",
+    apple: "/icons/apple-touch-icon.png?v=3",
   },
   appleWebApp: { capable: true, title: "BizConnect", statusBarStyle: "black-translucent" },
 };

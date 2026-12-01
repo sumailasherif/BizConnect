@@ -1,0 +1,319 @@
+{
+  "hubs": [
+    {
+      "name": "Bagatelle Mall",
+      "town": "Moka",
+      "district": "moka",
+      "lng": 57.4968609,
+      "lat": -20.2246309
+    },
+    {
+      "name": "Mont Choisy Mall",
+      "town": "Grand Baie",
+      "district": "riviere_du_rempart",
+      "lng": 57.5765162,
+      "lat": -20.0246161
+    },
+    {
+      "name": "Ruisseau Créole",
+      "town": "Black River",
+      "district": "black_river",
+      "lng": 57.3687268,
+      "lat": -20.3578728
+    },
+    {
+      "name": "Cascavelle Shopping Village",
+      "town": "Flic en Flac",
+      "district": "black_river",
+      "lng": 57.402003,
+      "lat": -20.2783793
+    },
+    {
+      "name": "Shopping Centre Astrolabe",
+      "town": "Port Louis",
+      "district": "port_louis",
+      "lng": 57.5008856,
+      "lat": -20.1597774
+    },
+    {
+      "name": "Riche terre mall",
+      "town": "Terre Rouge",
+      "district": "pamplemousses",
+      "lng": 57.5219227,
+      "lat": -20.129411
+    },
+    {
+      "name": "Riverside Shopping",
+      "town": "Rivière du Rempart",
+      "district": "riviere_du_rempart",
+      "lng": 57.6886261,
+      "lat": -20.10981
+    },
+    {
+      "name": "Grand Bay Cœur de Ville",
+      "town": "Grand Baie",
+      "district": "riviere_du_rempart",
+      "lng": 57.5872591,
+      "lat": -20.0120798
+    },
+    {
+      "name": "Emerald Park",
+      "town": "Trianon",
+      "district": "plaines_wilhems",
+      "lng": 57.4921768,
+      "lat": -20.2536341
+    },
+    {
+      "name": "La City Trianon",
+      "town": "Trianon",
+      "district": "plaines_wilhems",
+      "lng": 57.4904242,
+      "lat": -20.2584461
+    },
+    {
+      "name": "Flacq Coeur de Ville",
+      "town": "Centre de Flacq",
+      "district": "flacq",
+      "lng": 57.7231135,
+      "lat": -20.1844802
+    },
+    {
+      "name": "Ebene Commercial Centre",
+      "town": "Ebène",
+      "district": "moka",
+      "lng": 57.4883617,
+      "lat": -20.2435875
+    },
+    {
+      "name": "Citadelle Mall",
+      "town": "Port Louis",
+      "district": "port_louis",
+      "lng": 57.5065928,
+      "lat": -20.1629174
+    },
+    {
+      "name": "Les Halles",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.4961176,
+      "lat": -20.273299
+    },
+    {
+      "name": "Lakepoint Commercial Centre",
+      "town": "Curepipe",
+      "district": "plaines_wilhems",
+      "lng": 57.5271383,
+      "lat": -20.3184965
+    },
+    {
+      "name": "Jan Palach Commercial Centre",
+      "town": "Curepipe",
+      "district": "plaines_wilhems",
+      "lng": 57.5246518,
+      "lat": -20.3165895
+    },
+    {
+      "name": "Le Manhattan Commercial Centre",
+      "town": "Curepipe",
+      "district": "plaines_wilhems",
+      "lng": 57.5290544,
+      "lat": -20.3193878
+    },
+    {
+      "name": "Garden village",
+      "town": "Curepipe",
+      "district": "plaines_wilhems",
+      "lng": 57.520414,
+      "lat": -20.3208051
+    },
+    {
+      "name": "Arcades Currimjee",
+      "town": "Curepipe",
+      "district": "plaines_wilhems",
+      "lng": 57.5241892,
+      "lat": -20.3186445
+    },
+    {
+      "name": "La Croisette",
+      "town": "Grand Baie",
+      "district": "riviere_du_rempart",
+      "lng": 57.5785817,
+      "lat": -20.0211928
+    },
+    {
+      "name": "Richmond Hill",
+      "town": "Grand Baie",
+      "district": "riviere_du_rempart",
+      "lng": 57.5884734,
+      "lat": -20.0137268
+    },
+    {
+      "name": "Square Mall",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.4934701,
+      "lat": -20.2979993
+    },
+    {
+      "name": "Phoenix Mall",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.4958178,
+      "lat": -20.2794282
+    },
+    {
+      "name": "Hassamal Shopping Centre",
+      "town": "Rose Hill",
+      "district": "plaines_wilhems",
+      "lng": 57.4745231,
+      "lat": -20.2435964
+    },
+    {
+      "name": "Kendra Shopping Mall",
+      "town": "St Pierre",
+      "district": "moka",
+      "lng": 57.5381078,
+      "lat": -20.2261179
+    },
+    {
+      "name": "MyChoice",
+      "town": "Trianon",
+      "district": "plaines_wilhems",
+      "lng": 57.4927962,
+      "lat": -20.2721159
+    },
+    {
+      "name": "The Avenue PARK SIDE",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.4943354,
+      "lat": -20.2747274
+    },
+    {
+      "name": "Le Valentina Shopping Mall",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.5058344,
+      "lat": -20.2802928
+    },
+    {
+      "name": "Mahogany Shopping Promenade",
+      "town": "Pamplemousses",
+      "district": "pamplemousses",
+      "lng": 57.576936,
+      "lat": -20.0999881
+    },
+    {
+      "name": "Tribeca",
+      "town": "Moka",
+      "district": "moka",
+      "lng": 57.4984752,
+      "lat": -20.245156
+    },
+    {
+      "name": "Bo'Valon Mall",
+      "town": "Mahébourg",
+      "district": "grand_port",
+      "lng": 57.697832,
+      "lat": -20.4232539
+    },
+    {
+      "name": "Les Allées",
+      "town": "Saint Pierre",
+      "district": "moka",
+      "lng": 57.5256484,
+      "lat": -20.2248218
+    },
+    {
+      "name": "Orchard Center",
+      "town": "Quatre Bornes",
+      "district": "plaines_wilhems",
+      "lng": 57.4784363,
+      "lat": -20.2672908
+    },
+    {
+      "name": "Floreal Square",
+      "town": "Floréal",
+      "district": "plaines_wilhems",
+      "lng": 57.5077086,
+      "lat": -20.307892
+    },
+    {
+      "name": "Quartier des Serres",
+      "town": "Mapou",
+      "district": "riviere_du_rempart",
+      "lng": 57.6159026,
+      "lat": -20.0704628
+    },
+    {
+      "name": "D-Square",
+      "town": "Phoenix",
+      "district": "plaines_wilhems",
+      "lng": 57.4813094,
+      "lat": -20.2863822
+    },
+    {
+      "name": "The Flore",
+      "town": "Floréal",
+      "district": "plaines_wilhems",
+      "lng": 57.5063989,
+      "lat": -20.3064133
+    },
+    {
+      "name": "Plaza Boulevard",
+      "town": "Rose Hill",
+      "district": "plaines_wilhems",
+      "lng": 57.4714271,
+      "lat": -20.2426598
+    },
+    {
+      "name": "Coeur de Ville (Goodlands)",
+      "town": "Goodlands",
+      "district": "riviere_du_rempart",
+      "lng": 57.6551044,
+      "lat": -20.0428985
+    },
+    {
+      "name": "Montebello Mall",
+      "town": "Beau Bassin",
+      "district": "plaines_wilhems",
+      "lng": 57.4787797,
+      "lat": -20.1929744
+    },
+    {
+      "name": "British Shopping Mall",
+      "town": "Rivière du Rempart",
+      "district": "riviere_du_rempart",
+      "lng": 57.6898427,
+      "lat": -20.1100703
+    },
+    {
+      "name": "Oceanic",
+      "town": "Plaisance",
+      "district": "grand_port",
+      "lng": 57.6608359,
+      "lat": -20.431881
+    },
+    {
+      "name": "Centre Commercial de Port-Louis",
+      "town": "Caudan",
+      "district": "port_louis",
+      "lng": 57.4992977,
+      "lat": -20.1631396
+    },
+    {
+      "name": "Flacq Shopping Mall",
+      "town": "Centre de Flacq",
+      "district": "flacq",
+      "lng": 57.7209344,
+      "lat": -20.2007737
+    },
+    {
+      "name": "Galerie Espace Océan",
+      "town": "Grand Baie",
+      "district": "riviere_du_rempart",
+      "lng": 57.5846831,
+      "lat": -20.0113107
+    }
+  ]
+}

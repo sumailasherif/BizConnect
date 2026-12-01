@@ -419,17 +419,31 @@
   };
 
   /* ───── Official BizConnect. Brand Lockup across every .logo / .auth-logo ───── */
+  function hasDarkSurface(el) {
+    try {
+      var bg = window.getComputedStyle(el).backgroundColor || "";
+      var m = bg.match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)/);
+      if (!m) return false;
+      var alpha = m[4] === undefined ? 1 : parseFloat(m[4]);
+      if (alpha < 0.4) return false;
+      var lum = 0.299 * parseInt(m[1], 10) + 0.587 * parseInt(m[2], 10) + 0.114 * parseInt(m[3], 10);
+      return lum < 80;
+    } catch { return false; }
+  }
   function syncBrandLogoImgs() {
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    var src = isDark ? "/icons/bizconnect-logo-dark.png" : "/icons/bizconnect-logo-light.png";
     document.querySelectorAll('a.logo, .auth-logo, [data-text="bar.logo"]').forEach(function (el) {
       el.removeAttribute("data-text");
       el.setAttribute("aria-label", "BizConnect Home");
+      var useDarkLogo = isDark || hasDarkSurface(el);
+      var src = useDarkLogo ? "/icons/bizconnect-logo-dark.png?v=2" : "/icons/bizconnect-logo-light.png";
+      var h = el.classList.contains("auth-logo") ? "40px" : "34px";
       var img = el.querySelector("img");
       if (img) {
         if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        img.style.height = h;
       } else {
-        el.innerHTML = '<img src="' + src + '" alt="BizConnect." style="height:28px;width:auto;display:block;">';
+        el.innerHTML = '<img src="' + src + '" alt="BizConnect." style="height:' + h + ';width:auto;display:block;">';
       }
     });
   }

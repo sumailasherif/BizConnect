@@ -8,9 +8,9 @@
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/icon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BizConnect">
@@ -182,6 +182,23 @@
     .near-chip.on .mono { background: var(--lime); color: var(--black); }
     .near-chip.on .km { color: var(--lime); }
 
+    .place-badges {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px;
+    }
+    .place-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; line-height: 1.4;
+    }
+    .place-badge--verified { background: #D9F933; color: #111111; border: 1px solid #111111; }
+    .place-badge--public { background: var(--cream); color: var(--muted); border: 1px solid var(--line); }
+    .place-badge--open { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .place-badge--closed { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .place-claim-link {
+      font-size: 11px; font-weight: 700; color: #111111; text-decoration: underline;
+      text-underline-offset: 2px; margin-left: auto;
+    }
+    .near-chip .mono.verified { background: #D9F933; color: #111111; border: 1.5px solid #111111; }
+    .near-chip .mono.public { background: #111111; color: #FFFFFF; }
     /* Map pins */
     .shop-pin {
       width: 36px; height: 36px; border-radius: 999px; background: var(--black); color: var(--lime);
@@ -346,15 +363,14 @@
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
         <button type="button" class="map-cat-btn on" data-cat="all" id="mapAllCount" onclick="filterMapCat('all')">All</button>
-        <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')">Food &amp; Cafés</button>
-        <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
-        <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Salons &amp; Spa</button>
+        <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')">Food &amp; Cakes</button>
+        <button type="button" class="map-cat-btn" data-cat="fashion" onclick="filterMapCat('fashion')">Fashion &amp; Boutiques</button>
+        <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Beauty &amp; Wellness</button>
+        <button type="button" class="map-cat-btn" data-cat="artisan" onclick="filterMapCat('artisan')">Artisan &amp; Gifts</button>
         <button type="button" class="map-cat-btn" data-cat="phones" onclick="filterMapCat('phones')">Phones &amp; Tech</button>
-        <button type="button" class="map-cat-btn" data-cat="fashion" onclick="filterMapCat('fashion')">Fashion</button>
         <button type="button" class="map-cat-btn" data-cat="home" onclick="filterMapCat('home')">Home &amp; Living</button>
-        <button type="button" class="map-cat-btn" data-cat="vehicles" onclick="filterMapCat('vehicles')">Vehicles &amp; Auto</button>
-        <button type="button" class="map-cat-btn" data-cat="travel" onclick="filterMapCat('travel')">Travel &amp; Taxis</button>
-        <button type="button" class="map-cat-btn" data-cat="kids" onclick="filterMapCat('kids')">Kids &amp; Family</button>
+        <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
+        <button type="button" class="map-cat-btn" data-cat="auto" onclick="filterMapCat('auto')">Auto &amp; Transport</button>
       </div>
     </div>
 
@@ -363,9 +379,10 @@
       <section class="place" id="place" aria-live="polite">
         <div class="place-head">
           <span class="mono" id="placeMono">B</span>
-          <div>
+          <div style="min-width:0;flex:1;">
             <div class="place-name" id="placeName"></div>
             <div class="place-meta" id="placeMeta"></div>
+            <div class="place-badges" id="placeBadges"></div>
           </div>
           <button type="button" class="place-close" aria-label="Close" onclick="clearSelection()">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -521,6 +538,32 @@
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
+    function shopsGeoJson() {
+      var selId = (selected && !selected.custom) ? selected.id : "";
+      var features = [];
+      shops.forEach(function (s) {
+        if (typeof s.lng !== "number" || typeof s.lat !== "number") return;
+        if (activeMapCat !== "all" && s.cat !== activeMapCat) return;
+        features.push({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [s.lng, s.lat] },
+          properties: {
+            id: s.id,
+            mono: s.mono,
+            verified: s.verified ? 1 : 0,
+            selected: s.id === selId ? 1 : 0
+          }
+        });
+      });
+      return { type: "FeatureCollection", features: features };
+    }
+
+    function refreshShopGeoJsonSource() {
+      if (map.getSource && map.getSource("shops-src")) {
+        map.getSource("shops-src").setData(shopsGeoJson());
+      }
+    }
+
     function setupMapLayers() {
       var isDark = document.documentElement.getAttribute("data-theme") === "dark";
       try {
@@ -550,27 +593,131 @@
           layout: { "line-cap": "round", "line-join": "round" }
         });
       }
+      if (!map.getSource("shops-src")) {
+        map.addSource("shops-src", {
+          type: "geojson",
+          data: shopsGeoJson(),
+          cluster: true,
+          clusterMaxZoom: 14,
+          clusterRadius: 42
+        });
+        map.addLayer({
+          id: "shop-clusters",
+          type: "circle",
+          source: "shops-src",
+          filter: ["has", "point_count"],
+          paint: {
+            "circle-color": "#111111",
+            "circle-radius": ["step", ["get", "point_count"], 17, 25, 21, 100, 25],
+            "circle-stroke-width": 2.5,
+            "circle-stroke-color": "#D9F933"
+          }
+        });
+        map.addLayer({
+          id: "shop-cluster-count",
+          type: "symbol",
+          source: "shops-src",
+          filter: ["has", "point_count"],
+          layout: {
+            "text-field": "{point_count_abbreviated}",
+            "text-size": 12,
+            "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"]
+          },
+          paint: { "text-color": "#D9F933" }
+        });
+        map.addLayer({
+          id: "shop-pins",
+          type: "circle",
+          source: "shops-src",
+          filter: ["!", ["has", "point_count"]],
+          paint: {
+            "circle-color": [
+              "case",
+              ["==", ["get", "selected"], 1], "#D9F933",
+              ["==", ["get", "verified"], 1], "#D9F933",
+              "#111111"
+            ],
+            "circle-radius": ["case", ["==", ["get", "selected"], 1], 16, 13],
+            "circle-stroke-width": 2,
+            "circle-stroke-color": [
+              "case",
+              ["==", ["get", "selected"], 1], "#111111",
+              ["==", ["get", "verified"], 1], "#111111",
+              "#FFFFFF"
+            ]
+          }
+        });
+        map.addLayer({
+          id: "shop-pin-labels",
+          type: "symbol",
+          source: "shops-src",
+          filter: ["!", ["has", "point_count"]],
+          layout: {
+            "text-field": ["get", "mono"],
+            "text-size": 11,
+            "text-allow-overlap": true
+          },
+          paint: {
+            "text-color": [
+              "case",
+              ["any", ["==", ["get", "selected"], 1], ["==", ["get", "verified"], 1]],
+              "#111111",
+              "#FFFFFF"
+            ]
+          }
+        });
+      }
     }
 
     map.on("style.load", setupMapLayers);
+    map.on("click", "shop-clusters", function (e) {
+      var feats = map.queryRenderedFeatures(e.point, { layers: ["shop-clusters"] });
+      if (!feats.length) return;
+      var clusterId = feats[0].properties.cluster_id;
+      map.getSource("shops-src").getClusterExpansionZoom(clusterId, function (err, zoom) {
+        if (err) return;
+        map.easeTo({ center: feats[0].geometry.coordinates, zoom: zoom });
+      });
+    });
+    map.on("click", "shop-pins", function (e) {
+      if (!e.features || !e.features.length) return;
+      var id = e.features[0].properties.id;
+      var found = shops.find(function (s) { return s.id === id; });
+      if (found) select(found);
+    });
+    map.on("mouseenter", "shop-clusters", function () { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "shop-clusters", function () { map.getCanvas().style.cursor = ""; });
+    map.on("mouseenter", "shop-pins", function () { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "shop-pins", function () { map.getCanvas().style.cursor = ""; });
+
     window.addEventListener("bazar-theme-change", function () {
       map.setStyle(currentMapStyle());
     });
 
     function buildShopPins() {
-      shops.forEach(function (s) {
-        if (typeof s.lng !== "number" || typeof s.lat !== "number") return;
-        var el = document.createElement("button");
-        el.type = "button";
-        el.className = "shop-pin";
-        el.textContent = s.mono;
-        el.setAttribute("aria-label", s.name);
-        el.addEventListener("click", function (ev) { ev.stopPropagation(); select(s); });
-        pinEls[s.id] = el;
-        pinMarkers[s.id] = new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).addTo(map);
-      });
+      refreshShopGeoJsonSource();
     }
     buildShopPins();
+
+    /* Load 45 Mauritian shopping hubs into the From/Hubs datalist */
+    fetch("/osm-hubs.json")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.hubs)) return;
+        var dl = document.getElementById("mapTownsList");
+        data.hubs.forEach(function (h) {
+          var key = String(h.name || "").toLowerCase();
+          if (key && !MAP_TOWN_COORDS[key]) {
+            MAP_TOWN_COORDS[key] = [h.lat, h.lng, h.name + ", " + h.town];
+            if (dl) {
+              var opt = document.createElement("option");
+              opt.value = h.name + ", " + h.town;
+              dl.appendChild(opt);
+            }
+          }
+        });
+      })
+      .catch(function () {});
 
     /* Live database shops: load the real Supabase directory and replace the
        hard-coded example pins with it. */
@@ -582,20 +729,19 @@
           shops = data.shops.map(function (s) {
             return {
               id: s.slug,
+              slug: s.slug,
               cat: s.cat,
               name: s.name,
               meta: (s.categoryName || "Local business") + " · " + [s.town, s.district].filter(Boolean).join(", "),
               phone: s.phone || s.whatsappPhone || "",
               mono: (s.name || "B").charAt(0).toUpperCase(),
+              verified: Boolean(s.verified),
+              unclaimed: Boolean(s.unclaimed),
+              openNow: s.openNow !== false,
               lng: s.lng,
               lat: s.lat
             };
           });
-          Object.keys(pinMarkers).forEach(function (id) {
-            try { pinMarkers[id].remove(); } catch (e) {}
-          });
-          pinMarkers = {};
-          pinEls = {};
           buildShopPins();
           renderNearby();
           var allBtn = document.getElementById("mapAllCount");
@@ -610,14 +756,13 @@
       document.querySelectorAll("#mapCats .map-cat-btn").forEach(function (b) {
         b.classList.toggle("on", b.getAttribute("data-cat") === cat);
       });
-      shops.forEach(function (s) {
-        var visible = cat === "all" || s.cat === cat;
-        pinEls[s.id].style.display = visible ? "" : "none";
-      });
+      refreshShopGeoJsonSource();
       renderNearby();
     }
 
     map.on("click", function (e) {
+      var hit = map.queryRenderedFeatures(e.point, { layers: ["shop-pins", "shop-clusters"] });
+      if (hit && hit.length) return;
       var p = { custom: true, lng: e.lngLat.lng, lat: e.lngLat.lat };
       if (!dropMarker) {
         var d = document.createElement("div"); d.className = "drop-pin";
@@ -795,13 +940,30 @@
       findMe(true);
     })();
 
+    function renderPlaceBadges(p) {
+      var box = document.getElementById("placeBadges");
+      if (!box) return;
+      if (!p || p.custom) { box.innerHTML = ""; return; }
+      var verHtml = p.verified
+        ? '<span class="place-badge place-badge--verified">✓ Verified Seller</span>'
+        : '<span class="place-badge place-badge--public">Public Directory</span>';
+      var openHtml = p.openNow !== false
+        ? '<span class="place-badge place-badge--open">Open</span>'
+        : '<span class="place-badge place-badge--closed">Closed</span>';
+      var claimHtml = p.unclaimed
+        ? '<a class="place-claim-link" href="onboarding.html?claim=' + encodeURIComponent(p.slug || p.id) + '">Claim free →</a>'
+        : "";
+      box.innerHTML = verHtml + openHtml + claimHtml;
+    }
+
     function select(p) {
       selected = p;
-      Object.keys(pinEls).forEach(function (id) { pinEls[id].classList.toggle("on", !p.custom && p.id === id); });
+      refreshShopGeoJsonSource();
       if (!p.custom && dropMarker) dropMarker.remove();
       document.getElementById("placeMono").textContent = p.custom ? "•" : p.mono;
       document.getElementById("placeName").textContent = p.custom ? "Dropped pin" : p.name;
       document.getElementById("placeMeta").textContent = p.custom ? p.lat.toFixed(4) + ", " + p.lng.toFixed(4) : p.meta;
+      renderPlaceBadges(p);
 
       var shopLink = document.getElementById("openShopLink");
       if (shopLink) {
@@ -840,7 +1002,7 @@
       stopLiveRouting();
       selected = null;
       document.getElementById("place").classList.remove("show");
-      Object.keys(pinEls).forEach(function (id) { pinEls[id].classList.remove("on"); });
+      refreshShopGeoJsonSource();
       if (dropMarker) dropMarker.remove();
       clearRoute();
       renderNearby();
@@ -1047,12 +1209,12 @@
       if (me) list.sort(function (a, b) { return kmBetween(me, a) - kmBetween(me, b); });
       var wrap = document.getElementById("nearby");
       wrap.innerHTML = "";
-      list.forEach(function (s) {
+      list.slice(0, 50).forEach(function (s) {
         var b = document.createElement("button");
         b.type = "button";
         b.setAttribute("role", "listitem");
         b.className = "near-chip" + (selected && !selected.custom && selected.id === s.id ? " on" : "");
-        b.innerHTML = '<span class="mono"></span><span class="nm"></span>' + (me ? '<span class="km"></span>' : "");
+        b.innerHTML = '<span class="mono ' + (s.verified ? "verified" : "public") + '"></span><span class="nm"></span>' + (me ? '<span class="km"></span>' : "");
         b.querySelector(".mono").textContent = s.mono;
         b.querySelector(".nm").textContent = s.name;
         if (me) b.querySelector(".km").textContent = fmtKm(kmBetween(me, s));

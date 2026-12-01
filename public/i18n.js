@@ -144,6 +144,27 @@
   T("Account storage isn't set up yet, so this can't be saved.", "Le stockage des comptes n'est pas encore configuré, impossible d'enregistrer.", "Stokaz kont pankor pare, pa kapav sov sa.");
 
   /* ───────────── Shared ───────────── */
+  T("Endless possibilities for", "Des possibilités infinies pour", "Posibilite san limit pou");
+  T("Mauritian business.", "les entreprises mauriciennes.", "bisnis morisien.");
+  T("Discover verified local shops, order in 2 taps, and pay via MCB Juice or Cash on Delivery.",
+    "Découvrez des boutiques locales vérifiées, commandez en 2 clics et payez par MCB Juice ou en espèces à la livraison.",
+    "Dekouver laboutik lokal verifie, komande an 2 tap, ek peye par MCB Juice ouswa kas kan livre.");
+  T("Food & Cakes", "Cuisine & Gâteaux", "Manze ek Gato");
+  T("Fashion & Boutiques", "Mode & Boutiques", "Lamod ek Boutik");
+  T("Beauty & Wellness", "Beauté & Bien-être", "Bote ek Bien-et");
+  T("Artisan & Gifts", "Artisanat & Cadeaux", "Artizana ek Kado");
+  T("Phones & Tech", "Téléphones & Tech", "Telefonn ek Tek");
+  T("Home & Living", "Maison & Déco", "Lakaz ek Deko");
+  T("Repairs & Home", "Réparations & Maison", "Reparasion ek Lakaz");
+  T("Auto & Transport", "Auto & Transport", "Loto ek Transpor");
+  T("Public Directory", "Annuaire public", "Anier piblik");
+  T("✓ Verified Seller", "✓ Vendeur vérifié", "✓ Vander verifie");
+  T("✓ WhatsApp Confirm", "✓ Confirmation WhatsApp", "✓ Konfirmasion WhatsApp");
+  T("Public listing • Prices & stock pending owner verification.",
+    "Fiche publique • Prix et stock en attente de vérification par le propriétaire.",
+    "Lis piblik • Pri ek stok pe atann verifikasion propryeter.");
+  T("Own this business?", "C'est votre entreprise ?", "Sa ou bisnis sa?");
+  T("Claim free →", "Revendiquer gratuitement →", "Reklam gratis →");
   T("Change language", "Changer de langue", "Sanz lang");
   T("Get Started", "Commencer", "Koumanse");
   T("↳ Get Started", "↳ Commencer", "↳ Koumanse");

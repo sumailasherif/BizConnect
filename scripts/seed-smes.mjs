@@ -20,6 +20,7 @@ const T = {
   soap: ["beauty", "products", "shop-home-1.jpg", [["Handmade soap bar", 165, "prod-soap.jpg"], ["Gift set of 3", 450, "prod-soap.jpg"]]],
   crafts: ["crafts", "products", "cat-crafts.jpg", [["Handmade tote bag", 690, "prod-bag.jpg"], ["Handmade earrings", 350, "prod-earrings.jpg"]]],
   jewellery: ["crafts", "products", "shop-fashion-2.jpg", [["Drop earrings", 650, "prod-earrings.jpg"], ["Custom bracelet", 900, "prod-earrings.jpg"]]],
+  boutique: ["fashion", "products", "cat-fashion-boutique.jpg", [["Ready-to-wear dress", 1450, "shop-fashion-1.jpg"], ["Island linen shirt", 1200, "shop-fashion-2.jpg"]]],
   tailor: ["fashion", "both", "cat-fashion.jpg", [["Made-to-measure garment", 1200, "shop-fashion-3.jpg"], ["Alteration", 200, "shop-fashion-4.jpg"]]],
   salon: ["hair-beauty-svc", "services", "cat-beauty.jpg", [["Haircut", 300, "shop-salons-1.jpg"], ["Wash and blow-dry", 450, "shop-salons-2.jpg"]]],
   repair: ["repairs", "services", "cat-repairs.jpg", [["Call-out and diagnosis", 500, "shop-home-4.jpg"], ["Repair work, per hour", 400, "shop-home-5.jpg"]]],
@@ -55,7 +56,7 @@ const SMES = [
   ["mauri-siam", "Bijouterie Mauri-Siam Ltée", "jewellery", "port_louis", "Port Louis", "52573750", "2086979", "sme_directory", GOV + "bijouterie-mauri-siam-ltee/"],
   ["alpha3-floral", "Alpha3 Floral & Events", "florist", "port_louis", "Port Louis", "54981556", "", "sme_directory", GOV + "alpha3-floral-and-events-organiser-ltd/"],
   ["barosa-art", "Barosa Pyrography Art", "crafts", "grand_port", "Rose Belle", "57198406", "6270465", "sme_directory", GOV + "barosa/"],
-  ["a-modo-mio", "A Modo Mio", "tailor", "plaines_wilhems", "Vacoas", "59343911", "", "sme_directory", GOV + "a-modo-mio-ltd/"],
+  ["a-modo-mio", "A Modo Mio", "boutique", "plaines_wilhems", "Vacoas", "59343911", "", "sme_directory", GOV + "a-modo-mio-ltd/"],
   ["amacy-tailoring", "Amacy Tailoring", "tailor", "plaines_wilhems", "Rose Hill", "59146486", "4673314", "sme_directory", GOV + "amacy/"],
   ["cozy-sofas", "Cozy Sofas Ltd", "furniture", "pamplemousses", "Terre Rouge", "57328813", "", "sme_directory", GOV + "cozy-sofas-ltd/"],
   ["autocare-centre", "Autocare Centre Ltd", "auto", "plaines_wilhems", "Rose Hill", "57572300", "4677684", "sme_directory", GOV + "autocare-centre-ltd/"],
@@ -72,7 +73,7 @@ const LL = {
   "Vacoas": [57.4783, -20.2981], "Terre Rouge": [57.524, -20.126], "Mahebourg": [57.7, -20.408],
 };
 const DISTRICTS = ["port_louis", "pamplemousses", "riviere_du_rempart", "flacq", "grand_port", "savanne", "black_river", "plaines_wilhems", "moka"];
-const TRADE_WORD = { cakes: "Cakes and pastries", catering: "Catering and event food", florist: "Flowers and gifts", soap: "Handmade soap and care", crafts: "Handmade crafts", jewellery: "Jewellery", tailor: "Tailoring and clothing", salon: "Hair and beauty", repair: "Plumbing, electrical and home repairs", auto: "Vehicle repair", furniture: "Furniture and upholstery" };
+const TRADE_WORD = { cakes: "Cakes and pastries", catering: "Catering and event food", florist: "Flowers and gifts", soap: "Handmade soap and care", crafts: "Handmade crafts", jewellery: "Jewellery", boutique: "Fashion and ready-to-wear", tailor: "Tailoring and clothing", salon: "Hair and beauty", repair: "Plumbing, electrical and home repairs", auto: "Vehicle repair", furniture: "Furniture and upholstery" };
 
 const intl = (n) => (n ? "+230" + n : null);
 const photo = (file) => "/photos/" + file;
@@ -83,7 +84,7 @@ function shopRow(s, categoryId) {
   const [lng, lat] = LL[town];
   return {
     slug, name, district, town, source, source_url: sourceUrl, category_id: categoryId, business_type: businessType,
-    description: `${TRADE_WORD[trade]} in ${town}. Unclaimed listing: details come from a public source and the items shown are examples.`,
+    description: `Public listing • Prices & stock pending owner verification.`,
     whatsapp_phone: mobile ? intl(mobile) : null,
     phone: intl(landline || mobile),
     cover_url: photo(cover),

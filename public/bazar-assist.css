@@ -227,22 +227,24 @@ dialog.ai-sheet[open]::backdrop {
   display: grid; place-items: center; background: #d4f53c; color: #0e0e0c; border: 0;
 }
 
-/* Floating bottom launcher (used on dashboard) */
+/* Floating bottom launcher (Ask Koudeme — Electric Lemon #D9F933 + Obsidian #111111) */
 .ai-launch {
   position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(var(--tab-bar, 64px) + env(safe-area-inset-bottom) + 14px);
   z-index: 35; display: inline-flex; align-items: center; gap: 10px;
   min-height: 48px; padding: 6px 18px 6px 7px; border-radius: 999px;
-  color: #ffffff; font-size: 13.5px; font-weight: 700; white-space: nowrap;
-  background: linear-gradient(180deg, #0b1330, #060a18);
-  border: 1px solid rgba(96, 165, 250, 0.35);
-  box-shadow: 0 12px 30px rgba(6, 12, 40, 0.45), 0 0 0 4px rgba(59, 130, 246, 0.08);
+  color: #111111; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  background: #D9F933;
+  border: 1.5px solid #111111;
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.22), 0 0 0 3px rgba(217, 249, 51, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
-.ai-launch .ai-orb { width: 34px; }
-.ai-launch:hover { border-color: #d4f53c; }
-.ai-launch:focus-visible { outline: 2px solid #d4f53c; outline-offset: 3px; }
+.ai-launch .ai-orb { width: 34px; box-shadow: 0 0 0 1.5px rgba(17, 17, 17, 0.25), 0 2px 8px rgba(17, 17, 17, 0.25); }
+.ai-launch:hover { background: #e3ff4d; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(17, 17, 17, 0.28), 0 0 0 4px rgba(217, 249, 51, 0.35); }
+.ai-launch:focus-visible { outline: 2px solid #111111; outline-offset: 3px; }
 @media (min-width: 768px) {
   .ai-launch { left: auto; right: 22px; transform: none; bottom: 22px; }
+  .ai-launch:hover { transform: translateY(-2px); }
 }
 
 /* Phones: keep the AI launcher to the right so it never sits over page content in the middle */

@@ -22,8 +22,8 @@
   display: inline-flex; align-items: center; gap: 7px; min-width: 112px; line-height: 1;
   transition: transform 0.2s var(--ease-spring);
 }
-.logo img, .logo svg { display: block; height: 28px; width: auto; flex: none; }
-:root[data-theme="dark"] .logo { background: #111111; padding: 4px 10px; border-radius: 10px; }
+.logo img, .logo svg { display: block; height: 34px; width: auto; flex: none; }
+:root[data-theme="dark"] .logo { background: transparent; padding: 2px 0; border-radius: 0; }
 .logo:hover { transform: scale(1.03); }
 .top-nav { display: none; }
 .app-bar .right { margin-left: auto; display: flex; align-items: center; gap: 6px; }

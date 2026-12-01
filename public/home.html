@@ -8,9 +8,9 @@
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/icon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BizConnect">
@@ -168,6 +168,23 @@
     .chip:hover { border-color: var(--black); }
     .chip.on { background: var(--black); border-color: var(--black); color: var(--lime); }
     :root[data-theme="dark"] .chip.on { background: var(--lime); border-color: var(--lime); color: #0e0e0c; }
+    .chip-select {
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+      padding-right: 28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+    }
+    .chip-select.on {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D9F933' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .srv-wa-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #065f46 !important;
+      font-weight: 700 !important;
+    }
+    :root[data-theme="dark"] .srv-wa-badge {
+      background: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.35) !important; color: #6ee7b7 !important;
+    }
 
     /* Responsive sizes: small phones < 480px, medium tablets 480–1023px, large 1024px+ */
     /* Medium and small: compact search card */
@@ -253,6 +270,20 @@
       font-size: 11px; font-weight: 700; margin: 0; backdrop-filter: blur(4px);
     }
 
+    /* Service Booking Banner Headline & Electric Lemon Pill */
+    #services .row-head h2.t-h2 { line-height: 1.35; }
+    #services .whitespace-nowrap {
+      display: inline-block;
+      white-space: nowrap;
+      background-color: #D9F933;
+      color: #111111;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      line-height: 1.25;
+      vertical-align: baseline;
+    }
+
     /* Service Booking Cards (Salons, Spas & Local Pros) */
     .srv-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 768px) { .srv-row { grid-template-columns: repeat(3, 1fr); } }
@@ -319,11 +350,19 @@
     .shop .cover { position: relative; aspect-ratio: 16/10; overflow: hidden; }
     .shop .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
     .shop:hover .cover img { transform: scale(1.06); }
-    .shop .badge { position: absolute; top: 10px; left: 10px; background: var(--lime); color: var(--black);
-                   padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .shop .badge { position: absolute; top: 10px; left: 10px; background: #D9F933; color: #111111;
+                   padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: -0.01em;
+                   box-shadow: 0 2px 8px rgba(17, 17, 17, 0.14); }
+    .shop .badge--directory {
+      background: rgba(244, 247, 230, 0.94); color: #364112; border: 1px solid rgba(17, 17, 17, 0.12);
+      font-weight: 700; backdrop-filter: blur(4px);
+    }
+    .shop .badge--verified {
+      background: #D9F933; color: #111111; border: 1px solid rgba(17, 17, 17, 0.18); font-weight: 800;
+    }
     .shop .dist { position: absolute; top: 10px; right: 10px; background: rgba(14, 14, 12, 0.82); color: var(--card);
                   padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; backdrop-filter: blur(4px); }
-    .shop .info { display: flex; flex-direction: column; gap: 4px; padding: 0 14px 8px; position: relative; }
+    .shop .info { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 0 14px 10px; position: relative; }
     .shop .logo-overlap {
       width: 52px; height: 52px; border-radius: 14px; background: var(--black); color: var(--lime);
       border: 3px solid var(--card); box-shadow: 0 6px 16px rgba(14, 14, 12, 0.22);
@@ -336,18 +375,27 @@
     .shop .meta { color: var(--muted); font-size: var(--caption); }
     .shop .tagline {
       color: var(--black-2); font-size: 12px; line-height: 1.38; margin-top: 2px;
+      min-height: 2.76em;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .shop .type-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .shop .type-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 8px; }
     .shop .type-pill {
       padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
       background: var(--cream); border: 1px solid var(--line); color: var(--black);
     }
-    .shop .type-pill.open { background: rgba(212, 245, 60, 0.35); border-color: transparent; color: var(--lime-ink); }
+    .shop .type-pill.open { background: rgba(217, 249, 51, 0.35); border-color: transparent; color: var(--lime-ink); }
     .shop-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px 12px; margin-top: auto;
+      padding: 8px 12px 12px; border-top: 1px solid var(--line);
     }
+    .shop-claim-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: #F7F8F5; border-top: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 700; color: #111111; text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .shop-claim-bar:hover { background: rgba(217, 249, 51, 0.32); }
+    :root[data-theme="dark"] .shop-claim-bar { background: rgba(255, 255, 255, 0.04); color: #D9F933; }
     .rate-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
       background: #fff3d1; border: 1px solid #f5d98e; color: #784905;
@@ -973,11 +1021,11 @@
       background: rgba(14, 14, 12, 0.14); color: #0e0e0c;
     }
 
-    /* Multi-column responsive shop grid so 6–7 shops per category shine on every device */
+    /* Multi-column responsive shop grid so cards share equal height per row */
     .shops-grid {
-      display: grid; grid-template-columns: 1fr; gap: 14px;
+      display: grid; grid-template-columns: 1fr; gap: 14px; align-items: stretch;
     }
-    .shops-grid .shop { width: 100%; cursor: pointer; }
+    .shops-grid .shop { width: 100%; height: 100%; cursor: pointer; }
     @media (min-width: 560px) {
       .shops-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -1126,8 +1174,8 @@
       <img class="hero-bg" src="photos/home-smiling-customer.jpg" alt="Smiling Mauritian shopper at courtyard mall" fetchpriority="high">
       <div class="home-hero-content">
         <span class="home-hero-kicker">🇲🇺 Local Mauritian Businesses</span>
-        <h1 data-text="intro.title">Every Mauritian shop &amp; service, <em>one app.</em></h1>
-        <p data-text="intro.text">Discover trusted shops near your location, book any local service in 2 taps, and enjoy island-wide delivery.</p>
+        <h1 data-text="intro.title">Endless possibilities for <em>Mauritian business.</em></h1>
+        <p data-text="intro.text">Discover verified local shops, order in 2 taps, and pay via MCB Juice or Cash on Delivery.</p>
         <div class="home-hero-badges">
           <span>🚚 Same-Day Delivery</span>
           <span>🗓️ Instant Service Booking</span>
@@ -1183,28 +1231,44 @@
           </button>
         </div>
 
-        <!-- Inclusive Category Dropdown Filter -->
+        <!-- Inclusive Category Dropdown Filter (Unified 8-Category Taxonomy) -->
         <div class="sf-pill-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" style="flex:none;"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           <select id="homeCatSelect" aria-label="Filter by business or service category" onchange="selectShopCategory(this.value, false)">
-            <option value="all">All Categories (55)</option>
-            <option value="food">🍰 Food, Bakeries &amp; Cafés</option>
-            <option value="services">🛠️ Repairs &amp; Home Services</option>
-            <option value="salons">💆 Salons, Barbers &amp; Spas</option>
-            <option value="fashion">👗 Fashion &amp; Boutiques</option>
-            <option value="phones">💻 Phones, Laptops &amp; Tech</option>
-            <option value="home">🪴 Home, Furniture &amp; DIY</option>
-            <option value="vehicles">🚗 Vehicles, Rentals &amp; Auto Care</option>
-            <option value="travel">🚕 Airport Transfers &amp; Tours</option>
-            <option value="kids">🧸 Kids, Baby &amp; Toys</option>
+            <option value="all">All Categories</option>
+            <option value="food">Food &amp; Cakes</option>
+            <option value="fashion">Fashion &amp; Boutiques</option>
+            <option value="salons">Beauty &amp; Wellness</option>
+            <option value="artisan">Artisan &amp; Gifts</option>
+            <option value="phones">Phones &amp; Tech</option>
+            <option value="home">Home &amp; Living</option>
+            <option value="services">Repairs &amp; Home</option>
+            <option value="auto">Auto &amp; Transport</option>
           </select>
         </div>
       </div>
 
-      <!-- Inclusive Quick Filter Pills (Zero Escrow on Home!) -->
+      <!-- Inclusive Quick Filter Pills + Malls, Craft Markets & Trade Fairs Hub Dropdown -->
       <div class="chips-row" role="group" aria-label="Quick filters">
         <button type="button" class="chip on" onclick="setQuickFilter(this, 'all')">All</button>
-        <button type="button" class="chip" onclick="setQuickFilter(this, 'near')">📍 Near current location</button>
+        <select id="homeHubSelect" class="chip chip-select" aria-label="Filter near current location or shopping hubs" onchange="setHubFilter(this.value)">
+          <option value="">📍 Near current location / Hubs</option>
+          <option value="near">📍 Near current location (≤ 5 km)</option>
+          <optgroup label="Shopping Malls">
+            <option value="bagatelle">🏬 Bagatelle Mall</option>
+            <option value="tribeca">🏬 Tribeca Mall</option>
+            <option value="caudan">🏬 Le Caudan Waterfront</option>
+            <option value="la croisette">🏬 Grand Baie La Croisette</option>
+            <option value="phoenix">🏬 Phoenix Mall</option>
+            <option value="cascavelle">🏬 Cascavelle Shopping Mall</option>
+            <option value="so'flo">🏬 So'flo Mall</option>
+            <option value="trianon">🏬 La City Trianon</option>
+          </optgroup>
+          <optgroup label="Markets &amp; Trade Fairs">
+            <option value="craft">🧺 Craft Markets</option>
+            <option value="fair">🎪 Trade Fairs &amp; Pop-Ups</option>
+          </optgroup>
+        </select>
         <button type="button" class="chip" onclick="setQuickFilter(this, 'bookable')">🗓️ Book Services</button>
         <button type="button" class="chip" onclick="setQuickFilter(this, 'top')">⭐ Top Rated 4.9+</button>
         <button type="button" class="chip" onclick="setQuickFilter(this, 'deliv')">🚚 Same-Day Delivery</button>
@@ -1220,55 +1284,52 @@
     <!-- APP WORKSPACE BUTTON TABS (Switches Views Cleanly Like a Desktop / Mobile App) -->
     <div class="app-view-tabs" role="tablist" aria-label="Marketplace sections" id="homeAppTabs">
       <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-view="all" onclick="switchHomeAppTab('all', this)">Explore All</button>
-      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="categories" onclick="switchHomeAppTab('categories', this)">Categories <span class="tab-cnt">9</span></button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="categories" onclick="switchHomeAppTab('categories', this)">Categories <span class="tab-cnt">8</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="shops" onclick="switchHomeAppTab('shops', this)">Shops &amp; Malls <span class="tab-cnt">55</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="services" onclick="switchHomeAppTab('services', this)">Book Services <span class="tab-cnt">20</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-view="products" onclick="switchHomeAppTab('products', this)">Products <span class="tab-cnt">8</span></button>
     </div>
 
-    <!-- 3. FEATURED CATEGORIES (9 Full-Bleed Mauritius Categories) -->
+    <!-- 3. FEATURED CATEGORIES (Shoppable Products & Local Makers — Zero Beach/Landscape Placeholders) -->
     <section id="catsSection" class="reveal-up">
       <div class="row-head">
         <div>
           <h2 class="t-h2" data-text="cats.title">Featured categories</h2>
-          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Tap any category to explore verified Mauritian shops &amp; services with real photos.</p>
+          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Tap any category to explore verified Mauritian shops &amp; local makers with real photos.</p>
         </div>
         <button type="button" class="more" onclick="selectShopCategory('all', true)" data-text="cats.more">All shops ↓</button>
       </div>
       <div class="cats-row" id="featuredCatsRow">
-        <button type="button" class="cat scroll-pop" data-cat="food" onclick="selectShopCategory('food', true)"><div class="ph"><img src="photos/shop-chelseas.jpg" alt="Food & Cakes"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.1">Food &amp; cakes</span><small>10 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="salons" onclick="selectShopCategory('salons', true)"><div class="ph"><img src="photos/cat-beauty.jpg" alt="Beauty & Hair"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.5">Beauty &amp; hair</span><small>7 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="services" onclick="selectShopCategory('services', true)"><div class="ph"><img src="photos/cat-repairs.jpg" alt="Repairs & Installation" onerror="this.src='photos/shop-home-4.jpg'"></div><div class="cat-overlay"><span class="cat-name">Repairs &amp; installation</span><small>3 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><div class="ph"><img src="photos/cat-fashion.jpg" alt="Fashion & Boutiques"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.3">Fashion &amp; boutiques</span><small>6 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="phones" onclick="selectShopCategory('phones', true)"><div class="ph"><img src="photos/cat-electronics.jpg" alt="Phones & Tech"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.4">Phones &amp; tech</span><small>8 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="home" onclick="selectShopCategory('home', true)"><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home & Living"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.7">Home &amp; living</span><small>6 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="travel" onclick="selectShopCategory('travel', true)"><div class="ph"><img src="photos/mu-grand-baie.jpg" alt="Travel & Leisure"></div><div class="cat-overlay"><span class="cat-name">Travel &amp; leisure</span><small>2 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="vehicles" onclick="selectShopCategory('vehicles', true)"><div class="ph"><img src="photos/cat-car-rental.jpg" alt="Vehicles & Rentals"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.8">Vehicles &amp; rentals</span><small>7 businesses</small></div></button>
-        <button type="button" class="cat scroll-pop" data-cat="kids" onclick="selectShopCategory('kids', true)"><div class="ph"><img src="photos/cat-kids.jpg" alt="Kids & Family"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.10">Kids &amp; family</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="food" onclick="selectShopCategory('food', true)"><div class="ph"><img src="photos/shop-chelseas.jpg" alt="Food &amp; Cakes"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.1">Food &amp; Cakes</span><small>10 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="fashion" onclick="selectShopCategory('fashion', true)"><div class="ph"><img src="photos/cat-fashion-boutique.jpg" alt="Fashion &amp; Boutiques" onerror="this.src='photos/cat-fashion.jpg'"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.3">Fashion &amp; Boutiques</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="salons" onclick="selectShopCategory('salons', true)"><div class="ph"><img src="photos/cat-beauty-wellness.avif" alt="Beauty &amp; Wellness" onerror="this.src='photos/cat-beauty.jpg'"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.5">Beauty &amp; Wellness</span><small>7 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="artisan" onclick="selectShopCategory('artisan', true)"><div class="ph"><img src="photos/cat-artisan-gifts.jpg" alt="Artisan &amp; Gifts" onerror="this.src='photos/cat-crafts.jpg'"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.artisan">Artisan &amp; Gifts</span><small>6 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="phones" onclick="selectShopCategory('phones', true)"><div class="ph"><img src="photos/cat-phones-tech.jpg" alt="Phones &amp; Tech" onerror="this.src='photos/cat-electronics.jpg'"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.4">Phones &amp; Tech</span><small>8 businesses</small></div></button>
+        <button type="button" class="cat scroll-pop" data-cat="home" onclick="selectShopCategory('home', true)"><div class="ph"><img src="photos/cat-home-living.jpg" alt="Home &amp; Living"></div><div class="cat-overlay"><span class="cat-name" data-text="cats.7">Home &amp; Living</span><small>6 businesses</small></div></button>
       </div>
     </section>
 
-    <!-- 3B. BOOK SERVICES (Inclusive of ALL Services Across Mauritius: Repairs, Taxis, Auto, Tech, Spas & Salons) -->
+    <!-- 3B. BOOK SERVICES (Inclusive of ALL Services Across Mauritius: Repairs, Auto, Salons, Tailoring & Tech) -->
     <section id="services" class="reveal-up">
       <div class="row-head">
         <div>
-          <h2 class="t-h2">Book Services</h2>
-          <p class="t-caption" style="color:var(--muted);margin-top:2px;">Home repairs, smart security, airport transfers, auto servicing, tech diagnostics, salons &amp; spas — book in 2 taps.</p>
+          <h2 class="t-h2">Book <span class="inline-block whitespace-nowrap bg-[#D9F933] text-[#111111] px-2.5 py-0.5 rounded-lg">local services</span> in 2 taps.</h2>
+          <p class="t-caption" style="color:var(--muted);margin-top:4px;">Pick a time slot—from hair stylists and tailors to AC repairs and local taxis, confirmed straight on WhatsApp.</p>
         </div>
-        <button type="button" class="more" id="toggleAllServicesBtn" onclick="toggleAllBookableServices()">All 20 services ↓</button>
+        <button type="button" class="more" id="toggleAllServicesBtn" onclick="toggleAllBookableServices()">All services ↓</button>
       </div>
       <div class="shop-cat-tabs" id="srvTypeTabs" role="tablist" aria-label="Filter bookable services">
         <button type="button" class="shop-cat-pill on" data-srv="all" onclick="filterBookServices('all', this)">All Services <i>20</i></button>
-        <button type="button" class="shop-cat-pill" data-srv="services" onclick="filterBookServices('services', this)">🛠️ Home, AC &amp; Security</button>
-        <button type="button" class="shop-cat-pill" data-srv="vehicles" onclick="filterBookServices('vehicles', this)">🚗 Auto Care &amp; Rentals</button>
-        <button type="button" class="shop-cat-pill" data-srv="travel" onclick="filterBookServices('travel', this)">🚕 Airport Taxis &amp; Tours</button>
-        <button type="button" class="shop-cat-pill" data-srv="salons" onclick="filterBookServices('salons', this)">💆 Salons &amp; Wellness</button>
-        <button type="button" class="shop-cat-pill" data-srv="phones" onclick="filterBookServices('phones', this)">💻 PC &amp; Tech Repairs</button>
+        <button type="button" class="shop-cat-pill" data-srv="services" onclick="filterBookServices('services', this)">Repairs &amp; Home</button>
+        <button type="button" class="shop-cat-pill" data-srv="auto" onclick="filterBookServices('auto', this)">Auto &amp; Transport</button>
+        <button type="button" class="shop-cat-pill" data-srv="salons" onclick="filterBookServices('salons', this)">Beauty &amp; Wellness</button>
+        <button type="button" class="shop-cat-pill" data-srv="fashion" onclick="filterBookServices('fashion', this)">Fashion &amp; Boutiques</button>
+        <button type="button" class="shop-cat-pill" data-srv="phones" onclick="filterBookServices('phones', this)">Phones &amp; Tech</button>
       </div>
       <div class="srv-row" id="bookServicesGrid"></div>
     </section>
 
-    <!-- 4. SHOPS NEAR YOU (Full Interactive Mauritian Business Directory: All Categories Included) -->
+    <!-- 4. SHOPS NEAR YOU (Full Interactive Mauritian Business Directory: Unified 8-Category Taxonomy) -->
     <section id="nearby" class="reveal-up">
       <div class="row-head">
         <div>
@@ -1278,18 +1339,17 @@
         <button type="button" class="more" id="toggleAllShopsBtn" onclick="toggleShowAllInAll()">Show all ↗</button>
       </div>
 
-      <!-- Inclusive Category Pills for Instant 1-Tap Switching -->
+      <!-- Unified 8-Category Filter Pills -->
       <div class="shop-cat-tabs" id="shopCatTabs" role="tablist" aria-label="Filter businesses by category">
         <button type="button" role="tab" aria-selected="true" class="shop-cat-pill on" data-cat="all" onclick="selectShopCategory('all', false)">All Categories <i>55</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="food" onclick="selectShopCategory('food', false)">Food &amp; Cafés <i>10</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="services" onclick="selectShopCategory('services', false)">Repairs &amp; Home <i>3</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="salons" onclick="selectShopCategory('salons', false)">Salons &amp; Spa <i>7</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="fashion" onclick="selectShopCategory('fashion', false)">Fashion <i>6</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="food" onclick="selectShopCategory('food', false)">Food &amp; Cakes <i>10</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="fashion" onclick="selectShopCategory('fashion', false)">Fashion &amp; Boutiques <i>6</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="salons" onclick="selectShopCategory('salons', false)">Beauty &amp; Wellness <i>7</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="artisan" onclick="selectShopCategory('artisan', false)">Artisan &amp; Gifts <i>6</i></button>
         <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="phones" onclick="selectShopCategory('phones', false)">Phones &amp; Tech <i>8</i></button>
         <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="home" onclick="selectShopCategory('home', false)">Home &amp; Living <i>6</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="vehicles" onclick="selectShopCategory('vehicles', false)">Vehicles &amp; Auto <i>7</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="travel" onclick="selectShopCategory('travel', false)">Travel &amp; Taxis <i>2</i></button>
-        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="kids" onclick="selectShopCategory('kids', false)">Kids &amp; Family <i>6</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="services" onclick="selectShopCategory('services', false)">Repairs &amp; Home <i>3</i></button>
+        <button type="button" role="tab" aria-selected="false" class="shop-cat-pill" data-cat="auto" onclick="selectShopCategory('auto', false)">Auto &amp; Transport <i>9</i></button>
       </div>
 
       <div class="shops-grid" id="shopsDirectoryGrid"></div>
@@ -1837,12 +1897,31 @@
     // Quick filter chips, inclusive categories & persisted saved items
     var activeShopCat = "all";
     var activeQuickFilter = "all";
+    var activeHubFilter = "";
     var activeSrvCat = "all";
     var showAllServicesMode = false;
     var showAllInAllMode = false;
     var savedOnlyMode = false;
     var savedProducts = {};
     try { savedProducts = JSON.parse(localStorage.getItem("bazar-saved") || "{}") || {}; } catch (e) {}
+
+    function formatDistrictName(raw) {
+      if (!raw) return "";
+      var key = String(raw).trim().toLowerCase().replace(/\s+/g, "_");
+      var map = {
+        port_louis: "Port Louis",
+        plaines_wilhems: "Plaines Wilhems",
+        moka: "Moka",
+        pamplemousses: "Pamplemousses",
+        riviere_du_rempart: "Rivière du Rempart",
+        black_river: "Black River",
+        flacq: "Flacq",
+        grand_port: "Grand Port",
+        savanne: "Savanne"
+      };
+      if (map[key]) return map[key];
+      return String(raw).trim().replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    }
 
     // Crisp Colored High-UI Icons for Home Cards
     var HOME_ICONS = {
@@ -1859,6 +1938,24 @@
     function setQuickFilter(btn, f) {
       setChip(btn);
       activeQuickFilter = f;
+      if (f === "all") {
+        activeHubFilter = "";
+        var hubSel = document.getElementById("homeHubSelect");
+        if (hubSel) { hubSel.value = ""; hubSel.classList.remove("on"); }
+      }
+      renderShopsDirectory();
+    }
+    function setHubFilter(val) {
+      activeHubFilter = val || "";
+      var hubSel = document.getElementById("homeHubSelect");
+      if (hubSel) hubSel.classList.toggle("on", Boolean(activeHubFilter));
+      if (activeHubFilter === "near") {
+        activeQuickFilter = "near";
+      } else if (activeQuickFilter === "near") {
+        activeQuickFilter = "all";
+      }
+      var allChip = document.querySelector(".chips-row button.chip");
+      if (allChip) allChip.classList.toggle("on", activeQuickFilter === "all" && !activeHubFilter);
       renderShopsDirectory();
     }
     function syncSavedHearts() {
@@ -1906,31 +2003,40 @@
 
     /* Live database directory. Replaces the old hard-coded shop examples with the
        real Supabase businesses (seeded + merchant-created) and their real items. */
+    var PRODUCT_ONLY_BOUTIQUES = { "a-modo-mio": 1 };
     function dbShopToCard(s) {
       var products = (s.products || []).filter(function (p) { return p.kind !== "service"; });
       var services = (s.products || []).filter(function (p) { return p.kind === "service"; });
       var items = products.map(function (p) { return [p.name, Number(p.priceMur) || 0]; });
       if (!items.length) items = services.map(function (p) { return [p.name, Number(p.priceMur) || 0]; });
       var initials = (s.name || "B").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
-      var bookable = s.type === "service" || s.businessType === "services" || s.businessType === "both" || services.length > 0;
+      var isProductOnly = Boolean(PRODUCT_ONLY_BOUTIQUES[String(s.slug || "").toLowerCase()]);
+      var bookable = isProductOnly ? false : (s.type === "service" || s.businessType === "services" || s.businessType === "both" || services.length > 0);
+      var cleanDistrict = formatDistrictName(s.district);
+      var locParts = [s.town, cleanDistrict].filter(Boolean);
+      var catKey = isProductOnly ? "fashion" : (s.cat || "home");
+      var catLabel = SHOP_CAT_LABELS[catKey] || s.categoryName || "Local Business";
+      var isUnclaimed = Boolean(s.unclaimed);
       return {
         id: s.slug,
-        cat: s.cat || "home",
+        cat: catKey,
         name: s.name,
-        meta: (s.categoryName || "Local business") + " · " + [s.town, s.district].filter(Boolean).join(", "),
-        tagline: s.description || "",
-        badge: s.unclaimed ? "Directory listing" : (s.verified ? "Verified" : "New on BizConnect"),
+        meta: catLabel + " · " + locParts.join(", "),
+        tagline: isUnclaimed ? "Public listing • Prices & stock pending owner verification." : (s.description || ""),
+        badge: isUnclaimed ? "Public Directory" : "✓ Verified Seller",
+        unclaimed: isUnclaimed,
+        verified: !isUnclaimed,
         dist: 1.5,
         rating: s.rating || "New",
         revs: s.reviews || 0,
         lng: s.lng,
         lat: s.lat,
-        img: s.coverUrl || s.logoUrl || "photos/mu-caudan-harbour.jpg",
-        logoBg: "#0e0e0c",
-        logoFg: "#d4f53c",
+        img: s.coverUrl || s.logoUrl || "photos/cat-artisan-gifts.jpg",
+        logoBg: "#111111",
+        logoFg: "#D9F933",
         logoText: initials,
         phone: s.phone || s.whatsappPhone || "",
-        address: [s.address, s.town].filter(Boolean).join(", "),
+        address: [s.address, s.town, cleanDistrict].filter(Boolean).join(", "),
         hours: "Mon–Sat · 09:00–17:30",
         openNow: s.openNow !== false,
         types: bookable ? ["Services"] : ["Shop"],
@@ -1984,6 +2090,7 @@
           if (!data || !data.ok || !Array.isArray(data.shops) || !data.shops.length) return;
           ALL_SHOPS = data.shops.map(dbShopToCard);
           hydrateDbProducts(data.shops);
+          syncCategoryCounts();
           renderShopsDirectory();
           renderBookableServices();
         })
@@ -2073,7 +2180,8 @@
             '</div>' +
           '</div>' +
           '<div class="srv-slots">' +
-            '<span style="background:rgba(212,245,60,0.3);border-color:rgba(63,98,18,0.3);font-weight:700;">' + modeBadge + '</span>' +
+            '<span style="background:rgba(217,249,51,0.34);border-color:rgba(17,17,17,0.18);color:#111111;font-weight:700;">' + modeBadge + '</span>' +
+            '<span class="srv-wa-badge">✓ WhatsApp Confirm</span>' +
             slots.map(function (t, idx) { return '<span>' + (idx === 0 ? "Today " : "") + t + '</span>'; }).join("") +
           '</div>' +
           '<div class="srv-foot">' +
@@ -2120,26 +2228,41 @@
       renderShopsDirectory();
     }
 
-    /* ── One filter state for the whole page: search + category + quick filter ── */
+    /* ── One filter state for the whole page: search + category + quick filter + hub ── */
     function homeFilterState() {
       var qEl = document.getElementById("homeSearchInput");
       var q = qEl ? qEl.value.trim().toLowerCase() : "";
-      return { q: q, cat: activeShopCat, quick: activeQuickFilter, active: Boolean(q) || activeShopCat !== "all" || activeQuickFilter !== "all" };
+      return {
+        q: q,
+        cat: activeShopCat,
+        quick: activeQuickFilter,
+        hub: activeHubFilter,
+        active: Boolean(q) || activeShopCat !== "all" || activeQuickFilter !== "all" || Boolean(activeHubFilter)
+      };
     }
     function shopText(s) {
-      return [s.name, s.meta, s.cat, SHOP_CAT_LABELS[s.cat] || "", s.tagline || "", s.badge || "",
+      return [s.name, s.meta, s.address || "", s.cat, SHOP_CAT_LABELS[s.cat] || "", s.tagline || "", s.badge || "",
         (s.types || []).join(" "), (s.items || []).map(function (it) { return it[0]; }).join(" ")].join(" ").toLowerCase();
     }
     function queryMatches(text, q) {
       if (!q) return true;
       return q.split(/\s+/).filter(Boolean).every(function (w) { return text.indexOf(w) > -1; });
     }
+    function shopMatchesHub(s, hub, dKm) {
+      if (!hub) return true;
+      if (hub === "near") return dKm <= 5.0;
+      var hay = [s.name, s.meta, s.address || "", s.tagline || "", s.badge || ""].join(" ").toLowerCase();
+      if (hub === "craft") return /craft|market|artisan|handmade|savonnier|pyrography|créa|rustique/.test(hay) || s.cat === "artisan";
+      if (hub === "fair") return /pop-up|fair|expo|event|boutique|artisan/.test(hay);
+      return hay.indexOf(hub) > -1;
+    }
     function shopMatchesFilters(s, fq, ignoreBookableQuick, dKm) {
       if (fq.cat !== "all" && s.cat !== fq.cat) return false;
       if (!queryMatches(shopText(s), fq.q)) return false;
       var d = typeof dKm === "number" ? dKm : shopDistKm(s);
+      if (fq.hub && !shopMatchesHub(s, fq.hub, d)) return false;
       switch (fq.quick) {
-        case "near": return d <= 4.5;
+        case "near": return d <= 5.0;
         case "bookable": return ignoreBookableQuick ? true : Boolean(s.bookable);
         case "top": return parseFloat(s.rating) >= 4.9;
         case "deliv": return !s.bookable || /deliver/i.test(s.badge || "");
@@ -2220,8 +2343,10 @@
       var parts = [];
       if (fq.q) parts.push("“" + fq.q + "”");
       if (fq.cat !== "all") parts.push(SHOP_CAT_LABELS[fq.cat] || fq.cat);
-      var quickBtn = document.querySelector(".chips-row .chip.on");
+      var quickBtn = document.querySelector(".chips-row button.chip.on");
       if (fq.quick !== "all" && quickBtn) parts.push(quickBtn.textContent.trim());
+      var hubSel = document.getElementById("homeHubSelect");
+      if (fq.hub && hubSel && hubSel.selectedIndex > 0) parts.push(hubSel.options[hubSel.selectedIndex].textContent.trim());
       document.getElementById("filterSummaryText").textContent =
         shopCount + " shops · " + srvCount + " services · " + prodCount + " products — " + parts.join(" · ");
       box.hidden = false;
@@ -2231,7 +2356,10 @@
       var qEl = document.getElementById("homeSearchInput");
       if (qEl) qEl.value = "";
       activeQuickFilter = "all";
-      document.querySelectorAll(".chips-row .chip").forEach(function (c, i) { c.classList.toggle("on", i === 0); });
+      activeHubFilter = "";
+      var hubSel = document.getElementById("homeHubSelect");
+      if (hubSel) { hubSel.value = ""; hubSel.classList.remove("on"); }
+      document.querySelectorAll(".chips-row button.chip").forEach(function (c, i) { c.classList.toggle("on", i === 0); });
       activeSrvCat = "all";
       showAllServicesMode = false;
       document.querySelectorAll("#srvTypeTabs .shop-cat-pill").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-srv") === "all"); });
@@ -2290,20 +2418,20 @@
       }
 
       var totalMatches = filtered.length;
-      var displayList = (activeShopCat === "all" && !q && activeQuickFilter === "all" && !showAllInAllMode)
+      var displayList = (activeShopCat === "all" && !q && activeQuickFilter === "all" && !activeHubFilter && !showAllInAllMode)
         ? filtered.filter(function (e) { return e.shop.featured; }).slice(0, 6)
         : filtered;
 
       document.getElementById("shopsHeading").textContent = SHOP_CAT_LABELS[activeShopCat] || "Businesses near you";
       var subEl = document.getElementById("shopsSubCount");
       if (subEl) {
-        subEl.textContent = activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all"
+        subEl.textContent = activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all" && !activeHubFilter
           ? "Showing 6 spotlight businesses · Distances from " + pendingCity
-          : "Showing " + displayList.length + " verified Mauritian businesses · Distances from " + pendingCity;
+          : "Showing " + displayList.length + " Mauritian businesses · Distances from " + pendingCity;
       }
       var toggleBtn = document.getElementById("toggleAllShopsBtn");
       if (toggleBtn) {
-        toggleBtn.textContent = (activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all")
+        toggleBtn.textContent = (activeShopCat === "all" && !showAllInAllMode && !q && activeQuickFilter === "all" && !activeHubFilter)
           ? "Show all " + totalMatches + " ↗"
           : (activeShopCat !== "all" ? "All categories" : "Show 6 spotlight");
       }
@@ -2331,6 +2459,19 @@
           : '';
         var dirBtnHtml = '<a href="map.html?shop=' + encodeURIComponent(s.id) + '&autoroute=1" title="Directions from current location" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.directions + '</a>';
 
+        var isUnclaimed = Boolean(s.unclaimed);
+        var badgeLabel = isUnclaimed ? "Public Directory" : "✓ Verified Seller";
+        var badgeClass = isUnclaimed ? "badge badge--directory" : "badge badge--verified";
+        var taglineText = isUnclaimed
+          ? "Public listing • Prices & stock pending owner verification."
+          : (s.tagline || "Verified Mauritian business on BizConnect.");
+        var cleanMeta = String(s.meta || "").replace(/\b(port_louis|plaines_wilhems|riviere_du_rempart|black_river|grand_port|pamplemousses|moka|flacq|savanne)\b/gi, function (m) {
+          return formatDistrictName(m);
+        });
+        var claimBarHtml = isUnclaimed
+          ? '<a class="shop-claim-bar" href="onboarding.html?claim=' + encodeURIComponent(s.id) + '" onclick="event.stopPropagation()"><span>Own this business?</span><span>Claim free →</span></a>'
+          : '';
+
         card.onclick = function (ev) {
           if (ev.target.closest("button") || ev.target.closest("a")) return;
           location.href = "/s/" + encodeURIComponent(s.id);
@@ -2338,14 +2479,14 @@
         card.innerHTML =
           '<div class="cover">' +
             '<img src="' + s.img + '" alt="' + s.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
-            '<span class="badge">' + s.badge + '</span>' +
+            '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
             '<span class="dist" style="display:inline-flex;align-items:center;gap:4px;">' + HOME_ICONS.location + ' ' + dKm.toFixed(1) + ' km</span>' +
           '</div>' +
           '<div class="info">' +
             '<span class="logo-overlap" style="' + logoStyle + '">' + initials + '</span>' +
             '<div class="name">' + s.name + '</div>' +
-            '<div class="meta">' + s.meta + '</div>' +
-            (s.tagline ? '<div class="tagline">' + s.tagline + '</div>' : '') +
+            '<div class="meta">' + cleanMeta + '</div>' +
+            '<div class="tagline">' + taglineText + '</div>' +
             '<div class="type-pills">' + typesHtml + '</div>' +
           '</div>' +
           '<div class="shop-foot">' +
@@ -2356,7 +2497,8 @@
               dirBtnHtml +
               '<a class="shop-open-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="/s/' + encodeURIComponent(s.id) + '">' + (s.bookable ? 'Book ↗' : 'View ↗') + '</a>' +
             '</div>' +
-          '</div>';
+          '</div>' +
+          claimBarHtml;
         grid.appendChild(card);
       });
       if (!displayList.length) {
