@@ -32,6 +32,35 @@ const TOWN_POINTS: Record<string, [number, number]> = {
   "pamplemousses": [57.575, -20.104],
 };
 
+const DISTRICT_POINTS: Record<string, [number, number]> = {
+  port_louis: [57.5012, -20.1609],
+  plaines_wilhems: [57.4955, -20.2642],
+  moka: [57.4976, -20.2248],
+  pamplemousses: [57.575, -20.104],
+  riviere_du_rempart: [57.6463, -20.0356],
+  black_river: [57.3718, -20.3264],
+  flacq: [57.7195, -20.1932],
+  grand_port: [57.7, -20.4081],
+  savanne: [57.515, -20.483],
+};
+
+function decodeEwkbPoint(hex: string): { lng: number; lat: number } | null {
+  const clean = hex.trim();
+  if (!/^[0-9a-fA-F]{42,50}$/.test(clean) || clean.length % 2 !== 0) return null;
+  const buf = Buffer.from(clean, "hex");
+  const le = buf[0] === 1;
+  const rawType = le ? buf.readUInt32LE(1) : buf.readUInt32BE(1);
+  const geomType = rawType & 0x0fffffff;
+  const hasSrid = (rawType & 0x20000000) !== 0;
+  if (geomType !== 1) return null;
+  const offset = hasSrid ? 9 : 5;
+  if (buf.length < offset + 16) return null;
+  const lng = le ? buf.readDoubleLE(offset) : buf.readDoubleBE(offset);
+  const lat = le ? buf.readDoubleLE(offset + 8) : buf.readDoubleBE(offset + 8);
+  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return null;
+  return { lng, lat };
+}
+
 function pointOf(value: unknown): { lng: number; lat: number } | null {
   if (!value) return null;
   if (typeof value === "object") {
@@ -43,6 +72,8 @@ function pointOf(value: unknown): { lng: number; lat: number } | null {
     }
   }
   if (typeof value === "string") {
+    const ewkb = decodeEwkbPoint(value);
+    if (ewkb) return ewkb;
     const match = value.match(/POINT\s*\(\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*\)/i);
     if (match) {
       const lng = Number(match[1]);
@@ -51,6 +82,19 @@ function pointOf(value: unknown): { lng: number; lat: number } | null {
     }
   }
   return null;
+}
+
+function spreadFallbackPoint(base: [number, number], key: string): { lng: number; lat: number } {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+  }
+  const angle = ((hash >>> 0) % 360) * (Math.PI / 180);
+  const radius = 0.0018 + (((hash >>> 8) % 100) / 100) * 0.0045;
+  return {
+    lng: Number((base[0] + Math.cos(angle) * radius).toFixed(6)),
+    lat: Number((base[1] + Math.sin(angle) * radius).toFixed(6)),
+  };
 }
 
 const DISTRICT_LABELS: Record<string, string> = {
@@ -330,9 +374,10 @@ export async function GET() {
         const category = shop.category as
           | { slug?: string; name_en?: string; type?: string }
           | null;
-        const townKey = String(shop.town ?? "").toLowerCase();
-        const fallback = TOWN_POINTS[townKey] ?? [57.5012, -20.1609];
-        const point = pointOf(shop.location) ?? { lng: fallback[0], lat: fallback[1] };
+        const townKey = String(shop.town ?? "").toLowerCase().trim();
+        const distKey = String(shop.district ?? "").toLowerCase().trim().replace(/\s+/g, "_");
+        const fallbackBase = TOWN_POINTS[townKey] ?? DISTRICT_POINTS[distKey] ?? [57.5012, -20.1609];
+        const point = pointOf(shop.location) ?? spreadFallbackPoint(fallbackBase, shop.slug || shop.id);
         const cat = homeCategory(category?.slug, category?.type ?? "product", shop.slug, shop.name);
         const isProductOnly = PRODUCT_ONLY_SLUGS.has(String(shop.slug ?? "").toLowerCase());
         const type = isProductOnly ? "product" : (category?.type ?? "product");

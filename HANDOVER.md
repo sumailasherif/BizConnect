@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Live Map Pin Unstacking (PostGIS EWKB Decoding), Business Name Labels & Hover Popups (`src/app/api/shops/route.ts`, `public/map.html`) (2026-12-01)**:
+  - Added `decodeEwkbPoint()` in `src/app/api/shops/route.ts` so Supabase PostGIS EWKB hex `location` strings decode to exact GPS coordinates (jumping from **21 stacked town dots** to **2,557+ unique real coordinates** across all 2,700 businesses), plus `DISTRICT_POINTS` & deterministic `spreadFallbackPoint()` so newly registered shops without GPS never overlap on the same pixel.
+  - Updated `public/map.html` to use OpenFreeMap's supported `["Noto Sans Bold"]` font on `shop-cluster-count` and `shop-pin-labels`, added a `shop-pin-names` label layer (`minzoom: 12.5`) so business names appear directly under pins as you zoom in, and added a crisp Obsidian/White hover popup (`biz-hover-pop`) showing business name, category, and `✓ Verified` badge on pin hover.
 - **Natural Human Conversational AI Persona & Auto-Language Matching (`src/lib/ai/bizconnect-agent-runner.ts`) (2026-12-01)**:
   - Rewrote Koudeme AI's system prompt so casual greetings and small talk (`"how are you"`, `"hi"`, `"ki manier?"`, `"ça va?"`) get natural 1–2 sentence human replies instead of scripted feature menus or unsolicited sign-in disclaimers, while auto-matching the user's actual message language (EN/FR/Kreol) and keeping live BizConnect tool calling grounded when needed.
 - **Map Arrival Celebration Modal, Animations & Warm "Enjoy..." Notes (`public/map.html`) (2026-12-01)**:
