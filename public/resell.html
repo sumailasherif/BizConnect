@@ -885,10 +885,13 @@
           </div>
         </div>
         <button type="button" class="btn btn-black" style="display:inline-flex;min-height:40px;padding:0 14px;font-size:13px;" onclick="document.getElementById('sellDialog').showModal()">+ Sell Item</button>
-        <div class="pop-wrap">
+        <div class="pop-wrap profile-stack">
           <button type="button" class="profile-btn" aria-label="Account menu" aria-expanded="false" onclick="togglePop('profileMenu', this)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </button>
+          <a href="index.html?drawer=orders" class="profile-orders-btn" aria-label="My Orders" title="My Orders">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+          </a>
           <div class="pop-menu" id="profileMenu">
             <a href="account.html">Account &amp; Settings</a>
             <a href="index.html?filter=saved#pickedProducts">Saved Items</a>
@@ -1461,12 +1464,11 @@
     </form>
   </dialog>
 
-  <!-- SAME BOTTOM TAB BAR -->
+  <!-- BOTTOM TAB BAR (3 Tabs: Home, Map, Resell) -->
   <nav class="tab-bar t-caption" aria-label="Bottom">
     <a href="index.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span>Home</span></a>
     <a href="map.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Map</span></a>
     <a href="resell.html" class="on"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span>Resell</span></a>
-    <a href="index.html?drawer=orders"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span>Orders</span></a>
   </nav>
 
   <script>
