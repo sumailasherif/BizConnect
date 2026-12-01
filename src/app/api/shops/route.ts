@@ -102,7 +102,7 @@ const UNCLAIMED_COVER_OVERRIDES: Record<string, string> = {
   "les-floralies": "/photos/shop-floral-events.jpg",
   "authentic-bloom": "/photos/shop-floral-events.jpg",
   "alpha3-floral": "/photos/shop-floral-events.jpg",
-  "star-candle-soap": "/photos/prod-soap.jpg",
+  "star-candle-soap": "/photos/shop-skincare-flatlay.jpg",
   "leon-savonnier": "/photos/shop-skincare-flatlay.jpg",
   "le-rustique": "/photos/cat-artisan-gifts.jpg",
   "createrre": "/photos/cat-crafts.jpg",
@@ -186,7 +186,7 @@ function resolveShopCoverUrl(
   }
   // 11. Soap, Candles & Skincare
   if (/soap|savon|candle|bougie|skincare|cosmetic/.test(text)) {
-    return pickByHash(slug, ["/photos/prod-soap.jpg", "/photos/shop-skincare-flatlay.jpg"]);
+    return "/photos/shop-skincare-flatlay.jpg";
   }
   // 12. Jewellery & Watches
   if (/jewel|bijou|gold|silver|diamond|watch|horlog/.test(text)) {
@@ -364,7 +364,7 @@ export async function GET() {
           lat: point.lat,
           products: (productsByShop.get(shop.id) ?? []).map((p) => {
             const rawImg = String(p.image_url ?? "");
-            const cleanImg = /prod-(bag|earrings|samosa)\.jpg/i.test(rawImg)
+            const cleanImg = /prod-(bag|earrings|samosa|plant|soap)\.jpg/i.test(rawImg)
               ? resolveShopCoverUrl(shop, cat, category?.slug)
               : p.image_url;
             return {

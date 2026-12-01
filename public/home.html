@@ -1384,11 +1384,6 @@
           <div class="name" data-text="p.4-name">iPhone 13 Pro, 256GB (Certified)</div><div class="shopname" data-text="p.4-shop">Galaxy Electronics · Phoenix Mall</div>
           <button type="button" class="prod-rating" onclick="openRatings('iPhone 13 Pro, 256GB (Certified)', '4.8', 41)"><i>★</i> 4.8 (41)</button>
           <div class="price-row"><span class="price" data-text="p.4-price">Rs 24,500</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'iPhone 13 Pro, 256GB (Certified)', 24500, 'photos/resell-iphone.jpg', 'Galaxy Electronics', 'sjtech')">+ Add</button></div></div>
-
-        <div class="prod reveal-up" data-cat="home"><div class="ph"><img src="photos/prod-soap.jpg" alt="Natural Artisan Soap Bar"><span class="tag">Made in MU</span><button type="button" class="save" aria-label="Save item" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></button></div>
-          <div class="name" data-text="p.8-name">Botanical Handmade Soap Bar</div><div class="shopname" data-text="p.8-shop">Le Craft Market Caudan · Port Louis</div>
-          <button type="button" class="prod-rating" onclick="openRatings('Botanical Handmade Soap Bar', '4.7', 29)"><i>★</i> 4.7 (29)</button>
-          <div class="price-row"><span class="price" data-text="p.8-price">Rs 165</span><button type="button" class="add-deliv-btn" onclick="addToDelivery(this, 'Botanical Handmade Soap Bar', 165, 'photos/prod-soap.jpg', 'Le Craft Market Caudan', 'rueroyale')">+ Add</button></div></div>
       </div>
     </section>
 
@@ -2042,6 +2037,7 @@
       if (!grid) return;
       var picks = [];
       (dbShops || []).forEach(function (s) {
+        if (s.unclaimed) return;
         (s.products || []).forEach(function (p) {
           if (p.kind !== "service" && Number(p.priceMur) > 0) picks.push({ s: s, p: p });
         });

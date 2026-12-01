@@ -16,8 +16,8 @@ const GOV = "https://smesdb.govmu.org/smesdb/index.php/directory-smes_e_direc/li
 const T = {
   cakes: ["cakes-snacks", "products", "shop-chelseas.jpg", [["Celebration cake (1 kg)", 950, "prod-cake.jpg"], ["Pastry box (6)", 350, "prod-croissant.jpg"]]],
   catering: ["catering", "both", "shop-catering-buffet.jpg", [["Snack platter (30 pieces)", 750, "shop-catering-feast.jpg"], ["Event catering, per guest", 350, "shop-catering-buffet.jpg"]]],
-  florist: ["flowers-gifts", "products", "shop-floral-events.jpg", [["Hand-tied bouquet", 850, "prod-plant.jpg"], ["Gift arrangement", 1200, "shop-floral-events.jpg"]]],
-  soap: ["beauty", "products", "prod-soap.jpg", [["Handmade soap bar", 165, "prod-soap.jpg"], ["Gift set of 3", 450, "shop-skincare-flatlay.jpg"]]],
+  florist: ["flowers-gifts", "products", "shop-floral-events.jpg", [["Hand-tied bouquet", 850, "shop-floral-events.jpg"], ["Gift arrangement", 1200, "shop-floral-events.jpg"]]],
+  soap: ["beauty", "products", "shop-skincare-flatlay.jpg", [["Handmade soap bar", 165, "shop-skincare-flatlay.jpg"], ["Gift set of 3", 450, "shop-skincare-flatlay.jpg"]]],
   crafts: ["crafts", "products", "cat-artisan-gifts.jpg", [["Handmade tote bag", 690, "cat-crafts.jpg"], ["Handmade crafts set", 350, "cat-artisan-gifts.jpg"]]],
   jewellery: ["crafts", "products", "cat-artisan-gifts.jpg", [["Drop earrings", 650, "cat-artisan-gifts.jpg"], ["Custom bracelet", 900, "cat-artisan-gifts.jpg"]]],
   boutique: ["fashion", "products", "cat-fashion-boutique.jpg", [["Ready-to-wear dress", 1450, "shop-fashion-1.jpg"], ["Island linen shirt", 1200, "shop-fashion-2.jpg"]]],
