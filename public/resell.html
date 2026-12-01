@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="app.css">
   <style>
     :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+    html, body { overflow-x: clip; max-width: 100%; }
     main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 32px); }
 
     /* ───── 1. FABRID-STYLE EDITORIAL RESELL HERO (Oversized bazar® type + notched quick-buy card) ───── */
@@ -858,6 +859,78 @@
       background: var(--lime);
       color: #0e0e0c;
     }
+
+    /* ───── MOBILE APP STATIC LAYOUT & PROPER RESIZING (< 768px) ───── */
+    @media (max-width: 767px) {
+      .app-bar .wrap { gap: 6px; }
+      .app-bar .right { gap: 5px; }
+      .app-bar .right .btn-sell-top {
+        min-height: 34px !important; padding: 0 10px !important; font-size: 11.5px !important;
+        white-space: nowrap;
+      }
+      .app-bar .right .lang-btn { width: 34px; height: 34px; margin-right: 0; }
+      .app-bar .right .profile-btn { width: 34px; height: 34px; }
+
+      .fab-hero-wrap { padding-top: 10px; }
+      .fab-hero-grid { gap: 10px; }
+      .fab-banner {
+        min-height: auto; padding: 15px 15px 14px; border-radius: 20px;
+        touch-action: auto;
+      }
+      .fab-top-bar { gap: 8px; }
+      .view-tabs button { padding: 5px 10px; font-size: 11px; }
+
+      /* Keep the mobile hero static and compact (no floating/sliding carousel jumping) */
+      .resell-slides {
+        min-height: 0; margin-top: 10px; overflow: visible;
+      }
+      .r-slide { display: none !important; position: static; opacity: 1; visibility: visible; transform: none !important; filter: none !important; transition: none !important; }
+      .r-slide:first-child { display: block !important; pointer-events: auto; }
+      .r-copy { gap: 6px; max-width: 100%; }
+      .r-copy > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .r-copy h2 { font-size: 1.3rem; line-height: 1.12; }
+      .r-copy p { font-size: 12.5px; line-height: 1.4; }
+      .r-pills { gap: 5px; }
+      .r-pills span { padding: 4px 9px; font-size: 11px; }
+      .r-visual, .r-prog { display: none !important; }
+
+      /* Compact static 2-up stats/spotlight strip */
+      .fab-side { grid-template-columns: 1fr 1.25fr; gap: 8px; }
+      .fab-stat { padding: 12px 10px; border-radius: 16px; }
+      .fab-stat b { font-size: 22px; }
+      .fab-stat span { font-size: 10.5px; }
+      .fab-spot { padding: 10px; border-radius: 16px; }
+      .fab-spot img { width: 46px; height: 46px; }
+      .fab-spot small { font-size: 10.5px; }
+      .fab-spot .buy-pill { margin-top: 6px; padding: 5px 8px; font-size: 11px; }
+
+      /* Full-width static search + sell bar */
+      .jiji-search { margin-top: 10px; gap: 8px; }
+      .js-box { flex: 1 1 100%; width: 100%; height: 44px; padding: 3px 5px 3px 8px; }
+      .js-loc { font-size: 11.5px; padding: 5px 8px; margin-right: 6px; max-width: 112px; text-overflow: ellipsis; }
+      .js-box input { font-size: 13px; }
+      .js-go { width: 34px; height: 34px; }
+      .sell-cta { width: 100%; height: 42px; font-size: 12.5px; }
+
+      /* Compact app-sized category tiles */
+      .fab-cat-head { margin-top: 18px; }
+      .fab-cat-head h2 { font-size: 1.15rem; }
+      .cat-strip { margin-top: 10px; gap: 8px; }
+      .c-tile { width: 106px; min-height: 120px; padding: 10px 8px 10px; border-radius: 16px; }
+      .c-tile:hover { transform: none; }
+      .c-go { top: 7px; right: 7px; width: 22px; height: 22px; font-size: 11px; }
+      .c-ph { width: 54px; height: 54px; margin-top: 6px; }
+      .c-tile b { font-size: 12px; margin-top: 4px; }
+      .c-tile small { font-size: 10px; }
+
+      /* Tighter sort bar & 2-column listing cards */
+      .sort-bar { margin-top: 16px; margin-bottom: 12px; gap: 8px; }
+      .sort-tabs { gap: 14px; }
+      .sort-tabs button { font-size: 12.5px; padding: 8px 2px; }
+      .ads-grid { gap: 10px; }
+      .ad-card { border-radius: 14px; }
+      .ad-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -884,7 +957,7 @@
             <button type="button" data-lang="mfe" onclick="setLang('mfe')"><svg aria-hidden="true" viewBox="0 0 60 60" style="border-radius:999px"><clipPath id="rm-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#rm-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g></svg> Kreol Morisien</button>
           </div>
         </div>
-        <button type="button" class="btn btn-black" style="display:inline-flex;min-height:40px;padding:0 14px;font-size:13px;" onclick="document.getElementById('sellDialog').showModal()">+ Sell Item</button>
+        <button type="button" class="btn btn-black btn-sell-top" style="display:inline-flex;min-height:40px;padding:0 14px;font-size:13px;" onclick="document.getElementById('sellDialog').showModal()">+ Sell Item</button>
         <div class="pop-wrap profile-stack">
           <button type="button" class="profile-btn" aria-label="Account menu" aria-expanded="false" onclick="togglePop('profileMenu', this)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
@@ -910,7 +983,7 @@
     <div class="fab-hero-grid">
       <div class="fab-banner" id="resellBanner">
         <div class="fab-top-bar">
-          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime);">bazar® Resell · Mauritius</span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime);">BizConnect. Resell · Mauritius</span>
           <div style="display:flex;align-items:center;gap:6px;">
             <div class="view-tabs" role="tablist">
               <button type="button" id="v-browse" class="on" onclick="switchView('browse')">Browse</button>
