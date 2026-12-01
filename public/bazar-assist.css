@@ -231,7 +231,7 @@ dialog.ai-sheet[open]::backdrop {
   display: grid; place-items: center; background: #d4f53c; color: #0e0e0c; border: 0;
 }
 
-/* Floating bottom launcher (Compact circular AI orb + tiny "Ask Koudeme" label underneath) */
+/* Floating bottom launcher (Compact circular AI orb + tiny "Koudeme AI" label underneath) */
 .ai-launch {
   position: fixed; left: auto; right: 16px; transform: none;
   bottom: calc(var(--tab-bar, 64px) + env(safe-area-inset-bottom) + 12px);

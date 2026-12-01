@@ -63,8 +63,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
-- **Draggable Floating Koudeme AI Launcher (`public/bazar-assist.css`, `public/bizconnect-ai-client.js`) (2026-12-02)**:
+- **Draggable Floating Koudeme AI Launcher & Clean `Koudeme AI` Label (`public/bazar-assist.css`, `public/bizconnect-ai-client.js`, `public/home.html`, `public/dashboard.html`, `public/insights.html`) (2026-12-02)**:
   - Made the floating `.ai-launch` (**Koudeme AI**) button freely movable anywhere across the screen on both phone touchscreens and desktop mouse via Pointer Events (`setPointerCapture`, `touch-action: none`, `-webkit-user-select: none; user-select: none`, GPU `translate3d` while dragging, and `left`/`top` commit on release).
+  - Updated the floating launcher label and header/action buttons from `Ask Koudeme AI` to **`Koudeme AI`** across `home.html`, `dashboard.html`, `insights.html`, and `bizconnect-ai-client.js`.
   - Added a `6px` drag threshold + capture-phase `click` guard so tapping still opens Koudeme AI immediately while dragging never accidentally opens the sheet; clamped to viewport bounds with automatic re-clamping on resize/orientation change, persisted proportionally in `localStorage["bazar-ai-launch-pos"]`, and added arrow-key movement with `aria-live="polite"` announcements.
 - **Phone Home-Screen PWA App Icon Switched to Official `BizConnect.` Wordmark (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
   - Replaced the 3-ribbon wave-only PWA app icons (`maskable-512.png`, `maskable-192.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, and `public/favicon.ico`) with the cropped official **`BizConnect.`** logo wordmark (stacked `Biz` over `Connect.` with the Electric Lemon `#D9F933` map-pin `o` and dot) from `public/icons/bizconnect-logo-dark.png` centered cleanly inside the Obsidian Black (`#111111`) maskable safe zone.

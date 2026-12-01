@@ -565,7 +565,7 @@
     el.dataset.aiDraggableInit = "1";
     el.classList.add("ai-launch--draggable");
     if (!el.getAttribute("title")) {
-      el.setAttribute("title", "Ask Koudeme AI (drag or use arrow keys to move)");
+      el.setAttribute("title", "Koudeme AI (drag or use arrow keys to move)");
     }
     ensureLiveAnnouncer();
 
