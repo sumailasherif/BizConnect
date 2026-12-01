@@ -28,7 +28,7 @@
       max-width: 1080px;
       margin-inline: auto;
       padding-top: 16px;
-      padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 32px);
+      padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px) + 116px);
     }
 
     .visually-hidden {
@@ -523,22 +523,25 @@
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(14, 14, 12, .42); z-index: 120; }
     .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw); background: var(--card); border-left: 1px solid var(--line); z-index: 121; display: flex; flex-direction: column; transform: translateX(105%); transition: transform .28s cubic-bezier(.16, 1, .3, 1); box-shadow: -20px 0 60px rgba(0, 0, 0, .18); }
     .drawer.open { transform: translateX(0); }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+    .drawer-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .drawer-head b { font-size: 16px; letter-spacing: -.02em; }
-    .drawer-body { overflow: auto; padding: 16px 18px 32px; }
-    .drawer-sec { margin-bottom: 22px; }
-    .drawer-sec h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-    .drawer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .drawer-back { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); display: grid; place-items: center; color: var(--black); flex: none; }
+    .drawer-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 18px 40px; }
+    .drawer-sec { margin-bottom: 20px; }
+    .drawer-sec h3 { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .drawer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .drawer-row:last-child { border-bottom: 0; }
-    .drawer-row b { font-size: 13.5px; }
-    .drawer-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
-    .drawer-ask { border: 1px solid var(--line); background: var(--cream); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: var(--black); }
-    .drawer-lang { display: flex; gap: 6px; }
+    .drawer-row > div:first-child { min-width: 0; flex: 1; }
+    .drawer-row b { font-size: 13.5px; display: block; }
+    .drawer-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; line-height: 1.4; }
+    .drawer-ask { border: 1px solid var(--line); background: var(--cream); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: var(--black); text-decoration: none; flex: none; }
+    .drawer-lang { display: flex; gap: 6px; flex: none; }
     .drawer-lang button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: var(--black); }
     .drawer-lang button.on { background: var(--lime); border-color: var(--lime); color: var(--black); }
-    .drawer-link { color: var(--black); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .drawer-link { color: var(--black); text-decoration: none; font-weight: 700; font-size: 13.5px; }
     .drawer-link:hover { text-decoration: underline; }
-    .drawer-close { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); display: grid; place-items: center; color: var(--black); }
+    .drawer-close { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); display: grid; place-items: center; color: var(--black); flex: none; }
     @media (max-width: 560px) { .drawer { width: 100%; } }
     /* ───── Additive Demo Pillars: Radar Preview, Share Kit, AI Kreol Reply Drafter & Tax Invoice Sign-Off ───── */
     .radar-teaser {
@@ -706,25 +709,26 @@
     </div>
   </header>
 
-  <!-- SLIDE-OUT SHOP DRAWER: settings, glossary and official portals (Koudeme AI stays bottom-right) -->
+  <!-- SLIDE-OUT SHOP DRAWER: 6 clean items across Account Settings, Government Portal & Business Terms -->
   <div class="drawer-backdrop" id="bizDrawerBackdrop" hidden onclick="closeBizDrawer()"></div>
   <aside class="drawer" id="bizDrawer" aria-label="Shop menu" aria-hidden="true">
     <div class="drawer-head">
-      <b>Shop menu</b>
+      <div class="drawer-head-left">
+        <button type="button" class="drawer-back" id="drawerBackBtn" hidden onclick="showDrawerHome()" aria-label="Back to menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <b id="drawerTitle">Shop menu</b>
+      </div>
       <button type="button" class="drawer-close" onclick="closeBizDrawer()" aria-label="Close shop menu">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <div class="drawer-body">
+    <div class="drawer-body" id="drawerHomeView">
       <section class="drawer-sec" aria-labelledby="drawerSettingsTitle">
-        <h3 id="drawerSettingsTitle">Settings</h3>
+        <h3 id="drawerSettingsTitle">Account Settings</h3>
         <div class="drawer-row">
-          <div><b id="drawerShopName">Your shop</b><small id="drawerShopPlace">Mauritius</small></div>
-          <a class="drawer-link" href="account.html">Edit</a>
-        </div>
-        <div class="drawer-row">
-          <div><b>BRN</b><small id="drawerBrn">Add your business registration number</small></div>
-          <a class="drawer-link" href="account.html">Add</a>
+          <div><b id="drawerShopName">Your shop</b><small id="drawerShopPlace">Mauritius · <span id="drawerBrn">Add BRN</span></small></div>
+          <a class="drawer-ask" href="account.html">Edit →</a>
         </div>
         <div class="drawer-row">
           <div><b>Language</b><small>English, Français or Kreol</small></div>
@@ -738,21 +742,31 @@
           <div><b>Shop status</b><small id="drawerStoreStatus">Open for orders</small></div>
           <button type="button" class="drawer-ask" onclick="toggleStorefrontOpen()">Change</button>
         </div>
+      </section>
+
+      <section class="drawer-sec" aria-labelledby="drawerPortalsTitle">
+        <h3 id="drawerPortalsTitle">Government Portal</h3>
         <div class="drawer-row">
-          <div><b>Facebook &amp; WhatsApp</b><small id="drawerSocialState">Not set up yet</small></div>
-          <button type="button" class="drawer-ask" onclick="closeBizDrawer(); switchDashTab('social')">Set up</button>
+          <div><b>MRA VAT &amp; e-Services</b><small>Official Mauritius Revenue Authority portal</small></div>
+          <a class="drawer-ask" href="https://www.mra.mu/index.php/eservices1/vat-eservices/simplified-vat-registration" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+        <div class="drawer-row">
+          <div><b>All Mauritius Gov Portals</b><small>MRA, SME Division, NPCC &amp; EDB links</small></div>
+          <button type="button" class="drawer-ask" onclick="openDrawerSubpage('portals')">View all →</button>
         </div>
       </section>
 
       <section class="drawer-sec" aria-labelledby="drawerGlossaryTitle">
-        <h3 id="drawerGlossaryTitle">Business Glossary</h3>
-        <div id="drawerGlossary"></div>
+        <h3 id="drawerGlossaryTitle">Business Terms</h3>
+        <div class="drawer-row">
+          <div><b>Plain-Rs Business Glossary</b><small>Profit, Margin, BRN, Slow Stock &amp; Cash Cushion</small></div>
+          <button type="button" class="drawer-ask" onclick="openDrawerSubpage('terms')">Open →</button>
+        </div>
       </section>
+    </div>
 
-      <section class="drawer-sec" aria-labelledby="drawerPortalsTitle">
-        <h3 id="drawerPortalsTitle">Gov Portals (Mauritius)</h3>
-        <div id="drawerPortals"></div>
-      </section>
+    <div class="drawer-body" id="drawerSubView" hidden>
+      <div id="drawerSubContent"></div>
     </div>
   </aside>
 
@@ -2381,21 +2395,45 @@
       ["NPCC Mauritius", "National Productivity and Competitiveness Council programmes.", "https://npccmauritius.org/"],
       ["EDB Mauritius Business Support Portal", "Business support, licences and investment help.", "https://business-support-portal.edbmauritius.org/home-1/"]
     ];
+    function showDrawerHome() {
+      var home = document.getElementById("drawerHomeView");
+      var sub = document.getElementById("drawerSubView");
+      var back = document.getElementById("drawerBackBtn");
+      var title = document.getElementById("drawerTitle");
+      if (home) home.hidden = false;
+      if (sub) sub.hidden = true;
+      if (back) back.hidden = true;
+      if (title) title.textContent = "Shop menu";
+    }
+    function openDrawerSubpage(kind) {
+      var home = document.getElementById("drawerHomeView");
+      var sub = document.getElementById("drawerSubView");
+      var content = document.getElementById("drawerSubContent");
+      var back = document.getElementById("drawerBackBtn");
+      var title = document.getElementById("drawerTitle");
+      if (!home || !sub || !content) return;
+      if (kind === "portals") {
+        if (title) title.textContent = "Government Portals";
+        content.innerHTML = '<section class="drawer-sec"><h3>Official Mauritius Portals</h3>' +
+          DRAWER_PORTALS.map(function (item) {
+            return '<div class="drawer-row"><div><a class="drawer-link" href="' + item[2] + '" target="_blank" rel="noopener noreferrer">' + item[0] + ' ↗</a><small>' + item[1] + '</small></div></div>';
+          }).join("") +
+          '</section>';
+      } else {
+        if (title) title.textContent = "Business Terms";
+        content.innerHTML = '<section class="drawer-sec"><h3>Plain-Rs Business Glossary</h3>' +
+          DRAWER_GLOSSARY.map(function (item) {
+            return '<div class="drawer-row"><div><b>' + item[0] + '</b><small>' + item[1] + '</small></div></div>';
+          }).join("") +
+          '</section>';
+      }
+      home.hidden = true;
+      sub.hidden = false;
+      if (back) back.hidden = false;
+      sub.scrollTop = 0;
+    }
     function renderDrawer() {
-      var g = document.getElementById("drawerGlossary");
-      if (g) {
-        g.innerHTML = DRAWER_GLOSSARY.map(function (item) {
-          return '<div class="drawer-row"><div><b>' + item[0] + '</b><small>' + item[1] + '</small></div>' +
-            '<button type="button" class="drawer-ask" onclick="askKoudemeGlossary(\'' + item[0].replace(/'/g, "\\'") + '\')">Ask Koudeme AI</button></div>';
-        }).join("");
-      }
-      var p = document.getElementById("drawerPortals");
-      if (p) {
-        p.innerHTML = DRAWER_PORTALS.map(function (item) {
-          return '<div class="drawer-row"><div><a class="drawer-link" href="' + item[2] + '" target="_blank" rel="noopener noreferrer">' + item[0] + '</a><small>' + item[1] + '</small></div>' +
-            '<button type="button" class="drawer-ask" onclick="askKoudemePortal(\'' + item[0].replace(/'/g, "\\'") + '\',\'' + item[2] + '\')">Ask Koudeme AI</button></div>';
-        }).join("");
-      }
+      showDrawerHome();
     }
     function syncDrawerLang() {
       var lang = "en";
@@ -2412,9 +2450,11 @@
       if (!drawer || !backdrop) return;
       if (LIVE_SHOP) {
         document.getElementById("drawerShopName").textContent = LIVE_SHOP.name;
-        document.getElementById("drawerShopPlace").textContent = (LIVE_SHOP.town || LIVE_SHOP.district || "Mauritius") + ", Mauritius";
+        document.getElementById("drawerShopPlace").textContent = (LIVE_SHOP.town || LIVE_SHOP.district || "Mauritius") + " · " + (BUSINESS.brn ? ("BRN " + BUSINESS.brn) : "Add BRN");
+      } else {
+        var brnEl = document.getElementById("drawerBrn");
+        if (brnEl) brnEl.textContent = BUSINESS.brn ? ("BRN " + BUSINESS.brn) : "Add BRN";
       }
-      document.getElementById("drawerBrn").textContent = BUSINESS.brn || "Add your business registration number";
       document.getElementById("drawerStoreStatus").textContent = document.getElementById("storeToggleLabel") ? document.getElementById("storeToggleLabel").textContent === "Open" ? "Open for orders" : "Closed" : "Open for orders";
       syncDrawerLang();
       drawer.classList.add("open");
@@ -2435,14 +2475,6 @@
       if (backdrop) backdrop.hidden = true;
       if (btn) btn.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
-    }
-    function askKoudemeGlossary(term) {
-      closeBizDrawer();
-      openBizAI('Explain "' + term + '" in plain everyday words using my own Rs numbers. Give me one simple example from my shop and one step to take today.');
-    }
-    function askKoudemePortal(name, url) {
-      closeBizDrawer();
-      openBizAI('Explain what "' + name + '" is for in plain words for a small Mauritian shop owner. Tell me what I need to prepare before I open ' + url + '. Do not guess any other link.');
     }
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
