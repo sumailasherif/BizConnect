@@ -107,7 +107,7 @@ const UNCLAIMED_COVER_OVERRIDES: Record<string, string> = {
   "le-rustique": "/photos/cat-artisan-gifts.jpg",
   "createrre": "/photos/cat-crafts.jpg",
   "barosa-art": "/photos/cat-artisan-gifts.jpg",
-  "mauri-siam": "/photos/prod-earrings.jpg",
+  "mauri-siam": "/photos/cat-artisan-gifts.jpg",
   "a-modo-mio": "/photos/cat-fashion-boutique.jpg",
   "autocare-centre": "/photos/cat-auto-transport.avif",
   "aristide-panel": "/photos/shop-auto-repair.jpg",
@@ -190,7 +190,7 @@ function resolveShopCoverUrl(
   }
   // 12. Jewellery & Watches
   if (/jewel|bijou|gold|silver|diamond|watch|horlog/.test(text)) {
-    return "/photos/prod-earrings.jpg";
+    return "/photos/cat-artisan-gifts.jpg";
   }
   // 13. Auto Repair, Garage, Tyres, Panel Beating & Car Wash
   if (/auto|garage|mechanic|tyre|tire|panel|paint|car\s*wash|detailing|motor|brake|exhaust|windscreen/.test(text)) {
@@ -362,16 +362,22 @@ export async function GET() {
           openNow: shop.is_open !== false,
           lng: point.lng,
           lat: point.lat,
-          products: (productsByShop.get(shop.id) ?? []).map((p) => ({
-            id: p.id,
-            name: p.name,
-            description: p.description,
-            priceMur: Number(p.price_mur),
-            imageUrl: p.image_url,
-            kind: p.kind,
-            stock: p.stock,
-            durationMin: p.duration_min,
-          })),
+          products: (productsByShop.get(shop.id) ?? []).map((p) => {
+            const rawImg = String(p.image_url ?? "");
+            const cleanImg = /prod-(bag|earrings|samosa)\.jpg/i.test(rawImg)
+              ? resolveShopCoverUrl(shop, cat, category?.slug)
+              : p.image_url;
+            return {
+              id: p.id,
+              name: p.name,
+              description: p.description,
+              priceMur: Number(p.price_mur),
+              imageUrl: cleanImg,
+              kind: p.kind,
+              stock: p.stock,
+              durationMin: p.duration_min,
+            };
+          }),
         };
       }),
     });

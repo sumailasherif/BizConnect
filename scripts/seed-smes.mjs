@@ -15,11 +15,11 @@ const GOV = "https://smesdb.govmu.org/smesdb/index.php/directory-smes_e_direc/li
 // Trade templates: category slug, business type, cover photo, example items [name, price, photo]
 const T = {
   cakes: ["cakes-snacks", "products", "shop-chelseas.jpg", [["Celebration cake (1 kg)", 950, "prod-cake.jpg"], ["Pastry box (6)", 350, "prod-croissant.jpg"]]],
-  catering: ["catering", "both", "shop-catering-buffet.jpg", [["Snack platter (30 pieces)", 750, "prod-samosa.jpg"], ["Event catering, per guest", 350, "shop-catering-feast.jpg"]]],
+  catering: ["catering", "both", "shop-catering-buffet.jpg", [["Snack platter (30 pieces)", 750, "shop-catering-feast.jpg"], ["Event catering, per guest", 350, "shop-catering-buffet.jpg"]]],
   florist: ["flowers-gifts", "products", "shop-floral-events.jpg", [["Hand-tied bouquet", 850, "prod-plant.jpg"], ["Gift arrangement", 1200, "shop-floral-events.jpg"]]],
   soap: ["beauty", "products", "prod-soap.jpg", [["Handmade soap bar", 165, "prod-soap.jpg"], ["Gift set of 3", 450, "shop-skincare-flatlay.jpg"]]],
-  crafts: ["crafts", "products", "cat-artisan-gifts.jpg", [["Handmade tote bag", 690, "prod-bag.jpg"], ["Handmade earrings", 350, "prod-earrings.jpg"]]],
-  jewellery: ["crafts", "products", "prod-earrings.jpg", [["Drop earrings", 650, "prod-earrings.jpg"], ["Custom bracelet", 900, "prod-earrings.jpg"]]],
+  crafts: ["crafts", "products", "cat-artisan-gifts.jpg", [["Handmade tote bag", 690, "cat-crafts.jpg"], ["Handmade crafts set", 350, "cat-artisan-gifts.jpg"]]],
+  jewellery: ["crafts", "products", "cat-artisan-gifts.jpg", [["Drop earrings", 650, "cat-artisan-gifts.jpg"], ["Custom bracelet", 900, "cat-artisan-gifts.jpg"]]],
   boutique: ["fashion", "products", "cat-fashion-boutique.jpg", [["Ready-to-wear dress", 1450, "shop-fashion-1.jpg"], ["Island linen shirt", 1200, "shop-fashion-2.jpg"]]],
   tailor: ["fashion", "both", "cat-fashion.jpg", [["Made-to-measure garment", 1200, "shop-fashion-3.jpg"], ["Alteration", 200, "shop-fashion-4.jpg"]]],
   salon: ["hair-beauty-svc", "services", "cat-beauty-wellness.avif", [["Haircut", 300, "shop-salons-1.jpg"], ["Wash and blow-dry", 450, "shop-salons-2.jpg"]]],
