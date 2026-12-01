@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Customer Floating Navigation Pill Rename & Spacing (`public/app.css`, `public/home.html`, `public/map.html`, `public/business.html`, `public/resell.html`, `public/account.html`, `public/i18n.js`, `src/app/s/[slug]/page.tsx`) (2026-12-01)**:
+  - Renamed the 3 customer navigation tabs from `Home | Map | Resell` to **`Shop | Explore | Sell`** (preserving the storefront, map, and `+` icons) across both `.tab-bar` and `.top-nav` on customer screens (`home.html`, `map.html`, `business.html`, `resell.html`, `account.html`, and the customer view of `src/app/s/[slug]/page.tsx`) with EN/FR/Kreol entries in `public/i18n.js` and `aria-current="page"` on active links; merchant pages (`dashboard.html`, `insights.html`) left unchanged.
+  - Raised `.tab-bar` to `z-index: 50` (and `.app-bar` to `z-index: 45`) with clean top/bottom margins and increased `main` bottom padding (`108px` on tablet/desktop), plus adjusted `.search-filter-card` (`home.html`) and `.map-top` / `.map-bottom` (`map.html`) vertical clearance so the floating `Shop | Explore | Sell` pill never overlaps the `Current location` search bar, filter chips, or bottom panels.
 - **Resell Header Cleanup (`public/resell.html`) (2026-12-01)**:
   - Removed the `+ Sell Item` (`.btn-sell-top`) pill button from the top-right app bar on `resell.html`.
 - **Home Header Quick-Alert Rail (`public/home.html`) (2026-12-01)**:

@@ -207,9 +207,9 @@ export default async function PublicShopPage({
             </nav>
           ) : (
           <nav className="top-nav" aria-label="Primary">
-            <a href="/index.html">Home</a>
-            <a href="/map">Map</a>
-            <a href="/resell">Resell</a>
+            <a href="/index.html">Shop</a>
+            <a href="/map">Explore</a>
+            <a href="/resell">Sell</a>
             <a href="/index.html?drawer=orders">Orders</a>
           </nav>
           )}
@@ -570,7 +570,7 @@ export default async function PublicShopPage({
               <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" />
             </svg>
           </span>
-          <span>Home</span>
+          <span>Shop</span>
         </a>
         <a href="/map">
           <span className="pill">
@@ -587,7 +587,7 @@ export default async function PublicShopPage({
               <path d="M9 4v13.5M15 6.5V20" />
             </svg>
           </span>
-          <span>Map</span>
+          <span>Explore</span>
         </a>
         <a href="/resell">
           <span className="pill">
@@ -603,24 +603,7 @@ export default async function PublicShopPage({
               <path d="M12 8v8M8 12h8" />
             </svg>
           </span>
-          <span>Resell</span>
-        </a>
-        <a href="/index.html?drawer=orders">
-          <span className="pill">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
-              <path d="m3 8 9 5 9-5M12 13v8" />
-            </svg>
-          </span>
-          <span>Orders</span>
+          <span>Sell</span>
         </a>
       </nav>
       )}

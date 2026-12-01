@@ -3,7 +3,7 @@
 
 /* ───── APP BAR (top) ───── */
 .app-bar {
-  position: sticky; top: 0; z-index: 30;
+  position: sticky; top: 0; z-index: 45;
   min-height: calc(var(--top-bar) + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
@@ -14,7 +14,7 @@
   border-bottom: 1px solid var(--line);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
-.app-bar .wrap { min-height: var(--top-bar); display: flex; align-items: center; gap: 10px; }
+.app-bar .wrap { min-height: var(--top-bar); padding-block: 6px; display: flex; align-items: center; gap: 10px; }
 .logo {
   background: transparent; color: var(--black, #111111); padding: 2px 0; border-radius: 0;
   font-family: var(--font-display, "Plus Jakarta Sans", system-ui, sans-serif);
@@ -50,9 +50,9 @@
 }
 
 /* ───── BOTTOM / FLOATING APP DOCK (All screen sizes — real app feel even on laptop) ───── */
-main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 28px); }
+main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px) + 36px); }
 .tab-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 28;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   min-height: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
@@ -74,14 +74,16 @@ main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 28px)
   width: 48px; height: 28px; display: grid; place-items: center; border-radius: 999px;
   transition: background-color 0.22s var(--ease-spring), transform 0.22s var(--ease-spring);
 }
-.tab-bar a.on { color: var(--black); font-weight: 700; }
-.tab-bar a.on .pill { background: var(--lime); color: #0e0e0c; transform: translateY(-1px); }
+.tab-bar a.on,
+.tab-bar a[aria-current="page"] { color: var(--black); font-weight: 700; }
+.tab-bar a.on .pill,
+.tab-bar a[aria-current="page"] .pill { background: var(--lime); color: #0e0e0c; transform: translateY(-1px); }
 .tab-bar svg { width: 20px; height: 20px; }
 
 /* ───── TABLET & LAPTOP: Segmented Pill Button Tabs + Floating Bottom App Dock ───── */
 @media (min-width: 48em) {
   .top-nav {
-    display: inline-flex; align-items: center; gap: 4px; margin-left: 14px;
+    display: inline-flex; align-items: center; gap: 4px; margin-left: 14px; margin-block: 4px;
     padding: 4px; border-radius: 999px;
     background: var(--card); border: 1px solid var(--line);
     box-shadow: 0 3px 12px rgba(14, 14, 12, 0.05);
@@ -94,16 +96,20 @@ main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 28px)
   }
   .top-nav a::after { display: none !important; }
   .top-nav a:hover { background: var(--cream); color: var(--black); }
-  .top-nav a.on {
+  .top-nav a.on,
+  .top-nav a[aria-current="page"] {
     background: var(--black); color: var(--lime);
     box-shadow: 0 4px 12px rgba(14, 14, 12, 0.18);
   }
 
-  /* Floating iPadOS / macOS-style pill dock at bottom */
-  main { padding-bottom: 88px; }
+  /* Floating iPadOS / macOS-style pill dock at bottom with clean vertical separation */
+  main { padding-bottom: 108px; }
   .tab-bar {
-    left: 50%; right: auto; bottom: 14px; transform: translateX(-50%);
-    min-height: auto; padding: 5px; gap: 4px;
+    left: 50%; right: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 50;
+    min-height: auto; padding: 6px; gap: 4px;
+    margin-block: 8px 0;
     border-radius: 999px; border: 1px solid var(--line);
     box-shadow: 0 16px 38px rgba(14, 14, 12, 0.16);
   }
@@ -114,8 +120,10 @@ main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 28px)
   }
   .tab-bar a:hover { background: var(--cream); color: var(--black); }
   .tab-bar a .pill { width: auto; height: auto; background: none !important; transform: none !important; color: inherit !important; }
-  .tab-bar a.on { background: var(--black); color: var(--lime); }
-  .tab-bar a.on svg { stroke: var(--lime); }
+  .tab-bar a.on,
+  .tab-bar a[aria-current="page"] { background: var(--black); color: var(--lime); }
+  .tab-bar a.on svg,
+  .tab-bar a[aria-current="page"] svg { stroke: var(--lime); }
   .tab-bar svg { width: 17px; height: 17px; }
 }
 

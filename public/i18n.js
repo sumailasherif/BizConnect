@@ -414,8 +414,10 @@
   /* ───────────── App Home (index.html) ───────────── */
   T("Home", "Accueil", "Lakey");
   T("#cats.7", "Maison", "Lakaz");            // the "Home" category, not the Home tab
+  T("Shop", "Boutiques", "Laboutik");
   T("Map", "Carte", "Kart");
   T("Resell", "Revendre", "Revann");
+  T("Sell", "Vendre", "Vann");
   T("Orders", "Commandes", "Komand");
   T("Messages", "Messages", "Mesaz");
   T("Cart", "Panier", "Pagne");

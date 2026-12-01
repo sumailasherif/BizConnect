@@ -61,8 +61,8 @@
 
     /* Top overlay: location status + find me + category filter strip */
     .map-top {
-      position: absolute; top: 12px; left: var(--gutter); right: var(--gutter); z-index: 5;
-      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+      position: absolute; top: 16px; left: var(--gutter); right: var(--gutter); z-index: 5;
+      display: flex; flex-direction: column; gap: 10px; pointer-events: none;
     }
     .map-top-row {
       display: flex; align-items: center; gap: 8px; pointer-events: none;
@@ -133,7 +133,7 @@
 
     /* Bottom overlay: selected place card + nearby strip */
     .map-bottom {
-      position: absolute; left: var(--gutter); right: var(--gutter); bottom: 12px; z-index: 5;
+      position: absolute; left: var(--gutter); right: var(--gutter); bottom: 16px; z-index: 5;
       display: flex; flex-direction: column; gap: 10px; pointer-events: none;
     }
     .map-bottom > * { pointer-events: auto; }
@@ -336,12 +336,13 @@
     /* ───── TABLET: keep place card compact instead of stretching full width ───── */
     @media (min-width: 48em) and (max-width: 79.99em) {
       .place { max-width: 440px; }
+      .map-bottom { bottom: 24px; }
     }
 
     /* ───── DESKTOP / LAPTOP: card + nearby list sit in a left panel ───── */
     @media (min-width: 80em) {
       .map-bottom {
-        top: 108px; bottom: 16px; right: auto; width: 360px;
+        top: 164px; bottom: 24px; right: auto; width: 360px;
       }
       .nearby { flex-direction: column; overflow-y: auto; overflow-x: hidden; flex: 1; padding-right: 4px; }
       .near-chip { width: 100%; border-radius: 16px; }
@@ -349,7 +350,7 @@
       .nav-banner { margin-left: 376px; }
       .map-main.live-nav-mode .nav-banner { margin-left: auto; margin-right: auto; }
       .map-main.live-nav-mode .map-bottom {
-        top: auto; bottom: 16px; left: 50%; right: auto; transform: translateX(-50%); width: min(92vw, 480px);
+        top: auto; bottom: 24px; left: 50%; right: auto; transform: translateX(-50%); width: min(92vw, 480px);
       }
     }
 
@@ -431,9 +432,9 @@
     <div class="wrap">
       <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
       <nav class="top-nav" aria-label="Primary">
-        <a href="index.html" data-text="nav.home">Home</a>
-        <a href="map.html" class="on" data-text="nav.map">Map</a>
-        <a href="resell.html" data-text="nav.resell">Resell</a>
+        <a href="index.html" data-text="nav.home">Shop</a>
+        <a href="map.html" class="on" aria-current="page" data-text="nav.map">Explore</a>
+        <a href="resell.html" data-text="nav.resell">Sell</a>
         <a href="index.html?drawer=orders" data-text="nav.orders">Orders</a>
       </nav>
       <div class="right">
@@ -633,11 +634,11 @@
     </div>
   </main>
 
-  <!-- BOTTOM TAB BAR (3 Tabs: Home, Map, Resell) -->
+  <!-- BOTTOM TAB BAR (3 Tabs: Shop, Explore, Sell) -->
   <nav class="tab-bar t-caption" aria-label="Bottom">
-    <a href="index.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span data-text="tab.home">Home</span></a>
-    <a href="map.html" class="on"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span data-text="tab.map">Map</span></a>
-    <a href="resell.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span data-text="tab.resell">Resell</span></a>
+    <a href="index.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span data-text="tab.home">Shop</span></a>
+    <a href="map.html" class="on" aria-current="page"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span data-text="tab.map">Explore</span></a>
+    <a href="resell.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span data-text="tab.resell">Sell</span></a>
   </nav>
 
   <script src="shops-data.js"></script>
