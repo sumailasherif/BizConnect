@@ -1216,6 +1216,167 @@
   T("Business Glossary", "Glossaire business", "Glosser bisnis");
   T("Gov Portals (Mauritius)", "Portails officiels (Maurice)", "Portal gov (Moris)");
 
+  /* ───────────── Greetings & Dynamic Counts ───────────── */
+  T("Good morning", "Bonjour", "Bonzour");
+  T("Good afternoon", "Bon après-midi", "Bonn apremidi");
+  T("Good evening", "Bonsoir", "Bonswar");
+  T("Good morning, {1}", "Bonjour, {1}", "Bonzour, {1}");
+  T("Good afternoon, {1}", "Bon après-midi, {1}", "Bonn apremidi, {1}");
+  T("Good evening, {1}", "Bonsoir, {1}", "Bonswar, {1}");
+  T("{1} businesses", "{1} commerces", "{1} biznes");
+  T("All ({1})", "Tous ({1})", "Tou ({1})");
+  T("{1} items", "{1} articles", "{1} artik");
+  T("{1} ads", "{1} annonces", "{1} anons");
+  T("{1} sales this month", "{1} ventes ce mois-ci", "{1} lavant sa mwa-la");
+
+  /* ───────────── Home Page (home.html) ───────────── */
+  T("🇲🇺 Local Mauritian Businesses", "🇲🇺 Entreprises mauriciennes locales", "🇲🇺 Biznes morisien lokal");
+  T("🚚 Same-Day Delivery", "🚚 Livraison le jour même", "🚚 Livrezon mem zour");
+  T("🗓️ Instant Service Booking", "🗓️ Réservation instantanée", "🗓️ Rezervasion touswit");
+  T("💳 MCB Juice & Cash", "💳 MCB Juice et espèces", "💳 MCB Juice ek kas");
+  T("All Categories", "Toutes les catégories", "Tou kategori");
+  T("📍 Near current location / Hubs", "📍 Près de ma position / Centres", "📍 Pre kot mo ete / Sant");
+  T("📍 Near current location (≤ 5 km)", "📍 Près de ma position (≤ 5 km)", "📍 Pre kot mo ete (≤ 5 km)");
+  T("🧺 Craft Markets", "🧺 Marchés artisanaux", "🧺 Baza artizana");
+  T("🎪 Trade Fairs & Pop-Ups", "🎪 Foires et pop-ups", "🎪 Fwar ek pop-up");
+  T("🗓️ Book Services", "🗓️ Réserver un service", "🗓️ Rezerv servis");
+  T("⭐ Top Rated 4.9+", "⭐ Mieux notés 4.9+", "⭐ Pli bien note 4.9+");
+  T("🟢 Open Now", "🟢 Ouvert maintenant", "🟢 Ouver asterla");
+  T("Clear filters", "Effacer les filtres", "Efas filt");
+  T("Explore All", "Tout explorer", "Dekouver tou");
+  T("Shops & Malls", "Boutiques et centres", "Boutik ek sant komersial");
+  T("Book Services", "Réserver des services", "Rezerv servis");
+  T("Products", "Produits", "Prodwi");
+  T("Tap any category to explore verified Mauritian shops & local makers with real photos.", "Touchez une catégorie pour découvrir des boutiques mauriciennes vérifiées.", "Tap enn kategori pou dekouver bann boutik morisien verifie.");
+  T("All shops ↓", "Toutes les boutiques ↓", "Tou bann boutik ↓");
+  T("Book", "Réservez", "Rezerv");
+  T("local services", "des services locaux", "bann servis lokal");
+  T("in 2 taps.", "en 2 clics.", "an 2 klik.");
+  T("Pick a time slot—from hair stylists and tailors to AC repairs and local taxis, confirmed straight on WhatsApp.", "Choisissez un créneau — coiffeurs, tailleurs, réparations clim ou taxis locaux, confirmés sur WhatsApp.", "Swazir enn ler — kwafir, tayer, reparasion klib ouswa taxi lokal, konfirme lor WhatsApp.");
+  T("All services ↓", "Tous les services ↓", "Tou bann servis ↓");
+  T("All Services", "Tous les services", "Tou bann servis");
+  T("Showing featured shops · Distances calculated from your location", "Boutiques en vedette · Distances calculées depuis votre position", "Bann boutik an vedet · Distans kalkile depi kot ou ete");
+  T("✓ Verified Seller", "✓ Vendeur vérifié", "✓ Vander verifie");
+  T("Public listing • Prices & stock pending owner verification.", "Fiche publique • Prix et stock en attente de vérification.", "Lis piblik • Pri ek stok pe atann verifikasion.");
+  T("Own this business? Claim free →", "C'est votre commerce ? Réclamer →", "Ou biznes sa ? Reklam gratis →");
+  T("My Orders & Cart", "Mes commandes et panier", "Mo komann ek pane");
+  T("Saved Items", "Favoris", "Artik sov");
+  T("My Resell Listings", "Mes annonces revente", "Mo bann anons revann");
+  T("Sign in / Switch Account", "Connexion / Changer de compte", "Konekte / Sanz kont");
+
+  /* ───────────── Map Page (map.html) ───────────── */
+  T("BizConnect — Map", "BizConnect — Carte", "BizConnect — Kart");
+  T("🚗 Car", "🚗 Voiture", "🚗 Loto");
+  T("🚶 Walk", "🚶 À pied", "🚶 A pie");
+  T("🚆 Metro Train", "🚆 Métro Express", "🚆 Metro Express");
+  T("Select a shop to start turn-by-turn navigation", "Sélectionnez une boutique pour démarrer le guidage", "Swazir enn boutik pou koumans gidaz");
+  T("My location", "Ma position", "Mo pozision");
+  T("Destination", "Destination", "Destinasion");
+  T("Leaving now", "Départ maintenant", "Depar asterla");
+  T("No Metro Express station within 2.5 km.", "Aucune station Metro Express à moins de 2,5 km.", "Pena stasion Metro Express mwins ki 2.5 km.");
+  T("No Metro Express station within 2.5 km — try Walk or Car", "Aucune station Metro Express à moins de 2,5 km — essayez À pied ou Voiture", "Pena stasion Metro Express mwins ki 2.5 km — esey A pie ouswa Loto");
+  T("No Metro Express station within 2.5 km of both points. Try Walk or Car.", "Aucune station Metro Express à moins de 2,5 km des deux points. Essayez À pied ou Voiture.", "Pena stasion Metro Express mwins ki 2.5 km. Esey A pie ouswa Loto.");
+  T("Try Walk", "À pied", "A pie");
+  T("Use Car", "En voiture", "An loto");
+  T("Calculating directions from your current location…", "Calcul de l'itinéraire depuis votre position…", "Pe kalkil simin depi kot ou ete…");
+  T("Start Live Route", "Démarrer le trajet", "Koumans simin an direk");
+  T("Live Routing On (Stop)", "Guidage actif (Arrêter)", "Gidaz aktif (Arete)");
+  T("▶ Simulate Trip", "▶ Simuler le trajet", "▶ Simile traze");
+  T("■ Stop Sim", "■ Arrêter", "■ Arete");
+  T("Open Shop ↗", "Ouvrir la boutique ↗", "Ouver boutik ↗");
+  T("Claim free →", "Réclamer →", "Reklam gratis →");
+
+  /* ───────────── Landing Page (business.html) ───────────── */
+  T("BizConnect: Every Mauritian business, one intelligent app", "BizConnect : Chaque commerce mauricien, une app intelligente", "BizConnect : Sak biznes morisien, enn app entelizan");
+  T("Continue →", "Continuer →", "Kontinie →");
+  T("Real prices, instant bookings, and one simple app to manage stock, WhatsApp orders, and profit in Rs.", "Vrais prix, réservations instantanées et une app simple pour gérer stock, commandes WhatsApp et bénéfices en Rs.", "Vre pri, rezervasion touswit ek enn app senp pou gere stok, komann WhatsApp ek profi an Rs.");
+  T("Before", "Avant", "Avan");
+  T("With BizConnect", "Avec BizConnect", "Avek BizConnect");
+  T("“PM for price?”", "« MP pour le prix ? »", "« PM pou pri ? »");
+  T("Wait for a reply", "Attendre une réponse", "Atann enn repons");
+  T("Order in the comments", "Commander en commentaires", "Komande dan komanter");
+  T("Easy to miss", "Facile à manquer", "Fasil pou rate");
+  T("Stock in your head", "Stock dans la tête", "Stok dan latet");
+  T("Hard to check", "Difficile à vérifier", "Difisil pou verifye");
+  T("Price and stock shown", "Prix et stock affichés", "Pri ek stok afise");
+  T("No guessing", "Plus d'incertitude", "Pena devin");
+  T("Book or order in the app", "Réserver ou commander dans l'app", "Rezerv ouswa komande dan app");
+  T("One clear place", "Un seul endroit clair", "Enn sel plas kler");
+  T("Verified local shop", "Boutique locale vérifiée", "Boutik lokal verifie");
+  T("Real Mauritian business", "Vrai commerce mauricien", "Vre biznes morisien");
+  T("For owners", "Pour les commerçants", "Pou patron");
+  T("Stock and orders", "Stock et commandes", "Stok ek komann");
+  T("One screen", "Un seul écran", "Enn sel lekran");
+  T("WhatsApp orders", "Commandes WhatsApp", "Komann WhatsApp");
+  T("Captured, not lost", "Capturées, jamais perdues", "Anrezistre, pa perdi");
+  T("Real profit in Rs", "Vrai bénéfice en Rs", "Vre profi an Rs");
+  T("After real costs", "Après coûts réels", "Apre vre kou");
+  T("Snap a receipt, update stock, and see what you actually keep in plain Rs, right on your phone.", "Photographiez un reçu, mettez à jour le stock et voyez ce que vous gardez vraiment en Rs sur votre téléphone.", "Tir foto enn reso, met stok azour ek gete ki ou vreman garde an Rs lor ou telefonn.");
+  T("Take a photo of a supplier bill, keep stock up to date, and see what you really keep in Rs without opening a spreadsheet.", "Prenez une facture fournisseur en photo, gardez votre stock à jour et suivez vos bénéfices en Rs sans tableur.", "Pran foto faktir fournisser, gard stok azour ek swiv ou profi an Rs san tableur.");
+  T("Camera scan · Live Rs", "Scan caméra · Rs en direct", "Scan kamera · Rs an direk");
+  T("Open Business App →", "Ouvrir l'app Pro →", "Ouver App Biznes →");
+  T("See full insights & PDF →", "Voir analyses et PDF →", "Get analiz ek PDF →");
+  T("Koudeme · live preview", "Koudeme · aperçu en direct", "Koudeme · laperci an direk");
+  T("An assistant that speaks your language and respects your privacy.", "Un assistant qui parle votre langue et respecte votre vie privée.", "Enn asistan ki koz ou lang ek respekte ou vi prive.");
+  T("Business Mode", "Mode Pro", "Mod Biznes");
+  T("Customer Mode", "Mode Client", "Mod Klian");
+  T("Live Map", "Carte en direct", "Kart an direk");
+  T("Business App", "App Pro", "App Biznes");
+  T("Privacy", "Confidentialité", "Konfidansialite");
+
+  /* ───────────── Resell Page (resell.html) ───────────── */
+  T("BizConnect — Resell Marketplace - Cash on Meetup", "BizConnect — Revente entre particuliers", "BizConnect — Revann an sekirite");
+  T("My Resell & Meetups", "Mes ventes et rencontres", "Mo bann revann ek rankont");
+  T("My Meetups", "Mes rencontres", "Mo bann rankont");
+  T("Peer-to-Peer Selling", "Vente entre particuliers", "Lavant ant dimounn");
+  T("Buy & sell pre-loved items", "Achetez et vendez d'occasion", "Aste ek vann artik dezyem lame");
+  T("near you.", "près de chez vous.", "pre kot ou.");
+  T("List phones, fashion, furniture, vehicles & more in 30 seconds — zero middlemen, fair local prices.", "Publiez téléphones, mode, meubles, véhicules en 30 secondes — sans intermédiaire, à prix locaux.", "Met telefonn, lamod, meb, loto an 30 segonn — san intermedier, bon pri lokal.");
+  T("Trust & Safe Payment", "Confiance & Paiement sûr", "Konfians & Peman sir");
+  T("Cash when you", "Espèces lors de", "Kas kan ou");
+  T("meet.", "la rencontre.", "zwenn.");
+  T("Meet in a public place, check the item in person, then pay cash. No delivery, no waiting for a rider.", "Rencontrez-vous dans un lieu public, vérifiez l'article en personne, puis payez en espèces.", "Zwenn dan enn plas piblik, verifie artik-la an personn, apre pey kas.");
+  T("Inspect before paying", "Vérifiez avant de payer", "Verifie avan peye");
+  T("Direct Interaction", "Échange direct", "Kominikasion direk");
+  T("Face & ID Verification", "Vérification visage et ID", "Verifikasion figir ek ID");
+  T("National ID Check", "Vérification carte d'identité", "Verifikasion kart idantite");
+  T("Live Face Match", "Reconnaissance faciale en direct", "Verifikasion figir an direk");
+
+  /* ───────────── Dashboard & Insights (dashboard.html, insights.html) ───────────── */
+  T("Bookings", "Réservations", "Rezervasion");
+  T("AI Insights", "Analyses IA", "Analiz IA");
+  T("Your shop", "Votre boutique", "Ou boutik");
+  T("Add your business registration number", "Ajoutez votre numéro BRN", "Azout ou nimero BRN");
+  T("Facebook & WhatsApp", "Facebook et WhatsApp", "Facebook ek WhatsApp");
+  T("Not set up yet", "Pas encore configuré", "Pankor konfigire");
+  T("Set up", "Configurer", "Konfigire");
+  T("Today", "Aujourd'hui", "Zordi");
+  T("Open", "Ouvert", "Ouver");
+  T("Products Shop", "Boutique produits", "Boutik prodwi");
+  T("Your shop is ready — here is today at a glance.", "Votre boutique est prête — voici l'aperçu du jour.", "Ou boutik pare — get laperci zordi.");
+  T("Accepting product orders, deliveries, invoices, and payments in Mauritius.", "Accepte commandes, livraisons, factures et paiements à Maurice.", "Aksepte komann, livrezon, faktir ek peman Moris.");
+  T("+ Add Product", "+ Ajouter produit", "+ Azout prodwi");
+  T("Upload Brochure", "Importer brochure", "Sarz brosir");
+  T("⚙ Booking Setup", "⚙ Config. réservations", "⚙ Reglaz rezervasion");
+  T("Your shop is live", "Votre boutique est en ligne", "Ou boutik lor lin");
+  T("Your shop is paused", "Votre boutique est en pause", "Ou boutik an poz");
+  T("Products & Stock", "Produits et stock", "Prodwi ek stok");
+  T("Invoices & VAT", "Factures et TVA", "Faktir ek TVA");
+  T("Payments", "Paiements", "Peman");
+  T("Revenue (This Month)", "Chiffre d'affaires (ce mois)", "Reveni (sa mwa-la)");
+  T("Excl. 15% VAT", "Hors TVA 15 %", "San TVA 15%");
+  T("MRA monthly summary", "Résumé mensuel MRA", "Rezime MRA tou le mwa");
+  T("Active Orders", "Commandes actives", "Komann aktif");
+  T("Live from storefront", "En direct de la vitrine", "An direk depi vitrin");
+  T("Products & Live Stock", "Produits et stock en direct", "Prodwi ek stok an direk");
+  T("Manage inventory or upload a brochure / hardcopy price list to fill products in automatically.", "Gérez votre stock ou importez une brochure pour remplir vos produits automatiquement.", "Gere ou stok ouswa sarz enn brosir pou ranpli prodwi otomatikman.");
+  T("Export CSV", "Exporter CSV", "Eksporter CSV");
+  T("Upload Brochure / Hardcopy", "Importer brochure / papier", "Sarz brosir / papie");
+  T("No products in stock yet", "Aucun produit en stock", "Pena prodwi dan stok ankor");
+  T("Net Profit", "Bénéfice net", "Profi net");
+  T("VAT Due (15%)", "TVA due (15 %)", "TVA pou peye (15%)");
+  T("Ask Koudeme", "Demander à Koudeme", "Dimann Koudeme");
+
   var lang = "en", origTitle = document.title;
 
   // Rows with {1}, {2} become patterns.
@@ -1280,7 +1441,10 @@
   var obs = new MutationObserver(function (recs) {
     recs.forEach(function (r) {
       if (r.type === "childList") r.addedNodes.forEach(walk);
-      else if (r.type === "characterData") origText.set(r.target, r.target.nodeValue); // someone typed: new original
+      else if (r.type === "characterData") {
+        origText.set(r.target, r.target.nodeValue); // someone typed: new original
+        doText(r.target);
+      }
       else if (r.type === "attributes") {
         var m = origAttr.get(r.target) || {};
         m[r.attributeName] = r.target.getAttribute(r.attributeName);

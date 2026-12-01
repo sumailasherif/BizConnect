@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Full EN/FR/Kreol Translation & Live Greeting Sync (`public/i18n.js`, `public/bazar-welcome.js`) (2026-12-01)**:
+  - Fixed `public/bazar-welcome.js` to listen for the `bazar:lang` custom event so time-of-day greetings (`Good morning` / `Good afternoon` / `Good evening` → `Bonjour` / `Bon après-midi` / `Bonsoir` and `Bonzour` / `Bonn apremidi` / `Bonswar`), date locale, and Koudeme prompts update immediately in the same tab.
+  - Updated `public/i18n.js` `MutationObserver` (`characterData`) to immediately re-translate dynamic text updates, and added 150+ missing EN/FR/Kreol entries & `{1}` patterns across `home.html`, `map.html`, `business.html`, `resell.html`, and `dashboard.html`.
 - **Header Declutter: Removed Hanging Orders/Delivery Box Icon (`public/home.html`, `public/map.html`, `public/resell.html`, `public/app.css`) (2026-12-01)**:
   - Removed the `.profile-orders-btn` quick-icon hanging below the profile button in `.app-bar` so the top-right header is clean and uncrowded (Orders remains accessible in `.top-nav`, `#profileMenu`, and the Cart drawer).
 - **3-Mode Live Turn-by-Turn Routing, Mauritius Metro Express Hybrid & Demo Simulator (`public/map.html`, `public/metro-stations.json`) (2026-12-01)**:

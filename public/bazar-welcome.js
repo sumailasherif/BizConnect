@@ -256,11 +256,15 @@
     if (name && r === "buyer") write(NAME_KEY, cleanName(name));
   }
 
-  // Refresh the greeting text if the person changes language.
-  window.addEventListener("storage", function (ev) {
-    if (ev.key === "bazar-lang" && window.BazarWelcome && window.BazarWelcome._last) {
+  // Refresh the greeting text if the person changes language (same tab or another tab).
+  function refreshGreetingForLang() {
+    if (window.BazarWelcome && window.BazarWelcome._last) {
       paintGreetings(window.BazarWelcome._last.role, window.BazarWelcome._last.name);
     }
+  }
+  document.addEventListener("bazar:lang", refreshGreetingForLang);
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === "bazar-lang") refreshGreetingForLang();
   });
 
   window.BazarWelcome = {
