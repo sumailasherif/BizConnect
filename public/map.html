@@ -422,6 +422,359 @@
     :root[data-theme="dark"] .me-dot {
       border-color: #10120e;
     }
+
+    /* ───── DESTINATION ARRIVAL PIN CELEBRATION ───── */
+    .dest-pin { position: relative; }
+    .dest-pin.arrived::before,
+    .dest-pin.arrived::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 3px solid #D9F933;
+      background: rgba(217, 249, 51, 0.22);
+      transform: translate(-50%, 50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .dest-pin.arrived svg {
+        transform-origin: bottom center;
+        animation: destPinBounce 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+      }
+      .dest-pin.arrived::before {
+        animation: destPinRipple 1.3s ease-out 2 forwards;
+      }
+      .dest-pin.arrived::after {
+        animation: destPinRipple 1.3s ease-out 0.32s 2 forwards;
+      }
+    }
+    @keyframes destPinBounce {
+      0%   { transform: translateY(0) scale(1); }
+      30%  { transform: translateY(-14px) scale(1.12); }
+      58%  { transform: translateY(0) scale(0.95); }
+      78%  { transform: translateY(-5px) scale(1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes destPinRipple {
+      0%   { transform: translate(-50%, 50%) scale(0.45); opacity: 0.9; }
+      100% { transform: translate(-50%, 50%) scale(3.2); opacity: 0; }
+    }
+
+    /* ───── ARRIVAL CELEBRATION DIALOG (Native <dialog> + Top-Layer Entry/Exit) ───── */
+    dialog.arrival-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(92vw, 410px);
+      max-height: min(88dvh, 620px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0;
+      border: 1.5px solid #111111;
+      border-radius: 26px;
+      background: var(--card, #FFFFFF);
+      color: var(--black, #111111);
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.36), 0 0 0 4px rgba(217, 249, 51, 0.25);
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.34s;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      transition-behavior: allow-discrete;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.arrival-dialog {
+        transform: translateY(22px) scale(0.92);
+      }
+    }
+    dialog.arrival-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.arrival-dialog::backdrop {
+      background-color: rgba(17, 17, 17, 0);
+      backdrop-filter: blur(0px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, backdrop-filter, display, overlay;
+      transition-duration: 0.3s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    dialog.arrival-dialog[open]:where(:not([data-closing])) {
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+        @starting-style {
+          transform: translateY(22px) scale(0.92);
+        }
+      }
+      &::backdrop {
+        background-color: rgba(17, 17, 17, 0.56);
+        backdrop-filter: blur(6px);
+        @starting-style {
+          background-color: rgba(17, 17, 17, 0);
+          backdrop-filter: blur(0px);
+        }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog.arrival-dialog,
+      dialog.arrival-dialog::backdrop {
+        transition-duration: 0.1s;
+      }
+    }
+    :root[data-motion="reduce"] dialog.arrival-dialog,
+    :root[data-motion="reduce"] dialog.arrival-dialog::backdrop {
+      transition-duration: 0.08s;
+      transform: none !important;
+    }
+    :root[data-theme="dark"] dialog.arrival-dialog {
+      border-color: rgba(217, 249, 51, 0.55);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(217, 249, 51, 0.18);
+    }
+
+    .arrival-inner {
+      position: relative;
+      padding: 26px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .arrival-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .arrival-close-x:hover { background: var(--line); }
+
+    /* Celebratory finite confetti burst (compositor-only, non-flashing) */
+    .arrival-confetti {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 150px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .arrival-piece {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      opacity: 0;
+    }
+    .arrival-piece--dot { width: 8px; height: 8px; border-radius: 999px; }
+    .arrival-piece--pill { width: 13px; height: 6px; border-radius: 999px; }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.arrival-dialog[open]:not([data-closing]) .arrival-piece {
+        animation: arrivalConfettiPop 1.45s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) 1 forwards;
+      }
+    }
+    :root[data-motion="reduce"] .arrival-piece { animation: none !important; opacity: 0 !important; }
+    @keyframes arrivalConfettiPop {
+      0%   { opacity: 0; transform: translate(-50%, 0) scale(0.4) rotate(0deg); }
+      14%  { opacity: 1; }
+      72%  { opacity: 1; transform: translate(calc(-50% + var(--tx)), var(--ty)) scale(1) rotate(var(--rot)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(var(--ty) + 26px)) scale(0.85) rotate(calc(var(--rot) + 45deg)); }
+    }
+
+    /* Animated arrival emblem + checkmark stroke draw */
+    .arrival-emblem {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: #111111;
+      border: 3px solid #D9F933;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.24);
+      margin-top: 4px;
+    }
+    .arrival-emblem::before,
+    .arrival-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 2.5px solid #D9F933;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.arrival-dialog[open]:not([data-closing]) .arrival-emblem {
+        animation: arrivalPopIn 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s both;
+      }
+      dialog.arrival-dialog[open]:not([data-closing]) .arrival-emblem::before {
+        animation: arrivalRingOut 1.15s ease-out 0.14s 1 forwards;
+      }
+      dialog.arrival-dialog[open]:not([data-closing]) .arrival-emblem::after {
+        animation: arrivalRingOut 1.15s ease-out 0.36s 1 forwards;
+      }
+      dialog.arrival-dialog[open]:not([data-closing]) .arrival-check-path {
+        stroke-dasharray: 42;
+        stroke-dashoffset: 42;
+        animation: arrivalCheckDraw 0.5s ease-out 0.28s forwards;
+      }
+    }
+    :root[data-motion="reduce"] .arrival-emblem,
+    :root[data-motion="reduce"] .arrival-emblem::before,
+    :root[data-motion="reduce"] .arrival-emblem::after,
+    :root[data-motion="reduce"] .arrival-check-path {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    @keyframes arrivalPopIn {
+      0%   { transform: scale(0.55); opacity: 0; }
+      70%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes arrivalRingOut {
+      0%   { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes arrivalCheckDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .arrival-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #D9F933;
+      color: #111111;
+      border: 1.5px solid #111111;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .arrival-title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-family: var(--font-display, var(--font));
+      font-size: 1.375rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--black);
+    }
+    .arrival-sub {
+      position: relative;
+      z-index: 2;
+      margin: -4px 0 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .arrival-stats {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .arrival-note-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(217, 249, 51, 0.24), rgba(217, 249, 51, 0.08));
+      border: 1.5px solid rgba(17, 17, 17, 0.16);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    :root[data-theme="dark"] .arrival-note-card {
+      background: rgba(217, 249, 51, 0.12);
+      border-color: rgba(217, 249, 51, 0.35);
+    }
+    .arrival-note-emoji {
+      font-size: 22px;
+      line-height: 1;
+      flex: none;
+      margin-top: 2px;
+    }
+    .arrival-note-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .arrival-note-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+      margin: 0 0 3px;
+    }
+    .arrival-note-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--black-2);
+      margin: 0;
+    }
+    .arrival-actions {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .arrival-actions-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .arrival-actions .btn {
+      min-height: 44px;
+      flex: 1;
+      font-size: 0.875rem;
+      font-weight: 700;
+      justify-content: center;
+    }
+    .nav-banner.arrived {
+      background: #111111;
+      border-color: #D9F933;
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.36), 0 0 0 3px rgba(217, 249, 51, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -632,6 +985,60 @@
       <div class="nearby" id="nearby" role="list" aria-label="Businesses on the map"></div>
     </div>
   </main>
+
+  <!-- ARRIVAL CELEBRATION DIALOG -->
+  <dialog id="arrivalDialog" class="arrival-dialog" closedby="any" aria-labelledby="arrivalTitle">
+    <div class="arrival-inner">
+      <button type="button" class="arrival-close-x" aria-label="Close arrival card" onclick="closeArrivalDialog()">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="arrival-confetti" aria-hidden="true">
+        <span class="arrival-piece" style="--tx:-128px;--ty:-44px;--rot:-42deg;--d:0.04s;background:#D9F933;"></span>
+        <span class="arrival-piece arrival-piece--dot" style="--tx:-94px;--ty:-72px;--rot:25deg;--d:0.08s;background:#111111;"></span>
+        <span class="arrival-piece arrival-piece--pill" style="--tx:-58px;--ty:-82px;--rot:-28deg;--d:0.02s;background:#22C55E;"></span>
+        <span class="arrival-piece" style="--tx:-20px;--ty:-88px;--rot:36deg;--d:0.1s;background:#FACC15;"></span>
+        <span class="arrival-piece arrival-piece--dot" style="--tx:24px;--ty:-86px;--rot:-30deg;--d:0.06s;background:#D9F933;"></span>
+        <span class="arrival-piece arrival-piece--pill" style="--tx:64px;--ty:-76px;--rot:44deg;--d:0.03s;background:#111111;"></span>
+        <span class="arrival-piece" style="--tx:102px;--ty:-64px;--rot:52deg;--d:0.09s;background:#22C55E;"></span>
+        <span class="arrival-piece arrival-piece--dot" style="--tx:132px;--ty:-36px;--rot:-50deg;--d:0.05s;background:#FACC15;"></span>
+        <span class="arrival-piece arrival-piece--pill" style="--tx:-112px;--ty:-8px;--rot:65deg;--d:0.12s;background:#22C55E;"></span>
+        <span class="arrival-piece" style="--tx:116px;--ty:-4px;--rot:-62deg;--d:0.11s;background:#D9F933;"></span>
+        <span class="arrival-piece arrival-piece--dot" style="--tx:-76px;--ty:12px;--rot:18deg;--d:0.14s;background:#FACC15;"></span>
+        <span class="arrival-piece arrival-piece--dot" style="--tx:78px;--ty:14px;--rot:-22deg;--d:0.13s;background:#111111;"></span>
+      </div>
+
+      <div class="arrival-emblem" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <path class="arrival-check-path" d="M9.5 19.5L16.2 26.2L29 12.8" stroke="#D9F933" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <span class="arrival-pill">🏁 You have arrived</span>
+      <h1 class="arrival-title" id="arrivalTitle">Destination reached</h1>
+      <p class="arrival-sub" id="arrivalSub">Mauritius</p>
+      <div class="arrival-stats" id="arrivalStats">Arrived safely</div>
+
+      <div class="arrival-note-card">
+        <span class="arrival-note-emoji" id="arrivalNoteEmoji" aria-hidden="true">✨</span>
+        <div class="arrival-note-copy">
+          <p class="arrival-note-heading" id="arrivalNoteHeading">Enjoy your visit!</p>
+          <p class="arrival-note-text" id="arrivalNoteText">You made it! Have a wonderful time exploring and enjoy everything waiting for you here.</p>
+        </div>
+      </div>
+
+      <div class="arrival-actions">
+        <a href="#" class="btn btn-lime" id="arrivalOpenShopBtn" style="display:none;">Open Shop ↗</a>
+        <div class="arrival-actions-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="arrivalWaBtn" style="display:none;gap:6px;">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
+            WhatsApp
+          </a>
+          <button type="button" class="btn btn-black" id="arrivalDoneBtn" autofocus onclick="closeArrivalDialog()">Done — Enjoy!</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- BOTTOM TAB BAR (3 Tabs: Shop, Explore, Sell) -->
   <nav class="tab-bar t-caption" aria-label="Bottom">
@@ -1335,6 +1742,10 @@
 
     function select(p) {
       selected = p;
+      arrivalShownForTrip = false;
+      var navBannerEl = document.getElementById("navBanner");
+      if (navBannerEl) navBannerEl.classList.remove("arrived");
+      if (destMarker && destMarker.getElement) destMarker.getElement().classList.remove("arrived");
       refreshShopGeoJsonSource();
       if (!p.custom && dropMarker) dropMarker.remove();
       document.getElementById("placeMono").textContent = p.custom ? "•" : p.mono;
@@ -1534,6 +1945,7 @@
     function updateNavBanner(chosen, stepIdx) {
       var banner = document.getElementById("navBanner");
       if (!banner) return;
+      banner.classList.remove("arrived");
       if (!selected || !chosen) {
         banner.classList.remove("show");
         return;
@@ -1798,6 +2210,7 @@
 
       if (liveActive) stopLiveRouting();
       simActive = true;
+      arrivalShownForTrip = false;
       liveFollowPaused = false;
       currentStepIdx = 0;
       lastSpokenStepIdx = -1;
@@ -1831,13 +2244,12 @@
           return;
         }
         if (idx >= totalPts - 1) {
+          var arrivedPlace = selected;
           var destPt = { lng: path[totalPts - 1][0], lat: path[totalPts - 1][1] };
           me = destPt;
           followCamera(destPt, currentHeading);
-          var steps = chosen.steps || [];
-          updateNavBanner(chosen, Math.max(0, steps.length - 1));
-          speakManeuver("You have arrived at " + (selected.custom ? "your destination" : selected.name));
           stopSimulation();
+          showArrivalCelebration(arrivedPlace, chosen);
           return;
         }
         var curPt = { lng: path[idx][0], lat: path[idx][1] };
@@ -1858,6 +2270,257 @@
         updateRouteEtaMarker(chosen.geometry, remCopy);
         idx++;
       }, 700);
+    }
+
+    var arrivalShownForTrip = false;
+    var supportsDisplayTransitionCache;
+
+    function canTransitionDisplay() {
+      if (supportsDisplayTransitionCache !== undefined) return supportsDisplayTransitionCache;
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports("transition-behavior", "allow-discrete") || !document.body) {
+        return false;
+      }
+      var probe = document.createElement("div");
+      probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = "none";
+      supportsDisplayTransitionCache = getComputedStyle(probe).display === "block";
+      probe.remove();
+      return supportsDisplayTransitionCache;
+    }
+
+    function supportsTopLayerExit() {
+      return Boolean(window.CSS && window.CSS.supports && window.CSS.supports("overlay", "auto") && canTransitionDisplay());
+    }
+
+    function closeArrivalDialog() {
+      var dlg = document.getElementById("arrivalDialog");
+      if (!dlg || !dlg.open) return;
+      if (!supportsTopLayerExit()) {
+        dlg.setAttribute("data-closing", "");
+        var anims = typeof dlg.getAnimations === "function" ? dlg.getAnimations({ subtree: true }) : [];
+        if (anims.length > 0) {
+          Promise.race([
+            Promise.allSettled(anims.map(function (a) { return a.finished; })),
+            new Promise(function (r) { setTimeout(r, 900); })
+          ]).then(function () {
+            if (!dlg.hasAttribute("data-closing")) return;
+            dlg.removeAttribute("data-closing");
+            if (dlg.open) dlg.close();
+          });
+          return;
+        }
+        dlg.removeAttribute("data-closing");
+      }
+      dlg.close();
+    }
+
+    (function wireArrivalDialogFallbacks() {
+      var dlg = document.getElementById("arrivalDialog");
+      if (!dlg) return;
+      dlg.addEventListener("cancel", function (e) {
+        e.preventDefault();
+        closeArrivalDialog();
+      });
+      dlg.addEventListener("close", function () {
+        dlg.removeAttribute("data-closing");
+        dlg.returnValue = "";
+      });
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        var isOutside = function (e) {
+          var r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        var pressedOutside = false;
+        dlg.addEventListener("pointerdown", function (e) { pressedOutside = isOutside(e); });
+        dlg.addEventListener("pointerup", function (e) {
+          if (pressedOutside && isOutside(e)) closeArrivalDialog();
+          pressedOutside = false;
+        });
+      }
+    })();
+
+    function playArrivalChime() {
+      if (speechMuted) return;
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
+        notes.forEach(function (freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          var t0 = ctx.currentTime + i * 0.11;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.11, t0 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.38);
+        });
+        setTimeout(function () { try { ctx.close(); } catch (e) {} }, 900);
+      } catch (e) {}
+    }
+
+    function buildArrivalNote(p) {
+      var name = (!p || p.custom) ? "your destination" : p.name;
+      var cat = (p && !p.custom && p.cat) ? p.cat : "";
+      if (cat === "food") {
+        return {
+          emoji: "🍽️",
+          heading: "Bon appétit — enjoy!",
+          text: "You've arrived at " + name + ". Enjoy your meal, coffee & sweet Mauritian flavours!"
+        };
+      }
+      if (cat === "salons") {
+        return {
+          emoji: "✨",
+          heading: "Time to unwind — enjoy!",
+          text: "Welcome to " + name + ". Relax and enjoy your self-care session — you deserve it!"
+        };
+      }
+      if (cat === "fashion") {
+        return {
+          emoji: "🛍️",
+          heading: "Happy shopping — enjoy!",
+          text: "You're right at " + name + ". Enjoy browsing the latest styles and local finds!"
+        };
+      }
+      if (cat === "artisan") {
+        return {
+          emoji: "🎨",
+          heading: "Enjoy discovering local craft!",
+          text: "Welcome to " + name + ". Enjoy exploring handcrafted Mauritian treasures and gifts!"
+        };
+      }
+      if (cat === "phones") {
+        return {
+          emoji: "📱",
+          heading: "You're here — enjoy!",
+          text: "Welcome to " + name + ". Enjoy checking out the latest tech, gadgets & accessories!"
+        };
+      }
+      if (cat === "home") {
+        return {
+          emoji: "🏡",
+          heading: "Welcome — enjoy!",
+          text: "You've arrived at " + name + ". Enjoy finding great pieces to brighten up your space!"
+        };
+      }
+      if (cat === "services") {
+        return {
+          emoji: "🛠️",
+          heading: "You've arrived!",
+          text: "You're at " + name + ". Wishing you a smooth, friendly visit — enjoy the rest of your day!"
+        };
+      }
+      if (cat === "auto") {
+        return {
+          emoji: "🚗",
+          heading: "Safe travels — enjoy!",
+          text: "You've arrived at " + name + ". Wishing you smooth service and safe roads across Mauritius!"
+        };
+      }
+      return {
+        emoji: "🎉",
+        heading: "Enjoy your visit!",
+        text: "You made it to " + name + "! Take your time and enjoy everything waiting for you here."
+      };
+    }
+
+    function showArrivalCelebration(place, chosen) {
+      if (!place || arrivalShownForTrip) return;
+      arrivalShownForTrip = true;
+      var destLabel = place.custom ? "Your Destination" : place.name;
+
+      // 1. Update top navigation banner to Arrived state
+      var banner = document.getElementById("navBanner");
+      if (banner) {
+        banner.classList.add("show", "arrived");
+        var iconEl = document.getElementById("navTurnIcon");
+        var distEl = document.getElementById("navTurnDist");
+        var textEl = document.getElementById("navTurnText");
+        var nextEl = document.getElementById("navTurnNext");
+        if (iconEl) iconEl.textContent = "🏁";
+        if (distEl) distEl.textContent = "Arrived!";
+        if (textEl) textEl.textContent = "You have arrived at " + destLabel;
+        if (nextEl) nextEl.textContent = "Enjoy your visit!";
+      }
+
+      // 2. Animate destination pin & smoothly focus map on arrival point
+      if (destMarker && destMarker.getElement) {
+        var pinEl = destMarker.getElement();
+        pinEl.classList.remove("arrived");
+        void pinEl.offsetWidth;
+        pinEl.classList.add("arrived");
+      }
+      if (map && typeof place.lng === "number" && typeof place.lat === "number") {
+        map.easeTo({
+          center: [place.lng, place.lat],
+          zoom: Math.max(map.getZoom(), 17),
+          pitch: 36,
+          bearing: 0,
+          duration: 850
+        });
+      }
+
+      // 3. Populate & open native <dialog> celebration card
+      var dlg = document.getElementById("arrivalDialog");
+      if (dlg) {
+        var titleEl = document.getElementById("arrivalTitle");
+        var subEl = document.getElementById("arrivalSub");
+        var statsEl = document.getElementById("arrivalStats");
+        var emojiEl = document.getElementById("arrivalNoteEmoji");
+        var headingEl = document.getElementById("arrivalNoteHeading");
+        var noteEl = document.getElementById("arrivalNoteText");
+        var shopBtn = document.getElementById("arrivalOpenShopBtn");
+        var waBtn = document.getElementById("arrivalWaBtn");
+
+        if (titleEl) titleEl.textContent = destLabel;
+        if (subEl) subEl.textContent = place.custom ? (place.lat.toFixed(4) + ", " + place.lng.toFixed(4)) : (place.meta || "Mauritius");
+
+        var modeTag = activeTravelMode === "walk" ? "🚶 Arrived on foot"
+          : (activeTravelMode === "train" ? "🚆 Arrived via Metro Express" : "🚗 Arrived by car");
+        var kmPart = chosen && chosen.totalKm ? (" · " + fmtKm(chosen.totalKm)) : "";
+        if (statsEl) statsEl.textContent = modeTag + kmPart + " · " + fmtClock(new Date());
+
+        var note = buildArrivalNote(place);
+        if (emojiEl) emojiEl.textContent = note.emoji;
+        if (headingEl) headingEl.textContent = note.heading;
+        if (noteEl) noteEl.textContent = note.text;
+
+        if (shopBtn) {
+          if (!place.custom && place.id) {
+            shopBtn.style.display = "inline-flex";
+            shopBtn.href = "/s/" + encodeURIComponent(place.id);
+          } else {
+            shopBtn.style.display = "none";
+          }
+        }
+        if (waBtn) {
+          var cleanDigits = (!place.custom && place.phone) ? String(place.phone).replace(/\D/g, "") : "";
+          var waNum = cleanDigits ? (cleanDigits.indexOf("230") === 0 ? cleanDigits : "230" + cleanDigits) : "";
+          if (!place.custom && waNum) {
+            waBtn.style.display = "inline-flex";
+            waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + place.name + "! I just arrived via BizConnect Mauritius.");
+          } else {
+            waBtn.style.display = "none";
+          }
+        }
+
+        if (!dlg.open) {
+          dlg.removeAttribute("data-closing");
+          dlg.showModal();
+        }
+      }
+
+      // 4. Play gentle chime + warm voice confirmation
+      playArrivalChime();
+      speakManeuver("You have arrived at " + destLabel + ". Enjoy your visit!");
     }
 
     function stopLiveRouting() {
@@ -1892,6 +2555,7 @@
       if (!selected) return;
       if (simActive) stopSimulation();
       liveActive = true;
+      arrivalShownForTrip = false;
       liveFollowPaused = false;
       currentStepIdx = 0;
       lastSpokenStepIdx = -1;
@@ -1935,6 +2599,13 @@
         setStatus("Live GPS: " + nextPos.lat.toFixed(4) + ", " + nextPos.lng.toFixed(4));
         if (cachedModes[activeTravelMode]) {
           advanceStepForPosition(nextPos, cachedModes[activeTravelMode]);
+        }
+        if (selected && !arrivalShownForTrip && kmBetween(nextPos, selected) <= 0.04) {
+          var arrivedShop = selected;
+          var activeModeSnapshot = cachedModes[activeTravelMode];
+          stopLiveRouting();
+          showArrivalCelebration(arrivedShop, activeModeSnapshot);
+          return;
         }
         if (!lastLiveFetchPos || kmBetween(lastLiveFetchPos, nextPos) > 0.03) {
           lastLiveFetchPos = nextPos;

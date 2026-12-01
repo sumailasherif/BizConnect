@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Map Arrival Celebration Modal, Animations & Warm "Enjoy..." Notes (`public/map.html`) (2026-12-01)**:
+  - Added a native `<dialog id="arrivalDialog" closedby="any">` celebration card with top-layer `@starting-style` / `overlay` / `transition-behavior: allow-discrete` entry & exit transitions (plus Firefox/Safari `data-closing` + `getAnimations()` and `closedby` fallbacks), animated SVG checkmark draw, Electric Lemon concentric pulse rings, finite CSS confetti burst, destination pin `.arrived` bounce/ripple, and gentle 3-note Web Audio chime.
+  - Added category-tailored warm **"Enjoy..."** notes (`food`, `salons`, `fashion`, `artisan`, `phones`, `home`, `services`, `auto`, and dropped pins), trip summary chip (mode, distance, arrival time), and quick **Open Shop ↗** / **WhatsApp** / **Done — Enjoy!** actions, triggered automatically upon both **Simulate Trip** completion and **Live GPS** arrival (`<= 40m`).
 - **60s Supabase Catalogue Cache, Concise AI Prompting & Dashboard Product Context (`src/lib/ai/bizconnect-data-skill.ts`, `src/lib/ai/bizconnect-agent-runner.ts`, `public/dashboard.html`, `public/bizconnect-ai-client.js`) (2026-12-01)**:
   - Added a 60-second in-memory TTL cache for `fetchSupabaseShopsAndCategories()` in `src/lib/ai/bizconnect-data-skill.ts` so repeat tool calls don't re-hit Supabase on every turn.
   - Tuned Koudeme AI's system prompt to be concise and action-first (immediately calling `check_service_bookings` / `query_shops_and_products` on broad discovery queries like `"Book a service"`, `"Open near me"`, and `"Under Rs 500"`, and avoiding markdown tables), with `maxTokens: 950` on flash for snappier responses.
