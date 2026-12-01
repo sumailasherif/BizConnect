@@ -89,6 +89,34 @@ const UNIFIED_CATEGORY_NAMES: Record<string, string> = {
 /** Product-only boutiques that should appear under Fashion & Boutiques (not Book Services). */
 const PRODUCT_ONLY_SLUGS = new Set(["a-modo-mio"]);
 
+/** Accurate cover photo overrides for unclaimed seeded listings whose original DB covers were mismatched. */
+const UNCLAIMED_COVER_OVERRIDES: Record<string, string> = {
+  "chuckys-craze-cakes": "/photos/shop-chelseas.jpg",
+  "abdalla-bakes": "/photos/prod-cake.jpg",
+  "auckyaya-cakes": "/photos/shop-chelseas.jpg",
+  "belath-bakes": "/photos/prod-croissant.jpg",
+  "tizil-grill": "/photos/shop-catering-feast.jpg",
+  "enchanting-caterers": "/photos/shop-catering-buffet.jpg",
+  "edwige-boutique": "/photos/shop-floral-events.jpg",
+  "enchanted-gifting": "/photos/shop-floral-events.jpg",
+  "les-floralies": "/photos/shop-floral-events.jpg",
+  "authentic-bloom": "/photos/shop-floral-events.jpg",
+  "alpha3-floral": "/photos/shop-floral-events.jpg",
+  "star-candle-soap": "/photos/prod-soap.jpg",
+  "leon-savonnier": "/photos/shop-skincare-flatlay.jpg",
+  "le-rustique": "/photos/cat-artisan-gifts.jpg",
+  "createrre": "/photos/cat-crafts.jpg",
+  "barosa-art": "/photos/cat-artisan-gifts.jpg",
+  "mauri-siam": "/photos/prod-earrings.jpg",
+  "a-modo-mio": "/photos/cat-fashion-boutique.jpg",
+  "autocare-centre": "/photos/cat-auto-transport.avif",
+  "aristide-panel": "/photos/shop-auto-repair.jpg",
+  "all-hands-services": "/photos/cat-repairs-home.jpg",
+  "cozy-sofas": "/photos/shop-home-1.jpg",
+  "abdus-hairstyle": "/photos/cat-beauty-wellness.avif",
+  "sims-hair-beauty": "/photos/cat-beauty-wellness.avif",
+};
+
 /** Home/map unified 8-category key from the database category slug and shop metadata. */
 function homeCategory(
   slug: string | null | undefined,
@@ -203,7 +231,7 @@ export async function GET() {
           phone: shop.phone ?? shop.whatsapp_phone ?? null,
           whatsappPhone: shop.whatsapp_phone,
           logoUrl: shop.logo_url,
-          coverUrl: shop.cover_url,
+          coverUrl: (!shop.owner_id && UNCLAIMED_COVER_OVERRIDES[String(shop.slug ?? "").toLowerCase()]) || shop.cover_url,
           verified: shop.verification_status === "verified",
           unclaimed: !shop.owner_id,
           rating: Number(shop.rating_avg) > 0 ? Number(shop.rating_avg).toFixed(1) : null,

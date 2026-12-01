@@ -14,18 +14,18 @@ const GOV = "https://smesdb.govmu.org/smesdb/index.php/directory-smes_e_direc/li
 
 // Trade templates: category slug, business type, cover photo, example items [name, price, photo]
 const T = {
-  cakes: ["cakes-snacks", "products", "shop-food-1.jpg", [["Celebration cake (1 kg)", 950, "prod-cake.jpg"], ["Pastry box (6)", 350, "prod-croissant.jpg"]]],
-  catering: ["catering", "both", "shop-food-2.jpg", [["Snack platter (30 pieces)", 750, "prod-samosa.jpg"], ["Event catering, per guest", 350, "shop-food-3.jpg"]]],
-  florist: ["flowers-gifts", "products", "shop-food-4.jpg", [["Hand-tied bouquet", 850, "prod-plant.jpg"], ["Gift arrangement", 1200, "prod-soap.jpg"]]],
-  soap: ["beauty", "products", "shop-home-1.jpg", [["Handmade soap bar", 165, "prod-soap.jpg"], ["Gift set of 3", 450, "prod-soap.jpg"]]],
-  crafts: ["crafts", "products", "cat-crafts.jpg", [["Handmade tote bag", 690, "prod-bag.jpg"], ["Handmade earrings", 350, "prod-earrings.jpg"]]],
-  jewellery: ["crafts", "products", "shop-fashion-2.jpg", [["Drop earrings", 650, "prod-earrings.jpg"], ["Custom bracelet", 900, "prod-earrings.jpg"]]],
+  cakes: ["cakes-snacks", "products", "shop-chelseas.jpg", [["Celebration cake (1 kg)", 950, "prod-cake.jpg"], ["Pastry box (6)", 350, "prod-croissant.jpg"]]],
+  catering: ["catering", "both", "shop-catering-buffet.jpg", [["Snack platter (30 pieces)", 750, "prod-samosa.jpg"], ["Event catering, per guest", 350, "shop-catering-feast.jpg"]]],
+  florist: ["flowers-gifts", "products", "shop-floral-events.jpg", [["Hand-tied bouquet", 850, "prod-plant.jpg"], ["Gift arrangement", 1200, "shop-floral-events.jpg"]]],
+  soap: ["beauty", "products", "prod-soap.jpg", [["Handmade soap bar", 165, "prod-soap.jpg"], ["Gift set of 3", 450, "shop-skincare-flatlay.jpg"]]],
+  crafts: ["crafts", "products", "cat-artisan-gifts.jpg", [["Handmade tote bag", 690, "prod-bag.jpg"], ["Handmade earrings", 350, "prod-earrings.jpg"]]],
+  jewellery: ["crafts", "products", "prod-earrings.jpg", [["Drop earrings", 650, "prod-earrings.jpg"], ["Custom bracelet", 900, "prod-earrings.jpg"]]],
   boutique: ["fashion", "products", "cat-fashion-boutique.jpg", [["Ready-to-wear dress", 1450, "shop-fashion-1.jpg"], ["Island linen shirt", 1200, "shop-fashion-2.jpg"]]],
   tailor: ["fashion", "both", "cat-fashion.jpg", [["Made-to-measure garment", 1200, "shop-fashion-3.jpg"], ["Alteration", 200, "shop-fashion-4.jpg"]]],
-  salon: ["hair-beauty-svc", "services", "cat-beauty.jpg", [["Haircut", 300, "shop-salons-1.jpg"], ["Wash and blow-dry", 450, "shop-salons-2.jpg"]]],
-  repair: ["repairs", "services", "cat-repairs.jpg", [["Call-out and diagnosis", 500, "shop-home-4.jpg"], ["Repair work, per hour", 400, "shop-home-5.jpg"]]],
-  auto: ["repairs", "services", "shop-vehicles-2.jpg", [["Vehicle inspection", 800, "shop-vehicles-5.jpg"], ["Body and paint estimate", 500, "shop-vehicles-1.jpg"]]],
-  furniture: ["home-garden", "both", "cat-home-living.jpg", [["Made-to-order furniture", 6500, "shop-home-2.jpg"], ["Re-upholstery, per seat", 1500, "shop-home-3.jpg"]]],
+  salon: ["hair-beauty-svc", "services", "cat-beauty-wellness.avif", [["Haircut", 300, "shop-salons-1.jpg"], ["Wash and blow-dry", 450, "shop-salons-2.jpg"]]],
+  repair: ["repairs", "services", "cat-repairs-home.jpg", [["Call-out and diagnosis", 500, "cat-repairs.jpg"], ["Repair work, per hour", 400, "cat-repairs-home.jpg"]]],
+  auto: ["repairs", "services", "cat-auto-transport.avif", [["Vehicle inspection", 800, "shop-auto-repair.jpg"], ["Body and paint estimate", 500, "cat-auto-transport.avif"]]],
+  furniture: ["home-garden", "both", "shop-home-1.jpg", [["Made-to-order furniture", 6500, "cat-home-living.jpg"], ["Re-upholstery, per seat", 1500, "shop-home-3.jpg"]]],
 };
 
 // [slug, name, trade, district, town, mobile (WhatsApp), landline, source, source_url]
