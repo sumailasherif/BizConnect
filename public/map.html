@@ -872,6 +872,10 @@
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
           <span data-text="map.find">Current location</span>
         </button>
+        <button type="button" class="find-btn" id="shareLocTopBtn" onclick="openShareLocation('me')" aria-label="Share my location" title="Share my location with someone" style="background:#D9F933;color:#111111;border:1.5px solid #111111;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Share</span>
+        </button>
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
         <button type="button" class="map-cat-btn on" data-cat="all" id="mapAllCount" onclick="filterMapCat('all')">All</button>
@@ -969,12 +973,18 @@
           <button type="button" class="btn btn-ghost" id="simBtn" onclick="toggleSimulateTrip()" style="flex:0 0 auto;padding:0 12px;display:inline-flex;align-items:center;gap:5px;" title="Simulate live movement indoors">
             <span id="simBtnLabel">▶ Simulate Trip</span>
           </button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="placeWaBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="WhatsApp Shop">
-            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="placeWaBtn" style="flex:0 0 auto;padding:0 11px;display:none;align-items:center;gap:5px;" title="WhatsApp Shop" aria-label="WhatsApp Shop">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
           </a>
-          <a href="#" class="btn btn-ghost" id="placeCallBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="Call Shop">
-            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0EA5E9"/><path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/></svg>
+          <a href="#" class="btn btn-ghost" id="placeMsgBtn" style="flex:0 0 auto;padding:0 11px;display:none;align-items:center;gap:5px;" title="Send Message (SMS)" aria-label="Send SMS Message">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6366F1"/><path d="M9.5 11.2c0-1.4 1.1-2.5 2.5-2.5h8c1.4 0 2.5 1.1 2.5 2.5v6.4c0 1.4-1.1 2.5-2.5 2.5h-5.2l-3.4 2.8c-.4.3-1 0-1-.5v-2.3h-.4c-1.4 0-2.5-1.1-2.5-2.5v-6.4Z" fill="#FFFFFF"/><circle cx="13" cy="14.4" r="1.2" fill="#6366F1"/><circle cx="16" cy="14.4" r="1.2" fill="#6366F1"/><circle cx="19" cy="14.4" r="1.2" fill="#6366F1"/></svg>
           </a>
+          <a href="#" class="btn btn-ghost" id="placeCallBtn" style="flex:0 0 auto;padding:0 11px;display:none;align-items:center;gap:5px;" title="Call Shop" aria-label="Call Shop">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0EA5E9"/><path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF"/></svg>
+          </a>
+          <button type="button" class="btn btn-ghost" id="placeShareBtn" onclick="openShareLocation('selected')" style="flex:0 0 auto;padding:0 11px;display:inline-flex;align-items:center;gap:5px;" title="Share location" aria-label="Share this location">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#111111"/><circle cx="20.5" cy="10.5" r="2.4" fill="#D9F933"/><circle cx="11.2" cy="16" r="2.4" fill="#D9F933"/><circle cx="20.5" cy="21.5" r="2.4" fill="#D9F933"/><path d="M13.3 14.8l5.1-3.1M13.3 17.2l5.1 3.1" stroke="#D9F933" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
           <a href="/s/chelseas" class="btn btn-lime" id="openShopLink">Open Shop ↗</a>
         </div>
       </section>
@@ -986,6 +996,7 @@
           <div class="live-nav-eta" id="liveNavEta">Live GPS active</div>
         </div>
         <div class="live-nav-btns">
+          <button type="button" class="live-nav-btn" onclick="openShareLocation('live')" aria-label="Share live route" title="Share live location & ETA">↗</button>
           <button type="button" class="live-nav-btn" id="liveRecenterBtn" onclick="recenterLiveNav()" aria-label="Recenter on live location" title="Recenter on my location">⌖</button>
           <button type="button" class="live-nav-btn" id="liveDetailsBtn" onclick="toggleLiveDetails()">Details</button>
           <button type="button" class="live-nav-stop" onclick="stopActiveNavigation()">Stop</button>
@@ -1046,6 +1057,48 @@
           </a>
           <button type="button" class="btn btn-black" id="arrivalDoneBtn" autofocus onclick="closeArrivalDialog()">Done — Enjoy!</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SHARE LOCATION DIALOG (Distinct WhatsApp, Message/SMS, Copy Link & Native Share) -->
+  <dialog id="shareLocDialog" closedby="any" aria-labelledby="shareLocTitle" style="width:min(94vw,430px);border:1.5px solid #111111;border-radius:22px;padding:0;background:var(--surface,#ffffff);color:var(--black,#111111);box-shadow:0 24px 60px rgba(17,17,17,.28);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line,#e5e7eb);">
+      <b id="shareLocTitle" style="font-size:15.5px;display:inline-flex;align-items:center;gap:7px;">📍 Share Location</b>
+      <button type="button" onclick="document.getElementById('shareLocDialog').close()" aria-label="Close" style="width:32px;height:32px;border-radius:999px;border:1px solid var(--line,#e5e7eb);background:var(--cream,#f3f4f6);cursor:pointer;font-size:14px;">✕</button>
+    </div>
+    <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;gap:6px;" id="shareLocTabs" role="tablist" aria-label="Choose location to share">
+        <button type="button" role="tab" id="shareTabSelected" class="map-cat-btn on" style="flex:1;justify-content:center;" onclick="setShareLocMode('selected')">📍 Selected Place</button>
+        <button type="button" role="tab" id="shareTabMe" class="map-cat-btn" style="flex:1;justify-content:center;" onclick="setShareLocMode('me')">📡 My Location</button>
+      </div>
+
+      <div style="padding:12px 14px;border-radius:14px;background:var(--cream,#f7f8f5);border:1px solid var(--line,#e5e7eb);">
+        <div id="shareLocName" style="font-weight:800;font-size:14px;color:var(--black,#111111);">Mauritius</div>
+        <div id="shareLocSub" style="font-size:12px;color:var(--muted,#6b7280);margin-top:2px;">Coordinates &amp; BizConnect Map link</div>
+        <div id="shareLocLinkPreview" style="font-size:11px;color:#3f6212;margin-top:6px;word-break:break-all;font-family:var(--font-mono,monospace);"></div>
+      </div>
+
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted,#6b7280);">
+        Add an optional note
+        <input type="text" id="shareLocNote" placeholder="e.g. Meet me here in 15 mins!" maxlength="140" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line,#d1d5db);background:var(--surface,#ffffff);color:var(--black,#111111);font:inherit;font-weight:500;">
+      </label>
+
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px;">
+        <button type="button" onclick="shareLocVia('whatsapp')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #25D366;background:#f0fdf4;color:#14532d;font:inherit;font-size:13px;font-weight:800;cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
+          WhatsApp
+        </button>
+        <button type="button" onclick="shareLocVia('message')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #6366F1;background:#eef2ff;color:#312e81;font:inherit;font-size:13px;font-weight:800;cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6366F1"/><path d="M9.5 11.2c0-1.4 1.1-2.5 2.5-2.5h8c1.4 0 2.5 1.1 2.5 2.5v6.4c0 1.4-1.1 2.5-2.5 2.5h-5.2l-3.4 2.8c-.4.3-1 0-1-.5v-2.3h-.4c-1.4 0-2.5-1.1-2.5-2.5v-6.4Z" fill="#FFFFFF"/><circle cx="13" cy="14.4" r="1.2" fill="#6366F1"/><circle cx="16" cy="14.4" r="1.2" fill="#6366F1"/><circle cx="19" cy="14.4" r="1.2" fill="#6366F1"/></svg>
+          Message
+        </button>
+        <button type="button" id="shareLocCopyBtn" onclick="shareLocVia('copy')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #111111;background:#111111;color:#D9F933;font:inherit;font-size:13px;font-weight:800;cursor:pointer;">
+          📋 Copy Link
+        </button>
+        <button type="button" onclick="shareLocVia('native')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line,#d1d5db);background:var(--cream,#f3f4f6);color:var(--black,#111111);font:inherit;font-size:13px;font-weight:800;cursor:pointer;">
+          ↗ More Apps
+        </button>
       </div>
     </div>
   </dialog>
@@ -1838,6 +1891,7 @@
       }
 
       var waBtn = document.getElementById("placeWaBtn");
+      var msgBtn = document.getElementById("placeMsgBtn");
       var callBtn = document.getElementById("placeCallBtn");
       var cleanDigits = (!p.custom && p.phone) ? String(p.phone).replace(/\D/g, "") : "";
       var waNum = cleanDigits ? (cleanDigits.indexOf("230") === 0 ? cleanDigits : "230" + cleanDigits) : "";
@@ -1847,6 +1901,14 @@
           waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizConnect Mauritius.");
         } else {
           waBtn.style.display = "none";
+        }
+      }
+      if (msgBtn) {
+        if (!p.custom && waNum) {
+          msgBtn.style.display = "inline-flex";
+          msgBtn.href = "sms:+" + waNum + "?body=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizConnect Mauritius.");
+        } else {
+          msgBtn.style.display = "none";
         }
       }
       if (callBtn) {
@@ -2890,12 +2952,117 @@
     }
     renderNearby();
 
-    // Auto-select & calculate directions when opened from Home or Storefront (?shop=<id>)
+    /* ═════════ Share Location (Selected Place / My Live Location / Active Route) ═════════ */
+    var shareLocMode = "selected";
+    function buildShareLocData() {
+      var origin = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bizconnect.mu";
+      var note = (document.getElementById("shareLocNote") && document.getElementById("shareLocNote").value || "").trim();
+      if (shareLocMode === "selected" && selected && typeof selected.lat === "number" && typeof selected.lng === "number") {
+        var isShop = !selected.custom && selected.id;
+        var name = isShop ? selected.name : (selected.label || "Pinned Location in Mauritius");
+        var sub = isShop ? (selected.meta || "Mauritius") : (selected.lat.toFixed(5) + ", " + selected.lng.toFixed(5));
+        var url = isShop
+          ? (origin + "/map.html?shop=" + encodeURIComponent(selected.id))
+          : (origin + "/map.html?lat=" + selected.lat.toFixed(5) + "&lng=" + selected.lng.toFixed(5) + "&label=" + encodeURIComponent(name));
+        var etaInfo = "";
+        if ((liveActive || simActive) && cachedModes[activeTravelMode]) {
+          etaInfo = " (ETA ~" + fmtMin(cachedModes[activeTravelMode].duration) + " · " + fmtKm(cachedModes[activeTravelMode].distance / 1000) + ")";
+        }
+        var text = "📍 " + name + etaInfo + (note ? "\n" + note : "") + "\nOpen on BizConnect Map: " + url;
+        return { name: name, sub: sub, url: url, text: text };
+      }
+      var cur = me || { lng: 57.5012, lat: -20.1609 };
+      var myName = me ? (meLabel || "My Current Location") : "Mauritius (Tap GPS for exact location)";
+      var myUrl = origin + "/map.html?lat=" + cur.lat.toFixed(5) + "&lng=" + cur.lng.toFixed(5) + "&label=" + encodeURIComponent(me ? myName : "Shared Location");
+      var myText = "📡 " + (me ? ("My live location: " + myName) : "My location in Mauritius") +
+        (note ? "\n" + note : "") + "\nOpen on BizConnect Map: " + myUrl;
+      return { name: myName, sub: cur.lat.toFixed(5) + ", " + cur.lng.toFixed(5) + " · Mauritius", url: myUrl, text: myText };
+    }
+    function refreshShareLocPreview() {
+      var d = buildShareLocData();
+      var nEl = document.getElementById("shareLocName");
+      var sEl = document.getElementById("shareLocSub");
+      var lEl = document.getElementById("shareLocLinkPreview");
+      if (nEl) nEl.textContent = d.name;
+      if (sEl) sEl.textContent = d.sub;
+      if (lEl) lEl.textContent = d.url;
+    }
+    function setShareLocMode(mode) {
+      shareLocMode = (mode === "selected" && selected) ? "selected" : "me";
+      var tSel = document.getElementById("shareTabSelected");
+      var tMe = document.getElementById("shareTabMe");
+      if (tSel) {
+        tSel.disabled = !selected;
+        tSel.style.opacity = selected ? "1" : ".45";
+        tSel.classList.toggle("on", shareLocMode === "selected");
+      }
+      if (tMe) tMe.classList.toggle("on", shareLocMode === "me");
+      if (shareLocMode === "me" && !me && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          me = { lng: pos.coords.longitude, lat: pos.coords.latitude };
+          meLabel = "My GPS location";
+          placeMeMarker();
+          refreshShareLocPreview();
+        }, function () {}, { enableHighAccuracy: true, timeout: 6000 });
+      }
+      refreshShareLocPreview();
+    }
+    function openShareLocation(mode) {
+      var dlg = document.getElementById("shareLocDialog");
+      if (!dlg) return;
+      var noteEl = document.getElementById("shareLocNote");
+      if (noteEl && mode === "live" && selected && !selected.custom) {
+        noteEl.value = "On my way to " + selected.name + "!";
+      }
+      setShareLocMode(mode === "me" ? "me" : (selected ? "selected" : "me"));
+      if (!dlg.open) dlg.showModal();
+    }
+    function shareLocVia(channel) {
+      var d = buildShareLocData();
+      if (channel === "whatsapp") {
+        window.open("https://wa.me/?text=" + encodeURIComponent(d.text), "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (channel === "message") {
+        window.location.href = "sms:?body=" + encodeURIComponent(d.text);
+        return;
+      }
+      if (channel === "native" && navigator.share) {
+        navigator.share({ title: d.name + " · BizConnect Map", text: d.text, url: d.url }).catch(function () {});
+        return;
+      }
+      var copyBtn = document.getElementById("shareLocCopyBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(d.text).catch(function () {});
+      }
+      if (copyBtn) {
+        copyBtn.textContent = "✓ Copied!";
+        setTimeout(function () { copyBtn.textContent = "📋 Copy Link"; }, 2000);
+      }
+    }
+
+    // Auto-select & calculate directions when opened from Home, Storefront (?shop=<id>) or a Shared Location (?lat=...&lng=...)
     try {
-      var qShop = new URLSearchParams(window.location.search).get("shop");
+      var sp = new URLSearchParams(window.location.search);
+      var qShop = sp.get("shop");
+      var qLat = parseFloat(sp.get("lat") || "");
+      var qLng = parseFloat(sp.get("lng") || "");
+      var qLabel = sp.get("label") || "Shared Location";
       if (qShop) {
         var found = shops.find(function (s) { return s.id === qShop; });
         if (found) setTimeout(function () { select(found); }, 180);
+      } else if (Number.isFinite(qLat) && Number.isFinite(qLng)) {
+        setTimeout(function () {
+          var sharedPin = { custom: true, lat: qLat, lng: qLng, name: qLabel, label: qLabel };
+          if (!dropMarker) {
+            var dEl = document.createElement("div"); dEl.className = "drop-pin";
+            dropMarker = new maplibregl.Marker({ element: dEl });
+          }
+          dropMarker.setLngLat([qLng, qLat]).addTo(map);
+          select(sharedPin);
+          var titleEl = document.getElementById("placeTitle");
+          if (titleEl && qLabel) titleEl.textContent = qLabel;
+        }, 260);
       }
     } catch (e) {}
 
