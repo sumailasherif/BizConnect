@@ -49,7 +49,7 @@ export function getDeepSeekConfig(): DeepSeekConfig | null {
       baseUrl = "https://opencode.ai/inference/go/openai/v1";
     }
 
-    const model = env.AI_MODEL || "hy4";
+    const model = env.AI_MODEL || "glm-5.3-flash";
     const proModel = env.AI_PRO_MODEL || "kimi-k3.1-pro";
 
     return {

@@ -11,7 +11,7 @@ const aiBase =
   rawBase === "https://opencode.ai/inference/openai/v1" && aiKey.startsWith("oc_sk")
     ? "https://opencode.ai/inference/go/openai/v1"
     : rawBase;
-const model = process.env.AI_MODEL || "hy4";
+const model = process.env.AI_MODEL || "glm-5.3-flash";
 
 async function main() {
   console.log("1. Checking live Supabase database (shops & categories)...");
