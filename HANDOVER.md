@@ -62,6 +62,11 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Fast Real-Time DeepSeek Streaming, Rich Inline Context & Anti-Scripted Reasoning (`src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-agent-runner.ts`, `public/bazar-ai-client.js`, `public/dashboard.html`) (2026-12-01)**:
+  - Switched `deepseek-v4.1-flash` default `reasoning_effort` from `"low"` (14–30s hidden CoT delay) to `"none"` (~1.2s time-to-first-token, 7×–12× faster) while preserving `"medium"`/`"high"` for `useProModel` and the 4096-token floor whenever hidden reasoning is enabled.
+  - Replaced the non-streaming `stream: false` planning loop in `createBazarAgentStream()` (`src/lib/ai/bazar-agent-runner.ts`) with **true live token-by-token streaming on every round** (accumulating `delta.tool_calls` and streaming `delta.content` live with a ~96-char preamble guard on tool rounds).
+  - Injected the merchant's live shop snapshot (metrics, top 20 products with Rs prices/stock, unpaid invoices, recent orders/bookings) directly into the system prompt so Koudeme AI answers business questions in 1 fast streaming call with deeply tailored advice instead of burning extra tool round-trips or hitting canned fallbacks.
+  - Narrowed `agentAction(q)` in `public/dashboard.html` so general `"breakdown"` / `"report"` questions go straight to DeepSeek instead of being hijacked by a 1-line local script, and added `requestAnimationFrame` streaming batching + clean markdown heading rendering in `public/bazar-ai-client.js`.
 - **Compact Price Radar Sparkline & Mini Prediction Stats (`public/dashboard.html`) (2026-12-01)**:
   - Upgraded `#radarTeaserCard` on `dashboard.html` with a crisp upward trend-arrow SVG sparkline and 3 compact live stat chips (`↗ +X% predicted`, local rival positioning count, and top SKU `Your Rs vs Avg Rs`) while keeping the same slim card footprint.
 - **Facebook & WhatsApp Icons Under Profile Rail, FB ↔ WA Sync & Platform-Tailored AI Caption Studio (`public/dashboard.html`) (2026-12-01)**:

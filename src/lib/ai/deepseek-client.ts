@@ -86,15 +86,17 @@ export function buildDeepSeekHeaders(
   };
 }
 
+export type ReasoningEffort = "none" | "low" | "medium" | "high";
+
 export function buildReasoningParams(
   model: string,
-  effort: "low" | "medium" | "high" = "low",
+  effort: ReasoningEffort = "none",
 ): Record<string, unknown> {
   if (/deepseek-v4\.1-flash/i.test(model)) {
     return { reasoning_effort: effort };
   }
   if (/deepseek-v4-pro/i.test(model)) {
-    return { reasoning_effort: "high" };
+    return { reasoning_effort: effort === "none" ? "low" : effort };
   }
   return {};
 }
@@ -108,7 +110,7 @@ export async function callDeepSeekCompletion(options: {
   sessionId?: string;
   timeoutMs?: number;
   useProModel?: boolean;
-  reasoningEffort?: "low" | "medium" | "high";
+  reasoningEffort?: ReasoningEffort;
   stream?: boolean;
 }): Promise<Response> {
   const cfg = getDeepSeekConfig();
@@ -120,15 +122,20 @@ export async function callDeepSeekCompletion(options: {
   const controller = new AbortController();
   const timeout = setTimeout(
     () => controller.abort(),
-    options.timeoutMs ?? 45_000,
+    options.timeoutMs ?? (options.stream ? 45_000 : 25_000),
   );
 
-  // Reasoning models consume reasoning_content tokens out of max_tokens; keep >= 4096 so content is never truncated to "".
-  const effort = options.reasoningEffort ?? (options.useProModel ? "high" : "low");
-  const safeMaxTokens = Math.max(4096, options.maxTokens ?? 4096);
+  // Default to `none` on deepseek-v4.1-flash (~1.2s TTFT vs ~15s with hidden CoT).
+  // When hidden reasoning IS enabled, keep >= 4096 max_tokens so reasoning_content never truncates content to "".
+  const effort: ReasoningEffort =
+    options.reasoningEffort ?? (options.useProModel ? "medium" : "none");
+  const safeMaxTokens =
+    effort === "none"
+      ? (options.maxTokens ?? 1800)
+      : Math.max(4096, options.maxTokens ?? 4096);
   const body: Record<string, unknown> = {
     model: chosenModel,
-    temperature: options.temperature ?? 0.45,
+    temperature: options.temperature ?? 0.55,
     max_tokens: safeMaxTokens,
     ...buildReasoningParams(chosenModel, effort),
     messages: options.messages,

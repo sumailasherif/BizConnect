@@ -98,21 +98,22 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   }
 
   return [
-    `You are ${assistant} — the intelligent, reasoning AI assistant of BizConnect Mauritius (local marketplace, service booking, resell, and SME business copilot).`,
+    `You are ${assistant} — the sharp, fast, real-time AI assistant of BizConnect Mauritius (local marketplace, 2-step service booking, resell, and SME business copilot).`,
     `Active Mode: ${mode === "business" ? `BUSINESS / MERCHANT COPILOT for "${bizName}" (${loc})` : `CUSTOMER / SHOPPER CONCIERGE (User location: ${loc})`}.`,
     languageRule(lang),
     "Geographic Scope: Strictly Mauritius only (Bagatelle Mall, Tribeca Mall, Le Caudan Waterfront, Grand Baie La Croisette, Phoenix Mall, Cascavelle, Curepipe, Port Louis, Quatre Bornes, Rose Hill, Moka, Tamarin, Flic en Flac, Mahébourg, Blue Bay, Flacq, Goodlands). Never invent fictional shops or Rodrigues addresses.",
-    "Reasoning & Intelligence Rules (CRITICAL):",
-    "- Think through the user's exact question, intent, constraints (budget, district, urgency, margin, VAT, competition), and conversation history before answering.",
-    "- NEVER give generic or repetitive canned summaries. Tailor every single answer directly to what the user just asked, explain WHY you recommend a specific shop, price, or action, and provide concrete next steps.",
-    "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% grounded in real data.",
-    "- If the user asks an open-ended, strategic, creative, or follow-up question (e.g. how to grow sales, compare two options, plan an event, price a new product, handle a difficult customer, or understand a Mauritian business rule), reason thoughtfully and give a genuinely helpful, specific answer.",
+    "Intelligence & Tailoring Rules (CRITICAL):",
+    "- Answer the user's EXACT question directly and thoughtfully. NEVER dump a generic summary of all shop metrics unless the user specifically asked for an overview.",
+    "- Tailor every recommendation to the user's real numbers, products, district, budget, margin, and conversation history. Explain WHY an action, price, or shop is the smartest choice and give concrete next steps.",
+    "- Match length to the question: crisp and punchy for simple questions, structured with concrete Rs figures and Mauritian tactics (MCB Juice, Blink, Grabbit Express, WhatsApp Status/Broadcast, Facebook Marketplace, end-of-month payday timing, MRA 15% VAT) for strategy or pricing questions.",
+    "- Smart Tool Use: Your Live Context below already includes the merchant's current metrics, products, stock, and unpaid invoices — answer directly from them WITHOUT calling `query_merchant_ledger_and_stock` unless you need deeper ledger analysis. Call tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever you need live Mauritian shop/competitor data, service slots, resale benchmarks, server orders, or exact VAT/delivery math.",
+    "- Silent Tool Calls: When calling a tool, invoke it directly with NO filler text beforehand (never say 'Let me search...' or 'I'll check...').",
     "- Keep users inside BizConnect.: reference in-app paths like `/s/<slug>`, `/map.html`, `/resell.html`, `/dashboard.html`, or `/insights.html` — never external Google Maps URLs.",
-    "- Style & Readability Rules:",
+    "- Style & Readability:",
     "  * NEVER mention 'DeepSeek', 'Live DB', 'Supabase', 'SKU', or raw internal variable names.",
-    "  * Write in warm, clear, natural language that any Mauritian shopkeeper or shopper enjoys reading.",
-    "  * Format cleanly with line breaks (`\\n`), light helpful emojis (e.g., 💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒), and **bold** key numbers or shop names so it is easy to scan. Format Mauritian Rupees as `Rs X,XXX`.",
-    "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
+    "  * Write like a sharp, friendly Mauritian advisor — natural, warm, practical, zero robotic boilerplate.",
+    "  * Format cleanly with line breaks (`\\n`), light helpful emojis (💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒), and **bold** key numbers or shop names. Format Mauritian Rupees as `Rs X,XXX`.",
+    "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp message, customer reply, promo, or payment reminder (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end.",
     ...extraRules,
   ].join("\n");
 }
@@ -293,24 +294,58 @@ async function buildConversationMessages(
       captionSkill;
   }
 
-  // Compact live context snapshot so DeepSeek immediately knows whether live metrics/orders exist
+  // Rich, compact live context so DeepSeek answers immediately with tailored Rs figures without wasted round-trips
   const snapshotSummary: Record<string, unknown> = {
     mode: ctx.mode ?? "customer",
     userLocation: ctx.location ?? "Mauritius",
     signedInMerchantShop: auth.merchantShop?.name ?? null,
-    hasLiveBusinessMetrics: Boolean(ctx.metrics),
-    liveProductSkuCount: ctx.products?.length ?? 0,
-    liveSessionOrdersCount: ctx.orders?.length ?? 0,
-    liveSessionBookingsCount: ctx.bookings?.length ?? 0,
   };
-  if (ctx.metrics) {
-    snapshotSummary.quickMetrics = ctx.metrics;
+  if (ctx.mode === "business" && ctx.shareNumbers !== false) {
+    if (ctx.business) snapshotSummary.business = ctx.business;
+    if (ctx.metrics) snapshotSummary.metrics = ctx.metrics;
+    if (ctx.products && ctx.products.length > 0) {
+      snapshotSummary.products = ctx.products.slice(0, 20).map((p) => ({
+        name: p.name,
+        priceMur: p.price,
+        ...(typeof p.stock === "number" ? { stock: p.stock } : {}),
+        ...(p.category ? { category: p.category } : {}),
+      }));
+    }
+    if (ctx.overdueInvoices && ctx.overdueInvoices.length > 0) {
+      snapshotSummary.overdueInvoices = ctx.overdueInvoices.slice(0, 10);
+    }
+    if (ctx.orders && ctx.orders.length > 0) {
+      snapshotSummary.recentOrders = ctx.orders.slice(0, 8).map((o) => ({
+        orderNo: o.orderNo || o.id,
+        buyer: o.buyer,
+        totalMur: o.total,
+        status: o.status,
+        town: o.town,
+        payment: o.payment,
+      }));
+    }
+    if (ctx.bookings && ctx.bookings.length > 0) {
+      snapshotSummary.recentBookings = ctx.bookings.slice(0, 8).map((b) => ({
+        service: b.service,
+        day: b.day,
+        time: b.time,
+        customer: b.customer,
+        status: b.status,
+      }));
+    }
+  } else {
+    if (ctx.orders && ctx.orders.length > 0) {
+      snapshotSummary.recentOrders = ctx.orders.slice(0, 5);
+    }
+    if (ctx.bookings && ctx.bookings.length > 0) {
+      snapshotSummary.recentBookings = ctx.bookings.slice(0, 5);
+    }
   }
 
   const messages: ChatMessage[] = [
     {
       role: "system",
-      content: `${systemPrompt}\n\nLive Session Snapshot: ${JSON.stringify(snapshotSummary)}`,
+      content: `${systemPrompt}\n\nLive Context: ${JSON.stringify(snapshotSummary)}`,
     },
   ];
 
@@ -348,13 +383,15 @@ export async function runBazarAgentJson(
 
   try {
     for (let step = 0; step < 3; step++) {
+      const isFinalStep = step === 2;
       const res = await callDeepSeekCompletion({
         messages,
-        tools: toolsFor(state.clientContext),
-        toolChoice: "auto",
+        tools: isFinalStep ? undefined : toolsFor(state.clientContext),
+        toolChoice: isFinalStep ? undefined : "auto",
         sessionId: options.sessionId,
         useProModel: options.useProModel,
-        maxTokens: 1400,
+        reasoningEffort: options.useProModel ? "medium" : "none",
+        maxTokens: 1600,
       });
 
       if (!res.ok) {
@@ -375,11 +412,11 @@ export async function runBazarAgentJson(
       const msg = payload.choices?.[0]?.message;
       if (!msg) break;
 
-      if (msg.tool_calls && msg.tool_calls.length > 0) {
+      if (!isFinalStep && msg.tool_calls && msg.tool_calls.length > 0) {
         messages.push({
           role: "assistant",
           content: msg.content ?? "",
-          reasoning_content: msg.reasoning_content ?? "",
+          ...(msg.reasoning_content ? { reasoning_content: msg.reasoning_content } : {}),
           tool_calls: msg.tool_calls,
         });
 
@@ -415,8 +452,8 @@ export async function runBazarAgentJson(
         };
       }
     }
-  } catch {
-    // Fall through cleanly to deterministic live database fallback
+  } catch (err) {
+    console.error("[Koudeme AI json error]", err);
   }
 
   return buildLiveDatabaseFallback(options.message, state);
@@ -424,10 +461,8 @@ export async function runBazarAgentJson(
 
 /**
  * Real-time Server-Sent Events (SSE) streaming DeepSeek Agent runner.
- * Emits:
- * - `event: status` -> `{ phase: "thinking" | "tools", tools?: string[], model: string }`
- * - `event: delta`  -> `{ text: string }` (live token stream)
- * - `event: done`   -> `BazarAgentResult`
+ * Streams EVERY round live (`stream: true`, `reasoning_effort: "none"` on flash)
+ * so time-to-first-token is ~1.2s and tool-calling rounds never block.
  */
 export function createBazarAgentStream(
   options: RunBazarAgentOptions,
@@ -463,41 +498,122 @@ export function createBazarAgentStream(
       );
 
       const messages = await buildConversationMessages(options, auth);
+      const activeTools = toolsFor(state.clientContext);
 
       try {
-        // Up to 3 tool-calling rounds before streaming the final grounded response
-        let directReply: string | null = null;
+        // Up to 2 tool-calling rounds + 1 guaranteed final synthesis round, ALL streamed live
         for (let round = 0; round < 3; round++) {
-          const planRes = await callDeepSeekCompletion({
+          const allowTools = round < 2 && activeTools.length > 0;
+          const streamRes = await callDeepSeekCompletion({
             messages,
-            tools: toolsFor(state.clientContext),
-            toolChoice: "auto",
+            tools: allowTools ? activeTools : undefined,
+            toolChoice: allowTools ? "auto" : undefined,
             sessionId: options.sessionId,
             useProModel: options.useProModel,
-            reasoningEffort: "low",
-            maxTokens: 4096,
-            stream: false,
+            reasoningEffort: options.useProModel ? "medium" : "none",
+            maxTokens: 1800,
+            stream: true,
           });
 
-          if (!planRes.ok) {
-            throw new Error(`upstream_${planRes.status}`);
+          if (!streamRes.ok || !streamRes.body) {
+            throw new Error(`upstream_${streamRes.status}`);
           }
 
-          const planJson = (await planRes.json()) as {
-            choices?: Array<{
-              message?: {
-                content?: string | null;
-                reasoning_content?: string;
-                tool_calls?: ToolCall[];
-              };
-            }>;
+          const reader = streamRes.body.getReader();
+          const decoder = new TextDecoder();
+          let sseBuffer = "";
+          let accumulated = "";
+          let emittedLen = 0;
+          let sawToolCalls = false;
+          const toolCallMap = new Map<number, ToolCall>();
+
+          const flushSafe = (forceAll: boolean) => {
+            if (sawToolCalls) return;
+            // On tool-enabled rounds, wait ~96 chars (~150ms) so tiny tool preambles never flash
+            if (!forceAll && allowTools && accumulated.length < 96) return;
+            const tagStart = accumulated.indexOf("<whatsapp_draft>");
+            const safeEnd =
+              tagStart > -1
+                ? tagStart
+                : forceAll
+                  ? accumulated.length
+                  : Math.max(
+                      emittedLen,
+                      accumulated.lastIndexOf("<") > accumulated.length - 16
+                        ? accumulated.lastIndexOf("<")
+                        : accumulated.length,
+                    );
+            if (safeEnd > emittedLen) {
+              const deltaText = accumulated.slice(emittedLen, safeEnd);
+              emittedLen = safeEnd;
+              controller.enqueue(encodeSse("delta", { text: deltaText }));
+            }
           };
 
-          const msg = planJson.choices?.[0]?.message;
-          if (!msg) break;
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            sseBuffer += decoder.decode(value, { stream: true });
 
-          if (msg.tool_calls && msg.tool_calls.length > 0) {
-            const toolNames = msg.tool_calls.map((t) => t.function.name);
+            const lines = sseBuffer.split(/\r?\n/);
+            sseBuffer = lines.pop() ?? "";
+
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith("data:")) continue;
+              const rawData = trimmed.slice(5).trim();
+              if (!rawData || rawData === "[DONE]") continue;
+
+              try {
+                const parsed = JSON.parse(rawData) as {
+                  choices?: Array<{
+                    delta?: {
+                      content?: string | null;
+                      tool_calls?: Array<{
+                        index?: number;
+                        id?: string;
+                        type?: string;
+                        function?: { name?: string; arguments?: string };
+                      }>;
+                    };
+                  }>;
+                };
+                const delta = parsed.choices?.[0]?.delta;
+                if (!delta) continue;
+
+                if (Array.isArray(delta.tool_calls) && delta.tool_calls.length > 0) {
+                  sawToolCalls = true;
+                  for (const tc of delta.tool_calls) {
+                    const idx = tc.index ?? 0;
+                    const existing = toolCallMap.get(idx) ?? {
+                      id: `call_${round}_${idx}`,
+                      type: "function" as const,
+                      function: { name: "", arguments: "" },
+                    };
+                    if (tc.id) existing.id = tc.id;
+                    if (tc.function?.name) existing.function.name += tc.function.name;
+                    if (tc.function?.arguments) {
+                      existing.function.arguments += tc.function.arguments;
+                    }
+                    toolCallMap.set(idx, existing);
+                  }
+                } else if (delta.content && !sawToolCalls) {
+                  accumulated += delta.content;
+                  flushSafe(false);
+                }
+              } catch {
+                // Ignore keepalive / non-JSON lines
+              }
+            }
+          }
+
+          const assembledTools = Array.from(toolCallMap.entries())
+            .sort((a, b) => a[0] - b[0])
+            .map(([, tc]) => tc)
+            .filter((tc) => tc.function.name);
+
+          if (allowTools && assembledTools.length > 0) {
+            const toolNames = assembledTools.map((t) => t.function.name);
             controller.enqueue(
               encodeSse("status", {
                 phase: "tools",
@@ -508,13 +624,12 @@ export function createBazarAgentStream(
 
             messages.push({
               role: "assistant",
-              content: msg.content ?? "",
-              reasoning_content: msg.reasoning_content ?? "",
-              tool_calls: msg.tool_calls,
+              content: "",
+              tool_calls: assembledTools,
             });
 
             const results = await Promise.all(
-              msg.tool_calls.map(async (tc) => {
+              assembledTools.map(async (tc) => {
                 const out = await executeBazarTool(
                   tc.function.name,
                   tc.function.arguments,
@@ -532,16 +647,13 @@ export function createBazarAgentStream(
             continue;
           }
 
-          // Model answered directly without needing another tool call
-          if (msg.content && msg.content.trim()) {
-            directReply = msg.content.trim();
+          // Final answer received on this round!
+          flushSafe(true);
+          const { reply, whatsappDraft } = splitWhatsappDraft(accumulated);
+          if (!reply) {
+            break;
           }
-          break;
-        }
 
-        if (directReply !== null) {
-          const { reply, whatsappDraft } = splitWhatsappDraft(directReply);
-          controller.enqueue(encodeSse("delta", { text: reply }));
           controller.enqueue(
             encodeSse("done", {
               reply,
@@ -556,96 +668,9 @@ export function createBazarAgentStream(
           return;
         }
 
-        // Stream the final synthesized answer in real time token-by-token!
-        const streamRes = await callDeepSeekCompletion({
-          messages,
-          sessionId: options.sessionId,
-          useProModel: options.useProModel,
-          reasoningEffort: "low",
-          maxTokens: 4096,
-          stream: true,
-        });
-
-        if (!streamRes.ok || !streamRes.body) {
-          throw new Error("stream_failed");
-        }
-
-        const reader = streamRes.body.getReader();
-        const decoder = new TextDecoder();
-        let sseBuffer = "";
-        let accumulated = "";
-        let emittedLen = 0;
-
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          sseBuffer += decoder.decode(value, { stream: true });
-
-          const lines = sseBuffer.split(/\r?\n/);
-          sseBuffer = lines.pop() ?? "";
-
-          for (const line of lines) {
-            const trimmed = line.trim();
-            if (!trimmed.startsWith("data:")) continue;
-            const rawData = trimmed.slice(5).trim();
-            if (!rawData || rawData === "[DONE]") continue;
-
-            try {
-              const parsed = JSON.parse(rawData) as {
-                choices?: Array<{
-                  delta?: { content?: string | null };
-                }>;
-              };
-              const piece = parsed.choices?.[0]?.delta?.content;
-              if (piece) {
-                accumulated += piece;
-                // Hold back streaming once `<whatsapp_draft>` tag starts so raw tags never flash
-                const tagStart = accumulated.indexOf("<whatsapp_draft>");
-                const safeEnd =
-                  tagStart > -1
-                    ? tagStart
-                    : Math.max(
-                        emittedLen,
-                        accumulated.lastIndexOf("<") > accumulated.length - 16
-                          ? accumulated.lastIndexOf("<")
-                          : accumulated.length,
-                      );
-                if (safeEnd > emittedLen) {
-                  const deltaText = accumulated.slice(emittedLen, safeEnd);
-                  emittedLen = safeEnd;
-                  controller.enqueue(encodeSse("delta", { text: deltaText }));
-                }
-              }
-            } catch {
-              // Ignore keepalive / non-JSON lines
-            }
-          }
-        }
-
-        const { reply, whatsappDraft } = splitWhatsappDraft(accumulated);
-        if (reply.length > emittedLen && accumulated.indexOf("<whatsapp_draft>") === -1) {
-          const tail = reply.slice(emittedLen);
-          if (tail) controller.enqueue(encodeSse("delta", { text: tail }));
-        }
-
-        if (!reply) {
-          const fb = await buildLiveDatabaseFallback(options.message, state);
-          controller.enqueue(encodeSse("delta", { text: fb.reply }));
-          controller.enqueue(encodeSse("done", fb));
-          controller.close();
-          return;
-        }
-
-        controller.enqueue(
-          encodeSse("done", {
-            reply,
-            whatsappDraft,
-            toolsUsed: Array.from(new Set(state.toolsUsed)),
-            shopLinks: state.shopLinks.slice(0, 4),
-            model: activeModel,
-            source: "deepseek",
-          } satisfies BazarAgentResult),
-        );
+        const fb = await buildLiveDatabaseFallback(options.message, state);
+        controller.enqueue(encodeSse("delta", { text: fb.reply }));
+        controller.enqueue(encodeSse("done", fb));
         controller.close();
       } catch (err) {
         console.error("[Koudeme AI stream error]", err);

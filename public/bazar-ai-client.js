@@ -161,10 +161,18 @@
     lines.forEach(function (rawLine) {
       var line = rawLine.trim();
       if (!line) return;
-      // Clean markdown bullet prefixes while keeping emojis
-      line = line.replace(/^[-*]\s+/, "");
+      // Render markdown headings cleanly as bold section headers
+      var isHeading = /^#{1,4}\s+/.test(line);
+      if (isHeading) {
+        line = line.replace(/^#{1,4}\s+/, "");
+      } else {
+        // Clean markdown bullet prefixes while keeping emojis
+        line = line.replace(/^[-*]\s+/, "");
+      }
       var row = document.createElement("div");
-      row.style.cssText = "word-break:break-word;";
+      row.style.cssText = isHeading
+        ? "word-break:break-word;font-weight:800;margin-top:4px;"
+        : "word-break:break-word;";
       var parts = line.split(/(\*\*[^*]+\*\*)/g);
       parts.forEach(function (part) {
         if (part.length > 4 && part.indexOf("**") === 0 && part.lastIndexOf("**") === part.length - 2) {
@@ -267,6 +275,22 @@
 
     var fullText = "";
     var doneData = null;
+    var rafPending = false;
+
+    function scheduleRender() {
+      if (rafPending) return;
+      rafPending = true;
+      var run = function () {
+        rafPending = false;
+        renderSafeFormattedText(bodyNode, fullText);
+        autoScroll();
+      };
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(run);
+      } else {
+        run();
+      }
+    }
 
     try {
       var res = await fetch("/api/ai/agent", {
@@ -310,8 +334,7 @@
           } else if (evName === "delta" && data.text) {
             removeStatusCleanly();
             fullText += data.text;
-            renderSafeFormattedText(bodyNode, fullText);
-            autoScroll();
+            scheduleRender();
           } else if (evName === "done") {
             doneData = data;
           }

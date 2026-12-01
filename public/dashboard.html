@@ -3644,7 +3644,7 @@
     }
     function agentAction(q) {
       var t = q.toLowerCase();
-      if (/statement|breakdown|report/.test(t)) {
+      if (/\b(download|export|print|open|generate)\b.*\b(pdf|statement)\b/.test(t) || /\bpdf\s+statement\b/.test(t)) {
         var now = new Date(), from = null, to = iso(now);
         if (/last month/.test(t)) { from = iso(new Date(now.getFullYear(), now.getMonth() - 1, 1)); to = iso(new Date(now.getFullYear(), now.getMonth(), 0)); }
         else if (/this year/.test(t)) from = iso(new Date(now.getFullYear(), 0, 1));
