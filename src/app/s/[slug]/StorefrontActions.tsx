@@ -289,39 +289,75 @@ export function StorefrontActions({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      {/* Action Bar (WhatsApp · Message · Call · Directions · FB Share · Save) */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+      {/* Action Bar (High-UI Icon Buttons: WhatsApp · Message · Call · Directions · Share · Save) */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
         {isOwner ? null : (
           <>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-black"
-          style={{ flex: "1 1 150px", minBlockSize: 44 }}
+          aria-label="WhatsApp"
+          title="WhatsApp"
+          className="btn"
+          style={{
+            width: 44,
+            height: 44,
+            padding: 0,
+            borderRadius: 999,
+            background: "var(--card)",
+            border: "1px solid var(--line)",
+            display: "grid",
+            placeItems: "center",
+          }}
         >
-          WhatsApp ↗
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#25D366" />
+            <path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF" />
+          </svg>
         </a>
         <a
           href={`/index.html?drawer=messages&shop=${encodeURIComponent(shopName)}`}
-          className="btn btn-lime"
-          style={{ flex: "1 1 150px", minBlockSize: 44 }}
+          aria-label="Message shop"
+          title="Message"
+          className="btn"
+          style={{
+            width: 44,
+            height: 44,
+            padding: 0,
+            borderRadius: 999,
+            background: "var(--card)",
+            border: "1px solid var(--line)",
+            display: "grid",
+            placeItems: "center",
+          }}
         >
-          Message on BizConnect.
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#6366F1" />
+            <path d="M22.5 19a1.5 1.5 0 0 1-1.5 1.5H12l-3.5 3.5V11a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 22.5 11v8Z" fill="#FFFFFF" />
+          </svg>
         </a>
         {telHref ? (
           <a
             href={telHref}
+            aria-label={`Call ${whatsappPhone}`}
+            title={`Call ${whatsappPhone}`}
             className="btn"
             style={{
-              flex: "0 1 auto",
-              minBlockSize: 44,
-              padding: "0 16px",
+              width: 44,
+              height: 44,
+              padding: 0,
+              borderRadius: 999,
               background: "var(--card)",
               border: "1px solid var(--line)",
+              display: "grid",
+              placeItems: "center",
             }}
           >
-            Call {whatsappPhone}
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#0EA5E9" />
+              <path d="M21.8 18.9c-.8-.4-1.7-.8-2.4-.3l-.9 1.1c-.2.2-.5.3-.9.1-1.6-.8-3.1-2.2-3.9-3.9-.2-.4-.1-.7.1-.9l1.1-.9c.5-.7.1-1.6-.3-2.4l-.8-1.5c-.4-.8-1.2-1-2-.7-.9.4-1.8 1.2-1.9 2.2-.3 2.5 1.1 5.4 3.4 7.7 2.3 2.3 5.2 3.7 7.7 3.4 1-.1 1.8-1 2.2-1.9.3-.8.1-1.6-.7-2l-1.5-.8Z" fill="#FFFFFF" />
+            </svg>
           </a>
         ) : null}
           </>
@@ -344,16 +380,33 @@ export function StorefrontActions({
         <button
           type="button"
           onClick={shareShopLink}
+          aria-label={copied ? "Link copied" : "Share shop"}
+          title={copied ? "Copied" : "Share"}
           className="btn"
           style={{
-            flex: "0 1 auto",
-            minBlockSize: 44,
-            padding: "0 16px",
-            background: "var(--card)",
+            width: 44,
+            height: 44,
+            padding: 0,
+            borderRadius: 999,
+            background: copied ? "#D9F933" : "var(--card)",
             border: "1px solid var(--line)",
+            display: "grid",
+            placeItems: "center",
           }}
         >
-          {copied ? "Copied ✓" : "Share"}
+          {copied ? (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m5 12 5 5L20 7" />
+            </svg>
+          ) : (
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="#111111" />
+              <circle cx="20.5" cy="10.5" r="2.6" fill="#D9F933" />
+              <circle cx="11" cy="16" r="2.6" fill="#D9F933" />
+              <circle cx="20.5" cy="21.5" r="2.6" fill="#D9F933" />
+              <path d="M13.3 14.7l4.9-2.9M13.3 17.3l4.9 2.9" stroke="#D9F933" strokeWidth="2.1" strokeLinecap="round" />
+            </svg>
+          )}
         </button>
         {isOwner ? null : (
         <button
@@ -617,19 +670,24 @@ export function StorefrontActions({
                     href={`https://wa.me/${waNumber}?text=${encodeURIComponent(bookingConfirmed.waText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Send booking"
+                    title="Send booking"
                     style={{
-                      display: "inline-flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      height: 38,
+                      display: "inline-grid",
+                      placeItems: "center",
+                      width: 44,
+                      height: 44,
                       borderRadius: 999,
-                      background: "#141218",
-                      color: "#d4f53c",
+                      background: "#ffffff",
+                      border: "1px solid #84cc16",
                       textDecoration: "none",
-                      fontWeight: 700,
+                      alignSelf: "center",
                     }}
                   >
-                    Send Booking via WhatsApp ↗
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <circle cx="16" cy="16" r="15" fill="#25D366" />
+                      <path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF" />
+                    </svg>
                   </a>
                 </div>
               ) : (

@@ -1149,7 +1149,7 @@
       <label>Note on invoice (optional)<input id="iNotes" placeholder="Thank you for your business!"></label>
       <div class="dlg-actions">
         <button type="button" class="pill-btn pill-btn--outline" onclick="document.getElementById('invDialog').close()">Cancel</button>
-        <button type="button" class="pill-btn pill-btn--lime" onclick="shareInvoiceOnWhatsApp()">Share on WhatsApp ↗</button>
+        <button type="button" class="pill-btn pill-btn--lime" aria-label="Share invoice on WhatsApp" title="WhatsApp" onclick="shareInvoiceOnWhatsApp()" style="width:42px;height:42px;padding:0;display:inline-grid;place-items:center;"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg></button>
         <button type="submit" class="pill-btn pill-btn--primary">Save &amp; download PDF</button>
       </div>
     </form>
@@ -1209,7 +1209,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="mini-pill" onclick="generateAiCaption(this)">Generate Caption</button>
             <button type="button" class="mini-pill" id="pCopyFbBtn" onclick="postProductToFacebookMP()">Post on FB Marketplace ↗</button>
-            <button type="button" class="mini-pill" style="background:var(--lime);border-color:var(--lime);color:#0e0e0c;" onclick="shareProductToWhatsApp()">Share on WhatsApp ↗</button>
+            <button type="button" class="mini-pill" aria-label="Share product on WhatsApp" title="WhatsApp" style="width:36px;height:36px;padding:0;display:inline-grid;place-items:center;background:var(--lime);border-color:var(--lime);" onclick="shareProductToWhatsApp()"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg></button>
           </div>
         </div>
       </details>
@@ -1704,7 +1704,7 @@
             '<span class="st-pill ' + meta.pill + '">' + (o.fulfillment === "pickup" && o.status === "delivered" ? "Collected" : meta.label) + '</span>' +
             (meta.next ? '<button type="button" class="deliv-step-btn" data-ord="' + escHtml(o.id) + '" onclick="advanceDelivery(this.getAttribute(\'data-ord\'))">' + nextBtnLabel + ' →</button>' : '') +
             '<button type="button" class="deliv-sub-btn" data-ord="' + escHtml(o.id) + '" onclick="invoiceFromOrder(this.getAttribute(\'data-ord\'))">Invoice</button>' +
-            (waUrl ? '<a class="deliv-sub-btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>' : '') +
+            (waUrl ? '<a class="deliv-sub-btn" aria-label="WhatsApp customer" title="WhatsApp" style="width:34px;height:34px;padding:0;display:inline-grid;place-items:center;" href="' + waUrl + '" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg></a>' : '') +
           '</div>';
         box.appendChild(row);
       });

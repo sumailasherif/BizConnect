@@ -1880,7 +1880,7 @@
       <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Popular from this shop</div>
       <div id="sfItems" style="display:flex;flex-direction:column;gap:8px;"></div>
       <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-lime" style="flex:1;min-height:42px;font-size:13px;" id="sfMsgBtn">Message Shop</button>
+        <button type="button" class="btn" aria-label="Message shop" title="Message" style="width:42px;height:42px;padding:0;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;flex:none;" id="sfMsgBtn"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6366F1"/><path d="M22.5 19a1.5 1.5 0 0 1-1.5 1.5H12l-3.5 3.5V11a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 22.5 11v8Z" fill="#FFFFFF"/></svg></button>
         <a href="/s/chelseas" class="btn btn-black" style="flex:1;min-height:42px;padding:0 14px;font-size:13px;" id="sfPageLink">Shop Page ↗</a>
         <a href="map.html" class="btn" style="flex:0 0 auto;min-height:42px;padding:0 14px;font-size:13px;background:var(--cream);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;" id="sfMapLink"><svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="16" y="2.2" width="19.5" height="19.5" rx="4.2" transform="rotate(45 16 2.2)" fill="#2563EB"/><path d="M13 19v-3.2c0-1.3 1-2.3 2.3-2.3h4.2M17.2 11l2.5 2.5-2.5 2.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Directions</a>
       </div>
@@ -2183,7 +2183,7 @@
           '</div>' +
           '<div class="srv-slots">' +
             '<span style="background:rgba(217,249,51,0.34);border-color:rgba(17,17,17,0.18);color:#111111;font-weight:700;">' + modeBadge + '</span>' +
-            '<span class="srv-wa-badge">✓ WhatsApp Confirm</span>' +
+            '<span class="srv-wa-badge" title="Instant confirmation">' + HOME_ICONS.whatsapp + ' ✓</span>' +
             slots.map(function (t, idx) { return '<span>' + (idx === 0 ? "Today " : "") + t + '</span>'; }).join("") +
           '</div>' +
           '<div class="srv-foot">' +
@@ -4170,7 +4170,7 @@
       } catch (e) {}
       var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on BizConnect Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
       var box = document.getElementById("bookOk");
-      box.innerHTML = "✓ Confirmed <b>#" + id + "</b> for " + selDay + " at " + selTime + "! <a href=\"https://wa.me/?text=" + encodeURIComponent(waMsg) + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:block;margin-top:6px;text-decoration:underline;color:#141218;\">Send Booking via WhatsApp ↗</a>";
+      box.innerHTML = "✓ Confirmed <b>#" + id + "</b> for " + selDay + " at " + selTime + "! <a href=\"https://wa.me/?text=" + encodeURIComponent(waMsg) + "\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Send booking\" title=\"Send booking\" style=\"display:inline-grid;place-items:center;margin-top:8px;width:38px;height:38px;border-radius:999px;background:#ffffff;border:1px solid #84cc16;\">" + HOME_ICONS.whatsapp + "</a>";
       box.classList.add("show");
       document.getElementById("bkConfirmBtn").style.display = "none";
     }
