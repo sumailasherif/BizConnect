@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Home Header Quick-Alert Rail (`public/home.html`) (2026-12-01)**:
+  - Removed the Cart & Delivery icon from the top-right bar on `home.html` and stacked the Notifications and Messages icons neatly in a `.profile-quick-rail` column directly below the profile picture.
 - **Full EN/FR/Kreol Translation & Live Greeting Sync (`public/i18n.js`, `public/bazar-welcome.js`) (2026-12-01)**:
   - Fixed `public/bazar-welcome.js` to listen for the `bazar:lang` custom event so time-of-day greetings (`Good morning` / `Good afternoon` / `Good evening` → `Bonjour` / `Bon après-midi` / `Bonsoir` and `Bonzour` / `Bonn apremidi` / `Bonswar`), date locale, and Koudeme prompts update immediately in the same tab.
   - Updated `public/i18n.js` `MutationObserver` (`characterData`) to immediately re-translate dynamic text updates, and added 150+ missing EN/FR/Kreol entries & `{1}` patterns across `home.html`, `map.html`, `business.html`, `resell.html`, and `dashboard.html`.

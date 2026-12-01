@@ -542,6 +542,20 @@
     @keyframes badgePop { 0% { transform: scale(1); } 45% { transform: scale(1.32); } 100% { transform: scale(1); } }
     .pop-anim { animation: badgePop 0.35s ease; }
 
+    /* Notifications & Messages stacked neatly below the profile picture */
+    .profile-rail-wrap { position: relative; }
+    .profile-quick-rail {
+      position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 25;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .profile-quick-rail .icon-btn {
+      width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(14, 14, 12, 0.12);
+    }
+    .profile-quick-rail .icon-btn svg { width: 16px; height: 16px; }
+    .profile-quick-rail .cnt-badge { top: -3px; right: -3px; min-width: 15px; height: 15px; font-size: 9px; }
+
     /* Side-Edge Opt-In Delivery Tab */
     /* Delivery choice list in the cart (Grabbit first) */
     .dopt-wrap { display: flex; flex-direction: column; gap: 8px; }
@@ -1132,25 +1146,20 @@
             <button type="button" data-lang="mfe" onclick="setLang('mfe')"><svg aria-hidden="true" viewBox="0 0 60 60" style="border-radius:999px"><clipPath id="im-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#im-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g></svg> Kreol Morisien</button>
           </div>
         </div>
-        <!-- Notifications Bell Icon -->
-        <button class="icon-btn" aria-label="Notifications" onclick="openNotifications()">
-          <span class="cnt-badge cnt-badge--coral" id="notifBadge" style="display:none">0</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        </button>
-        <!-- Messages Icon (Direct Customer ↔ Shop / Business Owner Inbox) -->
-        <button class="icon-btn" aria-label="Messages" onclick="openMessages()"><span class="dot" id="msgUnreadDot"></span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
-        </button>
-        <!-- Cart & Delivery Icon -->
-        <button class="icon-btn" aria-label="Cart and Delivery" onclick="openDeliveryDrawer('cart')">
-          <span class="cnt-badge" id="cartBadge" style="display:none">0</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </button>
-        <!-- Profile Icon with Account Dropdown -->
-        <div class="pop-wrap">
+        <!-- Profile Icon with Account Dropdown + Notifications & Messages lined up below -->
+        <div class="pop-wrap profile-rail-wrap">
           <button type="button" class="profile-btn" aria-label="Account menu" aria-expanded="false" onclick="togglePop('profileMenu', this)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </button>
+          <div class="profile-quick-rail" aria-label="Quick alerts">
+            <button type="button" class="icon-btn" aria-label="Notifications" onclick="openNotifications()">
+              <span class="cnt-badge cnt-badge--coral" id="notifBadge" style="display:none">0</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Messages" onclick="openMessages()"><span class="dot" id="msgUnreadDot"></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            </button>
+          </div>
           <div class="pop-menu" id="profileMenu">
             <a href="account.html">Account &amp; Settings</a>
             <button type="button" onclick="filterSavedProducts()">Saved Items</button>
