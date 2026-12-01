@@ -872,6 +872,7 @@
         <div class="dash-hero-actions">
           <button type="button" class="pill-btn pill-btn--primary" onclick="openInvoice()">+ New Invoice</button>
           <button type="button" class="pill-btn pill-btn--lime" id="hdrAddProdBtn" onclick="openProductModal()">+ Add Product</button>
+          <button type="button" class="pill-btn pill-btn--outline" onclick="openStatement()">📊 Official Report</button>
           <button type="button" class="pill-btn pill-btn--outline" id="hdrBrochureBtn" data-hide-phone onclick="openBrochureModal()">Upload Brochure</button>
           <button type="button" class="pill-btn pill-btn--outline" id="hdrBookingCfgBtn" data-hide-phone hidden onclick="openBookingConfig()">⚙ Booking Setup</button>
           <button type="button" class="pill-btn pill-btn--social" onclick="switchDashTab('social'); markSocialIntroSeen()">
@@ -1066,7 +1067,7 @@
           </div>
           <div class="head-actions">
             <button type="button" class="mini-pill" onclick="openScan()">Scan Bill</button>
-            <button type="button" class="mini-pill" onclick="openStatement()">PDF Statement</button>
+            <button type="button" class="mini-pill" onclick="openStatement()">📊 Official Report</button>
             <button type="button" class="mini-pill on" onclick="openInvoice()">+ New Invoice</button>
           </div>
         </div>
@@ -1685,29 +1686,54 @@
     </form>
   </dialog>
 
-  <!-- PDF BUSINESS STATEMENT -->
-  <dialog id="stmtDialog" closedby="any" aria-labelledby="stmtTitle">
+  <!-- OFFICIAL BUSINESS REPORT GENERATOR (PDF / Excel / CSV / Word / Print / WhatsApp) -->
+  <dialog id="stmtDialog" closedby="any" aria-labelledby="stmtTitle" style="width:min(95vw,580px);">
     <div class="dlg-head">
-      <b id="stmtTitle">Business statement (PDF)</b>
+      <b id="stmtTitle">📊 Official Business Report</b>
       <button type="button" onclick="document.getElementById('stmtDialog').close()" aria-label="Close">✕</button>
     </div>
     <form class="dlg-body" onsubmit="downloadStatement(event)">
-      <div class="prod-chips" id="rangeChips">
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">1. Choose Duration</div>
+      <div class="prod-chips" id="rangeChips" style="margin-bottom:10px;">
+        <button type="button" class="mini-pill" onclick="setRange('today', this)">Today</button>
+        <button type="button" class="mini-pill" onclick="setRange('7', this)">Last 7 days</button>
         <button type="button" class="mini-pill" onclick="setRange('month', this)">This month</button>
         <button type="button" class="mini-pill" onclick="setRange('last', this)">Last month</button>
         <button type="button" class="mini-pill" onclick="setRange('30', this)">Last 30 days</button>
         <button type="button" class="mini-pill" onclick="setRange('quarter', this)">Last 3 months</button>
         <button type="button" class="mini-pill" onclick="setRange('year', this)">This year</button>
+        <button type="button" class="mini-pill" onclick="setRange('all', this)">All time</button>
       </div>
       <div class="f-grid">
         <label>From<input id="stFrom" type="date" required onchange="previewStatement()"></label>
         <label>To<input id="stTo" type="date" required onchange="previewStatement()"></label>
       </div>
-      <div class="st-preview" id="stPreview"></div>
-      <p class="scan-note">Includes revenue, expenses, net profit, 15% MRA VAT summary, and transaction breakdown.</p>
-      <div class="dlg-actions">
+
+      <div class="st-preview" id="stPreview" style="margin-top:10px;"></div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px;">2. Choose Format</div>
+      <div id="reportFmtGrid" role="radiogroup" aria-label="Report download format" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <button type="button" class="mini-pill on" data-fmt="pdf" aria-checked="true" role="radio" onclick="selectReportFormat('pdf', this)" style="justify-content:center;padding:9px 6px;font-weight:800;">📄 PDF</button>
+        <button type="button" class="mini-pill" data-fmt="excel" aria-checked="false" role="radio" onclick="selectReportFormat('excel', this)" style="justify-content:center;padding:9px 6px;font-weight:800;">📗 Excel</button>
+        <button type="button" class="mini-pill" data-fmt="csv" aria-checked="false" role="radio" onclick="selectReportFormat('csv', this)" style="justify-content:center;padding:9px 6px;font-weight:800;">📊 CSV</button>
+        <button type="button" class="mini-pill" data-fmt="word" aria-checked="false" role="radio" onclick="selectReportFormat('word', this)" style="justify-content:center;padding:9px 6px;font-weight:800;">📘 Word</button>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px;">3. Include in Official Breakdown</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:12.5px;padding:10px 12px;border-radius:12px;background:var(--cream,#f7f8f5);border:1px solid var(--line,#e5e7eb);">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecKpi" checked> Executive KPIs &amp; Profit</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecVat" checked> 15% MRA VAT Summary</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecBreakdown" checked> Categories &amp; Payments</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecStock" checked> Top Items &amp; Stock</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecUnpaid" checked> Unpaid / Overdue Bills</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;"><input type="checkbox" id="stSecLedger" checked> Full Transaction Ledger</label>
+      </div>
+
+      <div class="dlg-actions" style="flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <button type="button" class="pill-btn pill-btn--outline" onclick="printOfficialReport()" style="padding:0 13px;">🖨️ Print</button>
+        <button type="button" class="pill-btn pill-btn--outline" onclick="shareReportWhatsApp()" style="padding:0 13px;">📲 WhatsApp</button>
         <button type="button" class="pill-btn pill-btn--outline" onclick="document.getElementById('stmtDialog').close()">Cancel</button>
-        <button type="submit" class="pill-btn pill-btn--primary">Download PDF statement</button>
+        <button type="submit" class="pill-btn pill-btn--primary" id="stDownloadBtn">Download PDF Report</button>
       </div>
     </form>
   </dialog>
@@ -3591,20 +3617,68 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
+    var selectedReportFormat = "pdf";
+    var REPORT_FMT_LABELS = {
+      pdf: "Download PDF Report",
+      excel: "Download Excel (.xls)",
+      csv: "Download CSV (.csv)",
+      word: "Download Word (.doc)"
+    };
+    function selectReportFormat(fmt, btn) {
+      selectedReportFormat = fmt || "pdf";
+      document.querySelectorAll("#reportFmtGrid [data-fmt]").forEach(function (b) {
+        var on = b === btn || b.getAttribute("data-fmt") === selectedReportFormat;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-checked", String(on));
+      });
+      var dlBtn = document.getElementById("stDownloadBtn");
+      if (dlBtn) dlBtn.textContent = REPORT_FMT_LABELS[selectedReportFormat] || "Download Report";
+    }
+    function getReportPayload() {
+      var f = document.getElementById("stFrom").value, t = document.getElementById("stTo").value;
+      if (f > t) { var x = f; f = t; t = x; }
+      return {
+        business: BUSINESS,
+        from: f,
+        to: t,
+        format: selectedReportFormat,
+        entries: ledger,
+        products: (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS)) ? PRODUCTS : [],
+        sections: {
+          kpi: document.getElementById("stSecKpi") ? document.getElementById("stSecKpi").checked : true,
+          vat: document.getElementById("stSecVat") ? document.getElementById("stSecVat").checked : true,
+          breakdown: document.getElementById("stSecBreakdown") ? document.getElementById("stSecBreakdown").checked : true,
+          stock: document.getElementById("stSecStock") ? document.getElementById("stSecStock").checked : true,
+          unpaid: document.getElementById("stSecUnpaid") ? document.getElementById("stSecUnpaid").checked : true,
+          ledger: document.getElementById("stSecLedger") ? document.getElementById("stSecLedger").checked : true
+        }
+      };
+    }
     function openStatement(from, to) {
       var t = new Date();
       document.getElementById("stFrom").value = from || iso(new Date(t.getFullYear(), t.getMonth(), 1));
       document.getElementById("stTo").value = to || iso(t);
-      document.querySelectorAll("#rangeChips .mini-pill").forEach(function (b, idx) { b.classList.toggle("on", !from && idx === 0); });
+      document.querySelectorAll("#rangeChips .mini-pill").forEach(function (b, idx) { b.classList.toggle("on", !from && idx === 2); });
+      selectReportFormat(selectedReportFormat || "pdf");
       previewStatement();
       document.getElementById("stmtDialog").showModal();
     }
     function setRange(kind, btn) {
       var t = new Date(), f = new Date(t.getFullYear(), t.getMonth(), 1), to = new Date(t);
+      if (kind === "today") { f = new Date(t); }
+      if (kind === "7") { f = new Date(t); f.setDate(f.getDate() - 6); }
       if (kind === "last") { f = new Date(t.getFullYear(), t.getMonth() - 1, 1); to = new Date(t.getFullYear(), t.getMonth(), 0); }
       if (kind === "30") { f = new Date(t); f.setDate(f.getDate() - 29); }
       if (kind === "quarter") { f = new Date(t.getFullYear(), t.getMonth() - 2, 1); }
       if (kind === "year") { f = new Date(t.getFullYear(), 0, 1); }
+      if (kind === "all") {
+        var earliest = ledger.reduce(function (min, e) { return e && e.date && e.date < min ? e.date : min; }, iso(new Date(t.getFullYear(), 0, 1)));
+        document.getElementById("stFrom").value = earliest;
+        document.getElementById("stTo").value = iso(to);
+        document.querySelectorAll("#rangeChips .mini-pill").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        previewStatement();
+        return;
+      }
       document.getElementById("stFrom").value = iso(f);
       document.getElementById("stTo").value = iso(to);
       document.querySelectorAll("#rangeChips .mini-pill").forEach(function (b) { b.classList.toggle("on", b === btn); });
@@ -3624,11 +3698,32 @@
     }
     function downloadStatement(e) {
       e.preventDefault();
-      var f = document.getElementById("stFrom").value, t = document.getElementById("stTo").value;
-      if (f > t) { var x = f; f = t; t = x; }
-      BazarDocs.statementPDF({ business: BUSINESS, from: f, to: t, entries: ledger }).then(function () {
+      var docs = window.BizConnectDocs || window.BazarDocs;
+      if (!docs) return;
+      docs.statementExport(getReportPayload()).then(function () {
         document.getElementById("stmtDialog").close();
       });
+    }
+    function printOfficialReport() {
+      var docs = window.BizConnectDocs || window.BazarDocs;
+      if (!docs) return;
+      var p = getReportPayload();
+      p.format = "print";
+      docs.statementExport(p);
+    }
+    function shareReportWhatsApp() {
+      var p = getReportPayload();
+      var r = totalsFor(p.from, p.to), R = BazarDocs.rs;
+      var msg =
+        "📊 *Official Business Report — " + (BUSINESS.name || "My Business") + "*\n" +
+        "Period: " + BazarDocs.fmtDate(p.from) + " to " + BazarDocs.fmtDate(p.to) + "\n" +
+        "💰 Revenue: " + R(r.revenue) + "\n" +
+        "📉 Expenses: " + R(r.spend) + "\n" +
+        "📈 Net Profit (excl. VAT): " + R(r.profit) + "\n" +
+        "🧾 Net MRA VAT Due (15%): " + R(r.vatDue) + "\n" +
+        "📦 Transactions: " + r.count + " (" + r.sales + " sales)\n" +
+        "Generated via BizConnect Mauritius";
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
 
     /* ═════════ Koudeme AI Assistant ═════════ */

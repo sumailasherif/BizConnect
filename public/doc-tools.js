@@ -257,8 +257,8 @@
   function header(doc, title, biz) {
     var W = doc.internal.pageSize.getWidth();
     doc.setFillColor.apply(doc, BLACK); doc.rect(0, 0, W, 30, "F");
-    doc.setFillColor.apply(doc, LIME); doc.roundedRect(14, 9, 26, 12, 2, 2, "F");
-    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("bazar", 18, 17.3);
+    doc.setFillColor.apply(doc, LIME); doc.roundedRect(14, 9, 36, 12, 2, 2, "F");
+    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.text("BizConnect.", 17, 17);
     doc.setTextColor(251, 248, 241); doc.setFontSize(15); doc.text(title, W - 14, 14, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(207, 199, 180);
     doc.text((biz.name || "") + (biz.place ? "  |  " + biz.place : ""), W - 14, 21, { align: "right" });
@@ -310,80 +310,412 @@
     });
   }
 
-  /* statement: { business, from, to, entries:[{date,ref,type:'sale'|'expense',party,category,item,qty,amount,vat,method,status}] } */
+  /* ───────────── Shared Report Computation & Multi-Format Export (PDF / Excel / CSV / Word / Print) ───────────── */
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function triggerBlobDownload(content, mime, filename) {
+    var blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+  function reportFileBase(st) {
+    var slug = String((st.business && st.business.name) || "BizConnect")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "bizconnect";
+    return slug + "-official-report-" + st.from + "-to-" + st.to;
+  }
+
+  function buildReportData(st) {
+    var biz = st.business || {};
+    var sec = st.sections || {};
+    var include = {
+      kpi: sec.kpi !== false,
+      vat: sec.vat !== false,
+      breakdown: sec.breakdown !== false,
+      stock: sec.stock !== false,
+      unpaid: sec.unpaid !== false,
+      ledger: sec.ledger !== false
+    };
+    var E = (st.entries || []).filter(function (e) {
+      return e && e.date && e.date >= st.from && e.date <= st.to;
+    }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+
+    var sales = E.filter(function (e) { return e.type === "sale"; });
+    var costs = E.filter(function (e) { return e.type === "expense"; });
+    function sum(list, k) { return list.reduce(function (s, e) { return s + (Number(e[k]) || 0); }, 0); }
+
+    var revenue = sum(sales, "amount");
+    var vatOut = sum(sales, "vat");
+    var spend = sum(costs, "amount");
+    var vatIn = sum(costs, "vat");
+    var paid = sales.filter(function (e) { return e.status !== "overdue" && e.status !== "unpaid"; });
+    var owed = sales.filter(function (e) { return e.status === "overdue" || e.status === "unpaid"; });
+    var netProfit = (revenue - vatOut) - (spend - vatIn);
+    var vatDue = vatOut - vatIn;
+    var marginPct = (revenue - vatOut) > 0 ? Math.round((netProfit / (revenue - vatOut)) * 100) : 0;
+
+    function group(list, key) {
+      var g = {};
+      list.forEach(function (e) {
+        var k = e[key] || "Other";
+        if (!g[k]) g[k] = { n: 0, amt: 0, vat: 0 };
+        g[k].n++;
+        g[k].amt += Number(e.amount) || 0;
+        g[k].vat += Number(e.vat) || 0;
+      });
+      return Object.keys(g).map(function (k) { return [k, g[k].n, g[k].amt, g[k].vat]; }).sort(function (a, b) { return b[2] - a[2]; });
+    }
+
+    var itemsMap = {};
+    sales.forEach(function (e) {
+      var k = e.item || e.category || "Item";
+      if (!itemsMap[k]) itemsMap[k] = { q: 0, amt: 0 };
+      itemsMap[k].q += Number(e.qty) || 1;
+      itemsMap[k].amt += Number(e.amount) || 0;
+    });
+    var topItems = Object.keys(itemsMap)
+      .map(function (k) { return [k, itemsMap[k].q, itemsMap[k].amt]; })
+      .sort(function (a, b) { return b[2] - a[2]; })
+      .slice(0, 12);
+
+    var products = Array.isArray(st.products) ? st.products : [];
+    var generatedOn = new Date().toISOString().slice(0, 10);
+
+    return {
+      biz: biz,
+      from: st.from,
+      to: st.to,
+      generatedOn: generatedOn,
+      include: include,
+      entries: E,
+      sales: sales,
+      costs: costs,
+      paid: paid,
+      owed: owed,
+      revenue: revenue,
+      vatOut: vatOut,
+      spend: spend,
+      vatIn: vatIn,
+      netProfit: netProfit,
+      vatDue: vatDue,
+      marginPct: marginPct,
+      avgSale: sales.length ? revenue / sales.length : 0,
+      unpaidTotal: sum(owed, "amount"),
+      salesByCategory: group(sales, "category"),
+      salesByMethod: group(paid.concat(owed), "method"),
+      expensesByCategory: group(costs, "category"),
+      topItems: topItems,
+      products: products
+    };
+  }
+
+  /* statement: { business, from, to, entries, products?, sections? } */
   function statementPDF(st) {
     return loadPdfLibs().then(function (jsPDF) {
       var doc = new jsPDF({ unit: "mm", format: "a4" }), W = doc.internal.pageSize.getWidth();
-      var biz = st.business || {};
-      var E = st.entries.filter(function (e) { return e.date >= st.from && e.date <= st.to; })
-        .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-      var sales = E.filter(function (e) { return e.type === "sale"; }), costs = E.filter(function (e) { return e.type === "expense"; });
-      function sum(list, k) { return list.reduce(function (s, e) { return s + (e[k] || 0); }, 0); }
-      var revenue = sum(sales, "amount"), vatOut = sum(sales, "vat"), spend = sum(costs, "amount"), vatIn = sum(costs, "vat");
-      var paid = sales.filter(function (e) { return e.status !== "overdue" && e.status !== "unpaid"; });
-      var owed = sales.filter(function (e) { return e.status === "overdue" || e.status === "unpaid"; });
-      var netProfit = (revenue - vatOut) - (spend - vatIn);
+      var R = buildReportData(st);
+      var biz = R.biz;
 
-      header(doc, "BUSINESS STATEMENT", biz);
+      header(doc, "OFFICIAL BUSINESS REPORT", biz);
       doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-      doc.text("Period: " + fmtDate(st.from) + "  to  " + fmtDate(st.to), 14, 42);
+      doc.text("Reporting Period: " + fmtDate(R.from) + "  to  " + fmtDate(R.to), 14, 42);
       doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor.apply(doc, MUTED);
-      doc.text("Generated " + fmtDate(new Date().toISOString().slice(0, 10)) + "  |  " + E.length + " transactions", 14, 48);
+      doc.text(
+        "Generated " + fmtDate(R.generatedOn) + "  |  " + R.entries.length + " transactions  |  Profit margin " + R.marginPct + "%",
+        14, 48
+      );
 
-      // Summary tiles
-      var tiles = [
-        ["Revenue (incl. VAT)", rs(revenue)], ["Expenses (incl. VAT)", rs(spend)], ["Net profit (excl. VAT)", rs(netProfit)],
-        ["VAT collected", rs(vatOut)], ["VAT paid on costs", rs(vatIn)], ["Net VAT due", rs(vatOut - vatIn)],
-        ["Orders / invoices", String(sales.length)], ["Average sale", rs(sales.length ? revenue / sales.length : 0)], ["Unpaid", rs(sum(owed, "amount"))]
-      ];
-      var tw = (W - 28 - 8) / 3;
-      tiles.forEach(function (t, i) {
-        var x = 14 + (i % 3) * (tw + 4), yy = 54 + Math.floor(i / 3) * 20;
-        var key = i === 2 || i === 5;
-        doc.setFillColor.apply(doc, key ? LIME : CREAM); doc.roundedRect(x, yy, tw, 17, 2, 2, "F");
-        doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text(t[0], x + 3, yy + 5.5);
-        doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, BLACK); doc.text(t[1], x + 3, yy + 13);
-        doc.setFont("helvetica", "normal");
-      });
+      var nextY = 55;
+      if (R.include.kpi) {
+        var tiles = [
+          ["Revenue (incl. VAT)", rs(R.revenue)],
+          ["Expenses (incl. VAT)", rs(R.spend)],
+          ["Net Profit (excl. VAT)", rs(R.netProfit)]
+        ];
+        if (R.include.vat) {
+          tiles.push(["Output VAT (15%)", rs(R.vatOut)], ["Input VAT on Costs", rs(R.vatIn)], ["Net MRA VAT Due", rs(R.vatDue)]);
+        }
+        tiles.push(["Sales Count", String(R.sales.length)], ["Average Sale", rs(R.avgSale)], ["Unpaid Invoices", rs(R.unpaidTotal)]);
 
-      function group(list, key) {
-        var g = {};
-        list.forEach(function (e) { var k = e[key] || "Other"; if (!g[k]) g[k] = { n: 0, amt: 0, vat: 0 }; g[k].n++; g[k].amt += e.amount; g[k].vat += e.vat || 0; });
-        return Object.keys(g).map(function (k) { return [k, g[k].n, g[k].amt, g[k].vat]; }).sort(function (a, b) { return b[2] - a[2]; });
+        var tw = (W - 28 - 8) / 3;
+        tiles.forEach(function (t, i) {
+          var x = 14 + (i % 3) * (tw + 4), yy = 54 + Math.floor(i / 3) * 20;
+          var key = t[0].indexOf("Net Profit") === 0 || t[0].indexOf("Net MRA VAT") === 0;
+          doc.setFillColor.apply(doc, key ? LIME : CREAM); doc.roundedRect(x, yy, tw, 17, 2, 2, "F");
+          doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text(t[0], x + 3, yy + 5.5);
+          doc.setFontSize(11.5); doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, BLACK); doc.text(t[1], x + 3, yy + 13);
+          doc.setFont("helvetica", "normal");
+        });
+        nextY = 54 + Math.ceil(tiles.length / 3) * 20 + 6;
       }
-      function section(title, head, body, startY) {
-        var y0 = startY || doc.lastAutoTable.finalY + 10;
+
+      var hasTable = false;
+      function section(title, head, body) {
+        var y0 = hasTable ? doc.lastAutoTable.finalY + 10 : nextY;
         if (y0 > doc.internal.pageSize.getHeight() - 40) { doc.addPage(); y0 = 20; }
         doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor.apply(doc, BLACK); doc.text(title, 14, y0);
         doc.autoTable({
           startY: y0 + 3, head: [head], body: body.length ? body : [["No entries in this period"].concat(head.slice(1).map(function () { return ""; }))],
           styles: { font: "helvetica", fontSize: 9, cellPadding: 2.4 }, headStyles: { fillColor: BLACK, textColor: LIME },
           alternateRowStyles: { fillColor: CREAM }, margin: { left: 14, right: 14 },
-          didParseCell: function (d) { if (d.section === "body" && d.column.index >= head.length - 2 && /^Rs|^\d/.test(String(d.cell.raw))) d.cell.styles.halign = "right"; }
+          didParseCell: function (d) { if (d.section === "body" && d.column.index >= head.length - 2 && /^Rs|^-?Rs|^\d/.test(String(d.cell.raw))) d.cell.styles.halign = "right"; }
         });
+        hasTable = true;
       }
       function money3(rows) { return rows.map(function (r) { return [r[0], String(r[1]), rs(r[2]), rs(r[3])]; }); }
 
-      section("Sales by category", ["Category", "Sales", "Amount", "VAT"], money3(group(sales, "category")), 120);
-      section("Sales by payment method", ["Method", "Sales", "Amount", "VAT"], money3(group(paid.concat(owed), "method")));
-      var items = {};
-      sales.forEach(function (e) { var k = e.item || e.category; if (!items[k]) items[k] = { q: 0, amt: 0 }; items[k].q += e.qty || 1; items[k].amt += e.amount; });
-      var top = Object.keys(items).map(function (k) { return [k, items[k].q, items[k].amt]; }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 10);
-      section("Top items", ["Item", "Qty sold", "Amount"], top.map(function (r) { return [r[0], String(r[1]), rs(r[2])]; }));
-      section("Expenses by category", ["Category", "Bills", "Amount", "VAT"], money3(group(costs, "category")));
-      section("Unpaid and overdue invoices", ["Date", "Invoice", "Customer", "Amount"],
-        owed.map(function (e) { return [fmtDate(e.date), e.ref, e.party, rs(e.amount)]; }));
-      section("All transactions", ["Date", "Ref", "Type", "Customer / supplier", "Category", "Method", "Amount"],
-        E.map(function (e) { return [fmtDate(e.date), e.ref, e.type === "sale" ? "Sale" : "Expense", e.party, e.category, e.method || "", (e.type === "expense" ? "-" : "") + rs(e.amount)]; }));
+      if (R.include.breakdown) {
+        section("Sales by Category", ["Category", "Sales", "Amount", "VAT"], money3(R.salesByCategory));
+        section("Sales by Payment Method", ["Method", "Sales", "Amount", "VAT"], money3(R.salesByMethod));
+        section("Expenses by Category", ["Category", "Bills", "Amount", "VAT"], money3(R.expensesByCategory));
+      }
+      if (R.include.stock) {
+        section("Top Selling Items", ["Item", "Qty Sold", "Revenue"], R.topItems.map(function (r) { return [r[0], String(r[1]), rs(r[2])]; }));
+        if (R.products.length) {
+          section("Current Catalogue & Stock Snapshot", ["Product", "Category", "Unit Price", "In Stock"],
+            R.products.slice(0, 30).map(function (p) { return [p.name || p.title || "Item", p.cat || p.category || "-", rs(p.price), typeof p.stock === "number" ? String(p.stock) : "-"]; }));
+        }
+      }
+      if (R.include.unpaid) {
+        section("Unpaid & Overdue Invoices", ["Date", "Invoice", "Customer", "Amount"],
+          R.owed.map(function (e) { return [fmtDate(e.date), e.ref, e.party, rs(e.amount)]; }));
+      }
+      if (R.include.ledger) {
+        section("Full Transaction Ledger", ["Date", "Ref", "Type", "Customer / Supplier", "Category", "Method", "Amount"],
+          R.entries.map(function (e) { return [fmtDate(e.date), e.ref, e.type === "sale" ? "Sale" : "Expense", e.party, e.category, e.method || "", (e.type === "expense" ? "-" : "") + rs(e.amount)]; }));
+      }
+
       footer(doc, biz);
-      doc.save("BizConnect-statement-" + st.from + "-to-" + st.to + ".pdf");
-      return { revenue: revenue, spend: spend, netProfit: netProfit, vatDue: vatOut - vatIn, count: E.length };
+      doc.save(reportFileBase(st) + ".pdf");
+      return { revenue: R.revenue, spend: R.spend, netProfit: R.netProfit, vatDue: R.vatDue, count: R.entries.length };
     });
   }
 
-  window.BazarDocs = {
+  function statementCSV(st) {
+    var R = buildReportData(st);
+    var rows = [];
+    rows.push(["OFFICIAL BUSINESS REPORT — BIZCONNECT MAURITIUS"]);
+    rows.push(["Business", R.biz.name || "My Shop", "Location", R.biz.place || "Mauritius"]);
+    if (R.biz.brn || R.biz.vatNo) rows.push(["BRN", R.biz.brn || "-", "VAT No", R.biz.vatNo || "-"]);
+    rows.push(["Reporting Period", R.from + " to " + R.to, "Generated On", R.generatedOn]);
+    rows.push([]);
+
+    if (R.include.kpi) {
+      rows.push(["EXECUTIVE SUMMARY", "AMOUNT (MUR)"]);
+      rows.push(["Revenue (incl. VAT)", R.revenue.toFixed(2)]);
+      rows.push(["Expenses (incl. VAT)", R.spend.toFixed(2)]);
+      rows.push(["Net Profit (excl. VAT)", R.netProfit.toFixed(2)]);
+      rows.push(["Profit Margin (%)", R.marginPct + "%"]);
+      rows.push(["Total Sales Count", R.sales.length]);
+      rows.push(["Average Sale (MUR)", R.avgSale.toFixed(2)]);
+      rows.push(["Unpaid / Overdue Total (MUR)", R.unpaidTotal.toFixed(2)]);
+      if (R.include.vat) {
+        rows.push(["Output VAT Collected (15%)", R.vatOut.toFixed(2)]);
+        rows.push(["Input VAT on Expenses", R.vatIn.toFixed(2)]);
+        rows.push(["Net MRA VAT Payable (15%)", R.vatDue.toFixed(2)]);
+      }
+      rows.push([]);
+    }
+
+    if (R.include.breakdown) {
+      rows.push(["SALES BY CATEGORY", "Count", "Amount (MUR)", "VAT (MUR)"]);
+      R.salesByCategory.forEach(function (r) { rows.push([r[0], r[1], r[2].toFixed(2), r[3].toFixed(2)]); });
+      rows.push([]);
+      rows.push(["SALES BY PAYMENT METHOD", "Count", "Amount (MUR)", "VAT (MUR)"]);
+      R.salesByMethod.forEach(function (r) { rows.push([r[0], r[1], r[2].toFixed(2), r[3].toFixed(2)]); });
+      rows.push([]);
+      rows.push(["EXPENSES BY CATEGORY", "Bills", "Amount (MUR)", "VAT (MUR)"]);
+      R.expensesByCategory.forEach(function (r) { rows.push([r[0], r[1], r[2].toFixed(2), r[3].toFixed(2)]); });
+      rows.push([]);
+    }
+
+    if (R.include.stock && R.products.length) {
+      rows.push(["CATALOGUE & STOCK SNAPSHOT", "Category", "Unit Price (MUR)", "Stock Qty"]);
+      R.products.forEach(function (p) {
+        rows.push([p.name || p.title || "Item", p.cat || p.category || "-", Number(p.price || 0).toFixed(2), typeof p.stock === "number" ? p.stock : ""]);
+      });
+      rows.push([]);
+    }
+
+    if (R.include.unpaid && R.owed.length) {
+      rows.push(["UNPAID & OVERDUE INVOICES", "Invoice Ref", "Customer", "Amount (MUR)"]);
+      R.owed.forEach(function (e) { rows.push([e.date, e.ref, e.party, Number(e.amount || 0).toFixed(2)]); });
+      rows.push([]);
+    }
+
+    if (R.include.ledger) {
+      rows.push(["FULL TRANSACTION LEDGER"]);
+      rows.push(["Date", "Reference", "Type", "Customer / Supplier", "Category", "Item", "Qty", "Payment Method", "Status", "VAT (MUR)", "Amount (MUR)"]);
+      R.entries.forEach(function (e) {
+        var signed = (e.type === "expense" ? -1 : 1) * (Number(e.amount) || 0);
+        rows.push([e.date, e.ref, e.type === "sale" ? "Sale" : "Expense", e.party, e.category, e.item || "", e.qty || 1, e.method || "", e.status || "paid", Number(e.vat || 0).toFixed(2), signed.toFixed(2)]);
+      });
+    }
+
+    var csv = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+    triggerBlobDownload(csv, "text/csv;charset=utf-8;", reportFileBase(st) + ".csv");
+    return Promise.resolve({ revenue: R.revenue, spend: R.spend, netProfit: R.netProfit, vatDue: R.vatDue, count: R.entries.length });
+  }
+
+  function buildOfficialHtmlDoc(R, forWord) {
+    function tbl(title, heads, rows) {
+      var bodyHtml = rows.length
+        ? rows.map(function (r, idx) {
+            return '<tr style="background:' + (idx % 2 ? "#f9fafb" : "#ffffff") + ';">' +
+              r.map(function (c, ci) {
+                var right = ci >= heads.length - 2 && /^-?Rs|^\d/.test(String(c));
+                return '<td style="padding:7px 9px;border:1px solid #e5e7eb;font-size:12px;' + (right ? "text-align:right;font-variant-numeric:tabular-nums;" : "") + '">' + escHtml(c) + "</td>";
+              }).join("") + "</tr>";
+          }).join("")
+        : '<tr><td colspan="' + heads.length + '" style="padding:10px;border:1px solid #e5e7eb;color:#6b7280;font-size:12px;">No entries recorded in this period.</td></tr>';
+      return '<h3 style="margin:20px 0 8px;font-size:14px;color:#111111;border-left:4px solid #D9F933;padding-left:8px;">' + escHtml(title) + '</h3>' +
+        '<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">' +
+        '<thead><tr style="background:#111111;color:#D9F933;">' +
+        heads.map(function (h) { return '<th style="padding:8px 9px;border:1px solid #111111;text-align:left;font-size:11.5px;font-weight:700;">' + escHtml(h) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + bodyHtml + "</tbody></table>";
+    }
+
+    var htmlParts = [];
+    htmlParts.push(
+      '<div style="background:#111111;color:#ffffff;padding:18px 22px;border-radius:10px;margin-bottom:16px;">' +
+        '<table style="width:100%;border-collapse:collapse;"><tr>' +
+          '<td style="vertical-align:middle;"><span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;">BizConnect.</span></td>' +
+          '<td style="text-align:right;vertical-align:middle;">' +
+            '<div style="font-size:17px;font-weight:800;letter-spacing:.02em;">OFFICIAL BUSINESS REPORT</div>' +
+            '<div style="font-size:12px;color:#d1d5db;margin-top:2px;">' + escHtml(R.biz.name || "My Business") + (R.biz.place ? " · " + escHtml(R.biz.place) : "") + '</div>' +
+          '</td>' +
+        '</tr></table>' +
+      '</div>'
+    );
+
+    htmlParts.push(
+      '<p style="font-size:12.5px;color:#374151;margin:0 0 14px;">' +
+        '<strong>Reporting Period:</strong> ' + escHtml(fmtDate(R.from)) + ' to ' + escHtml(fmtDate(R.to)) +
+        ' &nbsp;|&nbsp; <strong>Generated:</strong> ' + escHtml(fmtDate(R.generatedOn)) +
+        ' &nbsp;|&nbsp; <strong>Transactions:</strong> ' + R.entries.length +
+        (R.biz.brn ? ' &nbsp;|&nbsp; <strong>BRN:</strong> ' + escHtml(R.biz.brn) : '') +
+        (R.biz.vatNo ? ' &nbsp;|&nbsp; <strong>VAT:</strong> ' + escHtml(R.biz.vatNo) : '') +
+      '</p>'
+    );
+
+    if (R.include.kpi) {
+      var kpiRows = [
+        ["Revenue (incl. VAT)", rs(R.revenue), "Expenses (incl. VAT)", rs(R.spend)],
+        ["Net Profit (excl. VAT)", rs(R.netProfit), "Profit Margin", R.marginPct + "%"],
+        ["Sales Count", String(R.sales.length), "Average Sale", rs(R.avgSale)]
+      ];
+      if (R.include.vat) {
+        kpiRows.push(["Output VAT Collected (15%)", rs(R.vatOut), "Input VAT on Costs", rs(R.vatIn)]);
+        kpiRows.push(["Net MRA VAT Due (15%)", rs(R.vatDue), "Unpaid / Overdue Invoices", rs(R.unpaidTotal)]);
+      } else {
+        kpiRows.push(["Unpaid / Overdue Invoices", rs(R.unpaidTotal), "Currency", "Mauritian Rupee (MUR)"]);
+      }
+      htmlParts.push(tbl("Executive Financial Summary", ["Metric", "Value", "Metric", "Value"], kpiRows));
+    }
+
+    if (R.include.breakdown) {
+      htmlParts.push(tbl("Sales by Category", ["Category", "Sales", "Amount", "VAT"],
+        R.salesByCategory.map(function (r) { return [r[0], String(r[1]), rs(r[2]), rs(r[3])]; })));
+      htmlParts.push(tbl("Sales by Payment Method", ["Method", "Sales", "Amount", "VAT"],
+        R.salesByMethod.map(function (r) { return [r[0], String(r[1]), rs(r[2]), rs(r[3])]; })));
+      htmlParts.push(tbl("Expenses by Category", ["Category", "Bills", "Amount", "VAT"],
+        R.expensesByCategory.map(function (r) { return [r[0], String(r[1]), rs(r[2]), rs(r[3])]; })));
+    }
+
+    if (R.include.stock) {
+      htmlParts.push(tbl("Top Selling Items", ["Item", "Qty Sold", "Revenue"],
+        R.topItems.map(function (r) { return [r[0], String(r[1]), rs(r[2])]; })));
+      if (R.products.length) {
+        htmlParts.push(tbl("Catalogue & Stock Snapshot", ["Product", "Category", "Unit Price", "Stock"],
+          R.products.slice(0, 40).map(function (p) { return [p.name || p.title || "Item", p.cat || p.category || "-", rs(p.price), typeof p.stock === "number" ? String(p.stock) : "-"]; })));
+      }
+    }
+
+    if (R.include.unpaid) {
+      htmlParts.push(tbl("Unpaid & Overdue Invoices", ["Date", "Invoice", "Customer", "Amount"],
+        R.owed.map(function (e) { return [fmtDate(e.date), e.ref, e.party, rs(e.amount)]; })));
+    }
+
+    if (R.include.ledger) {
+      htmlParts.push(tbl("Full Transaction Ledger", ["Date", "Ref", "Type", "Customer / Supplier", "Category", "Method", "Amount"],
+        R.entries.map(function (e) { return [fmtDate(e.date), e.ref, e.type === "sale" ? "Sale" : "Expense", e.party, e.category, e.method || "", (e.type === "expense" ? "-" : "") + rs(e.amount)]; })));
+    }
+
+    htmlParts.push(
+      '<div style="margin-top:24px;padding-top:12px;border-top:1px solid #d1d5db;font-size:11px;color:#6b7280;">' +
+        'Official business breakdown generated via <strong>BizConnect Mauritius</strong>' +
+        (R.biz.brn ? ' · BRN ' + escHtml(R.biz.brn) : '') +
+        (R.biz.vatNo ? ' · VAT ' + escHtml(R.biz.vatNo) : '') +
+        ' · All monetary figures in Mauritian Rupees (MUR).' +
+      '</div>'
+    );
+
+    var xmlns = forWord
+      ? ' xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"'
+      : ' xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"';
+
+    return '<!DOCTYPE html><html' + xmlns + '><head><meta charset="utf-8"><title>Official Business Report — ' +
+      escHtml(R.biz.name || "BizConnect") +
+      '</title><style>body{font-family:Calibri,Arial,sans-serif;color:#111111;margin:24px;line-height:1.45;}@media print{body{margin:10mm;}}</style></head><body>' +
+      htmlParts.join("") + "</body></html>";
+  }
+
+  function statementExcel(st) {
+    var R = buildReportData(st);
+    var html = "\uFEFF" + buildOfficialHtmlDoc(R, false);
+    triggerBlobDownload(html, "application/vnd.ms-excel;charset=utf-8", reportFileBase(st) + ".xls");
+    return Promise.resolve({ revenue: R.revenue, spend: R.spend, netProfit: R.netProfit, vatDue: R.vatDue, count: R.entries.length });
+  }
+
+  function statementWord(st) {
+    var R = buildReportData(st);
+    var html = "\uFEFF" + buildOfficialHtmlDoc(R, true);
+    triggerBlobDownload(html, "application/msword;charset=utf-8", reportFileBase(st) + ".doc");
+    return Promise.resolve({ revenue: R.revenue, spend: R.spend, netProfit: R.netProfit, vatDue: R.vatDue, count: R.entries.length });
+  }
+
+  function statementPrint(st) {
+    var R = buildReportData(st);
+    var w = window.open("", "_blank", "noopener,noreferrer");
+    if (!w) return Promise.resolve(null);
+    w.document.open();
+    w.document.write(buildOfficialHtmlDoc(R, true));
+    w.document.close();
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);
+    return Promise.resolve({ revenue: R.revenue, spend: R.spend, netProfit: R.netProfit, vatDue: R.vatDue, count: R.entries.length });
+  }
+
+  function statementExport(st) {
+    var fmt = String((st && st.format) || "pdf").toLowerCase();
+    if (fmt === "csv") return statementCSV(st);
+    if (fmt === "excel" || fmt === "xls" || fmt === "xlsx") return statementExcel(st);
+    if (fmt === "word" || fmt === "doc" || fmt === "docx") return statementWord(st);
+    if (fmt === "print") return statementPrint(st);
+    return statementPDF(st);
+  }
+
+  var api = {
     openCamera: openCamera, pickFiles: pickFiles, fileToDataURL: fileToDataURL,
     readImage: readImage, readPDF: readPDF, parseInvoice: parseInvoice,
-    invoicePDF: invoicePDF, statementPDF: statementPDF, rs: rs, fmtDate: fmtDate
+    invoicePDF: invoicePDF, statementPDF: statementPDF,
+    statementCSV: statementCSV, statementExcel: statementExcel, statementWord: statementWord,
+    statementPrint: statementPrint, statementExport: statementExport,
+    rs: rs, fmtDate: fmtDate
   };
+  window.BazarDocs = api;
+  window.BizConnectDocs = api;
 })();
