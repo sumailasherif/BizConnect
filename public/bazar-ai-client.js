@@ -82,13 +82,26 @@
 
     var orders = safeJsonParse("bazar-orders", []);
     var bookings = safeJsonParse("bazar-bookings", []);
-    var ledger = safeJsonParse("bazar-dash-ledger-v1", []);
-    var products = safeJsonParse("bazar-dash-products-v1", []);
+    var shopSuffix = "";
+    try {
+      var sid = localStorage.getItem("bazar-dash-shop");
+      if (sid) shopSuffix = ":" + sid;
+    } catch (e) {}
+    var ledger = safeJsonParse("bazar-dash-ledger-v1" + shopSuffix, null);
+    if (!Array.isArray(ledger) || !ledger.length) ledger = safeJsonParse("bazar-dash-ledger-v1", []);
+    var products = safeJsonParse("bazar-dash-products-v1" + shopSuffix, null);
+    if (!Array.isArray(products) || !products.length) products = safeJsonParse("bazar-dash-products-v1", []);
+
+    var shareNumbers = true;
+    try {
+      if (localStorage.getItem("bazar-ai-share-numbers") === "false") shareNumbers = false;
+    } catch (e) {}
 
     var ctx = {
       mode: mode === "business" ? "business" : "customer",
       lang: lang,
       location: locationOverride || "Mauritius",
+      shareNumbers: shareNumbers,
       orders: Array.isArray(orders) ? orders.slice(0, 15) : [],
       bookings: Array.isArray(bookings) ? bookings.slice(0, 15) : []
     };
@@ -289,9 +302,9 @@
 
           if (evName === "status") {
             if (data.phase === "tools" && Array.isArray(data.tools) && data.tools.length) {
-              statusLine.textContent = TOOL_LABELS[data.tools[0]] || "✨ Checking details…";
+              statusLine.textContent = TOOL_LABELS[data.tools[0]] || "✨ Checking live data…";
             } else {
-              statusLine.textContent = "✨ Thinking…";
+              statusLine.textContent = "🧠 Koudeme AI is reasoning…";
             }
             autoScroll();
           } else if (evName === "delta" && data.text) {

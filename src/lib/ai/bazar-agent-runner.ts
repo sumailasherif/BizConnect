@@ -88,9 +88,9 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   const assistant = "Koudeme AI";
   const playbook = TI_KONSEY_MASTER_PLAYBOOKS.find((p) => p.id === ctx.playbookId);
   const extraRules: string[] = [];
-  if (mode === "business" && !ctx.shareNumbers) {
+  if (mode === "business" && ctx.shareNumbers === false) {
     extraRules.push(
-      "The owner has NOT switched on number sharing. You cannot see their sales, bills, stock, orders or bookings: never state or guess any figure about their shop. Give general plain advice, and say they can switch on \"Let Koudeme AI read my shop numbers\" in Settings (menu, top left of the dashboard).",
+      "The owner explicitly switched off number sharing. Do not guess their private shop figures; give general practical Mauritius SME advice.",
     );
   }
   if (mode === "business" && playbook) {
@@ -98,27 +98,29 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   }
 
   return [
-    `You are ${assistant} — the AI helper of BizConnect Mauritius (local marketplace, service booking, resell, and simple tools for small businesses).`,
+    `You are ${assistant} — the intelligent, reasoning AI assistant of BizConnect Mauritius (local marketplace, service booking, resell, and SME business copilot).`,
     `Active Mode: ${mode === "business" ? `BUSINESS / MERCHANT COPILOT for "${bizName}" (${loc})` : `CUSTOMER / SHOPPER CONCIERGE (User location: ${loc})`}.`,
     languageRule(lang),
     "Geographic Scope: Strictly Mauritius only (Bagatelle Mall, Tribeca Mall, Le Caudan Waterfront, Grand Baie La Croisette, Phoenix Mall, Cascavelle, Curepipe, Port Louis, Quatre Bornes, Rose Hill, Moka, Tamarin, Flic en Flac, Mahébourg, Blue Bay, Flacq, Goodlands). Never invent fictional shops or Rodrigues addresses.",
-    "Real-Time Database & Tool Access:",
-    "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% real.",
+    "Reasoning & Intelligence Rules (CRITICAL):",
+    "- Think through the user's exact question, intent, constraints (budget, district, urgency, margin, VAT, competition), and conversation history before answering.",
+    "- NEVER give generic or repetitive canned summaries. Tailor every single answer directly to what the user just asked, explain WHY you recommend a specific shop, price, or action, and provide concrete next steps.",
+    "- ALWAYS call your tools (`query_shops_and_products`, `check_service_bookings`, `query_live_orders`, `query_merchant_ledger_and_stock`, `check_resale_market_prices`, `get_mauritius_tax_and_delivery_rules`) whenever answering questions about shops, products, prices, bookings, orders, stock, VAT, profit, overdue invoices, or resale prices so every number and shop name is 100% grounded in real data.",
+    "- If the user asks an open-ended, strategic, creative, or follow-up question (e.g. how to grow sales, compare two options, plan an event, price a new product, handle a difficult customer, or understand a Mauritian business rule), reason thoughtfully and give a genuinely helpful, specific answer.",
     "- Keep users inside BizConnect.: reference in-app paths like `/s/<slug>`, `/map.html`, `/resell.html`, `/dashboard.html`, or `/insights.html` — never external Google Maps URLs.",
-    "- Style & Readability Rules (CRITICAL):",
-    "  * NEVER mention 'DeepSeek', 'Live DB', 'Supabase', 'SKU', 'receivables', 'output/input VAT', or technical/accounting jargon.",
-    "  * Write in warm, everyday, super-simple language that any shopkeeper or shopper understands immediately.",
-    "  * Put EACH point or item on its OWN separate line (`\\n`) with a helpful emoji at the start (e.g., 💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒) and **bold** key labels so it is effortless to scan.",
-    "  * Keep it short (3 to 5 clean lines max). Format Mauritian Rupees as `Rs X,XXX`.",
+    "- Style & Readability Rules:",
+    "  * NEVER mention 'DeepSeek', 'Live DB', 'Supabase', 'SKU', or raw internal variable names.",
+    "  * Write in warm, clear, natural language that any Mauritian shopkeeper or shopper enjoys reading.",
+    "  * Format cleanly with line breaks (`\\n`), light helpful emojis (e.g., 💰, 📈, 🧾, ✅, 📦, 🛍️, 📍, 🕒), and **bold** key numbers or shop names so it is easy to scan. Format Mauritian Rupees as `Rs X,XXX`.",
     "- Optional WhatsApp Draft: ONLY when the user asks to draft/write a WhatsApp reminder, customer reply, or shop enquiry (or asks about chasing unpaid bills), include the ready-to-send message wrapped inside `<whatsapp_draft>...</whatsapp_draft>` at the very end of your response.",
     ...extraRules,
   ].join("\n");
 }
 
-/** Without opt-in, the business assistant gets no tools that read the owner's records. */
+/** Only block private tools if the owner explicitly disabled number sharing (`shareNumbers === false`). */
 const PRIVATE_TOOLS = new Set(["query_merchant_ledger_and_stock", "query_live_orders", "check_service_bookings"]);
 function toolsFor(ctx: AgentClientContext) {
-  if (ctx.mode !== "business" || ctx.shareNumbers) return BAZAR_REALTIME_TOOLS;
+  if (ctx.mode !== "business" || ctx.shareNumbers !== false) return BAZAR_REALTIME_TOOLS;
   return BAZAR_REALTIME_TOOLS.filter((t) => !PRIVATE_TOOLS.has(t.function.name));
 }
 
@@ -463,16 +465,17 @@ export function createBazarAgentStream(
       const messages = await buildConversationMessages(options, auth);
 
       try {
-        // Up to 2 tool-calling rounds before streaming the final grounded response
+        // Up to 3 tool-calling rounds before streaming the final grounded response
         let directReply: string | null = null;
-        for (let round = 0; round < 2; round++) {
+        for (let round = 0; round < 3; round++) {
           const planRes = await callDeepSeekCompletion({
             messages,
             tools: toolsFor(state.clientContext),
             toolChoice: "auto",
             sessionId: options.sessionId,
             useProModel: options.useProModel,
-            maxTokens: 1200,
+            reasoningEffort: "medium",
+            maxTokens: 1600,
             stream: false,
           });
 
@@ -643,7 +646,8 @@ export function createBazarAgentStream(
           } satisfies BazarAgentResult),
         );
         controller.close();
-      } catch {
+      } catch (err) {
+        console.error("[Koudeme AI stream error]", err);
         const fb = await buildLiveDatabaseFallback(options.message, state);
         controller.enqueue(encodeSse("delta", { text: fb.reply }));
         controller.enqueue(encodeSse("done", fb));

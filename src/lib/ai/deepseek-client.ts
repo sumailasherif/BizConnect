@@ -88,7 +88,7 @@ export function buildDeepSeekHeaders(
 
 export function buildReasoningParams(
   model: string,
-  effort: "low" | "high" = "low",
+  effort: "low" | "medium" | "high" = "medium",
 ): Record<string, unknown> {
   if (/deepseek-v4\.1-flash/i.test(model)) {
     return { reasoning_effort: effort };
@@ -108,6 +108,7 @@ export async function callDeepSeekCompletion(options: {
   sessionId?: string;
   timeoutMs?: number;
   useProModel?: boolean;
+  reasoningEffort?: "low" | "medium" | "high";
   stream?: boolean;
 }): Promise<Response> {
   const cfg = getDeepSeekConfig();
@@ -119,14 +120,15 @@ export async function callDeepSeekCompletion(options: {
   const controller = new AbortController();
   const timeout = setTimeout(
     () => controller.abort(),
-    options.timeoutMs ?? 25_000,
+    options.timeoutMs ?? 35_000,
   );
 
+  const effort = options.reasoningEffort ?? (options.useProModel ? "high" : "medium");
   const body: Record<string, unknown> = {
     model: chosenModel,
-    temperature: options.temperature ?? 0.25,
-    max_tokens: options.maxTokens ?? 1400,
-    ...buildReasoningParams(chosenModel, options.useProModel ? "high" : "low"),
+    temperature: options.temperature ?? 0.45,
+    max_tokens: options.maxTokens ?? 1800,
+    ...buildReasoningParams(chosenModel, effort),
     messages: options.messages,
     stream: Boolean(options.stream),
   };

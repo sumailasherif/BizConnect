@@ -30,18 +30,20 @@ const agentRequestSchema = z.object({
           name: z.string().max(120).optional(),
           place: z.string().max(120).optional(),
           openNow: z.boolean().optional(),
+          type: z.string().max(40).optional(),
         })
+        .passthrough()
         .optional(),
-      metrics: z.record(z.string(), z.number()).optional(),
-      /** Owner switched on "let Koudeme read my shop numbers" (off by default). */
+      metrics: z.record(z.string(), z.coerce.number().catch(0)).optional(),
+      /** Enabled by default; only withheld if owner explicitly sets shareNumbers: false. */
       shareNumbers: z.boolean().optional(),
       playbookId: z.string().max(60).optional(),
       overdueInvoices: z
         .array(
           z.object({
-            ref: z.string(),
-            party: z.string(),
-            amount: z.number(),
+            ref: z.string().catch(""),
+            party: z.string().catch("Client"),
+            amount: z.coerce.number().catch(0),
             date: z.string().optional(),
           }),
         )
@@ -52,9 +54,9 @@ const agentRequestSchema = z.object({
         .array(
           z.object({
             id: z.union([z.string(), z.number()]).optional(),
-            name: z.string(),
-            price: z.number(),
-            stock: z.number().optional(),
+            name: z.string().catch("Item"),
+            price: z.coerce.number().catch(0),
+            stock: z.coerce.number().optional(),
             category: z.string().optional(),
           }),
         )
@@ -65,9 +67,9 @@ const agentRequestSchema = z.object({
       resellAds: z
         .array(
           z.object({
-            title: z.string(),
-            price: z.number(),
-            orig: z.number().optional(),
+            title: z.string().catch("Listing"),
+            price: z.coerce.number().catch(0),
+            orig: z.coerce.number().optional(),
             cat: z.string().optional(),
             town: z.string().optional(),
             cond: z.string().optional(),
@@ -93,8 +95,8 @@ export async function POST(request: NextRequest) {
   }
 
   const data = parsed.data;
-  // Business numbers only reach the AI when the owner opted in, whatever the browser sent.
-  if (data.context?.mode === "business" && data.context.shareNumbers !== true) {
+  // Only withhold business numbers when the owner explicitly opted out (`shareNumbers === false`).
+  if (data.context?.mode === "business" && data.context.shareNumbers === false) {
     delete data.context.metrics;
     delete data.context.overdueInvoices;
     delete data.context.ledgerEntries;

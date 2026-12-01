@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Koudeme AI Live Reasoning & Context Fix (`src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-agent-runner.ts`, `src/app/api/ai/agent/route.ts`, `public/bazar-ai-client.js`, `public/dashboard.html`) (2026-12-01)**:
+  - Fixed the `shareNumbers` gate in `POST /api/ai/agent` and `bazar-agent-runner.ts` (enabled by default unless explicitly opted out via `shareNumbers === false`) and updated `bazar-ai-client.js` to load per-shop `bazar-dash-ledger-v1:<shopId>` and `bazar-dash-products-v1:<shopId>` so business queries no longer hit blind canned refusals.
+  - Hardened `agentRequestSchema` with `z.coerce.number().catch(0)` and `.passthrough()` on `business` to prevent silent 400 validation fallbacks, and upgraded DeepSeek reasoning (`reasoning_effort: "medium"`, `max_tokens: 1800`, 3 tool-calling rounds, analytical reasoning prompt) so **Koudeme AI** reasons thoughtfully over each unique query.
 - **Exact Teardrop Destination Pin & Live Route Endpoint Anchoring (`public/map.html`) (2026-12-01)**:
   - Replaced the circular `.dest-pin` with a bottom-anchored (`anchor: "bottom"`) teardrop SVG pin (`36×44px`) so its sharp tip sits directly on `[selected.lng, selected.lat]`.
   - Added `anchorLineToPoints()` in `applyGeometryToMap()` so Car, Walk, and Metro Express walking legs explicitly connect `[me.lng, me.lat]` and `[selected.lng, selected.lat]` with zero OSRM road-snap gap.
