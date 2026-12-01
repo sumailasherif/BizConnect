@@ -210,9 +210,8 @@
       box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
     }
     .dest-pin {
-      width: 28px; height: 28px; border-radius: 999px; background: #111111; color: #D9F933;
-      border: 3px solid #D9F933; display: grid; place-items: center; font: 800 11px/1 var(--font);
-      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.4); pointer-events: none;
+      width: 36px; height: 44px; display: block;
+      filter: drop-shadow(0 6px 12px rgba(17, 17, 17, 0.4)); pointer-events: none;
     }
     /* Map pins */
     .shop-pin {
@@ -1429,9 +1428,14 @@
       if (!destMarker) {
         var el = document.createElement("div");
         el.className = "dest-pin";
-        destMarker = new maplibregl.Marker({ element: el });
+        el.innerHTML =
+          '<svg viewBox="0 0 36 44" width="36" height="44" aria-hidden="true">' +
+            '<path d="M18 2C9.16 2 2 9.16 2 18c0 11.2 14.1 22.8 15.2 23.7a1.3 1.3 0 0 0 1.6 0C19.9 40.8 34 29.2 34 18 34 9.16 26.84 2 18 2Z" fill="#111111" stroke="#D9F933" stroke-width="2.5"/>' +
+            '<circle cx="18" cy="17.5" r="7.5" fill="#D9F933"/>' +
+            '<circle cx="18" cy="17.5" r="3.2" fill="#111111"/>' +
+          '</svg>';
+        destMarker = new maplibregl.Marker({ element: el, anchor: "bottom" });
       }
-      destMarker.getElement().textContent = selected.custom ? "•" : selected.mono;
       destMarker.setLngLat([selected.lng, selected.lat]).addTo(map);
     }
 
@@ -1582,13 +1586,28 @@
       }
     }
 
+    function anchorLineToPoints(geom, startPt, endPt) {
+      if (!geom || geom.type !== "LineString" || !Array.isArray(geom.coordinates)) return geom;
+      var coords = geom.coordinates.slice();
+      if (!coords.length) return geom;
+      if (startPt && kmBetween(startPt, { lng: coords[0][0], lat: coords[0][1] }) > 0.002) {
+        coords.unshift([startPt.lng, startPt.lat]);
+      }
+      var last = coords[coords.length - 1];
+      if (endPt && kmBetween(endPt, { lng: last[0], lat: last[1] }) > 0.002) {
+        coords.push([endPt.lng, endPt.lat]);
+      }
+      return { type: "LineString", coordinates: coords };
+    }
+
     function applyGeometryToMap(chosenOrGeom, fitNow) {
       if (!chosenOrGeom) return;
       var isModeObj = Boolean(chosenOrGeom.geometry);
       var geometry = isModeObj ? chosenOrGeom.geometry : chosenOrGeom;
       var chosen = isModeObj ? chosenOrGeom : cachedModes[activeTravelMode];
       if (!geometry) return;
-      lastRouteGeometry = geometry;
+      var anchoredMain = anchorLineToPoints(geometry, me, selected);
+      lastRouteGeometry = anchoredMain;
 
       if (map.isStyleLoaded && map.isStyleLoaded() && !map.getSource("route")) {
         setupMapLayers();
@@ -1597,8 +1616,8 @@
       var isTrain = activeTravelMode === "train" && chosen && (chosen.railLeg || chosen.walkLeg1);
       if (isTrain) {
         lastWalkFeatures = [];
-        if (chosen.walkLeg1) lastWalkFeatures.push({ type: "Feature", geometry: chosen.walkLeg1 });
-        if (chosen.walkLeg2) lastWalkFeatures.push({ type: "Feature", geometry: chosen.walkLeg2 });
+        if (chosen.walkLeg1) lastWalkFeatures.push({ type: "Feature", geometry: anchorLineToPoints(chosen.walkLeg1, me, null) });
+        if (chosen.walkLeg2) lastWalkFeatures.push({ type: "Feature", geometry: anchorLineToPoints(chosen.walkLeg2, null, selected) });
         lastRailFeature = chosen.railLeg ? { type: "Feature", geometry: chosen.railLeg } : null;
         lastRailStops = (chosen.railStops || []).map(function (st) {
           return { type: "Feature", geometry: { type: "Point", coordinates: [st.lng, st.lat] }, properties: { name: st.name } };

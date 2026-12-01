@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Exact Teardrop Destination Pin & Live Route Endpoint Anchoring (`public/map.html`) (2026-12-01)**:
+  - Replaced the circular `.dest-pin` with a bottom-anchored (`anchor: "bottom"`) teardrop SVG pin (`36×44px`) so its sharp tip sits directly on `[selected.lng, selected.lat]`.
+  - Added `anchorLineToPoints()` in `applyGeometryToMap()` so Car, Walk, and Metro Express walking legs explicitly connect `[me.lng, me.lat]` and `[selected.lng, selected.lat]` with zero OSRM road-snap gap.
 - **Renamed AI Assistant to `Koudeme AI` (`public/*.html`, `public/bazar-ai-client.js`, `public/bazar-welcome.js`, `public/i18n.js`, `src/lib/ai/bazar-agent-runner.ts`) (2026-12-01)**:
   - Updated all user-facing labels, greetings, launcher text, dialogs, EN/FR/Kreol translations, and system prompts from `Koudeme` to **`Koudeme AI`** while preserving internal JS function/property names.
 - **Compact Circular AI Orb Launcher (`public/bazar-assist.css`) (2026-12-01)**:
