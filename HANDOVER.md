@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Facebook & WhatsApp Icons Under Profile Rail, FB ↔ WA Sync & Platform-Tailored AI Caption Studio (`public/dashboard.html`) (2026-12-01)**:
+  - Placed neat circular **Facebook (`#1877F2`)** and **WhatsApp (`#25D366`)** icons directly beneath the merchant profile chip in `.profile-quick-rail` (alongside `☰` menu and `Orders`) and removed the redundant `Facebook & WhatsApp` tab pill from `#dashAppTabs`. Clicking either icon opens `#social` focused directly on that platform's setup card.
+  - Added a **Facebook ↔ WhatsApp Sync** bar (`#socialSyncBoth`, persisted in `bazar-social-sync:<shopId>`) that automatically links your WhatsApp order CTA & live Rs prices into Facebook posts, plus an **AI Platform Caption Studio** calling `POST /api/ai/caption` to generate separate, platform-tailored **Facebook Page/Marketplace** and **WhatsApp Status/Broadcast** drafts in Kreol Morisien, Français, or English.
 - **Clean Per-Tab Dashboard Pages, Mobile Wrapped Tabs, Performance Visuals & Cash Flow Bank Linking (`public/dashboard.html`) (2026-12-01)**:
   - Separated every business workspace tab into its own dedicated view (`Dashboard`, `Products & Stock`, `Orders`/`Bookings`, `Invoices & VAT`, `Facebook & WhatsApp`, and `Cash Flow`): the main **Dashboard** view now stays clean and executive, showing only the Hero Card, 4-metric KPI strip, weekly **Sales vs. Expenses** SVG chart, **Top Performers** ranked bars, **Ti Konsey**, and the **Predictive & Price Radar** preview card.
   - Made `#dashAppTabs` wrap cleanly on phones (`< 768px`) so all tabs including **Facebook & WhatsApp** (with WhatsApp/Facebook setup, Unified Share Kit & AI Kreol Reply Drafter) and **Cash Flow** are immediately visible with zero horizontal cutoff, and ensured `switchDashTab()` clears any leftover body scroll lock and scrolls smoothly to the active tab section.
