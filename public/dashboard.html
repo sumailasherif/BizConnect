@@ -602,6 +602,26 @@
       background: rgba(217, 249, 51, 0.18); border: 1px solid rgba(53, 75, 0, 0.28);
       font-size: 12.5px; font-weight: 700; color: var(--black); margin-top: 8px;
     }
+
+    /* Neat vertical rail directly under merchant profile chip (Quick Menu ☰ + Orders) */
+    .profile-rail-wrap { position: relative; }
+    .profile-quick-rail {
+      position: absolute; top: calc(100% + 6px); right: 4px; z-index: 25;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .profile-quick-rail .rail-btn {
+      position: relative; width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+      border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); color: var(--black);
+      box-shadow: 0 4px 12px rgba(14, 14, 12, 0.12);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .profile-quick-rail .rail-btn:hover { transform: translateY(-1px); border-color: var(--black); }
+    .profile-quick-rail .rail-btn--menu {
+      background: var(--black); color: var(--lime); border-color: var(--black);
+    }
+    .profile-quick-rail .rail-btn svg { width: 16px; height: 16px; }
+    .profile-quick-rail .cnt-badge { top: -3px; right: -3px; min-width: 15px; height: 15px; font-size: 9px; }
   </style>
 </head>
 <body>
@@ -629,11 +649,20 @@
             <button type="button" data-lang="mfe" onclick="setLang('mfe')"><svg aria-hidden="true" viewBox="0 0 60 60" style="border-radius:999px"><clipPath id="dm-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#dm-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g></svg> Kreol Morisien</button>
           </div>
         </div>
-        <div class="pop-wrap">
+        <div class="pop-wrap profile-rail-wrap">
           <button type="button" class="profile-chip" id="profileChip" aria-label="Merchant account menu" aria-expanded="false" onclick="togglePop('merchantMenu', this)">
             <span class="profile-av" id="profileAv">CC</span>
             <span class="profile-meta"><b id="profileName">Chelsea's Cake</b><span id="profilePlace">Curepipe · Verified</span></span>
           </button>
+          <div class="profile-quick-rail" aria-label="Quick shop actions">
+            <button type="button" class="rail-btn rail-btn--menu" id="drawerBtn" aria-label="Open shop menu" aria-controls="bizDrawer" aria-expanded="false" onclick="openBizDrawer()" title="Shop menu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </button>
+            <button type="button" class="rail-btn" id="dashOrdersRailBtn" aria-label="Orders" onclick="switchDashTab(isServiceBusiness ? 'bookings' : 'deliveries')" title="Orders">
+              <span class="cnt-badge" id="dashOrdersRailBadge" style="display:none">0</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+            </button>
+          </div>
           <div class="pop-menu" id="merchantMenu">
             <a href="/s/chelseas" id="viewPublicShopLink">View Public Shop ↗</a>
             <a href="account.html">Account &amp; Settings</a>
@@ -1587,22 +1616,15 @@
       share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49"/></svg>'
     };
     function buildDashQuickMenu() {
-      if (!window.BazarFabMenu) return;
-      var items = [{ id: "invoice", label: "New invoice", icon: FAB_ICONS.invoice, onClick: function () { openInvoice(); } }];
-      if (isServiceBusiness) {
-        items.push({ id: "bookcfg", label: "Booking setup", icon: FAB_ICONS.calendar, onClick: function () { openBookingConfig(); } });
-        items.push({ id: "bookings", label: "Bookings", icon: FAB_ICONS.calendar, onClick: function () { switchDashTab("bookings"); },
-          badge: getBookings().length });
-      } else {
-        items.push({ id: "addprod", label: "Add product", icon: FAB_ICONS.plus, onClick: function () { openProductModal(); } });
-        items.push({ id: "brochure", label: "Upload brochure", icon: FAB_ICONS.upload, onClick: function () { openBrochureModal(); } });
-        items.push({ id: "orders", label: "Orders to deliver", icon: FAB_ICONS.orders, onClick: function () { switchDashTab("deliveries"); },
-          badge: getOrders().filter(function (o) { return o.status !== "delivered"; }).length });
+      // Quick menu (☰) & Orders now live neatly in .profile-quick-rail under the profile chip
+      var badge = document.getElementById("dashOrdersRailBadge");
+      if (badge) {
+        var cnt = isServiceBusiness
+          ? getBookings().length
+          : getOrders().filter(function (o) { return o.status !== "delivered"; }).length;
+        badge.textContent = cnt > 99 ? "99+" : String(cnt);
+        badge.style.display = cnt > 0 ? "grid" : "none";
       }
-      var pub = document.getElementById("viewPublicShopLink");
-      items.push({ id: "social", label: "Facebook & WhatsApp", icon: FAB_ICONS.share, onClick: function () { switchDashTab("social"); } });
-      items.push({ id: "shop", label: "View my shop", icon: FAB_ICONS.shop, href: pub ? pub.getAttribute("href") : "/s/chelseas" });
-      window.BazarFabMenu.init({ label: "Business quick menu", items: items });
     }
 
     function onActivityKpiClick() {
