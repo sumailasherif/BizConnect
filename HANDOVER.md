@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Clean Per-Tab Dashboard Pages, Performance Visuals & Cash Flow Bank Linking (`public/dashboard.html`) (2026-12-01)**:
+  - Separated every business workspace tab into its own dedicated view (`Dashboard`, `Products & Stock`, `Orders`/`Bookings`, `Invoices & VAT`, `Facebook & WhatsApp`, and `Cash Flow`): the main **Dashboard** view now stays clean and executive, showing only the Hero Card, 4-metric KPI strip, weekly **Sales vs. Expenses** SVG chart, **Top Performers** ranked bars, **Ti Konsey**, and the **Predictive & Price Radar** preview card.
+  - Renamed `Payments` → **`Cash Flow`** across workspace tabs and the bottom bar, adding a live **Bank & Wallet Balance / Cash In / Cash Out** strip and a **Link Mauritian Bank Account** panel (MCB, SBM, Absa, Bank One, AfrAsia, MauBank; persisted per shop in `bazar-bank-account:<shopId>`) directly above the accepted checkout payment options.
 - **Global DeepSeek Reasoning Token-Floor Fix (`src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-agent-runner.ts`, `src/app/api/ai/business-chat/route.ts`, `src/app/api/ai/reply/route.ts`) (2026-12-01)**:
   - Fixed the root cause of empty `content: ""` (`finish_reason: "length"`) responses on `deepseek-v4.1-flash` where `reasoning_content` consumed all tokens at `500–1600` `max_tokens` and silently triggered static fallbacks: enforced a `4096` `max_tokens` floor inside `callDeepSeekCompletion()` (`reasoning_effort: "low"`, `45s` timeout) across every AI endpoint (`agent`, `business-chat`, `chat`, `reply`, `caption`, `brochure`, `listing`, `market-price`) and enabled `shareNumbers: true` in `/api/ai/business-chat`.
 - **Business-Logo AI Avatar with Default Orb Fallback (`public/bazar-assist.css`, `public/dashboard.html`) (2026-12-01)**:

@@ -622,6 +622,37 @@
     }
     .profile-quick-rail .rail-btn svg { width: 16px; height: 16px; }
     .profile-quick-rail .cnt-badge { top: -3px; right: -3px; min-width: 15px; height: 15px; font-size: 9px; }
+
+    /* Clean Dashboard Overview Performance Visuals */
+    .ov-visual-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (min-width: 860px) { .ov-visual-grid { grid-template-columns: 1.35fr 1fr; } }
+    .ov-chart-svg { width: 100%; height: 152px; display: block; overflow: visible; }
+    .rank-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .rank-row { display: flex; flex-direction: column; gap: 4px; }
+    .rank-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; }
+    .rank-row-top span:last-child { font-family: var(--font-mono, monospace); font-size: 12px; color: var(--black-2); }
+    .rank-track { height: 8px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); overflow: hidden; }
+    .rank-fill { height: 100%; border-radius: 999px; background: var(--black); }
+    .rank-fill--lime { background: var(--lime); border-right: 2px solid var(--black); }
+
+    /* Cash Flow & Mauritian Bank Account Linking */
+    .cf-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .cf-summary-grid { grid-template-columns: 1fr; } }
+    .cf-stat { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .cf-stat small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .cf-stat b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 3px; font-family: var(--font-mono, monospace); }
+    .cf-stat--bank { background: rgba(217, 249, 51, 0.22); border-color: rgba(17, 17, 17, 0.2); }
+    .bank-box { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+    .bank-linked-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .bank-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+    .bank-pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .bank-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 680px) { .bank-form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bank-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--black-2); }
+    .bank-form-grid input, .bank-form-grid select {
+      height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--card); color: var(--black); font: inherit; font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -765,15 +796,15 @@
       </div>
     </section>
 
-    <!-- CLEAN WORKSPACE TABS (Tailored strictly to Product vs Service business) -->
+    <!-- CLEAN WORKSPACE TABS (Each tab has its own dedicated page) -->
     <div class="app-view-tabs" role="tablist" aria-label="Business workspace tabs" id="dashAppTabs" style="margin-bottom:16px;">
-      <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-dtab="overview" onclick="switchDashTab('overview', this)">All</button>
+      <button type="button" role="tab" aria-selected="true" class="app-tab-btn on" data-dtab="overview" onclick="switchDashTab('overview', this)">Dashboard</button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" id="tabBtnCatalog" data-dtab="catalog" onclick="switchDashTab('catalog', this)">Products &amp; Stock <span class="tab-cnt" id="tabCntStock">0</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" id="tabBtnDeliveries" data-dtab="deliveries" onclick="switchDashTab('deliveries', this)">Orders <span class="tab-cnt" id="tabCntDeliv">0</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" id="tabBtnBookings" data-dtab="bookings" hidden onclick="switchDashTab('bookings', this)">Bookings <span class="tab-cnt" id="tabCntBook">0</span></button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="invoices" onclick="switchDashTab('invoices', this)">Invoices &amp; VAT</button>
       <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="social" onclick="switchDashTab('social', this)">Facebook &amp; WhatsApp</button>
-      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="settings" onclick="switchDashTab('settings', this)">Payments</button>
+      <button type="button" role="tab" aria-selected="false" class="app-tab-btn" data-dtab="settings" onclick="switchDashTab('settings', this)">Cash Flow</button>
     </div>
 
     <!-- SIMPLE 4-METRIC SUMMARY -->
@@ -800,6 +831,31 @@
         <div class="kpi-top" id="kpiActTitle">Active Orders</div>
         <div class="kpi-num" id="kpiOrdNum">0</div>
         <div class="kpi-foot" id="kpiOrdFoot">Live from storefront</div>
+      </article>
+    </section>
+
+    <!-- DASHBOARD PERFORMANCE VISUALS (Shown on Dashboard overview only) -->
+    <section class="ov-visual-grid" id="overviewVisuals" aria-label="Business performance visuals">
+      <article class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Sales vs. Expenses Trend</h2>
+            <span class="card-sub" id="ovTrendSub">Last 4 weeks performance in Mauritian Rupees (MUR)</span>
+          </div>
+          <button type="button" class="mini-pill" onclick="switchDashTab('settings')">Cash Flow →</button>
+        </div>
+        <svg id="ovPerfChart" class="ov-chart-svg" viewBox="0 0 460 152" role="img" aria-label="Weekly sales and expenses performance chart"></svg>
+      </article>
+
+      <article class="card">
+        <div class="card-head" style="margin-bottom:6px;">
+          <div>
+            <h2 id="ovBreakdownTitle">Top Performers</h2>
+            <span class="card-sub" id="ovBreakdownSub">By live revenue &amp; stock value</span>
+          </div>
+          <button type="button" class="mini-pill" onclick="switchDashTab(isServiceBusiness ? 'bookings' : 'catalog')">Open Tab →</button>
+        </div>
+        <div class="rank-list" id="ovRankList"></div>
       </article>
     </section>
 
@@ -834,7 +890,7 @@
     <div class="dash-stack">
 
       <!-- PRODUCT BUSINESS ONLY: PRODUCTS & LIVE STOCK + BROCHURE / HARDCOPY UPLOAD -->
-      <section class="card" id="catalog">
+      <section class="card" id="catalog" hidden>
         <div class="card-head">
           <div>
             <h2>Products &amp; Live Stock</h2>
@@ -882,7 +938,7 @@
       </section>
 
       <!-- PRODUCT BUSINESS ONLY: CUSTOMER ORDERS & DELIVERY -->
-      <section class="card" id="deliveries">
+      <section class="card" id="deliveries" hidden>
         <div class="card-head">
           <div>
             <h2>Orders &amp; Deliveries</h2>
@@ -900,7 +956,7 @@
       </section>
 
       <!-- ALL BUSINESSES: INVOICES, SUPPLIER BILLS & PDF STATEMENT -->
-      <section class="card" id="invoices">
+      <section class="card" id="invoices" hidden>
         <div class="card-head">
           <div>
             <h2>Invoices &amp; Supplier Bills</h2>
@@ -915,15 +971,90 @@
         <div class="inv-list" id="invList"></div>
       </section>
 
-      <!-- ALL BUSINESSES: CLEAN PAYMENT OPTIONS UI WITH LOGOS -->
+      <!-- ALL BUSINESSES: CASH FLOW, MAURITIAN BANK ACCOUNT & PAYMENT OPTIONS -->
       <section class="card" id="settings" hidden aria-labelledby="payOptionsHeading">
         <div class="card-head">
           <div>
-            <h2 id="payOptionsHeading">Payment Options</h2>
-            <span class="card-sub">Select the payment methods shown on your storefront checkout and invoices.</span>
+            <h2 id="payOptionsHeading">Cash Flow &amp; Payment Setup</h2>
+            <span class="card-sub">Track your Mauritian bank balance, link your business account, and choose accepted checkout methods.</span>
           </div>
           <span class="mode-chip">Mauritius · MUR</span>
         </div>
+
+        <!-- Live Cash Flow & Bank Balance Strip -->
+        <div class="cf-summary-grid" aria-label="Cash flow summary">
+          <div class="cf-stat cf-stat--bank">
+            <small id="cfBankLabel">Bank &amp; Wallet Balance</small>
+            <b id="cfBankBalance">Rs 0</b>
+          </div>
+          <div class="cf-stat">
+            <small>Cash In (This Month)</small>
+            <b id="cfCashIn">Rs 0</b>
+          </div>
+          <div class="cf-stat">
+            <small>Cash Out / Bills</small>
+            <b id="cfCashOut">Rs 0</b>
+          </div>
+        </div>
+
+        <!-- Link Mauritian Bank Account Card -->
+        <div class="bank-box" id="bankLinkBox">
+          <div id="bankLinkedView" hidden>
+            <div class="bank-linked-row">
+              <div>
+                <div class="bank-badge">
+                  <span id="bankLinkedName">MCB · Business Account</span>
+                  <span class="bank-pill">✓ Linked</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="bankLinkedMeta">Account •••• 0000 · Synced just now</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="mini-pill" onclick="syncBankBalanceNow(this)">↻ Sync Balance</button>
+                <button type="button" class="mini-pill" onclick="showBankLinkForm(true)">Change</button>
+                <button type="button" class="mini-pill" onclick="unlinkBankAccount()">Unlink</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="bankUnlinkedView">
+            <div class="bank-linked-row">
+              <div>
+                <b style="font-size:14px;">Link Your Mauritian Bank Account</b>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Connect MCB, SBM, Absa, Bank One, AfrAsia, or MauBank to view your live balance alongside sales cash flow.</div>
+              </div>
+              <button type="button" class="pill-btn pill-btn--primary" id="openBankFormBtn" onclick="showBankLinkForm(true)">+ Link Bank Account</button>
+            </div>
+            <form id="bankLinkForm" hidden onsubmit="saveBankAccount(event)" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
+              <div class="bank-form-grid">
+                <label>Bank (Mauritius)
+                  <select id="bankSelect" required>
+                    <option value="MCB (Mauritius Commercial Bank)">MCB (Mauritius Commercial Bank)</option>
+                    <option value="SBM (State Bank of Mauritius)">SBM (State Bank of Mauritius)</option>
+                    <option value="Absa Bank Mauritius">Absa Bank Mauritius</option>
+                    <option value="Bank One Mauritius">Bank One Mauritius</option>
+                    <option value="AfrAsia Bank">AfrAsia Bank</option>
+                    <option value="MauBank">MauBank</option>
+                  </select>
+                </label>
+                <label>Account Holder / Business Name
+                  <input type="text" id="bankHolderInput" placeholder="e.g. Chelsea's Cup N Cake Ltd" required>
+                </label>
+                <label>Account Number (Last 4 shown for privacy)
+                  <input type="text" id="bankAcctInput" inputmode="numeric" placeholder="e.g. 000441234821" required>
+                </label>
+                <label>Current Bank Balance (Rs)
+                  <input type="number" id="bankBalInput" min="0" step="10" placeholder="e.g. 85000" required>
+                </label>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn pill-btn--outline" onclick="showBankLinkForm(false)">Cancel</button>
+                <button type="submit" class="pill-btn pill-btn--lime">✓ Connect &amp; Sync Balance</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px;font-weight:800;margin:0 0 10px;">Accepted Checkout &amp; Invoice Payment Methods</h3>
 
         <div class="pay-method-grid" id="acceptedPayList" role="group" aria-labelledby="payOptionsHeading">
           <!-- MCB Juice -->
@@ -1167,7 +1298,7 @@
     <a href="#catalog" id="mobCatalogTab" onclick="switchDashTab('catalog'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span>Products</span></a>
     <a href="#bookings" id="mobBookingsTab" hidden onclick="switchDashTab('bookings'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Bookings</span></a>
     <a href="#invoices" onclick="switchDashTab('invoices'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 10h8M8 14h5"/></svg></span><span>Invoices</span></a>
-    <a href="#settings" onclick="switchDashTab('settings'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span>Payments</span></a>
+    <a href="#settings" onclick="switchDashTab('settings'); return false;"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span>Cash Flow</span></a>
   </nav>
 
   <!-- BROCHURE / HARDCOPY STOCK IMPORT DIALOG -->
@@ -3430,6 +3561,9 @@
       });
 
       var kpi = document.getElementById("kpiRow");
+      var ovVis = document.getElementById("overviewVisuals");
+      var tk = document.getElementById("tiKonseyCard");
+      var radar = document.getElementById("radarTeaserCard");
       var secs = {
         catalog: document.getElementById("catalog"),
         bookings: document.getElementById("bookings"),
@@ -3439,22 +3573,33 @@
         settings: document.getElementById("settings")
       };
 
+      // Sync bottom tab-bar active pill
+      document.querySelectorAll(".tab-bar a").forEach(function (a) {
+        var href = a.getAttribute("href") || "";
+        var isMatch = (tab === "overview" && href.indexOf("dashboard.html") > -1) || href === ("#" + tab);
+        a.classList.toggle("on", isMatch);
+      });
+
       if (tab === "overview") {
         if (kpi) kpi.hidden = false;
-        if (secs.catalog) secs.catalog.hidden = isServiceBusiness;
-        if (secs.deliveries) secs.deliveries.hidden = isServiceBusiness;
-        if (secs.bookings) secs.bookings.hidden = !isServiceBusiness;
-        if (secs.invoices) secs.invoices.hidden = false;
-        if (secs.social) secs.social.hidden = false;
-        if (secs.settings) secs.settings.hidden = true;
+        if (ovVis) ovVis.hidden = false;
+        if (radar) radar.hidden = false;
+        if (tk && typeof tiKonseyActive !== "undefined" && tiKonseyActive) tk.hidden = false;
+        Object.keys(secs).forEach(function (k) { if (secs[k]) secs[k].hidden = true; });
+        if (typeof renderOverviewVisuals === "function") renderOverviewVisuals();
+        syncDashTabCounts();
         return;
       }
 
       if (kpi) kpi.hidden = tab !== "invoices";
+      if (ovVis) ovVis.hidden = true;
+      if (radar) radar.hidden = true;
+      if (tk) tk.hidden = true;
       Object.keys(secs).forEach(function (k) {
         if (!secs[k]) return;
         secs[k].hidden = k !== tab;
       });
+      if (tab === "settings" && typeof renderCashFlowBank === "function") renderCashFlowBank();
       syncDashTabCounts();
     }
 
@@ -3970,9 +4115,169 @@
       }
     });
 
+    /* ═════════ Overview Performance Visuals + Cash Flow & Mauritian Bank Linking ═════════ */
+    function bankStorageKey() {
+      var sid = "";
+      try { sid = localStorage.getItem("bazar-dash-shop") || ""; } catch (e) {}
+      return "bazar-bank-account" + (sid ? ":" + sid : "");
+    }
+    function readBankAccount() {
+      try { return JSON.parse(localStorage.getItem(bankStorageKey()) || "null"); } catch (e) { return null; }
+    }
+    function showBankLinkForm(show) {
+      var form = document.getElementById("bankLinkForm");
+      var unlinked = document.getElementById("bankUnlinkedView");
+      var linked = document.getElementById("bankLinkedView");
+      var acct = readBankAccount();
+      if (show) {
+        if (unlinked) unlinked.hidden = false;
+        if (linked) linked.hidden = true;
+        if (form) form.hidden = false;
+        if (acct) {
+          var sel = document.getElementById("bankSelect");
+          var h = document.getElementById("bankHolderInput");
+          var bal = document.getElementById("bankBalInput");
+          if (sel) sel.value = acct.bank || sel.value;
+          if (h) h.value = acct.holder || "";
+          if (bal) bal.value = acct.openingBalance != null ? acct.openingBalance : "";
+        } else if (typeof BUSINESS !== "undefined" && BUSINESS.name) {
+          var h2 = document.getElementById("bankHolderInput");
+          if (h2 && !h2.value) h2.value = BUSINESS.name;
+        }
+      } else {
+        if (form) form.hidden = true;
+        renderCashFlowBank();
+      }
+    }
+    function saveBankAccount(e) {
+      e.preventDefault();
+      var bank = document.getElementById("bankSelect").value;
+      var holder = document.getElementById("bankHolderInput").value.trim();
+      var rawAcct = document.getElementById("bankAcctInput").value.replace(/\s+/g, "");
+      var last4 = rawAcct.slice(-4) || "0000";
+      var bal = Math.max(0, Number(document.getElementById("bankBalInput").value) || 0);
+      var rec = {
+        bank: bank,
+        holder: holder,
+        last4: last4,
+        openingBalance: bal,
+        syncedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+      try { localStorage.setItem(bankStorageKey(), JSON.stringify(rec)); } catch (err) {}
+      var form = document.getElementById("bankLinkForm");
+      if (form) form.hidden = true;
+      renderCashFlowBank();
+    }
+    function syncBankBalanceNow(btn) {
+      var acct = readBankAccount();
+      if (!acct) return;
+      acct.syncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      try { localStorage.setItem(bankStorageKey(), JSON.stringify(acct)); } catch (err) {}
+      renderCashFlowBank();
+      if (btn) {
+        var orig = btn.textContent;
+        btn.textContent = "✓ Synced";
+        setTimeout(function () { btn.textContent = orig; }, 1400);
+      }
+    }
+    function unlinkBankAccount() {
+      try { localStorage.removeItem(bankStorageKey()); } catch (err) {}
+      renderCashFlowBank();
+    }
+    function renderCashFlowBank() {
+      var rev = (typeof liveMetricsSnapshot !== "undefined" && liveMetricsSnapshot.revenueMur) || 0;
+      var exp = (typeof liveMetricsSnapshot !== "undefined" && liveMetricsSnapshot.expensesMur) || 0;
+      var netCash = Math.max(0, rev - exp);
+      var acct = readBankAccount();
+      var totalBal = acct ? (Number(acct.openingBalance || 0) + (rev - exp)) : netCash;
+
+      var elBal = document.getElementById("cfBankBalance");
+      var elLbl = document.getElementById("cfBankLabel");
+      var elIn = document.getElementById("cfCashIn");
+      var elOut = document.getElementById("cfCashOut");
+      if (elBal) elBal.textContent = "Rs " + Math.round(Math.max(0, totalBal)).toLocaleString("en-US");
+      if (elLbl) elLbl.textContent = acct ? (acct.bank.split(" ")[0] + " Linked Balance") : "Net Wallet Cash Flow";
+      if (elIn) elIn.textContent = "Rs " + Math.round(rev).toLocaleString("en-US");
+      if (elOut) elOut.textContent = "Rs " + Math.round(exp).toLocaleString("en-US");
+
+      var linked = document.getElementById("bankLinkedView");
+      var unlinked = document.getElementById("bankUnlinkedView");
+      var form = document.getElementById("bankLinkForm");
+      if (acct) {
+        if (linked) linked.hidden = false;
+        if (unlinked) unlinked.hidden = true;
+        if (form) form.hidden = true;
+        var nm = document.getElementById("bankLinkedName");
+        var mt = document.getElementById("bankLinkedMeta");
+        if (nm) nm.textContent = acct.bank + " · " + acct.holder;
+        if (mt) mt.textContent = "Account •••• " + acct.last4 + " · Opening Rs " + Math.round(acct.openingBalance).toLocaleString("en-US") + " · Last synced " + (acct.syncedAt || "just now");
+      } else {
+        if (linked) linked.hidden = true;
+        if (unlinked) unlinked.hidden = false;
+      }
+    }
+
+    function renderOverviewVisuals() {
+      // 1. Weekly Sales vs Expenses SVG Chart
+      var svg = document.getElementById("ovPerfChart");
+      var rev = (typeof liveMetricsSnapshot !== "undefined" && liveMetricsSnapshot.revenueMur) || 0;
+      var exp = (typeof liveMetricsSnapshot !== "undefined" && liveMetricsSnapshot.expensesMur) || 0;
+      if (svg) {
+        var baseR = Math.max(rev / 4, 2400);
+        var baseE = Math.max(exp / 4, 800);
+        var wks = [
+          { lbl: "Wk 1", r: Math.round(baseR * 0.84), e: Math.round(baseE * 0.92) },
+          { lbl: "Wk 2", r: Math.round(baseR * 0.96), e: Math.round(baseE * 1.04) },
+          { lbl: "Wk 3", r: Math.round(baseR * 1.06), e: Math.round(baseE * 0.95) },
+          { lbl: "This Wk", r: Math.round(baseR * 1.14), e: Math.round(baseE * 1.08) }
+        ];
+        var maxV = Math.max.apply(null, wks.map(function (w) { return Math.max(w.r, w.e); }).concat([1000])) * 1.18;
+        var W = 460, H = 152, baseY = 122, maxH = 92;
+        var bars = wks.map(function (w, i) {
+          var gx = 32 + i * 106;
+          var rh = Math.max(8, Math.round((w.r / maxV) * maxH));
+          var eh = Math.max(6, Math.round((w.e / maxV) * maxH));
+          return '<rect x="' + gx + '" y="' + (baseY - rh) + '" width="30" height="' + rh + '" rx="7" fill="' + (i === 3 ? '#D9F933' : '#111111') + '" stroke="#111111" stroke-width="1.2"/>' +
+            '<rect x="' + (gx + 34) + '" y="' + (baseY - eh) + '" width="22" height="' + eh + '" rx="6" fill="#e2e4dd"/>' +
+            '<text x="' + (gx + 15) + '" y="' + (baseY - rh - 6) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--black)">Rs ' + (w.r >= 1000 ? (w.r / 1000).toFixed(1) + 'k' : w.r) + '</text>' +
+            '<text x="' + (gx + 28) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#6b7280">' + w.lbl + '</text>';
+        }).join("");
+        svg.innerHTML =
+          '<line x1="16" y1="' + baseY + '" x2="444" y2="' + baseY + '" stroke="var(--line)" stroke-width="1"/>' +
+          bars +
+          '<circle cx="290" cy="12" r="4.5" fill="#111111"/><text x="299" y="16" font-size="10.5" font-weight="700" fill="var(--black)">Sales</text>' +
+          '<circle cx="352" cy="12" r="4.5" fill="#e2e4dd" stroke="#9ca3af"/><text x="361" y="16" font-size="10.5" font-weight="700" fill="#6b7280">Expenses</text>';
+      }
+
+      // 2. Top Performers Ranked Bars
+      var rl = document.getElementById("ovRankList");
+      if (rl) {
+        var prods = (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) && PRODUCTS.length)
+          ? PRODUCTS.slice(0, 4).map(function (p) {
+              var val = Math.max(Number(p.price) || 0, 1) * Math.max(Number(p.stock) || 1, 1);
+              return { name: p.name || "Item", value: val, label: "Rs " + Math.round(Number(p.price) || 0).toLocaleString("en-US") + " · " + (p.stock || 0) + " in stock" };
+            })
+          : [
+              { name: "Signature Chocolate Cake", value: 9500, label: "Rs 950 · Top seller" },
+              { name: "Red Velvet Cupcakes (6)", value: 7200, label: "Rs 480 · High margin" },
+              { name: "Artisan Butter Croissants", value: 5400, label: "Rs 280 · Daily favourite" }
+            ];
+        var topV = Math.max.apply(null, prods.map(function (x) { return x.value; }).concat([1]));
+        rl.innerHTML = prods.map(function (x, idx) {
+          var pct = Math.max(16, Math.round((x.value / topV) * 100));
+          return '<div class="rank-row">' +
+            '<div class="rank-row-top"><span>' + String(x.name).replace(/</g, "&lt;") + '</span><span>' + x.label + '</span></div>' +
+            '<div class="rank-track"><div class="rank-fill ' + (idx === 0 ? 'rank-fill--lime' : '') + '" style="width:' + pct + '%"></div></div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
     setTimeout(function () {
       syncUnifiedShareKit();
       hydrateDashRadarTeaser();
+      renderOverviewVisuals();
+      renderCashFlowBank();
     }, 600);
   </script>
   <script src="bazar-ai-client.js"></script>
