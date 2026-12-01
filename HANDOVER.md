@@ -61,7 +61,10 @@
 
 ---
 
-## 4. Latest Changes Completed (2026-12-01)
+## 4. Latest Changes Completed (2026-12-02)
+- **Phone Home-Screen PWA App Icon Switched to Official `BizConnect.` Wordmark (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
+  - Replaced the 3-ribbon wave-only PWA app icons (`maskable-512.png`, `maskable-192.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, and `public/favicon.ico`) with the cropped official **`BizConnect.`** logo wordmark (stacked `Biz` over `Connect.` with the Electric Lemon `#D9F933` map-pin `o` and dot) from `public/icons/bizconnect-logo-dark.png` centered cleanly inside the Obsidian Black (`#111111`) maskable safe zone.
+  - Added `?v=4` cache-busting across `public/manifest.webmanifest`, `src/app/layout.tsx`, and all `public/*.html` screens, and bumped `public/sw.js` to `bizconnect-v5` so phones refresh the installed app icon cleanly.
 - **Dynamic Category-Based Business Map Pins, Discovery States & Clustering (`public/map-pins.js`, `public/map.html`, `src/app/api/shops/route.ts`, `package.json`) (2026-12-01)**:
   - Installed `lucide` in `package.json` and created the reusable `public/map-pins.js` (`window.BizMapPins`) helper + high-DPI (`pixelRatio: 2`) MapLibre GL sprite generator mapping every business to a `36px × 36px` colored circular pin (white border, subtle drop shadow, centered white Lucide icon) across all 7 categories: Food/Cafes (`#F97316`), Retail/Shopping (`#3B82F6`), Beauty/Spa/Salon (`#EC4899`), Health/Wellness (`#EF4444`), Auto/Home Services (`#64748B`), Events/Entertainment (`#6366F1`), and Default/Other (`#14B8A6`).
   - Added dynamic discovery states on both MapLibre GPU `symbol` pins (`shop-pins` with `styleimagemissing` on-demand sprites + `symbol-sort-key` stacking) and HTML preview/nearby badges: Instagram-style `#E1306C` gradient ring for `hasRecentPost === true`, `1.15x` scale + top-right gold star badge for `isFeatured === true`, `100%` vs `55%` opacity for open vs. closed businesses (`isOpen`), and `1.22x` focus halo scaling when clicked/selected.

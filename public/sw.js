@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bizconnect-v4";
+const VERSION = "bizconnect-v5";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -17,9 +17,11 @@ const PRECACHE = [
   "/app.css",
   "/i18n.js",
   "/edit-text.js",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
+  "/manifest.webmanifest?v=4",
+  "/icons/icon-192.png?v=4",
+  "/icons/icon-512.png?v=4",
+  "/icons/maskable-192.png?v=4",
+  "/icons/maskable-512.png?v=4",
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
