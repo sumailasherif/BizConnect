@@ -3701,7 +3701,10 @@
             shareNumbers: true,
             business: { name: BUSINESS.name, place: BUSINESS.place, type: isServiceBusiness ? "service" : "product" },
             metrics: liveMetricsSnapshot,
-            overdueInvoices: overdue
+            overdueInvoices: overdue,
+            products: (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) ? PRODUCTS : []).slice(0, 35).map(function (p) {
+              return { id: p.id, name: String(p.name || p.title || "Item"), price: Number(p.price) || 0, stock: typeof p.stock === "number" ? p.stock : undefined, category: p.cat || p.category || "" };
+            })
           },
           fallbackText: "Summary: " + shortRs(liveMetricsSnapshot.revenueMur) + " revenue, " + shortRs(liveMetricsSnapshot.netProfitMur) + " net profit, " + shortRs(liveMetricsSnapshot.vatDueMur) + " VAT due."
         });

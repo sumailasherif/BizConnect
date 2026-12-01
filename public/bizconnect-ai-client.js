@@ -161,6 +161,13 @@
     lines.forEach(function (rawLine) {
       var line = rawLine.trim();
       if (!line) return;
+      // Skip markdown table divider rows (e.g. |---|---|)
+      if (/^\|?[\s:-]+\|[\s|:-]*$/.test(line)) return;
+      // Convert markdown table rows (| a | b |) into clean readable lines
+      if (line.indexOf("|") === 0 && line.lastIndexOf("|") > 0) {
+        line = line.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }).filter(Boolean).join(" · ");
+        if (!line) return;
+      }
       // Render markdown headings cleanly as bold section headers
       var isHeading = /^#{1,4}\s+/.test(line);
       if (isHeading) {
@@ -310,7 +317,7 @@
         if (step.done) break;
         buf += decoder.decode(step.value, { stream: true });
 
-        var blocks = buf.split("\n\n");
+        var blocks = buf.split(/\r?\n\r?\n/);
         buf = blocks.pop() || "";
 
         blocks.forEach(function (blk) {

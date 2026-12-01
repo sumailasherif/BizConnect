@@ -271,11 +271,24 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Pro
   }
 }
 
+let cachedCataloguePromise: Promise<{
+  dbShops: Shop[];
+  dbCategories: Category[];
+}> | null = null;
+let cachedCatalogueAt = 0;
+const CATALOGUE_CACHE_TTL_MS = 60_000;
+
 async function fetchSupabaseShopsAndCategories(): Promise<{
   dbShops: Shop[];
   dbCategories: Category[];
 }> {
-  return withTimeout(
+  const now = Date.now();
+  if (cachedCataloguePromise && now - cachedCatalogueAt < CATALOGUE_CACHE_TTL_MS) {
+    return cachedCataloguePromise;
+  }
+
+  cachedCatalogueAt = now;
+  cachedCataloguePromise = withTimeout(
     (async () => {
       const admin = createAdminClient();
       const [shopsRes, catsRes] = await Promise.all([
@@ -296,6 +309,8 @@ async function fetchSupabaseShopsAndCategories(): Promise<{
     2400,
     { dbShops: [], dbCategories: [] },
   );
+
+  return cachedCataloguePromise;
 }
 
 interface UnifiedShopRecord {
