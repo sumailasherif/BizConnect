@@ -916,7 +916,7 @@
       </section>
 
       <!-- ALL BUSINESSES: CLEAN PAYMENT OPTIONS UI WITH LOGOS -->
-      <section class="card" id="settings" aria-labelledby="payOptionsHeading">
+      <section class="card" id="settings" hidden aria-labelledby="payOptionsHeading">
         <div class="card-head">
           <div>
             <h2 id="payOptionsHeading">Payment Options</h2>
@@ -3445,7 +3445,7 @@
         if (secs.bookings) secs.bookings.hidden = !isServiceBusiness;
         if (secs.invoices) secs.invoices.hidden = false;
         if (secs.social) secs.social.hidden = false;
-        if (secs.settings) secs.settings.hidden = false;
+        if (secs.settings) secs.settings.hidden = true;
         return;
       }
 
