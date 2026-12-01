@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Dashboard Header Cleanup (`public/dashboard.html`) (2026-12-01)**:
+  - Removed the circular hamburger menu (`#drawerBtn`) and robot AI (`Koudeme`) `.icon-btn` buttons from the top-right app bar on `dashboard.html` (Koudeme remains accessible via the bottom-right `.ai-launch` pill).
 - **Unified Storefront, AI Kreol Reply Drafter, Tax Invoice-to-Stock & Predictive Price Radar (`src/app/api/ai/price-radar/route.ts`, `src/app/api/ai/reply/route.ts`, `public/insights.html`, `public/dashboard.html`) (2026-12-01)**:
   - **Predictive Revenue Forecast & Local Rival Price Radar (`POST /api/ai/price-radar`, `public/insights.html`, `public/dashboard.html`)**: Added a 30-day revenue projection SVG chart (actual solid line + projected dashed trend with Mauritius payday/weekend uplift), a **Local Mauritius Rival Price Radar** comparing seller SKUs against Supabase `products` & local benchmarks (`Below Rivals` / `Sweet Spot ✓` / `Above Rivals`), a **Data Quality & Catalogue Health** score, and a compact preview card on `dashboard.html` linking to `insights.html#radar`. Every recommendation shows a **`Why:`** explanation and a **1-tap seller sign-off** button (`✓ Sign Off · Set Rs ...`) that updates local catalogue prices immediately.
   - **AI Kreol Customer Reply Drafter (`POST /api/ai/reply`, `public/dashboard.html`)**: Added an additive panel inside the `Facebook & WhatsApp` tab with sample Mauritian Kreol/FR customer messages, a `Kreol Morisien | Français | English` language toggle, DeepSeek + local fallback drafting grounded in live stock/prices/delivery, a **`Why:`** explanation + verified fact chips, and **1-tap `✓ Sign Off & Send on WhatsApp`**.
