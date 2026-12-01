@@ -78,22 +78,6 @@ main { padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 28px)
 .tab-bar a.on .pill { background: var(--lime); color: #0e0e0c; transform: translateY(-1px); }
 .tab-bar svg { width: 20px; height: 20px; }
 
-/* Small Orders quick-icon directly below the profile picture */
-.profile-stack { position: relative; }
-.profile-orders-btn {
-  position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); z-index: 25;
-  width: 28px; height: 28px; border-radius: 999px;
-  background: var(--card); color: var(--black); border: 1.5px solid var(--line);
-  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.14);
-  display: grid; place-items: center; cursor: pointer; text-decoration: none;
-  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
-}
-.profile-orders-btn svg { width: 14px; height: 14px; display: block; }
-.profile-orders-btn:hover, .profile-orders-btn:focus-visible {
-  background: #D9F933; color: #111111; border-color: #111111;
-  transform: translateX(-50%) scale(1.06);
-}
-
 /* ───── TABLET & LAPTOP: Segmented Pill Button Tabs + Floating Bottom App Dock ───── */
 @media (min-width: 48em) {
   .top-nav {

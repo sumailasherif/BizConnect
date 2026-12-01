@@ -117,6 +117,127 @@ const UNCLAIMED_COVER_OVERRIDES: Record<string, string> = {
   "sims-hair-beauty": "/photos/cat-beauty-wellness.avif",
 };
 
+/** Smart cover photo resolver for unclaimed/directory listings across all 2,600+ Mauritian businesses.
+ *  Never overrides a real merchant's custom uploaded cover photo. */
+function pickByHash(seed: string, list: string[]): string {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return list[h % list.length];
+}
+
+function resolveShopCoverUrl(
+  shop: {
+    slug?: string | null;
+    name?: string | null;
+    description?: string | null;
+    cover_url?: string | null;
+    owner_id?: string | null;
+  },
+  cat: string,
+  categorySlug?: string | null,
+): string | null {
+  // Always keep a real shop owner's uploaded cover photo
+  if (shop.owner_id && shop.cover_url) return shop.cover_url;
+
+  const slug = String(shop.slug ?? "").toLowerCase();
+  if (UNCLAIMED_COVER_OVERRIDES[slug]) return UNCLAIMED_COVER_OVERRIDES[slug];
+
+  const text = `${shop.name ?? ""} ${slug} ${categorySlug ?? ""} ${shop.description ?? ""}`.toLowerCase();
+
+  // 1. Gyms & Fitness
+  if (/\bgym\b|fitness|crossfit|workout|pilates|yoga|bodybuild|martial|boxing|athletic|sport\s*club/.test(text)) {
+    return "/photos/shop-gym.jpg";
+  }
+  // 2. Massage & Wellness Spas
+  if (/massage|spa\b|wellness|hammam|reflexolog|aromatherap|ayurved|thai\s*spa|relax/.test(text)) {
+    return "/photos/shop-massage-spa.jpg";
+  }
+  // 3. Beauty, Hair, Barbers & Nails
+  if (/hair|coiff|barber|salon|nail|beauty|beaut[eé]|esth[eé]t|brow|lash|makeup|manicur|pedicur/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-beauty-wellness.avif", "/photos/cat-beauty.jpg", "/photos/shop-salons-1.jpg", "/photos/shop-salons-2.jpg"]);
+  }
+  // 4. Pizza & Italian
+  if (/pizza|pizzeria|pasta|trattoria|italian/.test(text)) {
+    return "/photos/shop-pizza.jpg";
+  }
+  // 5. Cakes, Bakeries & Patisserie
+  if (/cake|patisser|p[aâ]tisser|cupcake|bakery|boulanger|pastry|dessert|donut|waffle|macaron|sweet|gateau|g[aâ]teau|croissant/.test(text)) {
+    return pickByHash(slug, ["/photos/shop-chelseas.jpg", "/photos/prod-cake.jpg", "/photos/shop-le-fournil.jpg", "/photos/prod-croissant.jpg"]);
+  }
+  // 6. Coffee, Cafés & Drinks
+  if (/coffee|caf[eé]|espresso|latte|tea\b|boba|bubble|juice|smoothie|roast/.test(text)) {
+    return pickByHash(slug, ["/photos/shop-dodo-cafe.jpg", "/photos/prod-coffee.jpg"]);
+  }
+  // 7. Burgers, Grill, BBQ, Tacos, Fast Food & Snacks
+  if (/burger|grill|bbq|barbecue|chicken|kebab|taco|fast\s*food|snack|wings|steak|rotisser|fries|shawarma/.test(text)) {
+    return "/photos/shop-grill-burgers.jpg";
+  }
+  // 8. Catering & Events Food
+  if (/cater|traiteur|banquet|buffet/.test(text)) {
+    return pickByHash(slug, ["/photos/shop-catering-buffet.jpg", "/photos/shop-catering-feast.jpg"]);
+  }
+  // 9. Mauritian / Asian / Restaurant Cuisine (Boulette, Noodles, Briani, Curry, Dholl Puri, Restaurant)
+  if (/restaurant|boulette|noodle|mine\b|briani|biryani|curry|dholl|roti|farata|samosa|samoussa|seafood|sushi|chinese|indian|kitchen|bistro|food|eat|dining|halal|table/.test(text)) {
+    return pickByHash(slug, ["/photos/shop-catering-feast.jpg", "/photos/shop-grill-burgers.jpg", "/photos/shop-catering-buffet.jpg"]);
+  }
+  // 10. Florists & Floral Events
+  if (/flor|flower|bloom|bouquet|fleur/.test(text)) {
+    return "/photos/shop-floral-events.jpg";
+  }
+  // 11. Soap, Candles & Skincare
+  if (/soap|savon|candle|bougie|skincare|cosmetic/.test(text)) {
+    return pickByHash(slug, ["/photos/prod-soap.jpg", "/photos/shop-skincare-flatlay.jpg"]);
+  }
+  // 12. Jewellery & Watches
+  if (/jewel|bijou|gold|silver|diamond|watch|horlog/.test(text)) {
+    return "/photos/prod-earrings.jpg";
+  }
+  // 13. Auto Repair, Garage, Tyres, Panel Beating & Car Wash
+  if (/auto|garage|mechanic|tyre|tire|panel|paint|car\s*wash|detailing|motor|brake|exhaust|windscreen/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-auto-transport.avif", "/photos/shop-auto-repair.jpg"]);
+  }
+  // 14. Taxis, Transfers & Car Rentals
+  if (/taxi|transfer|shuttle|tour\b|excursion/.test(text)) {
+    return "/photos/shop-taxi-mu.jpg";
+  }
+  if (/car\s*rent|rental|hire/.test(text)) {
+    return "/photos/shop-car-rental-mu.jpg";
+  }
+  // 15. Plumbing, Electrical, AC & Home Repairs
+  if (/plumb|electr|aircon|\bac\b|handyman|repair|fix|locksmith|clean|pest|cctv|alarm|security|roof|paint/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-repairs.jpg", "/photos/cat-repairs-home.jpg"]);
+  }
+  // 16. Phones, Computers & Electronics
+  if (/phone|mobile|iphone|samsung|laptop|computer|pc\b|tech|electronic|digital|gadget|camera|audio|it\b/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-phones-tech.jpg", "/photos/shop-tech-hub.jpg", "/photos/shop-phones-2.jpg"]);
+  }
+  // 17. Fashion, Boutiques & Tailoring
+  if (/fashion|boutique|cloth|tailor|dress|wear|shirt|shoe|bag|textile|apparel|lingerie|garment/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-fashion-boutique.jpg", "/photos/cat-fashion.jpg", "/photos/shop-fashion-1.jpg"]);
+  }
+  // 18. Furniture, Home & Living
+  if (/sofa|furniture|meuble|decor|home|living|curtain|bedding|mattress|kitchenware|garden|hardware|quincailler|bricolage|shade|blind/.test(text)) {
+    return pickByHash(slug, ["/photos/shop-home-1.jpg", "/photos/cat-home-living.jpg"]);
+  }
+  // 19. Artisan, Crafts & Gifts
+  if (/craft|artisan|handmade|gift|souvenir|art\b|ceramic|pottery|wood/.test(text)) {
+    return pickByHash(slug, ["/photos/cat-artisan-gifts.jpg", "/photos/cat-crafts.jpg"]);
+  }
+
+  // Category-level fallback so no shop gets a poor or unrelated cover
+  const byCat: Record<string, string> = {
+    food: "/photos/shop-catering-feast.jpg",
+    fashion: "/photos/cat-fashion-boutique.jpg",
+    salons: "/photos/cat-beauty-wellness.avif",
+    artisan: "/photos/cat-artisan-gifts.jpg",
+    phones: "/photos/cat-phones-tech.jpg",
+    home: "/photos/cat-home-living.jpg",
+    services: "/photos/cat-repairs.jpg",
+    auto: "/photos/cat-auto-transport.avif",
+  };
+  return byCat[cat] || shop.cover_url || "/photos/cat-artisan-gifts.jpg";
+}
+
 /** Home/map unified 8-category key from the database category slug and shop metadata. */
 function homeCategory(
   slug: string | null | undefined,
@@ -126,9 +247,11 @@ function homeCategory(
 ): string {
   const s = (slug ?? "").toLowerCase();
   const ident = `${shopSlug ?? ""} ${shopName ?? ""}`.toLowerCase();
-  if (/auto|garage|panel|paint|taxi|rental|car|vehicle|transport/.test(ident)) return "auto";
+  if (/auto|garage|panel|paint|taxi|rental|car|vehicle|transport|tyre|tire|mechanic/.test(ident)) return "auto";
+  if (/\bgym\b|fitness|crossfit|pilates|yoga|massage|spa\b|wellness|hair|coiff|barber|salon|nail|beauty|beaut[eé]|esth[eé]t/.test(ident)) return "salons";
+  if (/pizza|cake|patisser|p[aâ]tisser|bakery|boulanger|burger|grill|bbq|cater|traiteur|restaurant|boulette|noodle|briani|biryani|curry|dholl|roti|snack|coffee|caf[eé]|food|bistro|kitchen|sushi/.test(ident)) return "food";
   if (/cake|baker|food|cater|snack|restaurant|cafe|coffee/.test(s)) return "food";
-  if (/hair|beauty|salon|spa|barber|wellness/.test(s)) {
+  if (/hair|beauty|salon|spa|barber|wellness|gym|fitness|massage/.test(s)) {
     if (/soap|candle/.test(ident)) return "artisan";
     return "salons";
   }
@@ -231,7 +354,7 @@ export async function GET() {
           phone: shop.phone ?? shop.whatsapp_phone ?? null,
           whatsappPhone: shop.whatsapp_phone,
           logoUrl: shop.logo_url,
-          coverUrl: (!shop.owner_id && UNCLAIMED_COVER_OVERRIDES[String(shop.slug ?? "").toLowerCase()]) || shop.cover_url,
+          coverUrl: resolveShopCoverUrl(shop, cat, category?.slug),
           verified: shop.verification_status === "verified",
           unclaimed: !shop.owner_id,
           rating: Number(shop.rating_avg) > 0 ? Number(shop.rating_avg).toFixed(1) : null,
