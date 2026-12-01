@@ -915,30 +915,7 @@
       width: 40px; height: 40px; border-radius: 999px; background: var(--lime); color: #0e0e0c; font-weight: 800; display: grid; place-items: center;
     }
 
-    /* ───── 7. MAURITIUS STOREFRONT GALLERY + GET STARTED CTA CARD ───── */
-    .market-gallery-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px;
-    }
-    .market-gallery {
-      display: grid; grid-template-columns: 1fr; gap: 14px;
-    }
-    @media (min-width: 640px) { .market-gallery { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .market-gallery { grid-template-columns: repeat(4, 1fr); } }
-    .mg-card {
-      position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3;
-      border: 1px solid var(--line); background: #f3f4f6; display: block;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .mg-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12); }
-    .mg-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-    .mg-card:hover img { transform: scale(1.05); }
-    .mg-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(17, 24, 39, 0.84) 0%, transparent 60%);
-    }
-    .mg-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; color: #ffffff; }
-    .mg-cap b { display: block; font-size: 14px; font-weight: 800; }
-    .mg-cap span { font-size: 11.5px; color: var(--lime); font-weight: 700; }
+    /* ───── 7. GET STARTED CTA CARD ───── */
 
     .cta-card {
       background: linear-gradient(135deg, #f3f4f6 0%, #f9fafb 60%, #ecfccb 100%);
@@ -1183,36 +1160,6 @@
 
       <div class="hero-right">
         <img src="photos/hero-shopper-light.jpg?v=2" alt="Mauritius shopping and business app" class="hero-slide-layer on" onerror="this.src='photos/shop-chelseas.jpg'">
-      </div>
-    </section>
-
-    <!-- 2. MERGED 4-CARD MAURITIUS STOREFRONTS & CATEGORIES STRIP -->
-    <section class="sec-block" aria-label="Real Mauritian storefronts and categories">
-      <div class="market-gallery-head">
-        <div>
-          <span class="sec-pill">Mauritius Marketplace</span>
-          <h2 class="t-h2" style="margin-top:8px;">Real Mauritian storefronts &amp; categories</h2>
-        </div>
-        <a href="index.html" class="more">View all 55+ shops →</a>
-      </div>
-
-      <div class="market-gallery">
-        <a href="/s/bookcourt" class="mg-card reveal reveal-d1" data-reveal>
-          <img src="photos/shop-bookcourt.jpg" alt="Bookcourt Caudan Waterfront">
-          <div class="mg-cap"><b>Bookcourt · Le Caudan</b><span>Port Louis · Books &amp; Stationery</span></div>
-        </a>
-        <a href="/s/artisan" class="mg-card reveal reveal-d2" data-reveal>
-          <img src="photos/shop-dodo-cafe.jpg" alt="Artisan Coffee Bagatelle">
-          <div class="mg-cap"><b>Artisan Coffee · Bagatelle</b><span>Moka · Café &amp; Bakery</span></div>
-        </a>
-        <a href="/s/chelseas" class="mg-card reveal reveal-d3" data-reveal>
-          <img src="photos/shop-chelseas.jpg" alt="Chelsea's Cup N Cake">
-          <div class="mg-cap"><b>Chelsea's Cup N Cake</b><span>Curepipe · Cakes &amp; Food</span></div>
-        </a>
-        <a href="index.html?cat=services" class="mg-card reveal reveal-d3" data-reveal>
-          <img src="photos/cat-beauty.jpg" alt="Salons, Spas and Home Services">
-          <div class="mg-cap"><b>Salons, Spas &amp; Pros</b><span>2-Step Date &amp; Time Booking</span></div>
-        </a>
       </div>
     </section>
 
