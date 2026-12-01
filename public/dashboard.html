@@ -3629,6 +3629,11 @@
       if (me.error === "notConfigured") {
         try { localStorage.removeItem("bazar-dash-shop"); } catch (e) {}
         demoNotice();
+        if (typeof applyBizAiAvatar === "function") {
+          var localAv = "";
+          try { localAv = localStorage.getItem("bazar-avatar") || ""; } catch (e) {}
+          applyBizAiAvatar(localAv, BUSINESS.name);
+        }
         if (window.BazarWelcome) window.BazarWelcome.init({ role: "business", name: BUSINESS.name });
         dashMain.style.visibility = "";
         openTabFromHash();
@@ -3644,6 +3649,11 @@
       document.getElementById("profileName").textContent = s.name;
       document.getElementById("profilePlace").textContent = place + " · " + (STATUS_NAMES[s.verification_status] || "");
       document.getElementById("profileAv").textContent = s.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+      if (typeof applyBizAiAvatar === "function") {
+        var bizLogo = (s && s.logo_url) || (me.profile && me.profile.avatar_url) || "";
+        if (!bizLogo) { try { bizLogo = localStorage.getItem("bazar-avatar") || ""; } catch (e) {} }
+        applyBizAiAvatar(bizLogo, s.name);
+      }
       var pubLink = document.getElementById("viewPublicShopLink");
       if (pubLink && s.slug) pubLink.href = "/s/" + encodeURIComponent(s.slug);
       goLive(s);
@@ -3931,6 +3941,34 @@
         })
         .catch(function () {});
     }
+
+    function applyBizAiAvatar(logoUrl, shopName) {
+      var clean = typeof logoUrl === "string" ? logoUrl.trim() : "";
+      var safe = /^(https?:\/\/|\/|data:image\/)/i.test(clean) ? clean : "";
+      document.querySelectorAll("#bizAiLaunch .ai-orb, #bizAiDialog .ai-orb").forEach(function (orb) {
+        if (!safe) {
+          orb.classList.remove("ai-orb--logo");
+          orb.textContent = "";
+          return;
+        }
+        orb.classList.add("ai-orb--logo");
+        orb.textContent = "";
+        var img = document.createElement("img");
+        img.src = safe;
+        img.alt = (shopName || "Business") + " logo";
+        img.onerror = function () {
+          orb.classList.remove("ai-orb--logo");
+          orb.textContent = "";
+        };
+        orb.appendChild(img);
+      });
+    }
+
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === "bazar-avatar" && !(LIVE_SHOP && LIVE_SHOP.logo_url)) {
+        applyBizAiAvatar(ev.newValue || "", BUSINESS.name);
+      }
+    });
 
     setTimeout(function () {
       syncUnifiedShareKit();

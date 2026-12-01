@@ -169,6 +169,10 @@ dialog.ai-sheet[open]::backdrop {
   animation: aiOrbSpin 5s linear infinite reverse;
 }
 .ai-orb--sm { width: 30px; box-shadow: 0 0 14px rgba(59, 130, 246, 0.6); }
+.ai-orb--logo { background: #ffffff; }
+.ai-orb--logo::before,
+.ai-orb--logo::after { display: none; }
+.ai-orb--logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @keyframes aiOrbSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ai-orb::before, .ai-orb::after { animation: none; } }
 :root[data-motion="reduce"] .ai-orb::before,
