@@ -346,6 +346,64 @@
       .nearby { flex-direction: column; overflow-y: auto; overflow-x: hidden; flex: 1; padding-right: 4px; }
       .near-chip { width: 100%; border-radius: 16px; }
       .near-chip .km { margin-left: auto; }
+      .nav-banner { margin-left: 376px; }
+      .map-main.live-nav-mode .nav-banner { margin-left: auto; margin-right: auto; }
+      .map-main.live-nav-mode .map-bottom {
+        top: auto; bottom: 16px; left: 50%; right: auto; transform: translateX(-50%); width: min(92vw, 480px);
+      }
+    }
+
+    /* ───── LIVE NAVIGATION MODE: hide big popup & clutter so full map is usable on phone & desktop ───── */
+    .map-main.live-nav-mode .map-top-row,
+    .map-main.live-nav-mode .map-cats,
+    .map-main.live-nav-mode .top-mode-bar,
+    .map-main.live-nav-mode .nearby {
+      display: none !important;
+    }
+    .map-main.live-nav-mode .nav-banner {
+      width: 100%; max-width: 560px; margin: 0 auto;
+    }
+    .live-nav-bar {
+      display: none; align-items: center; gap: 10px;
+      background: #111111; color: #FFFFFF; border: 1.5px solid #D9F933;
+      border-radius: 18px; padding: 10px 12px;
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.42);
+      pointer-events: auto; width: 100%;
+    }
+    .map-main.live-nav-mode .live-nav-bar { display: flex; }
+    .live-nav-dot {
+      width: 10px; height: 10px; border-radius: 999px; flex: none;
+      background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+      animation: livePulse 1.6s ease-out infinite;
+    }
+    .live-nav-info { flex: 1; min-width: 0; }
+    .live-nav-dest {
+      font-size: 13.5px; font-weight: 800; color: #FFFFFF;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .live-nav-eta {
+      font-size: 12px; font-weight: 700; color: #D9F933; margin-top: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .live-nav-btns { display: flex; align-items: center; gap: 6px; flex: none; }
+    .live-nav-btn {
+      min-height: 36px; padding: 0 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .live-nav-btn.recenter-needed {
+      background: #D9F933; color: #111111; border-color: #D9F933;
+    }
+    .live-nav-stop {
+      min-height: 36px; padding: 0 13px; border-radius: 999px;
+      background: #EF4444; color: #FFFFFF; border: 0;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    /* On phones, make the place card scrollable if opened via Details during live mode */
+    @media (max-width: 79.99em) {
+      .place { max-height: 62dvh; overflow-y: auto; }
     }
 
     @keyframes placeSlideUp {
@@ -417,7 +475,7 @@
     </div>
   </header>
 
-  <main class="map-main">
+  <main class="map-main" id="mapMain">
     <div id="map" role="region" aria-label="Map of businesses"></div>
 
     <!-- TOP: Current location input + GPS button + inclusive category filter -->
@@ -491,7 +549,7 @@
             <div class="place-meta" id="placeMeta"></div>
             <div class="place-badges" id="placeBadges"></div>
           </div>
-          <button type="button" class="place-close" aria-label="Close" onclick="clearSelection()">
+          <button type="button" class="place-close" aria-label="Close" onclick="onPlaceCloseClick()">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </div>
@@ -557,6 +615,19 @@
           <a href="/s/chelseas" class="btn btn-lime" id="openShopLink">Open Shop ↗</a>
         </div>
       </section>
+
+      <div class="live-nav-bar" id="liveNavBar" role="region" aria-label="Active live navigation">
+        <span class="live-nav-dot" aria-hidden="true"></span>
+        <div class="live-nav-info">
+          <div class="live-nav-dest" id="liveNavDest">Navigating…</div>
+          <div class="live-nav-eta" id="liveNavEta">Live GPS active</div>
+        </div>
+        <div class="live-nav-btns">
+          <button type="button" class="live-nav-btn" id="liveRecenterBtn" onclick="recenterLiveNav()" aria-label="Recenter on live location" title="Recenter on my location">⌖</button>
+          <button type="button" class="live-nav-btn" id="liveDetailsBtn" onclick="toggleLiveDetails()">Details</button>
+          <button type="button" class="live-nav-stop" onclick="stopActiveNavigation()">Stop</button>
+        </div>
+      </div>
 
       <div class="nearby" id="nearby" role="list" aria-label="Businesses on the map"></div>
     </div>
@@ -1305,8 +1376,19 @@
       calculateAllModesAndDraw();
     }
 
+    function onPlaceCloseClick() {
+      if (liveActive || simActive) {
+        document.getElementById("place").classList.remove("show");
+        var detBtn = document.getElementById("liveDetailsBtn");
+        if (detBtn) detBtn.textContent = "Details";
+        return;
+      }
+      clearSelection();
+    }
+
     function clearSelection() {
       stopLiveRouting();
+      stopSimulation();
       selected = null;
       document.getElementById("place").classList.remove("show");
       refreshShopGeoJsonSource();
@@ -1365,6 +1447,13 @@
         var arrive = new Date(now.getTime() + Math.round(chosen.durationSec * 1000));
         etaEl.textContent = (liveActive ? "Live Route: " : "Leaving now: ") + fmtClock(now) + " to " + fmtClock(arrive);
         distEl.textContent = fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
+      }
+      var navDest = document.getElementById("liveNavDest");
+      var navEta = document.getElementById("liveNavEta");
+      if (navDest && selected) navDest.textContent = selected.custom ? "Dropped pin" : selected.name;
+      if (navEta && chosen) {
+        var arr = new Date(Date.now() + Math.round(chosen.durationSec * 1000));
+        navEta.textContent = (simActive ? "SIM · " : "LIVE · ") + fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm) + " · ETA " + fmtClock(arr);
       }
     }
 
@@ -1589,15 +1678,65 @@
       }
     }
 
-    function followCamera(pos, headingDeg) {
-      placeMeMarker(headingDeg);
+    var liveFollowPaused = false;
+    map.on("dragstart", function () {
       if (liveActive || simActive) {
+        liveFollowPaused = true;
+        var rc = document.getElementById("liveRecenterBtn");
+        if (rc) rc.classList.add("recenter-needed");
+      }
+    });
+
+    function syncLiveNavUi() {
+      var active = Boolean(liveActive || simActive);
+      var main = document.getElementById("mapMain");
+      if (main) main.classList.toggle("live-nav-mode", active);
+      var placeEl = document.getElementById("place");
+      if (active && placeEl) {
+        placeEl.classList.remove("show");
+      } else if (!active && selected && placeEl) {
+        placeEl.classList.add("show");
+      }
+      var detBtn = document.getElementById("liveDetailsBtn");
+      if (detBtn) detBtn.textContent = "Details";
+      var rc = document.getElementById("liveRecenterBtn");
+      if (rc) rc.classList.toggle("recenter-needed", active && liveFollowPaused);
+      if (selected && cachedModes[activeTravelMode]) {
+        updateRouteSummaryBar(cachedModes[activeTravelMode]);
+      }
+      setTimeout(function () { if (map && map.resize) map.resize(); }, 80);
+    }
+
+    function toggleLiveDetails() {
+      var placeEl = document.getElementById("place");
+      var detBtn = document.getElementById("liveDetailsBtn");
+      if (!placeEl) return;
+      var willShow = !placeEl.classList.contains("show");
+      placeEl.classList.toggle("show", willShow);
+      if (detBtn) detBtn.textContent = willShow ? "Hide" : "Details";
+    }
+
+    function recenterLiveNav() {
+      liveFollowPaused = false;
+      var rc = document.getElementById("liveRecenterBtn");
+      if (rc) rc.classList.remove("recenter-needed");
+      if (me) followCamera(me, currentHeading, true);
+    }
+
+    function stopActiveNavigation() {
+      if (liveActive) stopLiveRouting();
+      if (simActive) stopSimulation();
+    }
+
+    function followCamera(pos, headingDeg, forceNow) {
+      placeMeMarker(headingDeg);
+      if ((liveActive || simActive) && (!liveFollowPaused || forceNow)) {
         map.easeTo({
           center: [pos.lng, pos.lat],
-          pitch: 55,
+          pitch: 52,
           zoom: 17,
           bearing: typeof headingDeg === "number" ? headingDeg : currentHeading,
-          duration: 650
+          duration: 600
         });
       }
     }
@@ -1622,9 +1761,11 @@
       if (sBtn) sBtn.classList.remove("btn-sim-on");
       if (sLbl) sLbl.textContent = "▶ Simulate Trip";
       if (!liveActive) {
+        liveFollowPaused = false;
         placeMeMarker();
         map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
       }
+      syncLiveNavUi();
     }
 
     function toggleSimulateTrip() {
@@ -1638,12 +1779,14 @@
 
       if (liveActive) stopLiveRouting();
       simActive = true;
+      liveFollowPaused = false;
       currentStepIdx = 0;
       lastSpokenStepIdx = -1;
       var sBtn = document.getElementById("simBtn");
       var sLbl = document.getElementById("simBtnLabel");
       if (sBtn) sBtn.classList.add("btn-sim-on");
       if (sLbl) sLbl.textContent = "■ Stop Sim";
+      syncLiveNavUi();
 
       // Densify coordinates so indoor simulation moves smoothly step-by-step
       var raw = chosen.geometry.coordinates;
@@ -1711,6 +1854,7 @@
       if (btn) btn.classList.remove("btn-live-on");
       if (lbl) lbl.textContent = "Start Live Route";
       if (!simActive) {
+        liveFollowPaused = false;
         placeMeMarker();
         map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
       }
@@ -1718,6 +1862,7 @@
         updateRouteSummaryBar(cachedModes[activeTravelMode]);
         updateRouteEtaMarker(lastRouteGeometry, cachedModes[activeTravelMode]);
       }
+      syncLiveNavUi();
     }
 
     function toggleLiveRouting() {
@@ -1728,13 +1873,16 @@
       if (!selected) return;
       if (simActive) stopSimulation();
       liveActive = true;
+      liveFollowPaused = false;
       currentStepIdx = 0;
       lastSpokenStepIdx = -1;
       var btn = document.getElementById("routeBtn");
       var lbl = document.getElementById("routeBtnLabel");
       if (btn) btn.classList.add("btn-live-on");
       if (lbl) lbl.textContent = "Live Routing On (Stop)";
-      placeMeMarker(currentHeading);
+      syncLiveNavUi();
+      if (me) followCamera(me, currentHeading, true);
+      else placeMeMarker(currentHeading);
 
       calculateAllModesAndDraw();
       if (cachedModes[activeTravelMode]) {
@@ -1749,6 +1897,8 @@
 
       if (!("geolocation" in navigator)) {
         document.getElementById("distNote").textContent = "Live route active from " + meLabel + ".";
+        var nextEl = document.getElementById("navTurnNext");
+        if (nextEl) nextEl.textContent = "GPS unavailable — tap Details → Simulate Trip";
         return;
       }
       document.getElementById("distNote").textContent = "Live GPS routing active. Updating route & ETA as you move...";
@@ -1771,10 +1921,15 @@
           lastLiveFetchPos = nextPos;
           calculateAllModesAndDraw();
         }
-      }, function () {
+      }, function (err) {
         if (!liveActive) return;
-        document.getElementById("distNote").textContent = "Live route active from " + meLabel + " (use Simulate Trip to demo indoors).";
-      }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
+        var msg = (err && err.code === 1)
+          ? "Location permission denied — enable GPS in browser settings or tap Details → Simulate Trip."
+          : "Waiting for GPS signal (HTTPS required on phones) — tap Details → Simulate Trip to preview.";
+        document.getElementById("distNote").textContent = msg;
+        var nextEl = document.getElementById("navTurnNext");
+        if (nextEl) nextEl.textContent = msg;
+      }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 25000 });
     }
 
     function calculateAllModesAndDraw() {
