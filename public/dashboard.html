@@ -547,12 +547,29 @@
     .radar-teaser {
       margin-bottom: 14px; padding: 14px 16px; border-radius: 18px;
       background: var(--card); border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .radar-teaser-left { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1; }
+    .radar-teaser-left { display: flex; flex-direction: column; gap: 4px; min-width: 220px; flex: 1; }
     .radar-teaser-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--lime-ink); }
     .radar-teaser b { font-size: 15px; letter-spacing: -0.015em; }
-    .radar-teaser span.sub { font-size: 12.5px; color: var(--muted); }
+    .radar-teaser span.sub { font-size: 12px; color: var(--muted); }
+    .radar-mini-stats {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .radar-stat-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--cream); border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 700; color: var(--black);
+      font-family: var(--font-mono, monospace);
+    }
+    .radar-stat-chip--up {
+      background: #ecfdf5; border-color: #a7f3d0; color: #065f46;
+    }
+    .radar-spark-box {
+      display: flex; align-items: center; gap: 10px; flex: none;
+    }
+    .radar-spark-svg { width: 78px; height: 38px; display: block; flex: none; }
     .share-kit-box, .ai-reply-box {
       margin-top: 16px; padding: 16px; border-radius: 16px;
       background: var(--cream); border: 1px solid var(--line);
@@ -949,14 +966,24 @@
       </div>
     </section>
 
-    <!-- PREDICTIVE REVENUE & RIVAL PRICE RADAR PREVIEW (Links to full interactive view in insights.html) -->
+    <!-- PREDICTIVE REVENUE & RIVAL PRICE RADAR PREVIEW (Compact sparkline + mini stats) -->
     <section class="radar-teaser" id="radarTeaserCard" aria-label="Predictive revenue and rival price radar">
       <div class="radar-teaser-left">
         <span class="radar-teaser-kicker">Predictive &amp; Price Radar · Mauritius</span>
         <b id="dashRadarHeadline">30-Day Revenue Forecast &amp; Local Rival Benchmarks</b>
-        <span class="sub" id="dashRadarSub">See projected revenue trends, compare your prices against nearby Mauritian rivals, and sign off changes in 1 tap.</span>
+        <div class="radar-mini-stats" id="dashRadarStats">
+          <span class="radar-stat-chip radar-stat-chip--up" id="dashStatForecast">↗ +12% 30d</span>
+          <span class="radar-stat-chip" id="dashStatRivals">Comparing local rivals…</span>
+          <span class="radar-stat-chip" id="dashStatTopItem">Checking prices…</span>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="radar-spark-box">
+        <svg class="radar-spark-svg" viewBox="0 0 84 40" fill="none" aria-hidden="true">
+          <path d="M4 34 L18 24 L25 28 L39 17 L47 21 L62 11 L77 4" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 4 L77 4 L76 11" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="39" cy="17" r="2.6" fill="#D9F933" stroke="#111111" stroke-width="1.3"/>
+          <circle cx="62" cy="11" r="2.6" fill="#D9F933" stroke="#111111" stroke-width="1.3"/>
+        </svg>
         <a href="insights.html#radar" class="pill-btn pill-btn--lime" style="text-decoration:none;">Open Price Radar →</a>
       </div>
     </section>
@@ -4234,10 +4261,31 @@
           var d = res && res.data ? res.data : null;
           if (!d || !d.forecast) return;
           var h = document.getElementById("dashRadarHeadline");
-          var s = document.getElementById("dashRadarSub");
-          if (h) h.textContent = "Next 30-Day Forecast: Rs " + Math.round(d.forecast.projected30dMur).toLocaleString("en-US") + " (" + d.forecast.trendLabel + ")";
-          var opps = (d.radar || []).filter(function (x) { return x.status !== "sweet-spot"; }).length;
-          if (s) s.textContent = (opps ? opps + " rival price opportunity(ies) detected · " : "All prices competitive vs Mauritius rivals · ") + d.forecast.reason;
+          var sFc = document.getElementById("dashStatForecast");
+          var sRv = document.getElementById("dashStatRivals");
+          var sTop = document.getElementById("dashStatTopItem");
+          var projTxt = "Rs " + Math.round(d.forecast.projected30dMur).toLocaleString("en-US");
+          if (h) h.textContent = "30-Day Forecast: " + projTxt + " (" + d.forecast.trendLabel + ")";
+          if (sFc) sFc.textContent = "↗ " + (d.forecast.growthPct >= 0 ? "+" : "") + d.forecast.growthPct + "% predicted";
+          var radarList = d.radar || [];
+          var under = radarList.filter(function (x) { return x.status === "underpriced"; }).length;
+          var above = radarList.filter(function (x) { return x.status === "above"; }).length;
+          var sweet = radarList.filter(function (x) { return x.status === "sweet-spot"; }).length;
+          if (sRv) {
+            if (radarList.length) {
+              sRv.textContent = (under ? under + " below rivals" : above ? above + " above rivals" : sweet + " in sweet spot") + " · " + radarList.length + " checked";
+            } else {
+              sRv.textContent = "Mauritius rival benchmarks ready";
+            }
+          }
+          var best = radarList.find(function (x) { return x.status !== "sweet-spot"; }) || radarList[0];
+          if (sTop) {
+            if (best) {
+              sTop.textContent = best.name.slice(0, 18) + ": Rs " + Math.round(best.yourPrice) + " vs Avg Rs " + Math.round(best.rivalAvg);
+            } else {
+              sTop.textContent = "Add products to compare";
+            }
+          }
         })
         .catch(function () {});
     }

@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Compact Price Radar Sparkline & Mini Prediction Stats (`public/dashboard.html`) (2026-12-01)**:
+  - Upgraded `#radarTeaserCard` on `dashboard.html` with a crisp upward trend-arrow SVG sparkline and 3 compact live stat chips (`↗ +X% predicted`, local rival positioning count, and top SKU `Your Rs vs Avg Rs`) while keeping the same slim card footprint.
 - **Facebook & WhatsApp Icons Under Profile Rail, FB ↔ WA Sync & Platform-Tailored AI Caption Studio (`public/dashboard.html`) (2026-12-01)**:
   - Placed neat circular **Facebook (`#1877F2`)** and **WhatsApp (`#25D366`)** icons directly beneath the merchant profile chip in `.profile-quick-rail` (alongside `☰` menu and `Orders`) and removed the redundant `Facebook & WhatsApp` tab pill from `#dashAppTabs`. Clicking either icon opens `#social` focused directly on that platform's setup card.
   - Added a **Facebook ↔ WhatsApp Sync** bar (`#socialSyncBoth`, persisted in `bazar-social-sync:<shopId>`) that automatically links your WhatsApp order CTA & live Rs prices into Facebook posts, plus an **AI Platform Caption Studio** calling `POST /api/ai/caption` to generate separate, platform-tailored **Facebook Page/Marketplace** and **WhatsApp Status/Broadcast** drafts in Kreol Morisien, Français, or English.
