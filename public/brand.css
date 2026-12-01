@@ -525,32 +525,34 @@ button:active:not(:disabled) { transform: scale(0.97); }
 }
 .profile-btn:has(img) { padding: 0; overflow: hidden; }
 
-/* "Install the Bazar app" prompt (PWA). Brand black card in every theme. */
+/* "Install the BizConnect. app" prompt (PWA). Brand black card in every theme. */
 .install-banner {
   position: fixed; z-index: 95;
   left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
   bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom, 0px) + 12px);
-  display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center;
-  padding: 14px 44px 14px 14px; border-radius: 20px;
-  background: #0e0e0c; color: #f6f3ea; border: 1px solid rgba(212, 245, 60, 0.4);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  display: grid; grid-template-columns: 1fr; gap: 10px 14px; align-items: center;
+  padding: 16px 44px 14px 16px; border-radius: 20px;
+  background: #111111; color: #FFFFFF; border: 1.5px solid rgba(217, 249, 51, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
   opacity: 0; transform: translateY(16px); pointer-events: none;
   transition: opacity 0.22s ease, transform 0.26s var(--ease-spring);
 }
 .install-banner.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-.install-logo {
-  width: 48px; height: 48px; border-radius: 13px; background: #d4f53c; color: #0e0e0c;
-  display: grid; place-items: center; font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+.install-brand-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.install-wordmark {
+  height: 30px; width: auto; display: block; object-fit: contain;
 }
 .install-copy { min-width: 0; }
-.install-copy b { display: block; font-size: 0.9375rem; font-weight: 800; }
-.install-copy span { display: block; font-size: 0.8125rem; color: #cbc5b5; margin-top: 2px; }
+.install-copy b { display: block; font-size: 0.9375rem; font-weight: 800; color: #FFFFFF; }
+.install-copy span { display: block; font-size: 0.8125rem; color: #cbc5b5; margin-top: 2px; line-height: 1.4; }
 .install-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
 .install-actions button {
   flex: 1; min-block-size: 44px; border-radius: 999px; font-size: 0.875rem; font-weight: 700;
 }
-.install-yes { background: #d4f53c; color: #0e0e0c !important; }
-.install-no { background: rgba(246, 243, 234, 0.08); color: #f6f3ea; border: 1px solid rgba(246, 243, 234, 0.22) !important; }
+.install-yes { background: #D9F933; color: #111111 !important; font-weight: 800 !important; }
+.install-no { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.22) !important; }
 .install-x {
   position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 999px;
   color: #cbc5b5; font-size: 0.9rem; display: grid; place-items: center;

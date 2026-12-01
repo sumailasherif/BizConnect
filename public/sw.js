@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bizconnect-v3";
+const VERSION = "bizconnect-v4";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -52,6 +52,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return; // keep local dev fresh while staying installable
   if (url.origin !== self.location.origin) return;          // other websites: browser handles it
   if (url.pathname.startsWith("/api/")) return;             // live data: never cached
   if (url.pathname === "/sw.js") return;

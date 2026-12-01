@@ -321,9 +321,8 @@
   }
   function tr(s) { return window.bazarT ? window.bazarT(s) : s; }
 
-  // Service worker: on the live site always; on localhost only with ?pwa=1 (keeps development fresh).
-  try { if (new URLSearchParams(location.search).get("pwa") === "1") localStorage.setItem("bazar-pwa-dev", "1"); } catch {}
-  if ("serviceWorker" in navigator && isTopWindow && (location.protocol === "https:" || (isLocal && readKey("bazar-pwa-dev") === "1"))) {
+  // Service worker: register on HTTPS and localhost so PWA installability works everywhere.
+  if ("serviceWorker" in navigator && isTopWindow && (location.protocol === "https:" || isLocal)) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
     });
@@ -349,7 +348,9 @@
       ? tr("Tap the Share button, then “Add to Home Screen”.")
       : tr("Faster shopping, works on a weak connection, opens full screen.");
     el.innerHTML =
-      '<span class="install-logo" aria-hidden="true" style="background:#111111;color:#D9F933;display:grid;place-items:center;"><svg width="20" height="20" viewBox="0 0 512 512" fill="none"><path d="M96 148c74 0 116 32 162 60 36 22 68 34 158 34v38c-96 0-136-14-178-40-44-27-78-52-142-52v-40Z" fill="#D9F933"/><path d="M96 228c64 0 108 18 156 38 44 18 82 26 164 26v38c-88 0-132-9-180-29-46-19-84-34-140-34v-39Z" fill="#D9F933"/><path d="M96 344c62-12 104-28 152-28 46 0 90 12 168 12v38c-74 0-118-10-166-10-46 0-84 14-154 28v-40Z" fill="#D9F933"/></svg></span>' +
+      '<div class="install-brand-row">' +
+        '<img class="install-wordmark" src="/icons/bizconnect-logo-dark.png?v=2" alt="BizConnect.">' +
+      '</div>' +
       '<span class="install-copy"><b id="installTitle">' + tr("Install the BizConnect app") + '</b><span>' + body + '</span></span>' +
       '<span class="install-actions">' +
         (mode === "ios"
@@ -390,7 +391,7 @@
     e.preventDefault();               // we show our own branded banner instead
     deferredInstall = e;
     window.dispatchEvent(new CustomEvent("bazar-install-change"));
-    if (!installSnoozed()) setTimeout(function () { showInstallBanner("prompt"); }, 3500);
+    if (!installSnoozed()) setTimeout(function () { showInstallBanner("prompt"); }, 2000);
   });
   window.addEventListener("appinstalled", function () {
     deferredInstall = null;
