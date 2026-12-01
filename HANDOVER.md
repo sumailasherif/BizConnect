@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Global DeepSeek Reasoning Token-Floor Fix (`src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-agent-runner.ts`, `src/app/api/ai/business-chat/route.ts`, `src/app/api/ai/reply/route.ts`) (2026-12-01)**:
+  - Fixed the root cause of empty `content: ""` (`finish_reason: "length"`) responses on `deepseek-v4.1-flash` where `reasoning_content` consumed all tokens at `500–1600` `max_tokens` and silently triggered static fallbacks: enforced a `4096` `max_tokens` floor inside `callDeepSeekCompletion()` (`reasoning_effort: "low"`, `45s` timeout) across every AI endpoint (`agent`, `business-chat`, `chat`, `reply`, `caption`, `brochure`, `listing`, `market-price`) and enabled `shareNumbers: true` in `/api/ai/business-chat`.
 - **Business-Logo AI Avatar with Default Orb Fallback (`public/bazar-assist.css`, `public/dashboard.html`) (2026-12-01)**:
   - Added `.ai-orb--logo` in `public/bazar-assist.css` and `applyBizAiAvatar()` in `public/dashboard.html` so **Koudeme AI** automatically displays the merchant's shop logo / profile picture (`LIVE_SHOP.logo_url` → `me.profile.avatar_url` → `localStorage["bazar-avatar"]`) inside the circular launcher and AI sheet when set, and falls back cleanly to the default glowing AI orb when none is uploaded or on load error.
 - **Koudeme AI Live Reasoning & Context Fix (`src/lib/ai/deepseek-client.ts`, `src/lib/ai/bazar-agent-runner.ts`, `src/app/api/ai/agent/route.ts`, `public/bazar-ai-client.js`, `public/dashboard.html`) (2026-12-01)**:

@@ -474,8 +474,8 @@ export function createBazarAgentStream(
             toolChoice: "auto",
             sessionId: options.sessionId,
             useProModel: options.useProModel,
-            reasoningEffort: "medium",
-            maxTokens: 1600,
+            reasoningEffort: "low",
+            maxTokens: 4096,
             stream: false,
           });
 
@@ -561,7 +561,8 @@ export function createBazarAgentStream(
           messages,
           sessionId: options.sessionId,
           useProModel: options.useProModel,
-          maxTokens: 1500,
+          reasoningEffort: "low",
+          maxTokens: 4096,
           stream: true,
         });
 

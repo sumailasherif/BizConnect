@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
         },
       ],
       temperature: 0.5,
-      maxTokens: 500,
+      maxTokens: 4096,
     });
 
     if (!res.ok) return ok({ ...fallback, source: "local" });

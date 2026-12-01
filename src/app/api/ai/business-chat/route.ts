@@ -73,6 +73,7 @@ export async function POST(request: NextRequest) {
     context: {
       mode: "business",
       lang: input.lang,
+      shareNumbers: true,
       location: input.business.place,
       business: input.business,
       metrics: input.metrics,
