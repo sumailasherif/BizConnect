@@ -85,12 +85,12 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
   const loc = ctx.location || ctx.business?.place || "Mauritius";
   const bizName = auth.merchantShop?.name || ctx.business?.name || "Your Mauritian Shop";
 
-  const assistant = "Koudeme";
+  const assistant = "Koudeme AI";
   const playbook = TI_KONSEY_MASTER_PLAYBOOKS.find((p) => p.id === ctx.playbookId);
   const extraRules: string[] = [];
   if (mode === "business" && !ctx.shareNumbers) {
     extraRules.push(
-      "The owner has NOT switched on number sharing. You cannot see their sales, bills, stock, orders or bookings: never state or guess any figure about their shop. Give general plain advice, and say they can switch on \"Let Koudeme read my shop numbers\" in Settings (menu, top left of the dashboard).",
+      "The owner has NOT switched on number sharing. You cannot see their sales, bills, stock, orders or bookings: never state or guess any figure about their shop. Give general plain advice, and say they can switch on \"Let Koudeme AI read my shop numbers\" in Settings (menu, top left of the dashboard).",
     );
   }
   if (mode === "business" && playbook) {

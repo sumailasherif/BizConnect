@@ -170,7 +170,7 @@
   T("↳ Get Started", "↳ Commencer", "↳ Koumanse");
   T("Send", "Envoyer", "Avoy");
   T("Close", "Fermer", "Ferme");
-  T("Koudeme", "Koudeme", "Koudeme");
+  T("Koudeme AI", "Koudeme AI", "Koudeme AI");
   T("Discover Near You", "Découvrir autour de vous", "Dekouver pre kot ou");
   T("Open near me", "Ouvert près de moi", "Ouver pre kot mwa");
   T("VAT due?", "TVA due ?", "TVA pou pey?");
@@ -192,12 +192,12 @@
   T("Hyperlocal Discovery", "Découverte de proximité", "Dekouver pre kot ou");
   T("Port Louis · Open now", "Port Louis · Ouvert", "Port Louis · Ouver aster");
   T("Pereybere · Specialty coffee", "Pereybere · Café de spécialité", "Pereybere · Kafe spesialite");
-  T("Koudeme", "Koudeme", "Koudeme");
+  T("Koudeme AI", "Koudeme AI", "Koudeme AI");
   T("Customer enquiry · 2s ago", "Demande client · il y a 2 s", "Demann kliyan · ena 2 segonn");
   T("“Fresh croissants or cakes open near Curepipe or Grand Baie?”", "« Des croissants frais ou des gâteaux ouverts près de Curepipe ou Grand Baie ? »", "“Ena kroisan fre ouswa gato ouver pre Curepipe ouswa Grand Baie?”");
   T("→ 3 shops open nearby.", "→ 3 boutiques ouvertes à proximité.", "→ 3 laboutik ouver pre kot ou.");
   T("Chelsea's Cup N Cake & Le Fournil deliver today.", "Chelsea's Cup N Cake et Le Fournil livrent aujourd'hui.", "Chelsea's Cup N Cake ek Le Fournil livre zordi.");
-  T("Koudeme · Owner view", "Koudeme · vue propriétaire", "Koudeme · propryeter");
+  T("Koudeme AI · Owner view", "Koudeme AI · vue propriétaire", "Koudeme AI · propryeter");
   T("“VAT due this month?”", "« TVA due ce mois-ci ? »", "“Konbien TVA pou pey sa mwa-la?”");
   T("across 48 orders · 2 overdue invoices flagged.", "sur 48 commandes · 2 factures en retard signalées.", "lor 48 komand · 2 faktir anretar signale.");
   T("Mauritius AI Commerce Platform", "Plateforme de commerce IA de Maurice", "Platform komers AI Moris");
@@ -224,7 +224,7 @@
   T("Total:", "Total :", "Total:");
   T("Status:", "Statut :", "Sitiasion:");
   T("Paid · Juice", "Payé · Juice", "Peye · Juice");
-  T("28 Nov 2026 · Koudeme", "28 nov. 2026 · Koudeme", "28 Novam 2026 · Koudeme");
+  T("28 Nov 2026 · Koudeme AI", "28 nov. 2026 · Koudeme AI", "28 Novam 2026 · Koudeme AI");
   T("Instant AI Reply", "Réponse IA instantanée", "Repons AI tousuit");
   T("“Bonzour! Yes, our chocolate fudge cake (Rs 950) is fresh today. Same-day delivery to Curepipe & Port Louis available.”",
     "« Bonjour ! Oui, notre gâteau fondant au chocolat (Rs 950) est frais aujourd'hui. Livraison le jour même à Curepipe et Port Louis. »",
@@ -232,7 +232,7 @@
   T("✓ Auto-replied in 2s · Order captured", "✓ Réponse auto en 2 s · Commande enregistrée", "✓ Reponn otomatik dan 2 s · Komand anrezistre");
   T("One local platform combining", "Une plateforme locale qui réunit", "Enn platform lokal ki met ansam");
   T("Near-Me Discovery", "Découverte de proximité", "Dekouver pre kot ou");
-  T("Koudeme AI", "IA Koudeme", "AI Koudeme");
+  T("Koudeme AI", "IA Koudeme AI", "AI Koudeme AI");
   T(", and", ", et", ", ek");
   T("WhatsApp-ready Shops", "Boutiques prêtes pour WhatsApp", "Laboutik pare pou WhatsApp");
   T("built for Mauritian SMEs.", "conçue pour les PME mauriciennes.", "fer pou PME morisien.");
@@ -250,9 +250,9 @@
   T("“Gato patate near me?”", "« Gâteau patate près de moi ? »", "“Gato patat pre kot mwa?”");
   T("“Delivery to Rose Hill?”", "« Livraison à Rose Hill ? »", "“Livrezon Rose Hill?”");
   T("Instant answer", "Réponse immédiate", "Repons tousuit");
-  T("Shoppers ask Koudeme in plain English, French, or Kreol to check stock, compare prices, or send enquiries directly to local businesses.",
-    "Les clients demandent à Koudeme, en anglais, en français ou en créole, de vérifier le stock, comparer les prix ou envoyer leurs demandes directement aux commerces locaux.",
-    "Bann kliyan kapav demann Koudeme an Angle, Franse ouswa Kreol pou get stok, konpar pri, ouswa avoy zot demann direk ar bann bisnis lokal.");
+  T("Shoppers ask Koudeme AI in plain English, French, or Kreol to check stock, compare prices, or send enquiries directly to local businesses.",
+    "Les clients demandent à Koudeme AI, en anglais, en français ou en créole, de vérifier le stock, comparer les prix ou envoyer leurs demandes directement aux commerces locaux.",
+    "Bann kliyan kapav demann Koudeme AI an Angle, Franse ouswa Kreol pou get stok, konpar pri, ouswa avoy zot demann direk ar bann bisnis lokal.");
   T("Business Support AI", "IA de soutien aux entreprises", "AI pou ed bisnis");
   T("VAT Due", "TVA due", "TVA pou pey");
   T("Net Profit", "Bénéfice net", "Profi net");
@@ -300,19 +300,19 @@
   T("Cakes & Boxes", "Gâteaux et boîtes", "Gato ek bwat");
   T("Coffee & Drinks", "Cafés et boissons", "Kafe ek bwason");
   T("WhatsApp Orders", "Commandes WhatsApp", "Komand WhatsApp");
-  T("Live Preview · Koudeme", "Aperçu en direct · Koudeme", "Esey an direk · Koudeme");
+  T("Live Preview · Koudeme AI", "Aperçu en direct · Koudeme AI", "Esey an direk · Koudeme AI");
   T("One AI for shoppers. One AI for your shop.", "Une IA pour les clients. Une IA pour votre boutique.", "Enn AI pou kliyan. Enn AI pou ou laboutik.");
-  T("Switch modes below to try how Koudeme handles customer enquiries and merchant business numbers.",
-    "Changez de mode ci-dessous pour voir comment Koudeme gère les demandes clients et les chiffres de votre entreprise.",
-    "Sanz mod anba-la pou get kouma Koudeme okip demann kliyan ek bann sif ou bisnis.");
-  T("Koudeme mode", "Mode de Koudeme", "Mod Koudeme");
+  T("Switch modes below to try how Koudeme AI handles customer enquiries and merchant business numbers.",
+    "Changez de mode ci-dessous pour voir comment Koudeme AI gère les demandes clients et les chiffres de votre entreprise.",
+    "Sanz mod anba-la pou get kouma Koudeme AI okip demann kliyan ek bann sif ou bisnis.");
+  T("Koudeme AI mode", "Mode de Koudeme AI", "Mod Koudeme AI");
   T("Customer AI", "IA client", "AI kliyan");
   T("Business mode", "Mode business", "Mod bisnis");
   T("Customer mode", "Mode client", "Mod kliyan");
-  T("Hi! I'm Koudeme. Ask me anything about your shop's numbers or customer enquiries.",
-    "Bonjour ! Je suis Koudeme. Posez-moi vos questions sur les chiffres de votre boutique ou les demandes de vos clients.",
-    "Bonzour! Mo Koudeme. Demann mwa nenport ki kestion lor sif ou laboutik ouswa demann ou bann kliyan.");
-  T("Ask Koudeme", "Demander à Koudeme", "Demann Koudeme");
+  T("Hi! I'm Koudeme AI. Ask me anything about your shop's numbers or customer enquiries.",
+    "Bonjour ! Je suis Koudeme AI. Posez-moi vos questions sur les chiffres de votre boutique ou les demandes de vos clients.",
+    "Bonzour! Mo Koudeme AI. Demann mwa nenport ki kestion lor sif ou laboutik ouswa demann ou bann kliyan.");
+  T("Ask Koudeme AI", "Demander à Koudeme AI", "Demann Koudeme AI");
   T("Estimated VAT due for November is Rs 12,450 (15% across 48 taxable orders). Next filing deadline: 20 Dec.",
     "La TVA estimée pour novembre est de Rs 12,450 (15 % sur 48 commandes taxables). Prochaine déclaration : 20 déc.",
     "TVA estime pou Novam se Rs 12,450 (15% lor 48 komand taxab). Prosin dat pou deklare: 20 Desam.");
@@ -325,9 +325,9 @@
   T("3 buyers asked about delivery to Quatre Bornes today. I've drafted replies in English & Kreol ready for 1-tap send.",
     "3 clients ont demandé une livraison à Quatre Bornes aujourd'hui. J'ai préparé des réponses en anglais et en créole, prêtes à envoyer en un geste.",
     "3 kliyan finn demann pou livrezon Quatre Bornes zordi. Mo finn prepar repons an Angle ek Kreol, pare pou avoy dan enn tap.");
-  T("Bonzour! I'm Koudeme. Ask me to find shops near you, check stock, or message a seller.",
-    "Bonjour ! Je suis Koudeme. Demandez-moi de trouver des boutiques près de vous, de vérifier un stock ou d'écrire à un vendeur.",
-    "Bonzour! Mo Koudeme. Demann mwa rod laboutik pre kot ou, get stok, ouswa avoy enn mesaz enn vander.");
+  T("Bonzour! I'm Koudeme AI. Ask me to find shops near you, check stock, or message a seller.",
+    "Bonjour ! Je suis Koudeme AI. Demandez-moi de trouver des boutiques près de vous, de vérifier un stock ou d'écrire à un vendeur.",
+    "Bonzour! Mo Koudeme AI. Demann mwa rod laboutik pre kot ou, get stok, ouswa avoy enn mesaz enn vander.");
   T("3 verified shops are open within 1.5 km: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), and Chelsea's Cup N Cake (1.1 km).",
     "3 boutiques vérifiées sont ouvertes à moins de 1,5 km : Bookcourt Caudan (0,5 km), Dodo Café Boutique (0,8 km) et Chelsea's Cup N Cake (1,1 km).",
     "3 laboutik verifie ouver dan 1.5 km: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), ek Chelsea's Cup N Cake (1.1 km).");
@@ -339,9 +339,9 @@
   T("Most nearby shops offer same-day cash-on-delivery via Grabbit Express (Rs 75–125). Which shop should I message for you?",
     "La plupart des boutiques proches proposent la livraison le jour même, avec paiement à la livraison, via Grabbit Express (Rs 75–125). À quelle boutique dois-je écrire pour vous ?",
     "Laplipar laboutik pre kot ou livre parzour mem, ou pey kas lor livrezon, ar Grabbit Express (Rs 75–125). Ki laboutik ou anvi mo avoy mesaz?");
-  T('Got it! In the live app, Koudeme checks your orders, invoices, and customer messages to answer "{1}" instantly.',
-    "Bien reçu ! Dans l'app, Koudeme consulte vos commandes, factures et messages clients pour répondre instantanément à « {1} ».",
-    'Mo finn konpran! Dan vre app-la, Koudeme get ou komand, faktir ek mesaz kliyan pou reponn "{1}" tousuit.');
+  T('Got it! In the live app, Koudeme AI checks your orders, invoices, and customer messages to answer "{1}" instantly.',
+    "Bien reçu ! Dans l'app, Koudeme AI consulte vos commandes, factures et messages clients pour répondre instantanément à « {1} ».",
+    'Mo finn konpran! Dan vre app-la, Koudeme AI get ou komand, faktir ek mesaz kliyan pou reponn "{1}" tousuit.');
   T('Searching verified shops near Port Louis for "{1}" — 4 matches found with same-day delivery.',
     "Recherche de « {1} » dans les boutiques vérifiées près de Port Louis — 4 résultats avec livraison le jour même.",
     'Mo pe rod "{1}" dan laboutik verifie pre Port Louis — 4 rezilta ar livrezon parzour mem.');
@@ -351,7 +351,7 @@
     "Créez votre compte BizConnect gratuit en 2 minutes. Factures automatiques, scan des reçus par caméra, analyses en direct et votre propre vitrine mauricienne.",
     "Kre ou kont BizConnect gratis dan 2 minit. Gagn faktir otomatik, skan resi ar kamera, stat bisnis an direk ek ou prop laboutik morisien lor internet.");
   T("↳ Browse marketplace", "↳ Parcourir le marketplace", "↳ Get marse-la");
-  T("↳ Try Koudeme", "↳ Essayer Koudeme", "↳ Esey Koudeme");
+  T("↳ Try Koudeme AI", "↳ Essayer Koudeme AI", "↳ Esey Koudeme AI");
   T("Caudan Waterfront Port Louis Mauritius", "Caudan Waterfront, Port-Louis, Maurice", "Caudan Waterfront, Port Louis, Moris");
   T("Port Louis Central Market Mauritius", "Marché central de Port-Louis, Maurice", "BizConnect Port Louis, Moris");
   T("Port Louis Central Market · Local SMEs", "Marché central de Port-Louis · PME locales", "BizConnect Port Louis · PME lokal");
@@ -428,10 +428,10 @@
   T("My Resell Listings", "Mes annonces de revente", "Mo bann anons revann");
   T("Sign in / Switch Account", "Se connecter / Changer de compte", "Konekte / Sanz kont");
   T("Change location", "Changer de lieu", "Sanz landrwa");
-  T("Ask Koudeme", "Demander à BizConnect IA", "Demann Koudeme");
-  T("Discover shops near you, ask Koudeme in English, French or Kreol, and order with island-wide delivery.",
+  T("Ask Koudeme AI", "Demander à BizConnect IA", "Demann Koudeme AI");
+  T("Discover shops near you, ask Koudeme AI in English, French or Kreol, and order with island-wide delivery.",
     "Découvrez des boutiques près de chez vous, interrogez BizConnect IA en anglais, français ou créole, et commandez avec livraison dans toute l'île.",
-    "Dekouver laboutik pre kot ou, poz kestion Koudeme an Angle, Franse ouswa Kreol, ek komande ar livrezon partou dan lil.");
+    "Dekouver laboutik pre kot ou, poz kestion Koudeme AI an Angle, Franse ouswa Kreol, ek komande ar livrezon partou dan lil.");
   T("Search shops, products, or ask AI...", "Cherchez des boutiques, des produits ou demandez à l'IA...", "Rod laboutik, prodwi, ouswa demann AI...");
   T("Search", "Rechercher", "Rod");
   T("Filters", "Filtres", "Filt");
@@ -492,12 +492,12 @@
   T("Open your shop on BizConnect with 24/7 AI customer support & business insights. Free to start.",
     "Ouvrez votre boutique sur BizConnect avec un service client IA 24h/24 et des analyses business. Gratuit pour commencer.",
     "Ouver ou laboutik lor BizConnect ar servis kliyan AI 24/7 ek stat bisnis. Gratis pou koumanse.");
-  T("Open Koudeme AI", "Ouvrir l'IA Koudeme", "Ouver AI Koudeme");
-  T("Close Koudeme", "Fermer Koudeme", "Ferm Koudeme");
+  T("Open Koudeme AI", "Ouvrir l'IA Koudeme AI", "Ouver AI Koudeme AI");
+  T("Close Koudeme AI", "Fermer Koudeme AI", "Ferm Koudeme AI");
   T("Assistant mode", "Mode de l'assistant", "Mod asistan");
   T("Customer Enquiries", "Demandes clients", "Demann kliyan");
   T("Ask about shops near you...", "Posez une question sur les boutiques près de vous...", "Demann lor laboutik pre kot ou...");
-  T("Message Koudeme", "Écrire à Koudeme", "Ekrir Koudeme");
+  T("Message Koudeme AI", "Écrire à Koudeme AI", "Ekrir Koudeme AI");
   T("Send message", "Envoyer le message", "Avoy mesaz");
   T("Close location picker", "Fermer le choix du lieu", "Ferm swa landrwa");
   T("Town / District", "Ville / district", "Lavil / distrik");
@@ -505,9 +505,9 @@
   T("All Mauritius", "Toute l'île", "Tou Moris");
   T("Show nearby businesses", "Voir les commerces proches", "Montre bisnis pre kot mwa");
   T("Main", "Principal", "Prinsipal");
-  T("Bonzour! I'm Koudeme. Ask me to find shops near you, check stock, or make an enquiry.",
-    "Bonjour ! Je suis Koudeme. Demandez-moi de trouver des boutiques près de vous, de vérifier un stock ou de faire une demande.",
-    "Bonzour! Mo Koudeme. Demann mwa rod laboutik pre kot ou, get stok, ouswa fer enn demann.");
+  T("Bonzour! I'm Koudeme AI. Ask me to find shops near you, check stock, or make an enquiry.",
+    "Bonjour ! Je suis Koudeme AI. Demandez-moi de trouver des boutiques près de vous, de vérifier un stock ou de faire une demande.",
+    "Bonzour! Mo Koudeme AI. Demann mwa rod laboutik pre kot ou, get stok, ouswa fer enn demann.");
   T("3 verified shops are open near Port Louis & Curepipe: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), and Chelsea's Cup N Cake (1.1 km).",
     "3 boutiques vérifiées sont ouvertes près de Port Louis et Curepipe : Bookcourt Caudan (0,5 km), Dodo Café Boutique (0,8 km) et Chelsea's Cup N Cake (1,1 km).",
     "3 laboutik verifie ouver pre Port Louis ek Curepipe: Bookcourt Caudan (0.5 km), Dodo Café Boutique (0.8 km), ek Chelsea's Cup N Cake (1.1 km).");
@@ -518,32 +518,32 @@
   T("Tell me which shop or item you like and I'll send your enquiry directly (in English, French, or Kreol).",
     "Dites-moi quelle boutique ou quel article vous intéresse et j'envoie votre demande directement (en anglais, français ou créole).",
     "Dir mwa ki laboutik ouswa ki zafer ou kontan, mo avoy ou demann direk (an Angle, Franse ouswa Kreol).");
-  T("Hi! I'm Koudeme. Ask me anything about your shop's numbers or customer support.",
-    "Bonjour ! Je suis Koudeme. Posez-moi vos questions sur les chiffres de votre boutique ou le service client.",
-    "Bonzour! Mo Koudeme. Demann mwa nenport ki lor sif ou laboutik ouswa servis kliyan.");
+  T("Hi! I'm Koudeme AI. Ask me anything about your shop's numbers or customer support.",
+    "Bonjour ! Je suis Koudeme AI. Posez-moi vos questions sur les chiffres de votre boutique ou le service client.",
+    "Bonzour! Mo Koudeme AI. Demann mwa nenport ki lor sif ou laboutik ouswa servis kliyan.");
   T("Estimated VAT due this month is Rs 12,450 across 48 taxable orders.", "La TVA estimée ce mois-ci est de Rs 12,450 sur 48 commandes taxables.", "TVA estime sa mwa-la se Rs 12,450 lor 48 komand taxab.");
   T("Net profit this month: Rs 84,200 (+14% vs last month).", "Bénéfice net ce mois-ci : Rs 84,200 (+14 % par rapport au mois dernier).", "Profi net sa mwa-la: Rs 84,200 (+14% konpare ar mwa pase).");
   T("2 overdue invoices totalling Rs 6,800. Tap to draft WhatsApp payment reminders.", "2 factures en retard pour un total de Rs 6,800. Touchez pour préparer des rappels de paiement WhatsApp.", "2 faktir anretar, total Rs 6,800. Tap pou prepar rapel peman WhatsApp.");
   T("3 buyer enquiries waiting — AI reply drafts in English & Kreol are ready for 1-tap approval.", "3 demandes clients en attente — des réponses IA en anglais et en créole sont prêtes à valider en un geste.", "3 demann kliyan pe atann — repons AI an Angle ek Kreol pare, zis tap pou aprouve.");
-  T('In the live merchant app, Koudeme checks your sales, VAT, and buyer inbox to answer "{1}".',
-    "Dans l'app commerçant, Koudeme consulte vos ventes, votre TVA et vos messages clients pour répondre à « {1} ».",
-    'Dan vre app marsan, Koudeme get ou lavant, TVA ek mesaz kliyan pou reponn "{1}".');
+  T('In the live merchant app, Koudeme AI checks your sales, VAT, and buyer inbox to answer "{1}".',
+    "Dans l'app commerçant, Koudeme AI consulte vos ventes, votre TVA et vos messages clients pour répondre à « {1} ».",
+    'Dan vre app marsan, Koudeme AI get ou lavant, TVA ek mesaz kliyan pou reponn "{1}".');
   T('Checking nearby shops in {1} for "{2}" — 3 matches found.',
     "Recherche de « {2} » dans les boutiques près de {1} — 3 résultats.",
     'Mo pe rod "{2}" dan laboutik pre {1} — 3 rezilta.');
 
   /* ───────────── Added after your latest edits ───────────── */
-  T("Live Preview · Koudeme", "Aperçu en direct · IA business", "Esey an direk · AI bisnis");
+  T("Live Preview · Koudeme AI", "Aperçu en direct · IA business", "Esey an direk · AI bisnis");
   T("Ask anything about your shop's numbers.", "Posez toutes vos questions sur les chiffres de votre boutique.", "Demann nenport ki lor sif ou laboutik.");
-  T("Koudeme automatically adapts to your role — business owners get instant VAT, profit, overdue invoice alerts, and 24/7 customer enquiry drafts, while customers get a dedicated shopping assistant.",
-    "Koudeme s'adapte automatiquement à votre rôle — les commerçants reçoivent instantanément TVA, bénéfices, alertes de factures en retard et brouillons de réponses clients 24h/24, tandis que les clients ont leur propre assistant shopping.",
-    "Koudeme adapte li tousel dapre ki kalite itilizater ou ete — proprieter bisnis gagn TVA, profi, alert faktir anretar ek repons pou kliyan 24/7 tousuit, ek kliyan gagn zot prop asistan pou fer shopping.");
+  T("Koudeme AI automatically adapts to your role — business owners get instant VAT, profit, overdue invoice alerts, and 24/7 customer enquiry drafts, while customers get a dedicated shopping assistant.",
+    "Koudeme AI s'adapte automatiquement à votre rôle — les commerçants reçoivent instantanément TVA, bénéfices, alertes de factures en retard et brouillons de réponses clients 24h/24, tandis que les clients ont leur propre assistant shopping.",
+    "Koudeme AI adapte li tousel dapre ki kalite itilizater ou ete — proprieter bisnis gagn TVA, profi, alert faktir anretar ek repons pou kliyan 24/7 tousuit, ek kliyan gagn zot prop asistan pou fer shopping.");
   T("Business Assistant", "Assistant business", "Asistan bisnis");
   T("Shopping & Enquiries · EN · FR · Kreol", "Achats et demandes · EN · FR · Kreol", "Shopping ek demann · EN · FR · Kreol");
   T("Ask about shops, prices, or secondhand finds...", "Posez une question sur les boutiques, les prix ou l'occasion...", "Demann lor laboutik, pri, ouswa zafer segonn-lamin...");
-  T("Bonzour! I'm Koudeme. Ask me to discover businesses near you, find secondhand deals, or message a shop.",
-    "Bonjour ! Je suis Koudeme. Demandez-moi de découvrir des commerces près de vous, de trouver de bonnes affaires d'occasion ou d'écrire à une boutique.",
-    "Bonzour! Mo Koudeme. Demann mwa dekouver bisnis pre kot ou, rod bon zafer segonn-lamin, ouswa avoy enn mesaz enn laboutik.");
+  T("Bonzour! I'm Koudeme AI. Ask me to discover businesses near you, find secondhand deals, or message a shop.",
+    "Bonjour ! Je suis Koudeme AI. Demandez-moi de découvrir des commerces près de vous, de trouver de bonnes affaires d'occasion ou d'écrire à une boutique.",
+    "Bonzour! Mo Koudeme AI. Demann mwa dekouver bisnis pre kot ou, rod bon zafer segonn-lamin, ouswa avoy enn mesaz enn laboutik.");
   T("Secondhand deals", "Bonnes affaires d'occasion", "Bon zafer segonn-lamin");
   T("Top pre-loved finds nearby: iPhone 13 128GB (Rs 18,500 at St Jean Tech Hub) & vintage home pieces in Quatre Bornes.",
     "Meilleures trouvailles d'occasion à proximité : iPhone 13 128 Go (Rs 18,500 chez St Jean Tech Hub) et objets déco vintage à Quatre Bornes.",
@@ -988,7 +988,7 @@
   T("+ Scan Invoice", "+ Scanner une facture", "+ Skan enn faktir");
   T("+ New Invoice", "+ Nouvelle facture", "+ Nouvo faktir");
   T("PDF Statement", "Relevé PDF", "Relve PDF");
-  T("Ask Koudeme", "Demander à l'IA business", "Demann AI bisnis");
+  T("Ask Koudeme AI", "Demander à l'IA business", "Demann AI bisnis");
   T("Total Revenue", "Chiffre d'affaires total", "Total lavant");
   T("Increased from last month", "En hausse par rapport au mois dernier", "Pli ot ki mwa pase");
   T("Healthy monthly margin", "Bonne marge mensuelle", "Bon maz sa mwa-la");
@@ -1015,7 +1015,7 @@
   T("2 Overdue", "2 en retard", "2 anretar");
   T("Rs 6,800 ready to follow up", "Rs 6,800 à relancer", "Rs 6,800 pare pou relanse");
   T("Overdue", "En retard", "Anretar");
-  T("Open Koudeme", "Ouvrir l'IA business", "Ouver AI bisnis");
+  T("Open Koudeme AI", "Ouvrir l'IA business", "Ouver AI bisnis");
   T("Service Calendar & Bookings", "Calendrier et réservations", "Kalandriye ek rezervasion");
   T("Manage salon, spa & appointment slots", "Gérez vos créneaux salon, spa et rendez-vous", "Zer ou bann ler salon, spa ek rann-vou");
   T("Confirmed", "Confirmé", "Konfirme");
@@ -1186,11 +1186,11 @@
   T("Post Once, Sell Everywhere on FB & WhatsApp", "Publiez une fois, vendez partout sur FB & WhatsApp", "Post enn fwa, vande partou lor FB & WhatsApp");
   T("Cash on Meetup", "Cash au rendez-vous", "Kas dan rankont");
   T("Inspect, then pay", "Inspectez, puis payez", "Get, apre peye");
-  T("Write a listing once and share it to Facebook Marketplace and WhatsApp. Shoppers ask Koudeme in English, Français or Kreol and get a real answer from your shop.", "Écrivez une annonce une fois et partagez-la sur Facebook Marketplace et WhatsApp. Les clients demandent à Koudeme en anglais, français ou créole et reçoivent une vraie réponse de votre boutique.", "Ekrir enn anons enn fwa e partaz li lor Facebook Marketplace ek WhatsApp. Kliyan demann Koudeme an Angle, Franse ouswa Kreol e gagn vre repons ar ou laboutik.");
+  T("Write a listing once and share it to Facebook Marketplace and WhatsApp. Shoppers ask Koudeme AI in English, Français or Kreol and get a real answer from your shop.", "Écrivez une annonce une fois et partagez-la sur Facebook Marketplace et WhatsApp. Les clients demandent à Koudeme AI en anglais, français ou créole et reçoivent une vraie réponse de votre boutique.", "Ekrir enn anons enn fwa e partaz li lor Facebook Marketplace ek WhatsApp. Kliyan demann Koudeme AI an Angle, Franse ouswa Kreol e gagn vre repons ar ou laboutik.");
   T("Know Your Real Profit in Rs", "Connaître votre vrai bénéfice en Rs", "Kone ou vre profi an Rs");
   T("Cash Left", "Cash restant", "Kas ki reste");
   T("Stock Value", "Valeur du stock", "Valer stok");
-  T("Koudeme adds up sales, bills and stock in plain Rs, drafts buyer replies, and shows what you keep — no accounting words, no spreadsheets.", "Koudeme additionne ventes, factures et stock en Rs simples, rédige les réponses clients et montre ce que vous gardez — sans mots comptables ni tableur.", "Koudeme adisionn lavant, bann bill ek stok an Rs senp, ekrir repons kliyan e montre ki ou garde — san mo kontab, san tabour.");
+  T("Koudeme AI adds up sales, bills and stock in plain Rs, drafts buyer replies, and shows what you keep — no accounting words, no spreadsheets.", "Koudeme AI additionne ventes, factures et stock en Rs simples, rédige les réponses clients et montre ce que vous gardez — sans mots comptables ni tableur.", "Koudeme AI adisionn lavant, bann bill ek stok an Rs senp, ekrir repons kliyan e montre ki ou garde — san mo kontab, san tabour.");
   T("Snap a receipt. See your real profit. Zero spreadsheets.", "Photographiez un reçu. Voyez votre vrai bénéfice. Zéro tableur.", "Fer foto enn resi. Get ou vre profi. Zero tabour.");
   T("Take a photo of a supplier bill, keep stock up to date, and see what you really keep in Rs — without opening a spreadsheet.", "Photographiez une facture fournisseur, gardez le stock à jour et voyez ce que vous gardez en Rs — sans ouvrir de tableur.", "Fer foto enn bill fournisir, azour stok e get ki ou garde an Rs — san ouver tabour.");
   T("Snap a receipt, restock in seconds", "Photographiez un reçu, réapprovisionnez en quelques secondes", "Fer foto enn resi, restok dan detrwa segonn");
@@ -1198,7 +1198,7 @@
   T("See your profit and stock in plain Rs", "Voyez bénéfice et stock en Rs simples", "Get profi ek stok an Rs senp");
   T("Track sales, bills, stock and what you keep, updated with every order. No accounting words, no end-of-month guesswork.", "Suivez ventes, factures, stock et ce que vous gardez, mis à jour à chaque commande. Sans mots comptables ni devinettes en fin de mois.", "Swiv lavant, bill, stok ek ki ou garde, azour ar sak komand. San mo kontab, san devin ziska fin mwa.");
   T("An assistant that speaks your language—and respects your privacy.", "Un assistant qui parle votre langue — et respecte votre vie privée.", "Enn asistan ki koz ou lang — e respe ou privat.");
-  T("Ask about stock, orders, bills or a nearby shop in English, Français or Kreol. 100% opt-in: Koudeme only looks at your shop numbers when you ask.", "Posez vos questions sur stock, commandes, factures ou un commerce proche en anglais, français ou créole. 100 % volontaire : Koudeme ne regarde vos chiffres que si vous le demandez.", "Demann lor stok, komand, bill ouswa enn laboutik prosin an Angle, Franse ouswa Kreol. 100% opsionel: Koudeme get ou sif zis kan ou demann.");
+  T("Ask about stock, orders, bills or a nearby shop in English, Français or Kreol. 100% opt-in: Koudeme AI only looks at your shop numbers when you ask.", "Posez vos questions sur stock, commandes, factures ou un commerce proche en anglais, français ou créole. 100 % volontaire : Koudeme AI ne regarde vos chiffres que si vous le demandez.", "Demann lor stok, komand, bill ouswa enn laboutik prosin an Angle, Franse ouswa Kreol. 100% opsionel: Koudeme AI get ou sif zis kan ou demann.");
   T("Your customers are already online. Make it effortless for them to buy from you.", "Vos clients sont déjà en ligne. Rendez l'achat simple pour eux.", "Ou kliyan deza lor internet. Fer zot aste fasil ar ou.");
   T("Launch your free shop in 2 minutes. Add products, share the link on WhatsApp, and keep stock and profit in plain Rs.", "Lancez votre boutique gratuite en 2 minutes. Ajoutez vos produits, partagez le lien sur WhatsApp et gardez stock et bénéfice en Rs simples.", "Lans ou laboutik gratis dan 2 minit. Azout prodwi, partaz link lor WhatsApp e gard stok ek profi an Rs senp.");
   T("Launch My Free Shop (2 mins)", "Lancer ma boutique gratuite (2 min)", "Lans mo laboutik gratis (2 min)");
@@ -1318,7 +1318,7 @@
   T("Camera scan · Live Rs", "Scan caméra · Rs en direct", "Scan kamera · Rs an direk");
   T("Open Business App →", "Ouvrir l'app Pro →", "Ouver App Biznes →");
   T("See full insights & PDF →", "Voir analyses et PDF →", "Get analiz ek PDF →");
-  T("Koudeme · live preview", "Koudeme · aperçu en direct", "Koudeme · laperci an direk");
+  T("Koudeme AI · live preview", "Koudeme AI · aperçu en direct", "Koudeme AI · laperci an direk");
   T("An assistant that speaks your language and respects your privacy.", "Un assistant qui parle votre langue et respecte votre vie privée.", "Enn asistan ki koz ou lang ek respekte ou vi prive.");
   T("Business Mode", "Mode Pro", "Mod Biznes");
   T("Customer Mode", "Mode Client", "Mod Klian");
@@ -1377,7 +1377,7 @@
   T("No products in stock yet", "Aucun produit en stock", "Pena prodwi dan stok ankor");
   T("Net Profit", "Bénéfice net", "Profi net");
   T("VAT Due (15%)", "TVA due (15 %)", "TVA pou peye (15%)");
-  T("Ask Koudeme", "Demander à Koudeme", "Dimann Koudeme");
+  T("Ask Koudeme AI", "Demander à Koudeme AI", "Dimann Koudeme AI");
 
   var lang = "en", origTitle = document.title;
 

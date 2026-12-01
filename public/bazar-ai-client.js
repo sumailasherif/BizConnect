@@ -1,5 +1,5 @@
 /* BizConnect Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bazar-ai-client.js`)
- * Connects Koudeme UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
+ * Connects Koudeme AI UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
  * to `/api/ai/agent` (SSE streaming) with simple, human-friendly formatting, voice input, and colored icons.
  */
 (function () {
@@ -127,8 +127,8 @@
   /* Clean, jargon-free text sanitizer + line-by-line spaced DOM renderer */
   function humanizeAiText(raw) {
     var txt = String(raw || "")
-      .replace(/\bDeepSeek\b/gi, "Koudeme")
-      .replace(/✓?\s*Live DB\s*·\s*(?:Verified Data|Koudeme)/gi, "")
+      .replace(/\bDeepSeek\b/gi, "Koudeme AI")
+      .replace(/✓?\s*Live DB\s*·\s*(?:Verified Data|Koudeme AI)/gi, "")
       .replace(/^Live check for ([^:]+):\s*/i, "👋 Quick summary for **$1**:\n")
       .replace(/\bSKU\(s\)/gi, "items")
       .replace(/\bSKUs\b/gi, "items")

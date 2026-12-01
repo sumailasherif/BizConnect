@@ -469,7 +469,7 @@
     .tag-chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--cream); border: 1px solid var(--line); color: var(--black); cursor: pointer; }
     .tag-chip.on { background: var(--lime); border-color: var(--lime); color: #0e0e0c; }
 
-    /* Koudeme Chat Panel */
+    /* Koudeme AI Chat Panel */
     .chat-log { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .bubble { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
     .bubble--bot { background: var(--cream); color: var(--black); align-self: flex-start; border-bottom-left-radius: 4px; }
@@ -675,7 +675,7 @@
     </div>
   </header>
 
-  <!-- SLIDE-OUT SHOP DRAWER: settings, glossary and official portals (Koudeme stays bottom-right) -->
+  <!-- SLIDE-OUT SHOP DRAWER: settings, glossary and official portals (Koudeme AI stays bottom-right) -->
   <div class="drawer-backdrop" id="bizDrawerBackdrop" hidden onclick="closeBizDrawer()"></div>
   <aside class="drawer" id="bizDrawer" aria-label="Shop menu" aria-hidden="true">
     <div class="drawer-head">
@@ -814,7 +814,7 @@
       <p id="tiKonseyBody"></p>
       <div class="ti-konsey-actions">
         <button type="button" class="pill-btn pill-btn--lime" id="tiKonseyAction" onclick="runTiKonseyAction()"></button>
-        <button type="button" class="pill-btn pill-btn--outline" onclick="askKoudemeTiKonsey()">Ask Koudeme</button>
+        <button type="button" class="pill-btn pill-btn--outline" onclick="askKoudemeTiKonsey()">Ask Koudeme AI</button>
       </div>
     </section>
 
@@ -1125,7 +1125,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
               <b id="aiReplyHeading" style="font-size:14.5px;">AI Customer Reply Drafter (Kreol Morisien, FR &amp; EN)</b>
-              <div style="font-size:12px;color:var(--muted);">Paste a customer question — Koudeme drafts a reply using your real stock &amp; Rs prices, explains why, and waits for your 1-tap sign-off.</div>
+              <div style="font-size:12px;color:var(--muted);">Paste a customer question — Koudeme AI drafts a reply using your real stock &amp; Rs prices, explains why, and waits for your 1-tap sign-off.</div>
             </div>
           </div>
           <div class="reply-presets" aria-label="Sample customer messages">
@@ -1474,17 +1474,17 @@
   <!-- BUSINESS AI — bottom pop-up sheet (styles: bazar-assist.css) -->
   <button type="button" class="ai-launch" id="bizAiLaunch" onclick="openBizAI()" aria-haspopup="dialog">
     <span class="ai-orb" aria-hidden="true"></span>
-    <span data-text="ai.launchBiz">Ask Koudeme</span>
+    <span data-text="ai.launchBiz">Ask Koudeme AI</span>
   </button>
   <dialog id="bizAiDialog" class="ai-sheet" closedby="any" aria-labelledby="bizAiAsk">
     <div class="ai-sheet-top">
       <span class="ai-sheet-grab" aria-hidden="true"></span>
       <div class="ai-sheet-brand">
         <span class="ai-orb ai-orb--sm" aria-hidden="true"></span>
-        <b>Koudeme</b>
+        <b>Koudeme AI</b>
         <small>Business</small>
       </div>
-      <button type="button" class="ai-sheet-close" onclick="document.getElementById('bizAiDialog').close()" aria-label="Close Koudeme">
+      <button type="button" class="ai-sheet-close" onclick="document.getElementById('bizAiDialog').close()" aria-label="Close Koudeme AI">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -1505,7 +1505,7 @@
       <button type="button" onclick="askBiz('PDF statement since 1 ' + new Date().toLocaleString('en', { month: 'short' }))">📄 PDF statement</button>
     </div>
     <form class="chat-form ai-input" onsubmit="submitBiz(event)">
-      <input type="text" id="bizInput" placeholder="Ask anything…" aria-label="Ask Koudeme" autocomplete="off" enterkeyhint="send">
+      <input type="text" id="bizInput" placeholder="Ask anything…" aria-label="Ask Koudeme AI" autocomplete="off" enterkeyhint="send">
       <button type="button" class="bazar-mic-btn ai-mic" title="Speak your question" aria-label="Voice input" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'bizInput', function(){ document.querySelector('#bizAiDialog form').requestSubmit(); })">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
       </button>
@@ -2132,7 +2132,7 @@
       renderDashHero();
     }
 
-    /* ═════════ Ti Konsey + Koudeme drawer (plain Rs, no jargon) ═════════ */
+    /* ═════════ Ti Konsey + Koudeme AI drawer (plain Rs, no jargon) ═════════ */
     var tiKonseyTips = [], tiKonseyIndex = 0, tiKonseyActive = null;
 
     function tiKonseyDismissed() {
@@ -2232,7 +2232,7 @@
       openBizAI(tiKonseyPrompt("Help me do this now: " + tiKonseyActive.actionLabel + "."));
     }
 
-    /* Drawer: settings, glossary and official portals. Koudeme is not inside the drawer. */
+    /* Drawer: settings, glossary and official portals. Koudeme AI is not inside the drawer. */
     var DRAWER_GLOSSARY = [
       ["Profit vs Cash", "Profit is what is left after costs. Cash is the money in your hand today. You can show a profit but still be short of Rs."],
       ["Gross Margin", "Out of every Rs 100 you sell, the part left after paying for the item itself. The rest covers bills and your pay."],
@@ -2255,14 +2255,14 @@
       if (g) {
         g.innerHTML = DRAWER_GLOSSARY.map(function (item) {
           return '<div class="drawer-row"><div><b>' + item[0] + '</b><small>' + item[1] + '</small></div>' +
-            '<button type="button" class="drawer-ask" onclick="askKoudemeGlossary(\'' + item[0].replace(/'/g, "\\'") + '\')">Ask Koudeme</button></div>';
+            '<button type="button" class="drawer-ask" onclick="askKoudemeGlossary(\'' + item[0].replace(/'/g, "\\'") + '\')">Ask Koudeme AI</button></div>';
         }).join("");
       }
       var p = document.getElementById("drawerPortals");
       if (p) {
         p.innerHTML = DRAWER_PORTALS.map(function (item) {
           return '<div class="drawer-row"><div><a class="drawer-link" href="' + item[2] + '" target="_blank" rel="noopener noreferrer">' + item[0] + '</a><small>' + item[1] + '</small></div>' +
-            '<button type="button" class="drawer-ask" onclick="askKoudemePortal(\'' + item[0].replace(/'/g, "\\'") + '\',\'' + item[2] + '\')">Ask Koudeme</button></div>';
+            '<button type="button" class="drawer-ask" onclick="askKoudemePortal(\'' + item[0].replace(/'/g, "\\'") + '\',\'' + item[2] + '\')">Ask Koudeme AI</button></div>';
         }).join("");
       }
     }
@@ -3323,7 +3323,7 @@
       });
     }
 
-    /* ═════════ Koudeme Assistant ═════════ */
+    /* ═════════ Koudeme AI Assistant ═════════ */
     var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
     function dateFromWords(s) {
       var m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0];

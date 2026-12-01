@@ -1236,9 +1236,9 @@
     <section class="sec-block" id="assist">
       <div class="assist-card">
         <div>
-          <span class="sec-pill sec-pill--lime" data-text="ai.eyebrow">Koudeme · live preview</span>
+          <span class="sec-pill sec-pill--lime" data-text="ai.eyebrow">Koudeme AI · live preview</span>
           <h2 class="t-h1" style="margin-top:10px;font-weight:800;letter-spacing:-0.03em;" data-text="ai.title">An assistant that speaks your language and respects your privacy.</h2>
-          <p style="margin-top:10px;color:var(--black-2);font-size:14.5px;line-height:1.6;" data-text="ai.sub">Ask about stock, orders, bills or a nearby shop in English, Français or Kreol. 100% opt-in: Koudeme only looks at your shop numbers when you ask.</p>
+          <p style="margin-top:10px;color:var(--black-2);font-size:14.5px;line-height:1.6;" data-text="ai.sub">Ask about stock, orders, bills or a nearby shop in English, Français or Kreol. 100% opt-in: Koudeme AI only looks at your shop numbers when you ask.</p>
 
           <div class="mode-switch" role="tablist" aria-label="AI Assistant Persona">
             <button type="button" id="tab-biz" role="tab" aria-selected="true" class="on" onclick="setDemoMode('biz')">Business Mode</button>
@@ -1249,18 +1249,18 @@
         <div class="assist-box reveal reveal-d2" data-reveal aria-live="polite">
           <div class="assist-head">
             <div class="assist-avatar" aria-hidden="true" style="font-weight:900;">m</div>
-            <b style="font-size:13.5px;color:var(--black);">Koudeme · Mauritius</b>
+            <b style="font-size:13.5px;color:var(--black);">Koudeme AI · Mauritius</b>
             <span class="assist-badge" id="demo-badge">Business mode</span>
           </div>
 
           <div class="assist-log" id="demo-log">
-            <div class="msg msg--bot">👋 Bonzour! I'm Koudeme. Ask me about your sales, stock, bills or customer replies in simple, clear words.</div>
+            <div class="msg msg--bot">👋 Bonzour! I'm Koudeme AI. Ask me about your sales, stock, bills or customer replies in simple, clear words.</div>
           </div>
 
           <div class="assist-chips" id="demo-chips"></div>
 
           <form class="assist-form" onsubmit="sendDemoMsg(event)">
-            <input type="text" id="demo-input" placeholder="Ask or tap mic to speak…" aria-label="Ask Koudeme">
+            <input type="text" id="demo-input" placeholder="Ask or tap mic to speak…" aria-label="Ask Koudeme AI">
             <button type="button" class="bazar-mic-btn" title="Speak your question" aria-label="Voice input" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'demo-input', function(){ document.querySelector('#assist .assist-form').requestSubmit(); })">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             </button>
@@ -1471,12 +1471,12 @@
       resetHeroAuto();
     })();
 
-    /* 2. Dual-Mode Koudeme Demo (Business Mode + Customer Mode) */
+    /* 2. Dual-Mode Koudeme AI Demo (Business Mode + Customer Mode) */
     var demoData = {
       biz: {
         badge: "Business mode",
         placeholder: "Ask or tap mic to speak…",
-        greeting: "👋 Bonzour! I'm **Koudeme**.\n\n💰 Check your sales & money kept\n📦 See what is low on stock\n💬 Draft instant WhatsApp customer replies!",
+        greeting: "👋 Bonzour! I'm **Koudeme AI**.\n\n💰 Check your sales & money kept\n📦 See what is low on stock\n💬 Draft instant WhatsApp customer replies!",
         chips: [
           { q: "Stock check", a: "📦 **Stock check:**\n\n🍰 **Chocolate Fudge Cake:** 4 left\n🥐 **Butter Croissants:** 3 boxes left\n☕ **Coffee beans:** 2 bags left\n\nTap Add Product to restock before the weekend." },
           { q: "My profit", a: "📈 **How your shop is doing this month:**\n\n💰 **Total sales:** Rs 142,000\n✨ **Money kept after costs:** Rs 84,200 (+18% vs last month)\n🍰 **Best seller:** Signature Chocolate Fudge Cake (62 sold)" },
@@ -1487,7 +1487,7 @@
       cust: {
         badge: "Customer mode",
         placeholder: "Ask about shops, services, or prices…",
-        greeting: "👋 Bonzour! I'm **Koudeme**.\n\n🛍️ Find verified Mauritian shops near you\n🗓️ Book any service in 2 taps\n💸 Compare local prices in seconds!",
+        greeting: "👋 Bonzour! I'm **Koudeme AI**.\n\n🛍️ Find verified Mauritian shops near you\n🗓️ Book any service in 2 taps\n💸 Compare local prices in seconds!",
         chips: [
           { q: "Open near me", a: "🟢 **Open right now near you:**\n\n📚 **Bookcourt Caudan**, Port Louis (0.5 km)\n☕ **Artisan Coffee**, Bagatelle Mall\n🍰 **Chelsea's Cup N Cake**, Curepipe\n🥐 **Le Fournil**, Grand Baie" },
           { q: "Book a service", a: "🗓️ **Bookable services with slots today:**\n\n🛠️ **MK Smart Life**: CCTV & Smart Home (Free survey)\n🚕 **Nou Taxi**: SSR Airport Transfer (Rs 1,600)\n💆 **Johaness Spa**: Bagatelle (10:30, 14:00)" },

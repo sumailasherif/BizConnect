@@ -459,7 +459,7 @@
     .biz .go { margin-left: auto; flex: none; width: 48px; height: 48px; border-radius: 999px; background: var(--black); color: var(--lime);
                display: grid; place-items: center; }
 
-    /* Floating Koudeme launcher (bottom-right; the draft Edit text bar sits bottom-left) */
+    /* Floating Koudeme AI launcher (bottom-right; the draft Edit text bar sits bottom-left) */
     .assist-fab {
       position: fixed; right: 16px; bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom) + 12px);
       z-index: 30; display: inline-flex; align-items: center; gap: 8px;
@@ -822,7 +822,7 @@
     .rev-item { padding: 10px 12px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 12.5px; }
     .rev-item-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 3px; }
     .rev-item-head span { color: #e58e00; }
-    /* Dock Koudeme as a pop-up side panel on the right */
+    /* Dock Koudeme AI as a pop-up side panel on the right */
     dialog.side-ai {
       margin: auto 12px 12px auto;
       height: min(84dvh, 640px);
@@ -1413,7 +1413,7 @@
   <!-- KOUDEME launcher: opens the bottom AI sheet (bazar-assist.css). No tips or delivery tabs floating around it. -->
   <button type="button" class="ai-launch" id="assistLaunch" onclick="openAssist()" aria-haspopup="dialog">
     <span class="ai-orb" aria-hidden="true"></span>
-    <span data-text="ai.launch">Ask Koudeme</span>
+    <span data-text="ai.launch">Ask Koudeme AI</span>
   </button>
 
   <!-- NOTIFICATIONS SLIDE-OVER DRAWER -->
@@ -1727,10 +1727,10 @@
       <span class="ai-sheet-grab" aria-hidden="true"></span>
       <div class="ai-sheet-brand">
         <span class="ai-orb ai-orb--sm" aria-hidden="true"></span>
-        <b>Koudeme</b>
+        <b>Koudeme AI</b>
         <small>AI</small>
       </div>
-      <button type="button" class="ai-sheet-close" aria-label="Close Koudeme" onclick="document.getElementById('assistDialog').close()">
+      <button type="button" class="ai-sheet-close" aria-label="Close Koudeme AI" onclick="document.getElementById('assistDialog').close()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -1745,7 +1745,7 @@
     </div>
     <div class="chat-chips ai-chips" id="chatChips"></div>
     <form class="chat-form ai-input" onsubmit="submitChat(event)">
-      <input type="text" id="chatInput" placeholder="Ask anything…" aria-label="Message Koudeme" autocomplete="off" enterkeyhint="send">
+      <input type="text" id="chatInput" placeholder="Ask anything…" aria-label="Message Koudeme AI" autocomplete="off" enterkeyhint="send">
       <button type="button" class="bazar-mic-btn ai-mic" title="Speak your request" aria-label="Voice input for AI" onclick="window.BazarVoice && window.BazarVoice.toggle(this, 'chatInput', function(){ document.getElementById('assistDialog').querySelector('form').requestSubmit(); })"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
       <button type="submit" class="ai-send" aria-label="Send message">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -3963,9 +3963,9 @@
       openShopThread(activeThreadId);
     }
 
-    // Compact Bottom Koudeme Pop-Up (Friendly, Simple, Spaced Lines + Voice Support)
+    // Compact Bottom Koudeme AI Pop-Up (Friendly, Simple, Spaced Lines + Voice Support)
     var customerAssist = {
-      greeting: "👋 Bonzour! I'm **Koudeme**.\n\n🛍️ Ask me to find shops near your location\n🗓️ Book any service in 2 taps\n💬 Or tap the mic to speak!",
+      greeting: "👋 Bonzour! I'm **Koudeme AI**.\n\n🛍️ Ask me to find shops near your location\n🗓️ Book any service in 2 taps\n💬 Or tap the mic to speak!",
       chips: [
         {
           q: "🟢 Open near me",
@@ -4212,7 +4212,7 @@
         map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
         tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'
       };
-      /* No floating quick menu on Home: it sat next to the Koudeme button and made the page noisy.
+      /* No floating quick menu on Home: it sat next to the Koudeme AI button and made the page noisy.
          Cart & delivery now only appear where they matter — the cart icon in the top bar, "Add" buttons
          on products, the Orders tab, and the checkout drawer (Grabbit Express pre-selected). */
       void I;

@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Renamed AI Assistant to `Koudeme AI` (`public/*.html`, `public/bazar-ai-client.js`, `public/bazar-welcome.js`, `public/i18n.js`, `src/lib/ai/bazar-agent-runner.ts`) (2026-12-01)**:
+  - Updated all user-facing labels, greetings, launcher text, dialogs, EN/FR/Kreol translations, and system prompts from `Koudeme` to **`Koudeme AI`** while preserving internal JS function/property names.
 - **Compact Circular AI Orb Launcher (`public/bazar-assist.css`) (2026-12-01)**:
   - Replaced the wide horizontal `.ai-launch` pill bar with a compact vertical stack: just the circular glowing AI orb (`46px` desktop / `42px` mobile, Electric Lemon + Obsidian rim) and a tiny `Ask Koudeme` pill label neatly underneath.
 - **Dashboard Header Cleanup, Profile Quick Rail & Payments Tab Scoping (`public/dashboard.html`) (2026-12-01)**:

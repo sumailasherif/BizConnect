@@ -3,7 +3,7 @@
  * window.BazarWelcome.init({ role: "buyer" | "business", name?: string })
  *   - Paints every [data-bazar-greeting] element with "Good morning, <name> ☀️" (time of day,
  *     EN / FR / Kreol) plus a warm sub-line.
- *   - Fills every [data-ai-hello] element with "Hello <name>" (Koudeme sheet).
+ *   - Fills every [data-ai-hello] element with "Hello <name>" (Koudeme AI sheet).
  *   - If localStorage "bazar-welcome-pending" was set at registration (auth.html / onboarding.html)
  *     for this role, shows the full-screen "Welcome, <name>" splash ONCE and clears the flag.
  *   - When no name is passed, it asks /api/me (profile name → sign-in name → shop name → email).
@@ -76,7 +76,7 @@
     },
     business: {
       en: { text: "{shop} is now part of BizConnect. We're proud to grow with you — your dashboard is ready.",
-        points: ["📦 Add products or upload your brochure", "🧾 Official 15% VAT invoices in seconds", "✨ Your own Koudeme, always on"] },
+        points: ["📦 Add products or upload your brochure", "🧾 Official 15% VAT invoices in seconds", "✨ Your own Koudeme AI, always on"] },
       fr: { text: "{shop} fait maintenant partie de BizConnect. Fiers de grandir avec vous — votre tableau de bord est prêt.",
         points: ["📦 Ajoutez vos produits ou votre brochure", "🧾 Factures TVA 15% en quelques secondes", "✨ Votre IA Business, toujours là"] },
       mfe: { text: "{shop} aster dan BizConnect. Nou fier pou grandi avek ou — ou dashboard pare.",

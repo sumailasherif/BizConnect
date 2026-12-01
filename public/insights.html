@@ -120,7 +120,7 @@
         <a href="dashboard.html#catalog">Products</a>
       </nav>
       <div class="right">
-        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="openAiModal()">Ask Koudeme</button>
+        <button type="button" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:12px;" onclick="openAiModal()">Ask Koudeme AI</button>
       </div>
     </div>
   </header>
@@ -252,7 +252,7 @@
 
   <dialog id="insAiDialog" class="side-ai" closedby="any" aria-labelledby="insAiTitle">
     <div class="dlg-head">
-      <b id="insAiTitle">Koudeme</b>
+      <b id="insAiTitle">Koudeme AI</b>
       <button type="button" onclick="document.getElementById('insAiDialog').close()" aria-label="Close">✕</button>
     </div>
     <div class="chat-log" id="insAiLog">
@@ -527,7 +527,7 @@
                 (canApply
                   ? '<button type="button" class="mini-btn lime" onclick="applyRadarPrice(this, \'' + escIns(item.id).replace(/'/g, "\\'") + '\', ' + item.suggestedPrice + ')">✓ Sign Off · Set ' + rs(item.suggestedPrice) + '</button>'
                   : '<span class="signoff-done">✓ Optimal Price — No change needed</span>') +
-                '<button type="button" class="mini-btn" onclick="openAiModal(\'Explain rival pricing for ' + escIns(item.name).replace(/'/g, "\\'") + ' in Mauritius\')">Ask Koudeme →</button>' +
+                '<button type="button" class="mini-btn" onclick="openAiModal(\'Explain rival pricing for ' + escIns(item.name).replace(/'/g, "\\'") + ' in Mauritius\')">Ask Koudeme AI →</button>' +
               '</div>' +
             '</article>';
           }).join("");
