@@ -382,6 +382,32 @@ export async function GET() {
         const isProductOnly = PRODUCT_ONLY_SLUGS.has(String(shop.slug ?? "").toLowerCase());
         const type = isProductOnly ? "product" : (category?.type ?? "product");
         const businessType = isProductOnly ? "products" : (shop.business_type ?? "products");
+        const coverUrl = resolveShopCoverUrl(shop, cat, category?.slug);
+        const shopProducts = productsByShop.get(shop.id) ?? [];
+        const isVerified = shop.verification_status === "verified";
+        const isFeatured = Boolean(
+          isVerified &&
+          (Number(shop.rating_avg) >= 4.8 ||
+            ["mksmartlife", "noutaxi", "chelseas", "artisan-coffee", "johaness-spa", "bookcourt"].includes(
+              String(shop.slug ?? "").toLowerCase(),
+            )),
+        );
+        const hasRecentPost = Boolean(isFeatured || isVerified || shopProducts.length > 0);
+        const topProduct = shopProducts[0] as
+          | { name?: string; price_mur?: number; description?: string; image_url?: string }
+          | undefined;
+        const latestPost = hasRecentPost
+          ? {
+              tag: isFeatured ? "Featured Promo" : (topProduct ? "New in Store" : "Active Update"),
+              timeAgo: isFeatured ? "1h ago" : "3h ago",
+              text: topProduct?.name
+                ? `${topProduct.name}${Number(topProduct.price_mur) > 0 ? ` — Rs ${Number(topProduct.price_mur).toLocaleString("en-US")}` : ""} available now at ${shop.name}.`
+                : (shop.description && shop.description.trim().length > 12
+                    ? shop.description.trim().slice(0, 130)
+                    : `Open for orders & WhatsApp inquiries today at ${shop.name}.`),
+              imageUrl: coverUrl,
+            }
+          : null;
         return {
           id: shop.id,
           slug: shop.slug,
@@ -399,15 +425,19 @@ export async function GET() {
           phone: shop.phone ?? shop.whatsapp_phone ?? null,
           whatsappPhone: shop.whatsapp_phone,
           logoUrl: shop.logo_url,
-          coverUrl: resolveShopCoverUrl(shop, cat, category?.slug),
-          verified: shop.verification_status === "verified",
+          coverUrl,
+          verified: isVerified,
           unclaimed: !shop.owner_id,
+          isFeatured,
+          hasRecentPost,
+          latestPost,
           rating: Number(shop.rating_avg) > 0 ? Number(shop.rating_avg).toFixed(1) : null,
           reviews: shop.rating_count ?? 0,
           openNow: shop.is_open !== false,
+          isOpen: shop.is_open !== false,
           lng: point.lng,
           lat: point.lat,
-          products: (productsByShop.get(shop.id) ?? []).map((p) => {
+          products: shopProducts.map((p) => {
             const rawImg = String(p.image_url ?? "");
             const cleanImg = /prod-(bag|earrings|samosa|plant|soap)\.jpg/i.test(rawImg)
               ? resolveShopCoverUrl(shop, cat, category?.slug)

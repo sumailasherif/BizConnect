@@ -193,10 +193,70 @@
     .place-badge--public { background: var(--cream); color: var(--muted); border: 1px solid var(--line); }
     .place-badge--open { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
     .place-badge--closed { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .place-badge--featured { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .place-badge--social { background: #FDF2F8; color: #BE185D; border: 1px solid #F9A8D4; }
     .place-claim-link {
       font-size: 11px; font-weight: 700; color: #111111; text-decoration: underline;
       text-underline-offset: 2px; margin-left: auto;
     }
+
+    /* Dynamic Category Pin Badges (HTML mirror of MapLibre GPU pin sprites) */
+    .biz-pin-badge {
+      position: relative; display: inline-grid; place-items: center; flex: none;
+      border-radius: 999px; border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+    }
+    .biz-pin-badge--social::before {
+      content: ""; position: absolute; inset: -5px; border-radius: 999px; padding: 2.5px;
+      background: linear-gradient(45deg, #F58529, #DD2A7B 45%, #E1306C 72%, #833AB4);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .biz-pin-star {
+      position: absolute; top: -4px; right: -4px; width: 16px; height: 16px;
+      border-radius: 999px; background: #F59E0B; color: #FFFFFF;
+      border: 1.5px solid #FFFFFF; font-size: 9px; line-height: 1;
+      display: grid; place-items: center; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+    }
+    .map-cat-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 999px;
+      margin-right: 5px; vertical-align: middle; flex: none;
+    }
+    .map-cat-btn { display: inline-flex; align-items: center; }
+
+    /* Latest Social Post Preview Card inside #place */
+    .place-social-post {
+      display: none; align-items: flex-start; gap: 10px;
+      padding: 10px 11px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.08), rgba(245, 133, 41, 0.06));
+      border: 1px solid rgba(225, 48, 108, 0.26);
+    }
+    .place-social-post.show { display: flex; }
+    .place-social-thumb {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none;
+      border: 2px solid #E1306C; background: var(--cream);
+    }
+    .place-social-body { flex: 1; min-width: 0; }
+    .place-social-head {
+      display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: #BE185D;
+    }
+    .place-social-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: #E1306C; flex: none;
+    }
+    .place-social-time { color: var(--muted); font-weight: 600; margin-left: auto; }
+    .place-social-text {
+      margin: 3px 0 0; font-size: 12px; line-height: 1.38; color: var(--black-2);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    :root[data-theme="dark"] .place-social-head { color: #F472B6; }
+    :root[data-theme="dark"] .place-social-post {
+      background: rgba(225, 48, 108, 0.14); border-color: rgba(244, 114, 182, 0.35);
+    }
+
+    .mono.pin-slot {
+      width: auto; height: auto; background: transparent !important; padding: 0; border-radius: 999px;
+    }
+    .near-chip .mono.pin-slot { width: auto; height: auto; background: transparent !important; }
     .near-chip .mono.verified { background: #D9F933; color: #111111; border: 1.5px solid #111111; }
     .near-chip .mono.public { background: #111111; color: #FFFFFF; }
     .route-eta-pill {
@@ -879,14 +939,15 @@
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
         <button type="button" class="map-cat-btn on" data-cat="all" id="mapAllCount" onclick="filterMapCat('all')">All</button>
-        <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')">Food &amp; Cakes</button>
-        <button type="button" class="map-cat-btn" data-cat="fashion" onclick="filterMapCat('fashion')">Fashion &amp; Boutiques</button>
-        <button type="button" class="map-cat-btn" data-cat="salons" onclick="filterMapCat('salons')">Beauty &amp; Wellness</button>
-        <button type="button" class="map-cat-btn" data-cat="artisan" onclick="filterMapCat('artisan')">Artisan &amp; Gifts</button>
-        <button type="button" class="map-cat-btn" data-cat="phones" onclick="filterMapCat('phones')">Phones &amp; Tech</button>
-        <button type="button" class="map-cat-btn" data-cat="home" onclick="filterMapCat('home')">Home &amp; Living</button>
-        <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
-        <button type="button" class="map-cat-btn" data-cat="auto" onclick="filterMapCat('auto')">Auto &amp; Transport</button>
+        <button type="button" class="map-cat-btn" data-cat="food" onclick="filterMapCat('food')"><span class="map-cat-dot" style="background:#F97316"></span>Food &amp; Cafes</button>
+        <button type="button" class="map-cat-btn" data-cat="retail" onclick="filterMapCat('retail')"><span class="map-cat-dot" style="background:#3B82F6"></span>Retail &amp; Shopping</button>
+        <button type="button" class="map-cat-btn" data-cat="beauty" onclick="filterMapCat('beauty')"><span class="map-cat-dot" style="background:#EC4899"></span>Beauty &amp; Spa</button>
+        <button type="button" class="map-cat-btn" data-cat="health" onclick="filterMapCat('health')"><span class="map-cat-dot" style="background:#EF4444"></span>Health &amp; Wellness</button>
+        <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')"><span class="map-cat-dot" style="background:#64748B"></span>Auto &amp; Home</button>
+        <button type="button" class="map-cat-btn" data-cat="events" onclick="filterMapCat('events')"><span class="map-cat-dot" style="background:#6366F1"></span>Events &amp; Fun</button>
+        <button type="button" class="map-cat-btn" data-cat="fashion" onclick="filterMapCat('fashion')"><span class="map-cat-dot" style="background:#3B82F6"></span>Fashion</button>
+        <button type="button" class="map-cat-btn" data-cat="phones" onclick="filterMapCat('phones')"><span class="map-cat-dot" style="background:#3B82F6"></span>Phones &amp; Tech</button>
+        <button type="button" class="map-cat-btn" data-cat="auto" onclick="filterMapCat('auto')"><span class="map-cat-dot" style="background:#64748B"></span>Auto &amp; Transport</button>
       </div>
       <div class="top-mode-bar" id="topModeBar" role="toolbar" aria-label="Travel mode">
         <button type="button" class="top-mode-btn" id="topModeCarBtn" aria-pressed="true" onclick="switchTravelMode('car')">🚗 Car</button>
@@ -910,7 +971,7 @@
     <div class="map-bottom">
       <section class="place" id="place" aria-live="polite">
         <div class="place-head">
-          <span class="mono" id="placeMono">B</span>
+          <span class="mono pin-slot" id="placeMono">B</span>
           <div style="min-width:0;flex:1;">
             <div class="place-name" id="placeName"></div>
             <div class="place-meta" id="placeMeta"></div>
@@ -919,6 +980,19 @@
           <button type="button" class="place-close" aria-label="Close" onclick="onPlaceCloseClick()">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
+        </div>
+
+        <!-- Latest Social Post Preview (shown when hasRecentPost === true) -->
+        <div class="place-social-post" id="placeSocialPost" aria-label="Latest social post preview">
+          <img class="place-social-thumb" id="placeSocialThumb" src="" alt="" style="display:none;">
+          <div class="place-social-body">
+            <div class="place-social-head">
+              <span class="place-social-dot" aria-hidden="true"></span>
+              <span id="placeSocialTag">Latest Post</span>
+              <span class="place-social-time" id="placeSocialTime"></span>
+            </div>
+            <p class="place-social-text" id="placeSocialText"></p>
+          </div>
         </div>
 
         <!-- Origin -> Destination + Live ETA strip -->
@@ -1111,18 +1185,46 @@
   </nav>
 
   <script src="shops-data.js"></script>
+  <script src="map-pins.js"></script>
   <script>
+    function enrichShopRecord(raw) {
+      var st = window.BizMapPins ? window.BizMapPins.deriveDiscoveryState(raw) : {
+        pinCat: "other", pinCatLabel: "Local Business", pinColor: "#14B8A6", pinIcon: "map-pin",
+        isFeatured: Boolean(raw.isFeatured || raw.featured),
+        hasRecentPost: Boolean(raw.hasRecentPost || raw.verified),
+        isOpen: raw.openNow !== false,
+        latestPost: raw.latestPost || null
+      };
+      return Object.assign({}, raw, {
+        pinCat: st.pinCat,
+        pinCatLabel: st.pinCatLabel,
+        pinColor: st.pinColor,
+        pinIcon: st.pinIcon,
+        isFeatured: st.isFeatured,
+        hasRecentPost: st.hasRecentPost,
+        openNow: st.isOpen,
+        isOpen: st.isOpen,
+        latestPost: st.latestPost
+      });
+    }
+
     var shops = (window.BAZAR_SHOPS || []).map(function (s) {
-      return {
+      return enrichShopRecord({
         id: s.id,
+        slug: s.id,
         cat: s.cat,
         name: s.name,
         meta: s.meta,
         phone: s.phone || "",
         mono: s.name.charAt(0).toUpperCase(),
+        coverUrl: s.img || "",
+        verified: true,
+        isFeatured: Boolean(s.featured),
+        hasRecentPost: Boolean(s.featured || s.badge),
+        openNow: s.openNow !== false,
         lng: s.lng,
         lat: s.lat
-      };
+      });
     });
 
     /* Real Mauritius Metro Express Light-Rail Stations (22 official stations: Port Louis Victoria ↔ Curepipe Central + Rose Hill ↔ Ébène/Réduit) */
@@ -1222,12 +1324,27 @@
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
+    function matchesActiveMapCat(s) {
+      if (activeMapCat === "all") return true;
+      return s.cat === activeMapCat || s.pinCat === activeMapCat;
+    }
+
     function shopsGeoJson() {
       var selId = (selected && !selected.custom) ? selected.id : "";
       var features = [];
       shops.forEach(function (s) {
         if (typeof s.lng !== "number" || typeof s.lat !== "number") return;
-        if (activeMapCat !== "all" && s.cat !== activeMapCat) return;
+        if (!matchesActiveMapCat(s)) return;
+        var isSel = s.id === selId;
+        var pinCat = s.pinCat || "other";
+        var pinIcon = s.pinIcon || "map-pin";
+        var hasPost = Boolean(s.hasRecentPost);
+        var isFeat = Boolean(s.isFeatured);
+        var isOpen = s.openNow !== false;
+        var pinImage = window.BizMapPins
+          ? window.BizMapPins.getPinImageKey(pinCat, pinIcon, hasPost, isFeat, isSel)
+          : "bizpin-other-map-pin-p0-f0-s0";
+        var sortKey = (isSel ? 100 : 0) + (isFeat ? 30 : 0) + (hasPost ? 10 : 0) + (isOpen ? 5 : 0);
         features.push({
           type: "Feature",
           geometry: { type: "Point", coordinates: [s.lng, s.lat] },
@@ -1235,9 +1352,16 @@
             id: s.id,
             name: s.name || "",
             meta: s.meta || "",
-            mono: s.mono,
+            pinCat: pinCat,
+            pinCatLabel: s.pinCatLabel || "Local Business",
+            pinColor: s.pinColor || "#14B8A6",
+            pinImage: pinImage,
+            hasRecentPost: hasPost ? 1 : 0,
+            isFeatured: isFeat ? 1 : 0,
+            isOpen: isOpen ? 1 : 0,
             verified: s.verified ? 1 : 0,
-            selected: s.id === selId ? 1 : 0
+            selected: isSel ? 1 : 0,
+            sortKey: sortKey
           }
         });
       });
@@ -1333,13 +1457,26 @@
           }
         });
       }
+      if (window.BizMapPins) {
+        window.BizMapPins.preRegisterPinImages(map);
+      }
       if (!map.getSource("shops-src")) {
         map.addSource("shops-src", {
           type: "geojson",
           data: shopsGeoJson(),
           cluster: true,
           clusterMaxZoom: 14,
-          clusterRadius: 42
+          clusterRadius: 44
+        });
+        map.addLayer({
+          id: "shop-clusters-halo",
+          type: "circle",
+          source: "shops-src",
+          filter: ["has", "point_count"],
+          paint: {
+            "circle-color": "rgba(17, 17, 17, 0.14)",
+            "circle-radius": ["step", ["get", "point_count"], 23, 25, 27, 100, 32]
+          }
         });
         map.addLayer({
           id: "shop-clusters",
@@ -1348,9 +1485,9 @@
           filter: ["has", "point_count"],
           paint: {
             "circle-color": "#111111",
-            "circle-radius": ["step", ["get", "point_count"], 17, 25, 21, 100, 25],
+            "circle-radius": ["step", ["get", "point_count"], 18, 25, 22, 100, 26],
             "circle-stroke-width": 2.5,
-            "circle-stroke-color": "#D9F933"
+            "circle-stroke-color": "#FFFFFF"
           }
         });
         map.addLayer({
@@ -1361,50 +1498,25 @@
           layout: {
             "text-field": "{point_count_abbreviated}",
             "text-size": 12,
-            "text-font": ["Noto Sans Bold"]
+            "text-font": ["Noto Sans Bold"],
+            "text-allow-overlap": true
           },
           paint: { "text-color": "#D9F933" }
         });
         map.addLayer({
           id: "shop-pins",
-          type: "circle",
-          source: "shops-src",
-          filter: ["!", ["has", "point_count"]],
-          paint: {
-            "circle-color": [
-              "case",
-              ["==", ["get", "selected"], 1], "#D9F933",
-              ["==", ["get", "verified"], 1], "#D9F933",
-              "#111111"
-            ],
-            "circle-radius": ["case", ["==", ["get", "selected"], 1], 16, 13],
-            "circle-stroke-width": 2,
-            "circle-stroke-color": [
-              "case",
-              ["==", ["get", "selected"], 1], "#111111",
-              ["==", ["get", "verified"], 1], "#111111",
-              "#FFFFFF"
-            ]
-          }
-        });
-        map.addLayer({
-          id: "shop-pin-labels",
           type: "symbol",
           source: "shops-src",
           filter: ["!", ["has", "point_count"]],
           layout: {
-            "text-field": ["get", "mono"],
-            "text-size": 11,
-            "text-font": ["Noto Sans Bold"],
-            "text-allow-overlap": true
+            "icon-image": ["get", "pinImage"],
+            "icon-size": 1,
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true,
+            "symbol-sort-key": ["get", "sortKey"]
           },
           paint: {
-            "text-color": [
-              "case",
-              ["any", ["==", ["get", "selected"], 1], ["==", ["get", "verified"], 1]],
-              "#111111",
-              "#FFFFFF"
-            ]
+            "icon-opacity": ["case", ["==", ["get", "isOpen"], 0], 0.55, 1]
           }
         });
         map.addLayer({
@@ -1417,7 +1529,7 @@
             "text-field": ["get", "name"],
             "text-size": 11.5,
             "text-font": ["Noto Sans Bold"],
-            "text-offset": [0, 1.55],
+            "text-offset": [0, 1.9],
             "text-anchor": "top",
             "text-max-width": 12,
             "text-optional": true
@@ -1425,12 +1537,18 @@
           paint: {
             "text-color": isDark ? "#FFFFFF" : "#111111",
             "text-halo-color": isDark ? "#111111" : "#FFFFFF",
-            "text-halo-width": 1.8
+            "text-halo-width": 1.8,
+            "text-opacity": ["case", ["==", ["get", "isOpen"], 0], 0.6, 1]
           }
         });
       }
     }
 
+    map.on("styleimagemissing", function (e) {
+      if (window.BizMapPins && e && e.id) {
+        window.BizMapPins.handleMissingPinImage(map, e.id);
+      }
+    });
     map.on("style.load", setupMapLayers);
     if (map.isStyleLoaded && map.isStyleLoaded()) setupMapLayers();
 
@@ -1476,15 +1594,23 @@
       if (!e.features || !e.features.length) return;
       var f = e.features[0];
       var p = f.properties || {};
-      var badge = Number(p.verified) === 1
-        ? '<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#D9F933;color:#111111;font-size:10px;font-weight:800;">✓ Verified</span>'
+      var dot = '<span style="display:inline-block;width:8px;height:8px;border-radius:999px;background:' + escapePopHtml(p.pinColor || "#14B8A6") + ';margin-right:6px;vertical-align:middle;"></span>';
+      var featBadge = Number(p.isFeatured) === 1
+        ? '<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;font-size:10px;font-weight:800;">★ Featured</span>'
+        : "";
+      var openBadge = Number(p.isOpen) === 0
+        ? '<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FEF2F2;color:#991B1B;font-size:10px;font-weight:700;">Closed</span>'
+        : '<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#ECFDF5;color:#065F46;font-size:10px;font-weight:700;">Open</span>';
+      var postHint = Number(p.hasRecentPost) === 1
+        ? '<div style="font-size:10.5px;color:#BE185D;font-weight:700;margin-top:3px;">● Active promo / social post — click to preview</div>'
         : "";
       hoverPopup
         .setLngLat(f.geometry.coordinates)
         .setHTML(
-          '<div style="font-family:Inter,system-ui,sans-serif;line-height:1.3;">' +
-            '<div style="font-weight:800;font-size:12.5px;color:#111111;">' + escapePopHtml(p.name) + badge + '</div>' +
+          '<div style="font-family:Inter,system-ui,sans-serif;line-height:1.3;max-width:240px;">' +
+            '<div style="font-weight:800;font-size:12.5px;color:#111111;">' + dot + escapePopHtml(p.name) + featBadge + openBadge + '</div>' +
             (p.meta ? '<div style="font-size:11px;color:#525252;margin-top:2px;">' + escapePopHtml(p.meta) + '</div>' : '') +
+            postHint +
           '</div>'
         )
         .addTo(map);
@@ -1533,20 +1659,25 @@
         .then(function (data) {
           if (!data || !data.ok || !Array.isArray(data.shops) || !data.shops.length) return;
           shops = data.shops.map(function (s) {
-            return {
+            return enrichShopRecord({
               id: s.slug,
               slug: s.slug,
               cat: s.cat,
+              categoryName: s.categoryName,
               name: s.name,
               meta: (s.categoryName || "Local business") + " · " + [s.town, s.district].filter(Boolean).join(", "),
               phone: s.phone || s.whatsappPhone || "",
               mono: (s.name || "B").charAt(0).toUpperCase(),
+              coverUrl: s.coverUrl || "",
               verified: Boolean(s.verified),
               unclaimed: Boolean(s.unclaimed),
+              isFeatured: Boolean(s.isFeatured),
+              hasRecentPost: Boolean(s.hasRecentPost),
+              latestPost: s.latestPost || null,
               openNow: s.openNow !== false,
               lng: s.lng,
               lat: s.lat
-            };
+            });
           });
           buildShopPins();
           renderNearby();
@@ -1859,16 +1990,53 @@
       var box = document.getElementById("placeBadges");
       if (!box) return;
       if (!p || p.custom) { box.innerHTML = ""; return; }
+      var catColor = p.pinColor || "#14B8A6";
+      var catLabel = p.pinCatLabel || "Local Business";
+      var catHtml = '<span class="place-badge" style="background:' + catColor + '18;color:' + catColor + ';border:1px solid ' + catColor + '55;"><span style="width:6px;height:6px;border-radius:999px;background:' + catColor + ';display:inline-block;"></span>' + escapePopHtml(catLabel) + '</span>';
+      var featHtml = p.isFeatured
+        ? '<span class="place-badge place-badge--featured">★ Featured</span>'
+        : "";
+      var postHtml = p.hasRecentPost
+        ? '<span class="place-badge place-badge--social">● Active Post</span>'
+        : "";
       var verHtml = p.verified
-        ? '<span class="place-badge place-badge--verified">✓ Verified Seller</span>'
+        ? '<span class="place-badge place-badge--verified">✓ Verified</span>'
         : '<span class="place-badge place-badge--public">Public Directory</span>';
       var openHtml = p.openNow !== false
-        ? '<span class="place-badge place-badge--open">Open</span>'
+        ? '<span class="place-badge place-badge--open">Open now</span>'
         : '<span class="place-badge place-badge--closed">Closed</span>';
       var claimHtml = p.unclaimed
         ? '<a class="place-claim-link" href="onboarding.html?claim=' + encodeURIComponent(p.slug || p.id) + '">Claim free →</a>'
         : "";
-      box.innerHTML = verHtml + openHtml + claimHtml;
+      box.innerHTML = catHtml + openHtml + featHtml + postHtml + verHtml + claimHtml;
+    }
+
+    function renderPlaceSocialPost(p) {
+      var card = document.getElementById("placeSocialPost");
+      if (!card) return;
+      if (!p || p.custom || !p.hasRecentPost || !p.latestPost) {
+        card.classList.remove("show");
+        return;
+      }
+      var post = p.latestPost;
+      var tagEl = document.getElementById("placeSocialTag");
+      var timeEl = document.getElementById("placeSocialTime");
+      var textEl = document.getElementById("placeSocialText");
+      var thumbEl = document.getElementById("placeSocialThumb");
+      if (tagEl) tagEl.textContent = post.tag || "Latest Post";
+      if (timeEl) timeEl.textContent = post.timeAgo || "Today";
+      if (textEl) textEl.textContent = post.text || "";
+      if (thumbEl) {
+        var imgSrc = post.imageUrl || p.coverUrl || "";
+        if (imgSrc) {
+          thumbEl.src = imgSrc;
+          thumbEl.alt = (p.name || "Business") + " preview";
+          thumbEl.style.display = "block";
+        } else {
+          thumbEl.style.display = "none";
+        }
+      }
+      card.classList.add("show");
     }
 
     function select(p) {
@@ -1879,10 +2047,20 @@
       if (destMarker && destMarker.getElement) destMarker.getElement().classList.remove("arrived");
       refreshShopGeoJsonSource();
       if (!p.custom && dropMarker) dropMarker.remove();
-      document.getElementById("placeMono").textContent = p.custom ? "•" : p.mono;
+      var monoEl = document.getElementById("placeMono");
+      if (monoEl) {
+        if (!p.custom && window.BizMapPins) {
+          monoEl.classList.add("pin-slot");
+          monoEl.innerHTML = window.BizMapPins.renderPinBadgeHtml(p, 42);
+        } else {
+          monoEl.classList.remove("pin-slot");
+          monoEl.textContent = p.custom ? "•" : p.mono;
+        }
+      }
       document.getElementById("placeName").textContent = p.custom ? "Dropped pin" : p.name;
       document.getElementById("placeMeta").textContent = p.custom ? p.lat.toFixed(4) + ", " + p.lng.toFixed(4) : p.meta;
       renderPlaceBadges(p);
+      renderPlaceSocialPost(p);
 
       var shopLink = document.getElementById("openShopLink");
       if (shopLink) {
@@ -1972,7 +2150,7 @@
     }
 
     function updateDestMarker() {
-      if (!selected) {
+      if (!selected || (!selected.custom && !liveActive && !simActive)) {
         if (destMarker) destMarker.remove();
         return;
       }
@@ -2933,7 +3111,7 @@
     }
 
     function renderNearby() {
-      var list = shops.filter(function (s) { return activeMapCat === "all" || s.cat === activeMapCat; });
+      var list = shops.filter(function (s) { return matchesActiveMapCat(s); });
       if (me) list.sort(function (a, b) { return kmBetween(me, a) - kmBetween(me, b); });
       var wrap = document.getElementById("nearby");
       wrap.innerHTML = "";
@@ -2942,8 +3120,10 @@
         b.type = "button";
         b.setAttribute("role", "listitem");
         b.className = "near-chip" + (selected && !selected.custom && selected.id === s.id ? " on" : "");
-        b.innerHTML = '<span class="mono ' + (s.verified ? "verified" : "public") + '"></span><span class="nm"></span>' + (me ? '<span class="km"></span>' : "");
-        b.querySelector(".mono").textContent = s.mono;
+        var badgeHtml = window.BizMapPins
+          ? '<span class="mono pin-slot">' + window.BizMapPins.renderPinBadgeHtml(s, 30) + '</span>'
+          : '<span class="mono ' + (s.verified ? "verified" : "public") + '">' + escapePopHtml(s.mono) + '</span>';
+        b.innerHTML = badgeHtml + '<span class="nm"></span>' + (me ? '<span class="km"></span>' : "");
         b.querySelector(".nm").textContent = s.name;
         if (me) b.querySelector(".km").textContent = fmtKm(kmBetween(me, s));
         b.onclick = function () { select(s); };

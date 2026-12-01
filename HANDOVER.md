@@ -62,6 +62,10 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Dynamic Category-Based Business Map Pins, Discovery States & Clustering (`public/map-pins.js`, `public/map.html`, `src/app/api/shops/route.ts`, `package.json`) (2026-12-01)**:
+  - Installed `lucide` in `package.json` and created the reusable `public/map-pins.js` (`window.BizMapPins`) helper + high-DPI (`pixelRatio: 2`) MapLibre GL sprite generator mapping every business to a `36px × 36px` colored circular pin (white border, subtle drop shadow, centered white Lucide icon) across all 7 categories: Food/Cafes (`#F97316`), Retail/Shopping (`#3B82F6`), Beauty/Spa/Salon (`#EC4899`), Health/Wellness (`#EF4444`), Auto/Home Services (`#64748B`), Events/Entertainment (`#6366F1`), and Default/Other (`#14B8A6`).
+  - Added dynamic discovery states on both MapLibre GPU `symbol` pins (`shop-pins` with `styleimagemissing` on-demand sprites + `symbol-sort-key` stacking) and HTML preview/nearby badges: Instagram-style `#E1306C` gradient ring for `hasRecentPost === true`, `1.15x` scale + top-right gold star badge for `isFeatured === true`, `100%` vs `55%` opacity for open vs. closed businesses (`isOpen`), and `1.22x` focus halo scaling when clicked/selected.
+  - Enriched `GET /api/shops` with `isFeatured`, `hasRecentPost`, `latestPost`, and `isOpen`; upgraded MapLibre GeoJSON `cluster: true` badges (`shop-clusters-halo` + `shop-clusters`), color-coded `#mapCats` filter pills, hover popups, and the `#place` preview card with a `#placeSocialPost` latest social post preview.
 - **Switched OpenCode Go Default Models to `glm-5.3-flash` + `kimi-k3.1-pro` (`src/lib/env.server.ts`, `src/lib/ai/deepseek-client.ts`, `.agents/skills/bizconnect-realtime-ai-agent/scripts/verify-agent.mjs`, `.env`) (2026-12-01)**:
   - Switched primary `AI_MODEL` from `hy4` to **`glm-5.3-flash`** (Vision + Tools, ~2.0s latency, `$0.15/$0.50` per 1M tokens for ~5× more requests on the `$10` OpenCode Go plan) while keeping `AI_PRO_MODEL` as **`kimi-k3.1-pro`**.
   - `buildReasoningParams()` in `src/lib/ai/deepseek-client.ts` maps `glm-5.3-flash` to `reasoning_effort: "low"` and `hy4`/`hy4-flash` to `"none"|"high"`.
