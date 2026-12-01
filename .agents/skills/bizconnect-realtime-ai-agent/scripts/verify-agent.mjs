@@ -11,7 +11,7 @@ const aiBase =
   rawBase === "https://opencode.ai/inference/openai/v1" && aiKey.startsWith("oc_sk")
     ? "https://opencode.ai/inference/go/openai/v1"
     : rawBase;
-const model = process.env.AI_MODEL || "deepseek-v4.1-flash";
+const model = process.env.AI_MODEL || "hy4";
 
 async function main() {
   console.log("1. Checking live Supabase database (shops & categories)...");
@@ -63,7 +63,7 @@ async function main() {
     headers,
     body: JSON.stringify({
       model,
-      reasoning_effort: "low",
+      reasoning_effort: /^hy4/i.test(model) ? "none" : "low",
       max_tokens: 600,
       tools,
       tool_choice: "auto",
@@ -100,7 +100,7 @@ async function main() {
       headers,
       body: JSON.stringify({
         model,
-        reasoning_effort: "low",
+        reasoning_effort: /^hy4/i.test(model) ? "none" : "low",
         max_tokens: 600,
         stream: true,
         messages,

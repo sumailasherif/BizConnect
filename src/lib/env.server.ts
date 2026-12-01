@@ -11,7 +11,7 @@ const serverSchema = z.object({
   // AI provider (OpenAI-compatible DeepSeek / OpenCode Go).
   AI_BASE_URL: z.url().default("https://opencode.ai/inference/go/openai/v1"),
   AI_API_KEY: z.string().min(1).optional(),
-  AI_MODEL: z.string().min(1).default("deepseek-v4.1-flash"),
+  AI_MODEL: z.string().min(1).default("hy4"),
   AI_PRO_MODEL: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
 });

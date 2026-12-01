@@ -49,8 +49,8 @@ export function getDeepSeekConfig(): DeepSeekConfig | null {
       baseUrl = "https://opencode.ai/inference/go/openai/v1";
     }
 
-    const model = env.AI_MODEL || "deepseek-v4.1-flash";
-    const proModel = env.AI_PRO_MODEL || "deepseek-v4-pro";
+    const model = env.AI_MODEL || "hy4";
+    const proModel = env.AI_PRO_MODEL || "kimi-k3.1-pro";
 
     return {
       baseUrl,
@@ -92,11 +92,20 @@ export function buildReasoningParams(
   model: string,
   effort: ReasoningEffort = "none",
 ): Record<string, unknown> {
-  if (/deepseek-v4\.1-flash/i.test(model)) {
-    return { reasoning_effort: effort };
+  // Tencent Hy4 family natively supports ["none", "high"]
+  if (/^hy4/i.test(model)) {
+    return { reasoning_effort: effort === "none" || effort === "low" ? "none" : "high" };
   }
-  if (/deepseek-v4-pro/i.test(model)) {
-    return { reasoning_effort: effort === "none" ? "low" : effort };
+  // Hy3 supports ["none", "low", "high"]
+  if (/^hy3/i.test(model)) {
+    return { reasoning_effort: effort === "medium" ? "low" : effort };
+  }
+  // Kimi K3.1 Pro, GLM-5.3 family, DeepSeek V4.1 Flash support ["low", "high", "max"]
+  if (/kimi-k3\.1-pro|glm-5\.3|deepseek-v4\.1-flash/i.test(model)) {
+    return { reasoning_effort: effort === "none" ? "low" : effort === "medium" ? "low" : effort };
+  }
+  if (/deepseek-v4-pro|kimi-k3$/i.test(model)) {
+    return { reasoning_effort: "high" };
   }
   return {};
 }

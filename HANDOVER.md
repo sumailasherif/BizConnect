@@ -62,6 +62,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Switched OpenCode Go Default Models to `hy4` + `kimi-k3.1-pro` (`src/lib/env.server.ts`, `src/lib/ai/deepseek-client.ts`, `.agents/skills/bizconnect-realtime-ai-agent/scripts/verify-agent.mjs`, `.env`) (2026-12-01)**:
+  - Switched primary `AI_MODEL` from `deepseek-v4.1-flash` to **`hy4`** (flagship Tencent Hy4 with Vision + Tools + native `reasoning_effort: "none"` for ~2s streaming) and `AI_PRO_MODEL` to **`kimi-k3.1-pro`** (Vision + Tools flagship for deep analysis).
+  - Updated `buildReasoningParams()` in `src/lib/ai/deepseek-client.ts` to cleanly map `reasoning_effort` per OpenCode Go model family (`hy4`/`hy4-flash` → `"none"|"high"`, `kimi-k3.1-pro`/`glm-5.3`/`deepseek-v4.1-flash` → `"low"|"high"|"max"`).
 - **Share Location Sheet, Deep-Link Pinning & Distinct Message vs. WhatsApp Icons (`public/map.html`) (2026-12-01)**:
   - Added 1-tap **Share Location** triggers in the top map bar (`#shareLocTopBtn`), selected place popup (`#placeShareBtn`), and live navigation bar (`#liveNavBar`) opening a native `<dialog id="shareLocDialog" closedby="any">` sheet with `Selected Place` / `My Location` mode toggle, optional note, live ETA inclusion, and in-app BizConnect Map deep links (`/map.html?shop=...` or `/map.html?lat=...&lng=...&label=...`) that auto-pin on load.
   - Ensured unmistakable visual distinction between **WhatsApp** (`#25D366` green circle with WhatsApp phone-in-bubble SVG) and **Message / SMS** (`#6366F1` indigo circle with 3-dot chat speech-bubble SVG) across both `#place` (`.place-actions`) and `#shareLocDialog`, alongside **Copy Link** and **More Apps** (`navigator.share`).
