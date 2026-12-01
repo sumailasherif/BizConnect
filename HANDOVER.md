@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Compact Circular AI Orb Launcher (`public/bazar-assist.css`) (2026-12-01)**:
+  - Replaced the wide horizontal `.ai-launch` pill bar with a compact vertical stack: just the circular glowing AI orb (`46px` desktop / `42px` mobile, Electric Lemon + Obsidian rim) and a tiny `Ask Koudeme` pill label neatly underneath.
 - **Dashboard Header Cleanup, Profile Quick Rail & Payments Tab Scoping (`public/dashboard.html`) (2026-12-01)**:
   - Removed the circular hamburger/robot icons from the top header and retired the bottom floating `BazarFabMenu` on `dashboard.html`; placed the black + Electric Lemon `☰` shop menu button and the Orders icon (with live pending badge) neatly stacked in `.profile-quick-rail` directly under `#profileChip`.
   - Hid `#settings` (**Payment Options**) from the default `overview` ("All") dashboard view so it only appears when the **Payments** tab is selected.
