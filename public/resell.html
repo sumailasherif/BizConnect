@@ -358,9 +358,8 @@
     .c-tile small { font-size: 11px; color: var(--muted); }
 
     @media (min-width: 1024px) {
-      .fab-hero-grid { grid-template-columns: 1fr 220px; }
+      .fab-hero-grid { grid-template-columns: 1fr; }
       .fab-banner { min-height: 330px; padding: 26px 30px 24px; }
-      .fab-side { grid-template-columns: 1fr; grid-template-rows: 108px 1fr; }
     }
 
     /* ───── 3. SHOPEASE-STYLE UNDERLINE SORT TABS + CLASSIFIEDS GRID ───── */
@@ -880,29 +879,21 @@
       .fab-top-bar { gap: 8px; }
       .view-tabs button { padding: 5px 10px; font-size: 11px; }
 
-      /* Keep the mobile hero static and compact (no floating/sliding carousel jumping) */
+      /* Keep animated picture/iPhone showcase visible & smoothly resized on phones */
       .resell-slides {
-        min-height: 0; margin-top: 10px; overflow: visible;
+        min-height: 336px; margin-top: 8px; overflow: hidden;
       }
-      .r-slide { display: none !important; position: static; opacity: 1; visibility: visible; transform: none !important; filter: none !important; transition: none !important; }
-      .r-slide:first-child { display: block !important; pointer-events: auto; }
+      .r-slide { gap: 10px; align-content: space-between; }
       .r-copy { gap: 6px; max-width: 100%; }
-      .r-copy > * { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .r-copy h2 { font-size: 1.3rem; line-height: 1.12; }
-      .r-copy p { font-size: 12.5px; line-height: 1.4; }
+      .r-copy h2 { font-size: 1.32rem; line-height: 1.12; }
+      .r-copy p { font-size: 12.5px; line-height: 1.38; }
       .r-pills { gap: 5px; }
       .r-pills span { padding: 4px 9px; font-size: 11px; }
-      .r-visual, .r-prog { display: none !important; }
-
-      /* Compact static 2-up stats/spotlight strip */
-      .fab-side { grid-template-columns: 1fr 1.25fr; gap: 8px; }
-      .fab-stat { padding: 12px 10px; border-radius: 16px; }
-      .fab-stat b { font-size: 22px; }
-      .fab-stat span { font-size: 10.5px; }
-      .fab-spot { padding: 10px; border-radius: 16px; }
-      .fab-spot img { width: 46px; height: 46px; }
-      .fab-spot small { font-size: 10.5px; }
-      .fab-spot .buy-pill { margin-top: 6px; padding: 5px 8px; font-size: 11px; }
+      .r-visual { display: flex; height: 136px; }
+      .r-vis-back { width: 144px; height: 112px; }
+      .r-vis-card { width: 164px; height: 124px; padding: 10px; }
+      .iphone-pro { transform: translateX(18px) rotate(2deg) scale(0.56); transform-origin: center center; margin: -56px 0; }
+      .r-slide.active .iphone-pro { transform: translateX(0) rotate(-1.5deg) scale(0.6); }
 
       /* Full-width static search + sell bar */
       .jiji-search { margin-top: 10px; gap: 8px; }
@@ -1109,19 +1100,6 @@
         </div>
 
         <!-- Animated Progress Bars removed per user request -->
-      </div>
-
-      <div class="fab-side">
-        <div class="fab-stat">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lime-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <b>140+</b>
-          <span>Verified Sellers</span>
-        </div>
-        <div class="fab-spot" onclick="openDetail(ads[3])">
-          <img src="photos/resell-real-laptop.jpg" alt="MacBook Pro 14 inch" style="width:100%;height:92px;object-fit:cover;border-radius:14px;">
-          <small>MacBook Pro 14" · 16GB / 512GB</small>
-          <span class="buy-pill">+ Buy Rs 58,000</span>
-        </div>
       </div>
     </div>
 
