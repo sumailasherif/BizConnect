@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Natural Human Conversational AI Persona & Auto-Language Matching (`src/lib/ai/bizconnect-agent-runner.ts`) (2026-12-01)**:
+  - Rewrote Koudeme AI's system prompt so casual greetings and small talk (`"how are you"`, `"hi"`, `"ki manier?"`, `"ça va?"`) get natural 1–2 sentence human replies instead of scripted feature menus or unsolicited sign-in disclaimers, while auto-matching the user's actual message language (EN/FR/Kreol) and keeping live BizConnect tool calling grounded when needed.
 - **Map Arrival Celebration Modal, Animations & Warm "Enjoy..." Notes (`public/map.html`) (2026-12-01)**:
   - Added a native `<dialog id="arrivalDialog" closedby="any">` celebration card with top-layer `@starting-style` / `overlay` / `transition-behavior: allow-discrete` entry & exit transitions (plus Firefox/Safari `data-closing` + `getAnimations()` and `closedby` fallbacks), animated SVG checkmark draw, Electric Lemon concentric pulse rings, finite CSS confetti burst, destination pin `.arrived` bounce/ripple, and gentle 3-note Web Audio chime.
   - Added category-tailored warm **"Enjoy..."** notes (`food`, `salons`, `fashion`, `artisan`, `phones`, `home`, `services`, `auto`, and dropped pins), trip summary chip (mode, distance, arrival time), and quick **Open Shop ↗** / **WhatsApp** / **Done — Enjoy!** actions, triggered automatically upon both **Simulate Trip** completion and **Live GPS** arrival (`<= 40m`).
