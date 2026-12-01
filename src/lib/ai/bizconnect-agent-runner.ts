@@ -4,12 +4,12 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import {
-  BAZAR_REALTIME_TOOLS,
-  executeBazarTool,
+  BIZCONNECT_REALTIME_TOOLS,
+  executeBizConnectTool,
   type AgentCallerAuth,
   type AgentClientContext,
   type AgentExecutionState,
-} from "@/lib/ai/bazar-data-skill";
+} from "@/lib/ai/bizconnect-data-skill";
 import {
   callDeepSeekCompletion,
   getDeepSeekConfig,
@@ -28,7 +28,7 @@ export interface ConversationTurn {
   content: string;
 }
 
-export interface RunBazarAgentOptions {
+export interface RunBizConnectAgentOptions {
   message: string;
   history?: ConversationTurn[];
   sessionId?: string;
@@ -36,7 +36,7 @@ export interface RunBazarAgentOptions {
   context?: AgentClientContext;
 }
 
-export interface BazarAgentResult {
+export interface BizConnectAgentResult {
   reply: string;
   whatsappDraft: string | null;
   toolsUsed: string[];
@@ -121,8 +121,8 @@ function buildSystemPrompt(ctx: AgentClientContext, auth: AgentCallerAuth): stri
 /** Only block private tools if the owner explicitly disabled number sharing (`shareNumbers === false`). */
 const PRIVATE_TOOLS = new Set(["query_merchant_ledger_and_stock", "query_live_orders", "check_service_bookings"]);
 function toolsFor(ctx: AgentClientContext) {
-  if (ctx.mode !== "business" || ctx.shareNumbers !== false) return BAZAR_REALTIME_TOOLS;
-  return BAZAR_REALTIME_TOOLS.filter((t) => !PRIVATE_TOOLS.has(t.function.name));
+  if (ctx.mode !== "business" || ctx.shareNumbers !== false) return BIZCONNECT_REALTIME_TOOLS;
+  return BIZCONNECT_REALTIME_TOOLS.filter((t) => !PRIVATE_TOOLS.has(t.function.name));
 }
 
 const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
@@ -152,13 +152,13 @@ function splitWhatsappDraft(rawText: string): {
 export async function buildLiveDatabaseFallback(
   question: string,
   state: AgentExecutionState,
-): Promise<BazarAgentResult> {
+): Promise<BizConnectAgentResult> {
   const q = question.toLowerCase();
   const mode = state.clientContext.mode ?? "customer";
   const t = fallbackText(appLang(state.clientContext));
 
   if (mode === "business" || /vat|tva|mra|profit|margin|revenue|overdue|invoice|stock|inventory/.test(q)) {
-    const data = (await executeBazarTool(
+    const data = (await executeBizConnectTool(
       "query_merchant_ledger_and_stock",
       JSON.stringify({ focus: "all" }),
       state,
@@ -209,7 +209,7 @@ export async function buildLiveDatabaseFallback(
   }
 
   if (/book|spa|salon|slot|appointment|taxi|airport|cctv|repair|service/.test(q)) {
-    const res = (await executeBazarTool(
+    const res = (await executeBizConnectTool(
       "check_service_bookings",
       JSON.stringify({ serviceOrShop: question }),
       state,
@@ -241,7 +241,7 @@ export async function buildLiveDatabaseFallback(
 
   const priceMatch = q.match(/(?:under|below|less than|moins de)\s*(?:rs\.?\s*)?(\d+)/i);
   const maxPriceMur = priceMatch ? Number(priceMatch[1]) : undefined;
-  const shopRes = (await executeBazarTool(
+  const shopRes = (await executeBizConnectTool(
     "query_shops_and_products",
     JSON.stringify({
       query: maxPriceMur ? "" : question,
@@ -280,7 +280,7 @@ export async function buildLiveDatabaseFallback(
 }
 
 async function buildConversationMessages(
-  options: RunBazarAgentOptions,
+  options: RunBizConnectAgentOptions,
   auth: AgentCallerAuth,
 ): Promise<ChatMessage[]> {
   const ctx = options.context ?? {};
@@ -362,9 +362,9 @@ async function buildConversationMessages(
 /**
  * Non-streaming multi-step DeepSeek Agent runner (used for JSON API callers).
  */
-export async function runBazarAgentJson(
-  options: RunBazarAgentOptions,
-): Promise<BazarAgentResult> {
+export async function runBizConnectAgentJson(
+  options: RunBizConnectAgentOptions,
+): Promise<BizConnectAgentResult> {
   const auth = await resolveCallerAuth();
   const state: AgentExecutionState = {
     clientContext: options.context ?? {},
@@ -422,7 +422,7 @@ export async function runBazarAgentJson(
 
         const toolResults = await Promise.all(
           msg.tool_calls.map(async (tc) => {
-            const output = await executeBazarTool(
+            const output = await executeBizConnectTool(
               tc.function.name,
               tc.function.arguments,
               state,
@@ -464,8 +464,8 @@ export async function runBazarAgentJson(
  * Streams EVERY round live (`stream: true`, `reasoning_effort: "none"` on flash)
  * so time-to-first-token is ~1.2s and tool-calling rounds never block.
  */
-export function createBazarAgentStream(
-  options: RunBazarAgentOptions,
+export function createBizConnectAgentStream(
+  options: RunBizConnectAgentOptions,
 ): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
 
@@ -630,7 +630,7 @@ export function createBazarAgentStream(
 
             const results = await Promise.all(
               assembledTools.map(async (tc) => {
-                const out = await executeBazarTool(
+                const out = await executeBizConnectTool(
                   tc.function.name,
                   tc.function.arguments,
                   state,
@@ -662,7 +662,7 @@ export function createBazarAgentStream(
               shopLinks: state.shopLinks.slice(0, 4),
               model: activeModel,
               source: "deepseek",
-            } satisfies BazarAgentResult),
+            } satisfies BizConnectAgentResult),
           );
           controller.close();
           return;

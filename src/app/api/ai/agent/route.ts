@@ -2,9 +2,9 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 
 import {
-  createBazarAgentStream,
-  runBazarAgentJson,
-} from "@/lib/ai/bazar-agent-runner";
+  createBizConnectAgentStream,
+  runBizConnectAgentJson,
+} from "@/lib/ai/bizconnect-agent-runner";
 import { fail, ok } from "@/lib/api";
 
 const agentRequestSchema = z.object({
@@ -108,11 +108,11 @@ export async function POST(request: NextRequest) {
     message: data.message,
     history: data.history,
     sessionId: data.sessionId,
-    context: data.context as Parameters<typeof runBazarAgentJson>[0]["context"],
+    context: data.context as Parameters<typeof runBizConnectAgentJson>[0]["context"],
   };
 
   if (data.stream) {
-    const stream = createBazarAgentStream(normalizedOptions);
+    const stream = createBizConnectAgentStream(normalizedOptions);
     return new Response(stream, {
       headers: {
         "Content-Type": "text/event-stream; charset=utf-8",
@@ -122,6 +122,6 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  const result = await runBazarAgentJson(normalizedOptions);
+  const result = await runBizConnectAgentJson(normalizedOptions);
   return ok(result);
 }

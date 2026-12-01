@@ -105,7 +105,7 @@ export interface AgentExecutionState {
   shopLinks: Array<{ name: string; url: string; meta: string }>;
 }
 
-export interface BazarRealtimeTool {
+export interface BizConnectRealtimeTool {
   [key: string]: unknown;
   type: "function";
   function: {
@@ -119,7 +119,7 @@ export interface BazarRealtimeTool {
  * OpenAI-compatible Function Calling Tools ("Real-Time Data & Database Skills")
  * exposed to the DeepSeek model on every turn.
  */
-export const BAZAR_REALTIME_TOOLS: BazarRealtimeTool[] = [
+export const BIZCONNECT_REALTIME_TOOLS: BizConnectRealtimeTool[] = [
   {
     type: "function",
     function: {
@@ -435,7 +435,7 @@ const MARKET_BENCHMARKS: Array<{
   { pattern: /yaris|vitz|swift|aqua/i, label: "Used Hatchback (Mauritius)", min: 460000, avg: 575000, max: 680000 },
 ];
 
-export async function executeBazarTool(
+export async function executeBizConnectTool(
   toolName: string,
   rawArgs: string,
   state: AgentExecutionState,
@@ -769,7 +769,7 @@ export async function executeBazarTool(
               matchedReference: "General Mauritius resale estimate",
               note: "Exact MUR range depends on brand/age; check /resell.html AI Market Lookup for live model comparison.",
             },
-        matchingEscrowListingsOnBazar: resellAds.slice(0, 6),
+        matchingEscrowListingsOnBizConnect: resellAds.slice(0, 6),
         escrowNote:
           "All peer-to-peer deals on /resell.html hold buyer funds in BizConnect Escrow until in-person or Grabbit handover is confirmed.",
       };
@@ -817,7 +817,7 @@ export async function executeBazarTool(
         },
         paymentsAndEscrow: {
           supportedPayments: ["MCB Juice", "Emtel / My.T Blink", "Cash on Delivery (COD)", "Card POS on Delivery"],
-          bazarEscrowSteps: [
+          bizconnectEscrowSteps: [
             "1. Buyer pays into BizConnect Escrow (funds locked safely)",
             "2. Handover via meetup at a Mauritian mall/town or Grabbit Express",
             "3. Buyer inspects item & confirms handover -> instant MCB Juice payout to seller",

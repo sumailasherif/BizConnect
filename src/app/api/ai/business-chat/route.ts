@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { runBazarAgentJson } from "@/lib/ai/bazar-agent-runner";
+import { runBizConnectAgentJson } from "@/lib/ai/bizconnect-agent-runner";
 import { fail, ok } from "@/lib/api";
 
 const requestSchema = z.object({
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
   }
 
   const input = parsed.data;
-  const result = await runBazarAgentJson({
+  const result = await runBizConnectAgentJson({
     message: input.question,
     sessionId: input.sessionId,
     context: {

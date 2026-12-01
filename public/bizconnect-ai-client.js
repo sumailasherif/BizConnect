@@ -1,4 +1,4 @@
-/* BizConnect Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bazar-ai-client.js`)
+/* BizConnect Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bizconnect-ai-client.js`)
  * Connects Koudeme AI UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
  * to `/api/ai/agent` (SSE streaming) with simple, human-friendly formatting, voice input, and colored icons.
  */
@@ -48,7 +48,7 @@
       '</svg>'
   };
 
-  window.BazarIcons = ICONS;
+  window.BizConnectIcons = ICONS;
 
   var histories = { customer: [], business: [] };
 
@@ -366,7 +366,7 @@
     }
   }
 
-  /* ═════════ Shared Voice Recording & Live Transcription Tool (`window.BazarVoice`) ═════════ */
+  /* ═════════ Shared Voice Recording & Live Transcription Tool (`window.BizConnectVoice`) ═════════ */
   var activeVoiceSession = null;
 
   function ensureVoiceStyles() {
@@ -527,12 +527,12 @@
     }
   }
 
-  window.BazarVoice = {
+  window.BizConnectVoice = {
     toggle: toggleVoiceTranscription,
     stop: stopActiveVoice
   };
 
-  window.BazarAI = {
+  window.BizConnectAI = {
     streamAsk: streamAsk,
     renderFormatted: renderSafeFormattedText,
     resetHistory: function (mode) {

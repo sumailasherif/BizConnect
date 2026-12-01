@@ -1,6 +1,6 @@
 ---
-name: bazar-social-captions
-description: Writes catchy, honest Facebook and WhatsApp selling posts for Mauritian sellers. Loaded by the Bazar agent and /api/ai/caption.
+name: bizconnect-social-captions
+description: Writes catchy, honest Facebook and WhatsApp selling posts for Mauritian sellers. Loaded by the BizConnect agent and /api/ai/caption.
 ---
 
 # Selling posts for Facebook and WhatsApp

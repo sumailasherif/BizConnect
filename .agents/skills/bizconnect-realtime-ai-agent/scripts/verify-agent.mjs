@@ -1,6 +1,6 @@
 /**
- * End-to-end live verification for Bazar Mauritius DeepSeek AI + Supabase connectivity.
- * Usage: node --env-file=.env .agents/skills/bazar-realtime-ai-agent/scripts/verify-agent.mjs
+ * End-to-end live verification for BizConnect Mauritius DeepSeek AI + Supabase connectivity.
+ * Usage: node --env-file=.env .agents/skills/bizconnect-realtime-ai-agent/scripts/verify-agent.mjs
  */
 
 const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
@@ -28,11 +28,11 @@ async function main() {
   console.log(`   ✓ Supabase OK — ${shops.length} live shop(s), ${cats.length} category row(s).`);
 
   console.log(`2. Testing DeepSeek (${model}) real-time tool-calling + streaming at ${aiBase}...`);
-  const sessionId = "bazar-verify-skill-01";
+  const sessionId = "bizconnect-verify-skill-01";
   const headers = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${aiKey}`,
-    "User-Agent": "bazar-mauritius-agent/1.0",
+    "User-Agent": "bizconnect-mauritius-agent/1.0",
     "x-opencode-session": sessionId,
   };
 
@@ -53,7 +53,7 @@ async function main() {
   const messages = [
     {
       role: "system",
-      content: "You are Bazar Assist for Mauritius. Always call query_shops_and_products when asked about shops.",
+      content: "You are Koudeme AI for BizConnect Mauritius. Always call query_shops_and_products when asked about shops.",
     },
     { role: "user", content: "Which verified shops are registered in Supabase right now?" },
   ];
