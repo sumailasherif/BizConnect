@@ -1,6 +1,6 @@
 # Bazar Mauritius — Session Handover (`HANDOVER.md`)
 
-> **Always Keep Updated**: Whenever you complete a task in this repository, update the **Latest Changes** and **Next / Open Tasks** sections of this file so the user can start fresh chat sessions seamlessly at any time.
+> **Always Keep Updated & Push**: Whenever you complete a task in this repository, update the **Latest Changes** and **Next / Open Tasks** sections of this file, then **always `git add`, `git commit`, and `git push`** your changes so the user can start fresh chat sessions seamlessly at any time.
 
 ---
 

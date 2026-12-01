@@ -12,3 +12,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 1. At the start of every new conversation/session, read `HANDOVER.md` in the repository root to load full Bazar Mauritius architecture, design rules, and recent changes.
 2. At the end of every task that modifies code, UX, or architecture, update `HANDOVER.md` (specifically **Latest Changes Completed** and any new files/state keys) so the user can start a fresh session for the next task at any time without losing context.
+3. **Always Commit & Push**: At the end of every task that modifies files, stage, commit with a clear descriptive message, and `git push` to the remote repository (`origin`) after verification passes.

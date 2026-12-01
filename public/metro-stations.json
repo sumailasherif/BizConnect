@@ -1,0 +1,30 @@
+{
+  "network": "Mauritius Metro Express",
+  "avgMinutesPerStop": 3,
+  "maxWalkKm": 2.5,
+  "transferStation": "Rose Hill Central",
+  "stations": [
+    { "id": "port-louis-victoria", "name": "Port Louis Victoria", "lat": -20.1636, "lng": 57.4989, "line": "main", "order": 0 },
+    { "id": "st-louis", "name": "St Louis", "lat": -20.1725, "lng": 57.4932, "line": "main", "order": 1 },
+    { "id": "coromandel", "name": "Coromandel", "lat": -20.1932, "lng": 57.4735, "line": "main", "order": 2 },
+    { "id": "barkly", "name": "Barkly", "lat": -20.2072, "lng": 57.4631, "line": "main", "order": 3 },
+    { "id": "beau-bassin", "name": "Beau Bassin", "lat": -20.2238, "lng": 57.4665, "line": "main", "order": 4 },
+    { "id": "vandermeersch", "name": "Vandermeersch", "lat": -20.2345, "lng": 57.4682, "line": "main", "order": 5 },
+    { "id": "rose-hill-central", "name": "Rose Hill Central", "lat": -20.2449, "lng": 57.4694, "line": "main", "order": 6, "isTransfer": true },
+    { "id": "belle-rose", "name": "Belle Rose", "lat": -20.2548, "lng": 57.4742, "line": "main", "order": 7 },
+    { "id": "quatre-bornes-central", "name": "Quatre Bornes Central", "lat": -20.2642, "lng": 57.4785, "line": "main", "order": 8 },
+    { "id": "st-jean", "name": "St Jean", "lat": -20.2602, "lng": 57.4838, "line": "main", "order": 9 },
+    { "id": "trianon", "name": "Trianon", "lat": -20.2615, "lng": 57.4872, "line": "main", "order": 10 },
+    { "id": "phoenix", "name": "Phoenix", "lat": -20.2768, "lng": 57.4936, "line": "main", "order": 11 },
+    { "id": "phoenix-mall", "name": "Phoenix Mall", "lat": -20.2836, "lng": 57.4975, "line": "main", "order": 12 },
+    { "id": "palmerstone", "name": "Palmerstone", "lat": -20.2908, "lng": 57.4956, "line": "main", "order": 13 },
+    { "id": "vacoas-central", "name": "Vacoas Central", "lat": -20.2982, "lng": 57.4932, "line": "main", "order": 14 },
+    { "id": "sadally", "name": "Sadally", "lat": -20.3065, "lng": 57.5082, "line": "main", "order": 15 },
+    { "id": "floreal", "name": "Floreal", "lat": -20.3118, "lng": 57.5155, "line": "main", "order": 16 },
+    { "id": "curepipe-north", "name": "Curepipe North", "lat": -20.3145, "lng": 57.5205, "line": "main", "order": 17 },
+    { "id": "curepipe-central", "name": "Curepipe Central", "lat": -20.3172, "lng": 57.5258, "line": "main", "order": 18 },
+    { "id": "ebene-cybercity", "name": "Ébène Cybercity", "lat": -20.2435, "lng": 57.4882, "line": "branch", "order": 1 },
+    { "id": "mahatma-gandhi", "name": "Mahatma Gandhi", "lat": -20.2368, "lng": 57.4910, "line": "branch", "order": 2 },
+    { "id": "reduit", "name": "Réduit", "lat": -20.2325, "lng": 57.4922, "line": "branch", "order": 3 }
+  ]
+}

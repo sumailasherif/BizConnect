@@ -254,6 +254,82 @@
     }
     .route-eta-bar strong { color: var(--black); font-weight: 800; }
     .btn-live-on { background: var(--lime) !important; color: #111111 !important; border: 1px solid #111111 !important; }
+    .btn-sim-on { background: #111111 !important; color: #D9F933 !important; border: 1.5px solid #D9F933 !important; }
+
+    /* Top Travel Mode Pills (Car | Walk | Metro Train) */
+    .top-mode-bar {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(14, 14, 12, 0.12); pointer-events: auto; align-self: flex-start;
+    }
+    .top-mode-btn {
+      display: inline-flex; align-items: center; gap: 5px; min-block-size: 34px; padding: 0 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--black-2);
+      background: transparent; border: 0; cursor: pointer;
+    }
+    .top-mode-btn[aria-pressed="true"] {
+      background: #111111; color: #D9F933;
+    }
+    :root[data-theme="dark"] .top-mode-btn[aria-pressed="true"] {
+      background: #D9F933; color: #111111;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .top-mode-btn { transition: background .15s, color .15s; }
+    }
+    .top-mode-btn:focus-visible, .nav-icon-btn:focus-visible, .mode-card:focus-visible {
+      outline: 3px solid var(--focus-ring); outline-offset: 2px;
+    }
+
+    /* Turn-by-Turn Top Navigation Banner */
+    .nav-banner {
+      display: none; align-items: center; gap: 10px;
+      background: #111111; color: #FFFFFF; border: 1.5px solid #D9F933;
+      border-radius: 16px; padding: 10px 12px;
+      box-shadow: 0 12px 28px rgba(14, 14, 12, 0.32); pointer-events: auto;
+      max-width: 560px;
+    }
+    .nav-banner.show { display: flex; }
+    .nav-turn-icon {
+      width: 40px; height: 40px; border-radius: 11px; flex: none;
+      background: #D9F933; color: #111111; display: grid; place-items: center;
+      font-size: 18px; font-weight: 800;
+    }
+    .nav-turn-body { flex: 1; min-width: 0; }
+    .nav-turn-dist { font-size: 11px; font-weight: 800; color: #D9F933; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-turn-text { font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1.25; margin-top: 1px; }
+    .nav-turn-next { font-size: 11.5px; color: #cbc5b5; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-banner-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .nav-icon-btn {
+      min-inline-size: 36px; min-block-size: 36px; padding: 0 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    }
+    .nav-icon-btn[aria-pressed="true"] { background: #D9F933; color: #111111; border-color: #D9F933; }
+
+    /* Metro > 2.5km friendly notice */
+    .metro-notice {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: rgba(217, 249, 51, 0.18); border: 1px solid #111111; border-radius: 12px;
+      padding: 8px 10px; font-size: 12px; font-weight: 600; color: var(--black);
+    }
+    .metro-notice.show { display: flex; }
+    .metro-notice-btns { display: flex; gap: 6px; }
+    .metro-notice-btns button {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #111111; color: #D9F933; border: 0; cursor: pointer;
+    }
+
+    /* Directional heading arrow inside me-dot when navigating */
+    .me-dot {
+      display: grid; place-items: center;
+    }
+    .me-arrow {
+      display: none; width: 12px; height: 12px; color: #111111;
+    }
+    .me-dot.heading .me-arrow { display: block; }
+    .me-dot.heading {
+      width: 26px; height: 26px; border-width: 3px;
+    }
     .maplibregl-ctrl-attrib { font-size: 10px; }
     .maplibregl-ctrl-group { border-radius: 12px !important; overflow: hidden; }
 
@@ -387,6 +463,22 @@
         <button type="button" class="map-cat-btn" data-cat="services" onclick="filterMapCat('services')">Repairs &amp; Home</button>
         <button type="button" class="map-cat-btn" data-cat="auto" onclick="filterMapCat('auto')">Auto &amp; Transport</button>
       </div>
+      <div class="top-mode-bar" id="topModeBar" role="toolbar" aria-label="Travel mode">
+        <button type="button" class="top-mode-btn" id="topModeCarBtn" aria-pressed="true" onclick="switchTravelMode('car')">🚗 Car</button>
+        <button type="button" class="top-mode-btn" id="topModeWalkBtn" aria-pressed="false" onclick="switchTravelMode('walk')">🚶 Walk</button>
+        <button type="button" class="top-mode-btn" id="topModeTrainBtn" aria-pressed="false" onclick="switchTravelMode('train')">🚆 Metro Train</button>
+      </div>
+      <div class="nav-banner" id="navBanner" role="status" aria-live="polite">
+        <div class="nav-turn-icon" id="navTurnIcon" aria-hidden="true">↑</div>
+        <div class="nav-turn-body">
+          <div class="nav-turn-dist" id="navTurnDist">Ready</div>
+          <div class="nav-turn-text" id="navTurnText">Select a shop to start turn-by-turn navigation</div>
+          <div class="nav-turn-next" id="navTurnNext"></div>
+        </div>
+        <div class="nav-banner-actions">
+          <button type="button" class="nav-icon-btn" id="voiceToggleBtn" aria-pressed="true" aria-label="Toggle voice guidance" onclick="toggleVoiceMute()">🔊</button>
+        </div>
+      </div>
     </div>
 
     <!-- BOTTOM: selected place + Car / Walking / Train distances + nearby list -->
@@ -420,23 +512,31 @@
           </div>
         </div>
 
-        <!-- 3 Travel Modes from Current Location: Car, Walking, Train (Metro Express) -->
-        <div class="mode-grid" role="tablist" aria-label="Travel mode from current location">
-          <button type="button" class="mode-card on" id="modeCarBtn" onclick="switchTravelMode('car')">
-            <span class="m-top">🚗 By Car</span>
+        <!-- 3 Travel Modes from Current Location: Car, Walk, Metro Train -->
+        <div class="mode-grid" role="group" aria-label="Travel mode from current location">
+          <button type="button" class="mode-card on" id="modeCarBtn" aria-pressed="true" onclick="switchTravelMode('car')">
+            <span class="m-top">🚗 Car</span>
             <b id="timeCar">...</b>
             <span class="m-km" id="kmCar">Calculating…</span>
           </button>
-          <button type="button" class="mode-card" id="modeWalkBtn" onclick="switchTravelMode('walk')">
-            <span class="m-top">🚶 Walking</span>
+          <button type="button" class="mode-card" id="modeWalkBtn" aria-pressed="false" onclick="switchTravelMode('walk')">
+            <span class="m-top">🚶 Walk</span>
             <b id="timeWalk">...</b>
             <span class="m-km" id="kmWalk">Calculating…</span>
           </button>
-          <button type="button" class="mode-card" id="modeTrainBtn" onclick="switchTravelMode('train')">
-            <span class="m-top">🚆 Train</span>
+          <button type="button" class="mode-card" id="modeTrainBtn" aria-pressed="false" onclick="switchTravelMode('train')">
+            <span class="m-top">🚆 Metro Train</span>
             <b id="timeTrain">...</b>
             <span class="m-km" id="kmTrain">Metro Express</span>
           </button>
+        </div>
+
+        <div class="metro-notice" id="metroNotice">
+          <span id="metroNoticeText">No Metro Express station within 2.5 km.</span>
+          <div class="metro-notice-btns">
+            <button type="button" onclick="switchTravelMode('walk')">Try Walk</button>
+            <button type="button" onclick="switchTravelMode('car')">Use Car</button>
+          </div>
         </div>
 
         <p class="dist-note" id="distNote">Calculating directions from your current location…</p>
@@ -444,6 +544,9 @@
           <button type="button" class="btn btn-black" id="routeBtn" onclick="toggleLiveRouting()" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
             <span id="routeBtnLabel">Start Live Route</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="simBtn" onclick="toggleSimulateTrip()" style="flex:0 0 auto;padding:0 12px;display:inline-flex;align-items:center;gap:5px;" title="Simulate live movement indoors">
+            <span id="simBtnLabel">▶ Simulate Trip</span>
           </button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="placeWaBtn" style="flex:0 0 auto;padding:0 12px;display:none;align-items:center;gap:5px;" title="WhatsApp Shop">
             <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16.1 7.2c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.2 4.3L7.3 24.8l4.8-1.3c1.3.7 2.7 1.1 4.1 1.1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.7-8.8-8.7Zm5.1 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" fill="#FFFFFF"/></svg>
@@ -482,25 +585,40 @@
       };
     });
 
-    /* Real Mauritius Metro Express Light-Rail Stations (Port Louis ↔ Rose Hill ↔ Quatre Bornes ↔ Phoenix ↔ Curepipe + Réduit Spur) */
+    /* Real Mauritius Metro Express Light-Rail Stations (22 official stations: Port Louis Victoria ↔ Curepipe Central + Rose Hill ↔ Ébène/Réduit) */
     var METRO_STATIONS = [
-      { name: "Port Louis Victoria", lat: -20.1636, lng: 57.4989, lineIdx: 0 },
-      { name: "Caudan", lat: -20.1615, lng: 57.4979, lineIdx: 0.4 },
-      { name: "Barkly", lat: -20.2072, lng: 57.4631, lineIdx: 2 },
-      { name: "Beau Bassin", lat: -20.2238, lng: 57.4665, lineIdx: 3 },
-      { name: "Vandermeersch", lat: -20.2345, lng: 57.4682, lineIdx: 4 },
-      { name: "Rose Hill Central", lat: -20.2449, lng: 57.4694, lineIdx: 5 },
-      { name: "Réduit / Ebène", lat: -20.2325, lng: 57.4922, lineIdx: 5.8 },
-      { name: "Belle Rose", lat: -20.2548, lng: 57.4742, lineIdx: 6 },
-      { name: "Quatre Bornes", lat: -20.2642, lng: 57.4785, lineIdx: 7 },
-      { name: "St Jean", lat: -20.2602, lng: 57.4838, lineIdx: 7.6 },
-      { name: "Trianon (La City / Tribeca)", lat: -20.2615, lng: 57.4872, lineIdx: 8.2 },
-      { name: "Phoenix Mall", lat: -20.2836, lng: 57.4975, lineIdx: 9.5 },
-      { name: "Vacoas Central", lat: -20.2982, lng: 57.4932, lineIdx: 11 },
-      { name: "Sadally", lat: -20.3065, lng: 57.5082, lineIdx: 12 },
-      { name: "Floréal", lat: -20.3118, lng: 57.5155, lineIdx: 13 },
-      { name: "Curepipe Central", lat: -20.3172, lng: 57.5258, lineIdx: 14 }
+      { id: "port-louis-victoria", name: "Port Louis Victoria", lat: -20.1636, lng: 57.4989, line: "main", order: 0 },
+      { id: "st-louis", name: "St Louis", lat: -20.1725, lng: 57.4932, line: "main", order: 1 },
+      { id: "coromandel", name: "Coromandel", lat: -20.1932, lng: 57.4735, line: "main", order: 2 },
+      { id: "barkly", name: "Barkly", lat: -20.2072, lng: 57.4631, line: "main", order: 3 },
+      { id: "beau-bassin", name: "Beau Bassin", lat: -20.2238, lng: 57.4665, line: "main", order: 4 },
+      { id: "vandermeersch", name: "Vandermeersch", lat: -20.2345, lng: 57.4682, line: "main", order: 5 },
+      { id: "rose-hill-central", name: "Rose Hill Central", lat: -20.2449, lng: 57.4694, line: "main", order: 6, isTransfer: true },
+      { id: "belle-rose", name: "Belle Rose", lat: -20.2548, lng: 57.4742, line: "main", order: 7 },
+      { id: "quatre-bornes-central", name: "Quatre Bornes Central", lat: -20.2642, lng: 57.4785, line: "main", order: 8 },
+      { id: "st-jean", name: "St Jean", lat: -20.2602, lng: 57.4838, line: "main", order: 9 },
+      { id: "trianon", name: "Trianon", lat: -20.2615, lng: 57.4872, line: "main", order: 10 },
+      { id: "phoenix", name: "Phoenix", lat: -20.2768, lng: 57.4936, line: "main", order: 11 },
+      { id: "phoenix-mall", name: "Phoenix Mall", lat: -20.2836, lng: 57.4975, line: "main", order: 12 },
+      { id: "palmerstone", name: "Palmerstone", lat: -20.2908, lng: 57.4956, line: "main", order: 13 },
+      { id: "vacoas-central", name: "Vacoas Central", lat: -20.2982, lng: 57.4932, line: "main", order: 14 },
+      { id: "sadally", name: "Sadally", lat: -20.3065, lng: 57.5082, line: "main", order: 15 },
+      { id: "floreal", name: "Floreal", lat: -20.3118, lng: 57.5155, line: "main", order: 16 },
+      { id: "curepipe-north", name: "Curepipe North", lat: -20.3145, lng: 57.5205, line: "main", order: 17 },
+      { id: "curepipe-central", name: "Curepipe Central", lat: -20.3172, lng: 57.5258, line: "main", order: 18 },
+      { id: "ebene-cybercity", name: "Ébène Cybercity", lat: -20.2435, lng: 57.4882, line: "branch", order: 1 },
+      { id: "mahatma-gandhi", name: "Mahatma Gandhi", lat: -20.2368, lng: 57.4910, line: "branch", order: 2 },
+      { id: "reduit", name: "Réduit", lat: -20.2325, lng: 57.4922, line: "branch", order: 3 }
     ];
+    fetch("/metro-stations.json")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.stations) && d.stations.length) {
+          METRO_STATIONS = d.stations;
+          if (selected) calculateAllModesAndDraw();
+        }
+      })
+      .catch(function () {});
 
     var MAP_TOWN_COORDS = {
       "port louis": [-20.1609, 57.5012, "Port Louis, Mauritius"],
@@ -532,11 +650,20 @@
     var pinMarkers = {};
     var pinEls = {};
     var lastRouteGeometry = null;
+    var lastWalkFeatures = [];
+    var lastRailFeature = null;
+    var lastRailStops = [];
     var cachedModes = { car: null, walk: null, train: null };
     var liveWatchId = null;
     var liveActive = false;
     var liveEtaTimer = null;
     var lastLiveFetchPos = null;
+    var simActive = false;
+    var simTimer = null;
+    var speechMuted = false;
+    var currentStepIdx = 0;
+    var lastSpokenStepIdx = -1;
+    var currentHeading = 0;
 
     function currentMapStyle() {
       return document.documentElement.getAttribute("data-theme") === "dark"
@@ -608,6 +735,60 @@
           source: "route",
           paint: { "line-color": "#0e0e0c", "line-width": 4 },
           layout: { "line-cap": "round", "line-join": "round" }
+        });
+      }
+      if (!map.getSource("route-walk")) {
+        map.addSource("route-walk", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: lastWalkFeatures || [] }
+        });
+        map.addLayer({
+          id: "route-walk-line",
+          type: "line",
+          source: "route-walk",
+          paint: {
+            "line-color": isDark ? "#D9F933" : "#111111",
+            "line-width": 4,
+            "line-dasharray": [2, 2]
+          },
+          layout: { "line-cap": "round", "line-join": "round" }
+        });
+      }
+      if (!map.getSource("route-rail")) {
+        map.addSource("route-rail", {
+          type: "geojson",
+          data: lastRailFeature ? lastRailFeature : { type: "FeatureCollection", features: [] }
+        });
+        map.addLayer({
+          id: "route-rail-casing",
+          type: "line",
+          source: "route-rail",
+          paint: { "line-color": "#111111", "line-width": 10 },
+          layout: { "line-cap": "round", "line-join": "round" }
+        });
+        map.addLayer({
+          id: "route-rail-line",
+          type: "line",
+          source: "route-rail",
+          paint: { "line-color": "#D9F933", "line-width": 5 },
+          layout: { "line-cap": "round", "line-join": "round" }
+        });
+      }
+      if (!map.getSource("metro-stops")) {
+        map.addSource("metro-stops", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: lastRailStops || [] }
+        });
+        map.addLayer({
+          id: "metro-stops-dots",
+          type: "circle",
+          source: "metro-stops",
+          paint: {
+            "circle-color": "#FFFFFF",
+            "circle-radius": 5,
+            "circle-stroke-width": 2.5,
+            "circle-stroke-color": "#111111"
+          }
         });
       }
       if (!map.getSource("shops-src")) {
@@ -811,13 +992,32 @@
       if (inp && document.activeElement !== inp) inp.value = t;
     }
 
-    function placeMeMarker() {
+    function bearingBetween(a, b) {
+      var toRad = Math.PI / 180, toDeg = 180 / Math.PI;
+      var lat1 = a.lat * toRad, lat2 = b.lat * toRad;
+      var dLng = (b.lng - a.lng) * toRad;
+      var y = Math.sin(dLng) * Math.cos(lat2);
+      var x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+      return ((Math.atan2(y, x) * toDeg) + 360) % 360;
+    }
+
+    function placeMeMarker(headingDeg) {
       if (!me) return;
       if (!meMarker) {
         var el = document.createElement("div");
         el.className = "me-dot";
         el.title = "Your current location";
+        el.innerHTML = '<svg class="me-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L19 21L12 17L5 21L12 2Z"/></svg>';
         meMarker = new maplibregl.Marker({ element: el });
+      }
+      var elNode = meMarker.getElement();
+      var navigating = liveActive || simActive;
+      elNode.classList.toggle("live", navigating);
+      elNode.classList.toggle("heading", navigating);
+      if (typeof headingDeg === "number" && !isNaN(headingDeg)) {
+        currentHeading = headingDeg;
+        var svg = elNode.querySelector(".me-arrow");
+        if (svg) svg.style.transform = "rotate(" + Math.round(headingDeg) + "deg)";
       }
       meMarker.setLngLat([me.lng, me.lat]).addTo(map);
     }
@@ -831,39 +1031,127 @@
       return { station: best, distKm: bestKm };
     }
 
+    function sliceLineStations(lineName, fromOrder, toOrder) {
+      var list = METRO_STATIONS.filter(function (s) { return s.line === lineName; })
+        .sort(function (a, b) { return a.order - b.order; });
+      var minO = Math.min(fromOrder, toOrder), maxO = Math.max(fromOrder, toOrder);
+      var seg = list.filter(function (s) { return s.order >= minO && s.order <= maxO; });
+      if (fromOrder > toOrder) seg.reverse();
+      return seg;
+    }
+
+    function buildMetroRailStops(startStation, endStation) {
+      if (startStation.line === endStation.line) {
+        return sliceLineStations(startStation.line, startStation.order, endStation.order);
+      }
+      var transfer = METRO_STATIONS.find(function (s) { return s.isTransfer || s.id === "rose-hill-central"; }) || startStation;
+      var legA = startStation.line === "main"
+        ? sliceLineStations("main", startStation.order, transfer.order)
+        : sliceLineStations("branch", startStation.order, 1).concat([transfer]);
+      var legB = endStation.line === "main"
+        ? sliceLineStations("main", transfer.order, endStation.order)
+        : [transfer].concat(sliceLineStations("branch", 1, endStation.order));
+      return legA.concat(legB.slice(1));
+    }
+
     function computeMetroTrainOption(origin, dest) {
       var startSt = nearestMetroStation(origin);
       var endSt = nearestMetroStation(dest);
-      var railKm = Math.max(0.8, kmBetween(startSt.station, endSt.station) * 1.18);
+      var outOfRange = startSt.distKm > 2.5 || endSt.distKm > 2.5;
+      var destLabel = dest.custom ? "destination" : dest.name;
+
       if (startSt.station.name === endSt.station.name) {
         var directWalkKm = kmBetween(origin, dest) * 1.24;
         return {
+          mode: "train",
+          outOfRange: outOfRange,
+          sameStation: true,
           totalKm: directWalkKm,
-          durationSec: (directWalkKm / 4.8) * 3600,
+          durationSec: (directWalkKm / 5.0) * 3600,
           note: "🚆 Nearest station is " + startSt.station.name + " for both — walking directly is faster.",
-          geometry: { type: "LineString", coordinates: [[origin.lng, origin.lat], [dest.lng, dest.lat]] }
+          walkLeg1: { type: "LineString", coordinates: [[origin.lng, origin.lat], [dest.lng, dest.lat]] },
+          railLeg: null,
+          walkLeg2: null,
+          railStops: [],
+          geometry: { type: "LineString", coordinates: [[origin.lng, origin.lat], [dest.lng, dest.lat]] },
+          steps: [{
+            icon: "🚶",
+            text: "Walk directly to " + destLabel + " (same nearest station)",
+            distance: directWalkKm * 1000,
+            duration: (directWalkKm / 5.0) * 3600,
+            location: [origin.lng, origin.lat]
+          }]
         };
       }
-      // Build intermediate Metro Express station coordinates between startSt and endSt
-      var minIdx = Math.min(startSt.station.lineIdx, endSt.station.lineIdx);
-      var maxIdx = Math.max(startSt.station.lineIdx, endSt.station.lineIdx);
-      var railStops = METRO_STATIONS.filter(function (s) { return s.lineIdx >= minIdx && s.lineIdx <= maxIdx; });
-      if (startSt.station.lineIdx > endSt.station.lineIdx) railStops.reverse();
-      var coords = [[origin.lng, origin.lat]];
-      railStops.forEach(function (s) { coords.push([s.lng, s.lat]); });
-      coords.push([dest.lng, dest.lat]);
 
-      // Access time: walk if <= 2.2 km to station, otherwise feeder bus/taxi (~28 km/h)
-      var accessSec1 = startSt.distKm <= 2.2 ? (startSt.distKm / 4.8) * 3600 : (startSt.distKm / 26) * 3600 + 240;
-      var accessSec2 = endSt.distKm <= 2.2 ? (endSt.distKm / 4.8) * 3600 : (endSt.distKm / 26) * 3600 + 240;
-      var railSec = (railKm / 34) * 3600 + 180; // ~34 km/h Metro Express avg incl. stops + 3 min wait
-      var totalKm = startSt.distKm + railKm + endSt.distKm;
-      var feederHint = (startSt.distKm > 2.5 || endSt.distKm > 2.5) ? " (incl. feeder connection)" : "";
+      var railStops = buildMetroRailStops(startSt.station, endSt.station);
+      var stopCount = Math.max(1, railStops.length - 1);
+      var railKm = 0;
+      for (var i = 1; i < railStops.length; i++) {
+        railKm += kmBetween(railStops[i - 1], railStops[i]);
+      }
+      railKm = Math.max(0.8, railKm * 1.08);
+
+      var walk1Km = Math.max(0.05, startSt.distKm * 1.22);
+      var walk2Km = Math.max(0.05, endSt.distKm * 1.22);
+      var walk1Sec = (walk1Km / 5.0) * 3600;
+      var walk2Sec = (walk2Km / 5.0) * 3600;
+      var railSec = stopCount * 180 + 120; // ~3 min per stop + 2 min boarding
+      var totalKm = walk1Km + railKm + walk2Km;
+
+      var railCoords = railStops.map(function (s) { return [s.lng, s.lat]; });
+      var leg1Coords = [[origin.lng, origin.lat], [startSt.station.lng, startSt.station.lat]];
+      var leg2Coords = [[endSt.station.lng, endSt.station.lat], [dest.lng, dest.lat]];
+      var combinedCoords = leg1Coords.concat(railCoords.slice(1)).concat(leg2Coords.slice(1));
+
+      var noteText = outOfRange
+        ? "🚆 Nearest stations: " + startSt.station.name + " (" + fmtKm(startSt.distKm) + ") → " + endSt.station.name + " (" + fmtKm(endSt.distKm) + "). Over 2.5 km away — Walk or Car recommended."
+        : "🚆 Metro Express: " + startSt.station.name + " → " + endSt.station.name + " (" + stopCount + " stop" + (stopCount > 1 ? "s" : "") + ")";
+
       return {
+        mode: "train",
+        outOfRange: outOfRange,
+        startStation: startSt,
+        endStation: endSt,
+        stopCount: stopCount,
         totalKm: totalKm,
-        durationSec: accessSec1 + railSec + accessSec2,
-        note: "🚆 Metro Express: " + startSt.station.name + " → " + endSt.station.name + feederHint,
-        geometry: { type: "LineString", coordinates: coords }
+        durationSec: walk1Sec + railSec + walk2Sec,
+        note: noteText,
+        walkLeg1: { type: "LineString", coordinates: leg1Coords },
+        railLeg: { type: "LineString", coordinates: railCoords },
+        walkLeg2: { type: "LineString", coordinates: leg2Coords },
+        railStops: railStops,
+        geometry: { type: "LineString", coordinates: combinedCoords },
+        steps: [
+          {
+            icon: "🚶",
+            text: "Walk to " + startSt.station.name + " Metro station",
+            distance: walk1Km * 1000,
+            duration: walk1Sec,
+            location: [origin.lng, origin.lat]
+          },
+          {
+            icon: "🚆",
+            text: "Ride Metro Express: " + startSt.station.name + " → " + endSt.station.name + " (" + stopCount + " stop" + (stopCount > 1 ? "s" : "") + ")",
+            distance: railKm * 1000,
+            duration: railSec,
+            location: [startSt.station.lng, startSt.station.lat]
+          },
+          {
+            icon: "🚶",
+            text: "Walk from " + endSt.station.name + " to " + destLabel,
+            distance: walk2Km * 1000,
+            duration: walk2Sec,
+            location: [endSt.station.lng, endSt.station.lat]
+          },
+          {
+            icon: "🏁",
+            text: "Arrive at " + destLabel,
+            distance: 0,
+            duration: 0,
+            location: [dest.lng, dest.lat]
+          }
+        ]
       };
     }
 
@@ -1080,30 +1368,187 @@
       }
     }
 
-    function applyGeometryToMap(geometry, fitNow) {
+    function maneuverIcon(type, modifier) {
+      if (type === "arrive") return "🏁";
+      if (type === "roundabout" || type === "rotary") return "↻";
+      if (modifier && modifier.indexOf("left") > -1) return "↰";
+      if (modifier && modifier.indexOf("right") > -1) return "↱";
+      return "↑";
+    }
+
+    function formatManeuver(step) {
+      var m = step.maneuver || {};
+      var t = m.type || "continue";
+      var mod = m.modifier || "";
+      var road = step.name ? " onto " + step.name : "";
+      var text = "Continue straight" + road;
+      if (t === "depart") text = "Head " + (mod || "forward") + road;
+      else if (t === "arrive") text = "Arrive at destination";
+      else if (t === "turn" || t === "end of road" || t === "fork" || t === "off ramp" || t === "on ramp") {
+        text = "Turn " + (mod || "ahead") + road;
+      } else if (t === "roundabout" || t === "rotary") {
+        text = "At roundabout, take exit " + (m.exit || 1) + road;
+      } else if (mod) {
+        text = "Keep " + mod + road;
+      }
+      return {
+        icon: maneuverIcon(t, mod),
+        text: text.charAt(0).toUpperCase() + text.slice(1),
+        distance: step.distance || 0,
+        duration: step.duration || 0,
+        location: m.location || null
+      };
+    }
+
+    function parseOsrmSteps(rt) {
+      var out = [];
+      if (!rt || !rt.legs) return out;
+      rt.legs.forEach(function (leg) {
+        (leg.steps || []).forEach(function (st) {
+          out.push(formatManeuver(st));
+        });
+      });
+      return out;
+    }
+
+    function speakManeuver(text) {
+      if (speechMuted || !text || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        var lang = "en-US";
+        try {
+          if (localStorage.getItem("bazar-lang") === "fr") lang = "fr-FR";
+        } catch (e) {}
+        utter.lang = lang;
+        utter.rate = 1.04;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleVoiceMute() {
+      speechMuted = !speechMuted;
+      var btn = document.getElementById("voiceToggleBtn");
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(!speechMuted));
+        btn.textContent = speechMuted ? "🔇" : "🔊";
+      }
+      if (speechMuted && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function updateNavBanner(chosen, stepIdx) {
+      var banner = document.getElementById("navBanner");
+      if (!banner) return;
+      if (!selected || !chosen) {
+        banner.classList.remove("show");
+        return;
+      }
+      banner.classList.add("show");
+      var iconEl = document.getElementById("navTurnIcon");
+      var distEl = document.getElementById("navTurnDist");
+      var textEl = document.getElementById("navTurnText");
+      var nextEl = document.getElementById("navTurnNext");
+
+      if (chosen.mode === "train" && chosen.outOfRange) {
+        if (iconEl) iconEl.textContent = "🚆";
+        if (distEl) distEl.textContent = "Metro Express (> 2.5 km away)";
+        if (textEl) textEl.textContent = "No station within 2.5 km — try Walk or Car";
+        if (nextEl) nextEl.textContent = chosen.note || "";
+        return;
+      }
+
+      var steps = chosen.steps || [];
+      if (!steps.length) {
+        if (iconEl) iconEl.textContent = activeTravelMode === "walk" ? "🚶" : (activeTravelMode === "train" ? "🚆" : "🚗");
+        if (distEl) distEl.textContent = fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
+        if (textEl) textEl.textContent = chosen.note || "Follow route";
+        if (nextEl) nextEl.textContent = "";
+        return;
+      }
+
+      var idx = Math.max(0, Math.min(stepIdx || 0, steps.length - 1));
+      var cur = steps[idx];
+      var nxt = steps[idx + 1];
+      if (iconEl) iconEl.textContent = cur.icon || "↑";
+      if (distEl) {
+        distEl.textContent = cur.distance > 0
+          ? fmtKm(cur.distance / 1000) + " · " + fmtMin(chosen.durationSec) + " total"
+          : fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
+      }
+      if (textEl) textEl.textContent = cur.text;
+      if (nextEl) {
+        nextEl.textContent = nxt ? ("Next: " + nxt.text) : (liveActive || simActive ? "Final approach" : "Tap Start Live Route or Simulate Trip");
+      }
+      if ((liveActive || simActive) && idx !== lastSpokenStepIdx) {
+        lastSpokenStepIdx = idx;
+        speakManeuver(cur.text);
+      }
+    }
+
+    function setGeoJsonSourceData(id, data) {
+      if (map.getSource && map.getSource(id)) {
+        map.getSource(id).setData(data);
+      }
+    }
+
+    function applyGeometryToMap(chosenOrGeom, fitNow) {
+      if (!chosenOrGeom) return;
+      var isModeObj = Boolean(chosenOrGeom.geometry);
+      var geometry = isModeObj ? chosenOrGeom.geometry : chosenOrGeom;
+      var chosen = isModeObj ? chosenOrGeom : cachedModes[activeTravelMode];
       if (!geometry) return;
       lastRouteGeometry = geometry;
+
       if (map.isStyleLoaded && map.isStyleLoaded() && !map.getSource("route")) {
         setupMapLayers();
       }
-      if (map.getSource && map.getSource("route")) {
-        map.getSource("route").setData({ type: "Feature", geometry: geometry });
-      } else {
-        map.once("style.load", function () {
-          setupMapLayers();
-          if (lastRouteGeometry && map.getSource("route")) {
-            map.getSource("route").setData({ type: "Feature", geometry: lastRouteGeometry });
-          }
+
+      var isTrain = activeTravelMode === "train" && chosen && (chosen.railLeg || chosen.walkLeg1);
+      if (isTrain) {
+        lastWalkFeatures = [];
+        if (chosen.walkLeg1) lastWalkFeatures.push({ type: "Feature", geometry: chosen.walkLeg1 });
+        if (chosen.walkLeg2) lastWalkFeatures.push({ type: "Feature", geometry: chosen.walkLeg2 });
+        lastRailFeature = chosen.railLeg ? { type: "Feature", geometry: chosen.railLeg } : null;
+        lastRailStops = (chosen.railStops || []).map(function (st) {
+          return { type: "Feature", geometry: { type: "Point", coordinates: [st.lng, st.lat] }, properties: { name: st.name } };
         });
+      } else {
+        lastWalkFeatures = [];
+        lastRailFeature = null;
+        lastRailStops = [];
       }
+
+      var applyNow = function () {
+        setupMapLayers();
+        if (isTrain) {
+          setGeoJsonSourceData("route", { type: "FeatureCollection", features: [] });
+          setGeoJsonSourceData("route-walk", { type: "FeatureCollection", features: lastWalkFeatures });
+          setGeoJsonSourceData("route-rail", lastRailFeature || { type: "FeatureCollection", features: [] });
+          setGeoJsonSourceData("metro-stops", { type: "FeatureCollection", features: lastRailStops });
+        } else {
+          setGeoJsonSourceData("route", { type: "Feature", geometry: lastRouteGeometry });
+          setGeoJsonSourceData("route-walk", { type: "FeatureCollection", features: [] });
+          setGeoJsonSourceData("route-rail", { type: "FeatureCollection", features: [] });
+          setGeoJsonSourceData("metro-stops", { type: "FeatureCollection", features: [] });
+        }
+      };
+
+      if (map.getSource && map.getSource("route")) {
+        applyNow();
+      } else {
+        map.once("style.load", applyNow);
+      }
+
       updateDestMarker();
-      updateRouteEtaMarker(geometry, cachedModes[activeTravelMode]);
-      if (fitNow && geometry.coordinates && geometry.coordinates.length > 1) {
+      updateRouteEtaMarker(geometry, chosen);
+      if (fitNow && geometry.coordinates && geometry.coordinates.length > 1 && !liveActive && !simActive) {
         var b = new maplibregl.LngLatBounds();
         geometry.coordinates.forEach(function (c) { b.extend(c); });
         var laptop = window.matchMedia("(min-width: 80em)").matches;
         map.fitBounds(b, {
-          padding: laptop ? { top: 120, bottom: 60, left: 400, right: 60 } : { top: 125, bottom: 340, left: 36, right: 36 },
+          padding: laptop ? { top: 150, bottom: 60, left: 400, right: 60 } : { top: 170, bottom: 340, left: 36, right: 36 },
           maxZoom: 15
         });
       }
@@ -1111,15 +1556,146 @@
 
     function switchTravelMode(mode) {
       activeTravelMode = mode;
+      currentStepIdx = 0;
+      lastSpokenStepIdx = -1;
       document.getElementById("modeCarBtn").classList.toggle("on", mode === "car");
       document.getElementById("modeWalkBtn").classList.toggle("on", mode === "walk");
       document.getElementById("modeTrainBtn").classList.toggle("on", mode === "train");
+      document.getElementById("modeCarBtn").setAttribute("aria-pressed", String(mode === "car"));
+      document.getElementById("modeWalkBtn").setAttribute("aria-pressed", String(mode === "walk"));
+      document.getElementById("modeTrainBtn").setAttribute("aria-pressed", String(mode === "train"));
+      var topCar = document.getElementById("topModeCarBtn");
+      var topWalk = document.getElementById("topModeWalkBtn");
+      var topTrain = document.getElementById("topModeTrainBtn");
+      if (topCar) topCar.setAttribute("aria-pressed", String(mode === "car"));
+      if (topWalk) topWalk.setAttribute("aria-pressed", String(mode === "walk"));
+      if (topTrain) topTrain.setAttribute("aria-pressed", String(mode === "train"));
+
       var chosen = cachedModes[mode];
+      var metroNotice = document.getElementById("metroNotice");
+      if (metroNotice) {
+        var showNotice = mode === "train" && chosen && chosen.outOfRange;
+        metroNotice.classList.toggle("show", Boolean(showNotice));
+        var nt = document.getElementById("metroNoticeText");
+        if (showNotice && nt) {
+          nt.textContent = "No Metro Express station within 2.5 km of both points. Try Walk or Car.";
+        }
+      }
       if (chosen) {
         document.getElementById("distNote").textContent = chosen.note;
         updateRouteSummaryBar(chosen);
-        applyGeometryToMap(chosen.geometry, true);
+        updateNavBanner(chosen, currentStepIdx);
+        applyGeometryToMap(chosen, true);
       }
+    }
+
+    function followCamera(pos, headingDeg) {
+      placeMeMarker(headingDeg);
+      if (liveActive || simActive) {
+        map.easeTo({
+          center: [pos.lng, pos.lat],
+          pitch: 55,
+          zoom: 17,
+          bearing: typeof headingDeg === "number" ? headingDeg : currentHeading,
+          duration: 650
+        });
+      }
+    }
+
+    function advanceStepForPosition(pos, chosen) {
+      if (!chosen || !chosen.steps || !chosen.steps.length) return;
+      for (var i = currentStepIdx + 1; i < chosen.steps.length; i++) {
+        var loc = chosen.steps[i].location;
+        if (loc && kmBetween(pos, { lng: loc[0], lat: loc[1] }) < 0.04) {
+          currentStepIdx = i;
+          updateNavBanner(chosen, currentStepIdx);
+          break;
+        }
+      }
+    }
+
+    function stopSimulation() {
+      simActive = false;
+      if (simTimer) { clearInterval(simTimer); simTimer = null; }
+      var sBtn = document.getElementById("simBtn");
+      var sLbl = document.getElementById("simBtnLabel");
+      if (sBtn) sBtn.classList.remove("btn-sim-on");
+      if (sLbl) sLbl.textContent = "▶ Simulate Trip";
+      if (!liveActive) {
+        placeMeMarker();
+        map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+      }
+    }
+
+    function toggleSimulateTrip() {
+      if (simActive) {
+        stopSimulation();
+        return;
+      }
+      if (!selected) return;
+      var chosen = cachedModes[activeTravelMode];
+      if (!chosen || !chosen.geometry || !chosen.geometry.coordinates || chosen.geometry.coordinates.length < 2) return;
+
+      if (liveActive) stopLiveRouting();
+      simActive = true;
+      currentStepIdx = 0;
+      lastSpokenStepIdx = -1;
+      var sBtn = document.getElementById("simBtn");
+      var sLbl = document.getElementById("simBtnLabel");
+      if (sBtn) sBtn.classList.add("btn-sim-on");
+      if (sLbl) sLbl.textContent = "■ Stop Sim";
+
+      // Densify coordinates so indoor simulation moves smoothly step-by-step
+      var raw = chosen.geometry.coordinates;
+      var path = [];
+      for (var i = 0; i < raw.length - 1; i++) {
+        var a = raw[i], b = raw[i + 1];
+        var segKm = kmBetween({ lng: a[0], lat: a[1] }, { lng: b[0], lat: b[1] });
+        var subSteps = Math.max(1, Math.min(12, Math.ceil(segKm / 0.08)));
+        for (var k = 0; k < subSteps; k++) {
+          var t = k / subSteps;
+          path.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        }
+      }
+      path.push(raw[raw.length - 1]);
+
+      var idx = 0;
+      var totalPts = path.length;
+      updateNavBanner(chosen, 0);
+
+      simTimer = setInterval(function () {
+        if (!simActive || !selected) {
+          stopSimulation();
+          return;
+        }
+        if (idx >= totalPts - 1) {
+          var destPt = { lng: path[totalPts - 1][0], lat: path[totalPts - 1][1] };
+          me = destPt;
+          followCamera(destPt, currentHeading);
+          var steps = chosen.steps || [];
+          updateNavBanner(chosen, Math.max(0, steps.length - 1));
+          speakManeuver("You have arrived at " + (selected.custom ? "your destination" : selected.name));
+          stopSimulation();
+          return;
+        }
+        var curPt = { lng: path[idx][0], lat: path[idx][1] };
+        var nxtPt = { lng: path[idx + 1][0], lat: path[idx + 1][1] };
+        var hd = bearingBetween(curPt, nxtPt);
+        me = curPt;
+        meLabel = "Simulated GPS";
+        setStatus("Simulating: " + curPt.lat.toFixed(4) + ", " + curPt.lng.toFixed(4));
+        followCamera(curPt, hd);
+        advanceStepForPosition(curPt, chosen);
+
+        var fracRemaining = Math.max(0.05, (totalPts - 1 - idx) / Math.max(1, totalPts - 1));
+        var remCopy = Object.assign({}, chosen, {
+          durationSec: Math.round(chosen.durationSec * fracRemaining),
+          totalKm: chosen.totalKm * fracRemaining
+        });
+        updateRouteSummaryBar(remCopy);
+        updateRouteEtaMarker(chosen.geometry, remCopy);
+        idx++;
+      }, 700);
     }
 
     function stopLiveRouting() {
@@ -1134,7 +1710,10 @@
       var lbl = document.getElementById("routeBtnLabel");
       if (btn) btn.classList.remove("btn-live-on");
       if (lbl) lbl.textContent = "Start Live Route";
-      if (meMarker && meMarker.getElement()) meMarker.getElement().classList.remove("live");
+      if (!simActive) {
+        placeMeMarker();
+        map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+      }
       if (cachedModes[activeTravelMode]) {
         updateRouteSummaryBar(cachedModes[activeTravelMode]);
         updateRouteEtaMarker(lastRouteGeometry, cachedModes[activeTravelMode]);
@@ -1147,14 +1726,20 @@
         return;
       }
       if (!selected) return;
+      if (simActive) stopSimulation();
       liveActive = true;
+      currentStepIdx = 0;
+      lastSpokenStepIdx = -1;
       var btn = document.getElementById("routeBtn");
       var lbl = document.getElementById("routeBtnLabel");
       if (btn) btn.classList.add("btn-live-on");
       if (lbl) lbl.textContent = "Live Routing On (Stop)";
-      if (meMarker && meMarker.getElement()) meMarker.getElement().classList.add("live");
+      placeMeMarker(currentHeading);
 
       calculateAllModesAndDraw();
+      if (cachedModes[activeTravelMode]) {
+        updateNavBanner(cachedModes[activeTravelMode], 0);
+      }
       liveEtaTimer = setInterval(function () {
         if (cachedModes[activeTravelMode]) {
           updateRouteSummaryBar(cachedModes[activeTravelMode]);
@@ -1170,21 +1755,26 @@
 
       liveWatchId = navigator.geolocation.watchPosition(function (pos) {
         if (!liveActive) return;
+        var prevPos = me;
         var nextPos = { lng: pos.coords.longitude, lat: pos.coords.latitude };
+        var hd = (typeof pos.coords.heading === "number" && !isNaN(pos.coords.heading))
+          ? pos.coords.heading
+          : (prevPos && kmBetween(prevPos, nextPos) > 0.005 ? bearingBetween(prevPos, nextPos) : currentHeading);
         me = nextPos;
         meLabel = "My live location";
-        placeMeMarker();
-        if (meMarker && meMarker.getElement()) meMarker.getElement().classList.add("live");
+        followCamera(nextPos, hd);
         setStatus("Live GPS: " + nextPos.lat.toFixed(4) + ", " + nextPos.lng.toFixed(4));
-        if (!lastLiveFetchPos || kmBetween(lastLiveFetchPos, nextPos) > 0.02) {
+        if (cachedModes[activeTravelMode]) {
+          advanceStepForPosition(nextPos, cachedModes[activeTravelMode]);
+        }
+        if (!lastLiveFetchPos || kmBetween(lastLiveFetchPos, nextPos) > 0.03) {
           lastLiveFetchPos = nextPos;
           calculateAllModesAndDraw();
         }
       }, function () {
-        // Keep Live Route active from current meLabel instead of shutting down the popup/route
         if (!liveActive) return;
-        document.getElementById("distNote").textContent = "Live route active from " + meLabel + " (enable GPS for moving updates).";
-      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+        document.getElementById("distNote").textContent = "Live route active from " + meLabel + " (use Simulate Trip to demo indoors).";
+      }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
     }
 
     function calculateAllModesAndDraw() {
@@ -1194,25 +1784,30 @@
         placeMeMarker();
       }
       var straightKm = kmBetween(me, selected);
+      var destLabel = selected.custom ? "pin" : selected.name;
       // Instant baseline estimates so all 3 modes show immediately with zero lag
       var estCarKm = Math.max(0.3, straightKm * 1.28);
       var estCarSec = (estCarKm / 36) * 3600 + 60;
       var estWalkKm = Math.max(0.2, straightKm * 1.22);
-      var estWalkSec = (estWalkKm / 4.8) * 3600;
+      var estWalkSec = (estWalkKm / 5.0) * 3600;
       var trainOpt = computeMetroTrainOption(me, selected);
 
       var fallbackLine = { type: "LineString", coordinates: [[me.lng, me.lat], [selected.lng, selected.lat]] };
       cachedModes.car = {
+        mode: "car",
         totalKm: estCarKm,
         durationSec: estCarSec,
-        note: "🚗 Driving from " + meLabel + " to " + (selected.custom ? "pin" : selected.name) + ".",
-        geometry: fallbackLine
+        note: "🚗 Driving from " + meLabel + " to " + destLabel + ".",
+        geometry: fallbackLine,
+        steps: [{ icon: "🚗", text: "Drive toward " + destLabel, distance: estCarKm * 1000, duration: estCarSec, location: [me.lng, me.lat] }]
       };
       cachedModes.walk = {
+        mode: "walk",
         totalKm: estWalkKm,
         durationSec: estWalkSec,
         note: "🚶 Walking route from " + meLabel + " (" + fmtKm(estWalkKm) + ").",
-        geometry: fallbackLine
+        geometry: fallbackLine,
+        steps: [{ icon: "🚶", text: "Walk toward " + destLabel, distance: estWalkKm * 1000, duration: estWalkSec, location: [me.lng, me.lat] }]
       };
       cachedModes.train = trainOpt;
 
@@ -1225,41 +1820,108 @@
 
       switchTravelMode(activeTravelMode);
 
-      // Fetch real road turn-by-turn geometry for Car & Walking via OSRM
       var targetAtCall = selected;
-      var driveUrl = "https://router.project-osrm.org/route/v1/driving/" +
-        me.lng + "," + me.lat + ";" + selected.lng + "," + selected.lat + "?overview=full&geometries=geojson";
-      fetch(driveUrl).then(function (r) { return r.json(); }).then(function (data) {
+      var originAtCall = { lng: me.lng, lat: me.lat };
+
+      // 1. Free FOSSGIS OSRM Car Turn-by-Turn Route
+      var carUrl = "https://routing.openstreetmap.de/routed-car/route/v1/driving/" +
+        originAtCall.lng + "," + originAtCall.lat + ";" + targetAtCall.lng + "," + targetAtCall.lat +
+        "?overview=full&geometries=geojson&steps=true";
+      fetch(carUrl).then(function (r) { return r.json(); }).then(function (data) {
         if (selected !== targetAtCall || !data.routes || !data.routes.length) return;
         var rt = data.routes[0];
         var roadKm = rt.distance / 1000;
         cachedModes.car = {
+          mode: "car",
           totalKm: roadKm,
           durationSec: rt.duration,
           note: "🚗 By car from " + meLabel + ": " + fmtKm(roadKm) + " (" + fmtMin(rt.duration) + ").",
-          geometry: rt.geometry
+          geometry: rt.geometry,
+          steps: parseOsrmSteps(rt)
         };
         document.getElementById("timeCar").textContent = fmtMin(rt.duration);
         document.getElementById("kmCar").textContent = fmtKm(roadKm);
+        if (activeTravelMode === "car") {
+          document.getElementById("distNote").textContent = cachedModes.car.note;
+          updateRouteSummaryBar(cachedModes.car);
+          updateNavBanner(cachedModes.car, currentStepIdx);
+          applyGeometryToMap(cachedModes.car, !liveActive || !lastLiveFetchPos);
+        }
+      }).catch(function () {});
 
-        // Also refine walking distance using actual road geometry (~4.8 km/h pedestrian pace)
-        var walkKm = Math.max(straightKm * 1.05, roadKm * 0.94);
-        var walkSec = (walkKm / 4.8) * 3600;
+      // 2. Free FOSSGIS OSRM Pedestrian Walk Turn-by-Turn Route (~5 km/h)
+      var walkUrl = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" +
+        originAtCall.lng + "," + originAtCall.lat + ";" + targetAtCall.lng + "," + targetAtCall.lat +
+        "?overview=full&geometries=geojson&steps=true";
+      fetch(walkUrl).then(function (r) { return r.json(); }).then(function (data) {
+        if (selected !== targetAtCall || !data.routes || !data.routes.length) return;
+        var rt = data.routes[0];
+        var walkKm = rt.distance / 1000;
+        var walkSec = Math.max(rt.duration || 0, (walkKm / 5.0) * 3600);
         cachedModes.walk = {
+          mode: "walk",
           totalKm: walkKm,
           durationSec: walkSec,
           note: "🚶 Walking from " + meLabel + ": " + fmtKm(walkKm) + " (" + fmtMin(walkSec) + ").",
-          geometry: rt.geometry
+          geometry: rt.geometry,
+          steps: parseOsrmSteps(rt)
         };
         document.getElementById("timeWalk").textContent = fmtMin(walkSec);
         document.getElementById("kmWalk").textContent = fmtKm(walkKm);
-
-        if (activeTravelMode === "car" || activeTravelMode === "walk") {
-          document.getElementById("distNote").textContent = cachedModes[activeTravelMode].note;
-          updateRouteSummaryBar(cachedModes[activeTravelMode]);
-          applyGeometryToMap(rt.geometry, !liveActive || !lastLiveFetchPos);
+        if (activeTravelMode === "walk") {
+          document.getElementById("distNote").textContent = cachedModes.walk.note;
+          updateRouteSummaryBar(cachedModes.walk);
+          updateNavBanner(cachedModes.walk, currentStepIdx);
+          applyGeometryToMap(cachedModes.walk, !liveActive || !lastLiveFetchPos);
         }
       }).catch(function () {});
+
+      // 3. Refine Metro Express 3-leg Walk Legs via FOSSGIS OSRM Foot Routing (when within 2.5 km)
+      if (trainOpt && !trainOpt.sameStation && !trainOpt.outOfRange && trainOpt.startStation && trainOpt.endStation) {
+        var s1 = trainOpt.startStation.station;
+        var s2 = trainOpt.endStation.station;
+        var leg1Url = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" +
+          originAtCall.lng + "," + originAtCall.lat + ";" + s1.lng + "," + s1.lat + "?overview=full&geometries=geojson&steps=true";
+        var leg3Url = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" +
+          s2.lng + "," + s2.lat + ";" + targetAtCall.lng + "," + targetAtCall.lat + "?overview=full&geometries=geojson&steps=true";
+        Promise.all([
+          fetch(leg1Url).then(function (r) { return r.json(); }).catch(function () { return null; }),
+          fetch(leg3Url).then(function (r) { return r.json(); }).catch(function () { return null; })
+        ]).then(function (res) {
+          if (selected !== targetAtCall) return;
+          var r1 = res[0] && res[0].routes && res[0].routes[0];
+          var r3 = res[1] && res[1].routes && res[1].routes[0];
+          var w1Geom = r1 ? r1.geometry : trainOpt.walkLeg1;
+          var w3Geom = r3 ? r3.geometry : trainOpt.walkLeg2;
+          var w1Km = r1 ? r1.distance / 1000 : trainOpt.startStation.distKm;
+          var w3Km = r3 ? r3.distance / 1000 : trainOpt.endStation.distKm;
+          var w1Sec = (w1Km / 5.0) * 3600;
+          var w3Sec = (w3Km / 5.0) * 3600;
+          var railSec = trainOpt.stopCount * 180 + 120;
+          var railKm = Math.max(0.8, trainOpt.totalKm - trainOpt.startStation.distKm - trainOpt.endStation.distKm);
+          var combined = w1Geom.coordinates
+            .concat(trainOpt.railLeg.coordinates.slice(1))
+            .concat(w3Geom.coordinates.slice(1));
+          var steps1 = r1 ? parseOsrmSteps(r1).slice(0, -1) : [trainOpt.steps[0]];
+          var steps3 = r3 ? parseOsrmSteps(r3) : [trainOpt.steps[2], trainOpt.steps[3]];
+          cachedModes.train = Object.assign({}, trainOpt, {
+            totalKm: w1Km + railKm + w3Km,
+            durationSec: w1Sec + railSec + w3Sec,
+            walkLeg1: w1Geom,
+            walkLeg2: w3Geom,
+            geometry: { type: "LineString", coordinates: combined },
+            steps: steps1.concat([trainOpt.steps[1]]).concat(steps3)
+          });
+          document.getElementById("timeTrain").textContent = fmtMin(cachedModes.train.durationSec);
+          document.getElementById("kmTrain").textContent = fmtKm(cachedModes.train.totalKm);
+          if (activeTravelMode === "train") {
+            document.getElementById("distNote").textContent = cachedModes.train.note;
+            updateRouteSummaryBar(cachedModes.train);
+            updateNavBanner(cachedModes.train, currentStepIdx);
+            applyGeometryToMap(cachedModes.train, !liveActive || !lastLiveFetchPos);
+          }
+        });
+      }
     }
 
     function getRoute(mode) {
@@ -1268,10 +1930,21 @@
     }
 
     function clearRoute() {
+      stopSimulation();
       lastRouteGeometry = null;
+      lastWalkFeatures = [];
+      lastRailFeature = null;
+      lastRailStops = [];
+      var banner = document.getElementById("navBanner");
+      if (banner) banner.classList.remove("show");
+      var metroNotice = document.getElementById("metroNotice");
+      if (metroNotice) metroNotice.classList.remove("show");
       if (routeEtaMarker) routeEtaMarker.remove();
       if (destMarker) destMarker.remove();
-      if (map.getSource && map.getSource("route")) map.getSource("route").setData({ type: "FeatureCollection", features: [] });
+      setGeoJsonSourceData("route", { type: "FeatureCollection", features: [] });
+      setGeoJsonSourceData("route-walk", { type: "FeatureCollection", features: [] });
+      setGeoJsonSourceData("route-rail", { type: "FeatureCollection", features: [] });
+      setGeoJsonSourceData("metro-stops", { type: "FeatureCollection", features: [] });
     }
 
     function renderNearby() {
