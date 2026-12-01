@@ -58,10 +58,14 @@
 - `bazar-welcome-pending` (`{role, name, at}`, set at sign-up), `bazar-welcomed-buyer` / `bazar-welcomed-business` (splash shown once), `bazar-user-name` (buyer first name for greetings)
 - `bazar-dash-ledger-v1` & `bazar-dash-products-v1`: Merchant invoices/expenses ledger & live stock manager (`dashboard.html` ↔ `insights.html`)
 - `bazar-social-channels:<shopId>`: Facebook & WhatsApp setup — `{ wa, fb, msg, showWa, autoFb }` (`dashboard.html`); WhatsApp number also saved to Supabase `shops.whatsapp_phone`
+- `bazar-ai-launch-pos`: Saved normalized `{ rx, ry }` screen position for the draggable floating Koudeme AI launcher (`.ai-launch`) across `home.html` and `dashboard.html`
 
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Draggable Floating Koudeme AI Launcher (`public/bazar-assist.css`, `public/bizconnect-ai-client.js`) (2026-12-02)**:
+  - Made the floating `.ai-launch` (**Koudeme AI**) button freely movable anywhere across the screen on both phone touchscreens and desktop mouse via Pointer Events (`setPointerCapture`, `touch-action: none`, `-webkit-user-select: none; user-select: none`, GPU `translate3d` while dragging, and `left`/`top` commit on release).
+  - Added a `6px` drag threshold + capture-phase `click` guard so tapping still opens Koudeme AI immediately while dragging never accidentally opens the sheet; clamped to viewport bounds with automatic re-clamping on resize/orientation change, persisted proportionally in `localStorage["bazar-ai-launch-pos"]`, and added arrow-key movement with `aria-live="polite"` announcements.
 - **Phone Home-Screen PWA App Icon Switched to Official `BizConnect.` Wordmark (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
   - Replaced the 3-ribbon wave-only PWA app icons (`maskable-512.png`, `maskable-192.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, and `public/favicon.ico`) with the cropped official **`BizConnect.`** logo wordmark (stacked `Biz` over `Connect.` with the Electric Lemon `#D9F933` map-pin `o` and dot) from `public/icons/bizconnect-logo-dark.png` centered cleanly inside the Obsidian Black (`#111111`) maskable safe zone.
   - Added `?v=4` cache-busting across `public/manifest.webmanifest`, `src/app/layout.tsx`, and all `public/*.html` screens, and bumped `public/sw.js` to `bizconnect-v5` so phones refresh the installed app icon cleanly.

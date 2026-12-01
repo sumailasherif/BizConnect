@@ -534,6 +534,219 @@
     }
   }
 
+  /* ───── Draggable Koudeme AI Launcher (touch + mouse + keyboard) ───── */
+  var LAUNCH_POS_KEY = "bazar-ai-launch-pos";
+  var liveAnnouncer = null;
+  var announceTimer = null;
+
+  function ensureLiveAnnouncer() {
+    if (liveAnnouncer && document.body && document.body.contains(liveAnnouncer)) return liveAnnouncer;
+    if (!document.body) return null;
+    liveAnnouncer = document.createElement("div");
+    liveAnnouncer.className = "ai-sr-live";
+    liveAnnouncer.setAttribute("aria-live", "polite");
+    liveAnnouncer.setAttribute("aria-atomic", "true");
+    document.body.appendChild(liveAnnouncer);
+    return liveAnnouncer;
+  }
+
+  function announceMove(text) {
+    var el = ensureLiveAnnouncer();
+    if (!el) return;
+    el.textContent = text;
+    if (announceTimer) clearTimeout(announceTimer);
+    announceTimer = setTimeout(function () {
+      if (liveAnnouncer) liveAnnouncer.textContent = "";
+    }, 1000);
+  }
+
+  function makeAiLauncherDraggable(el) {
+    if (!el || el.dataset.aiDraggableInit === "1") return;
+    el.dataset.aiDraggableInit = "1";
+    el.classList.add("ai-launch--draggable");
+    if (!el.getAttribute("title")) {
+      el.setAttribute("title", "Ask Koudeme AI (drag or use arrow keys to move)");
+    }
+    ensureLiveAnnouncer();
+
+    var PAD = 8;
+    var DRAG_THRESHOLD = 6;
+    var activePointerId = null;
+    var isDragging = false;
+    var suppressClick = false;
+    var startX = 0;
+    var startY = 0;
+    var offsetX = 0;
+    var offsetY = 0;
+    var baseLeft = 0;
+    var baseTop = 0;
+    var currentLeft = 0;
+    var currentTop = 0;
+
+    function getBounds() {
+      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      var w = el.offsetWidth || 68;
+      var h = el.offsetHeight || 68;
+      return {
+        minLeft: PAD,
+        minTop: PAD,
+        maxLeft: Math.max(PAD, vw - w - PAD),
+        maxTop: Math.max(PAD, vh - h - PAD)
+      };
+    }
+
+    function clampPos(left, top) {
+      var b = getBounds();
+      return {
+        left: Math.max(b.minLeft, Math.min(left, b.maxLeft)),
+        top: Math.max(b.minTop, Math.min(top, b.maxTop)),
+        bounds: b
+      };
+    }
+
+    function commitPosition(left, top, persist) {
+      var c = clampPos(left, top);
+      el.classList.add("ai-launch--moved");
+      el.style.left = Math.round(c.left) + "px";
+      el.style.top = Math.round(c.top) + "px";
+      el.style.transform = "";
+      currentLeft = c.left;
+      currentTop = c.top;
+      if (persist) {
+        try {
+          var spanX = Math.max(1, c.bounds.maxLeft - c.bounds.minLeft);
+          var spanY = Math.max(1, c.bounds.maxTop - c.bounds.minTop);
+          localStorage.setItem(LAUNCH_POS_KEY, JSON.stringify({
+            rx: (c.left - c.bounds.minLeft) / spanX,
+            ry: (c.top - c.bounds.minTop) / spanY
+          }));
+        } catch (e) {}
+      }
+      return c;
+    }
+
+    function restoreSavedPosition() {
+      try {
+        var raw = localStorage.getItem(LAUNCH_POS_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (!saved || typeof saved.rx !== "number" || typeof saved.ry !== "number") return;
+        var b = getBounds();
+        var left = b.minLeft + Math.max(0, Math.min(1, saved.rx)) * (b.maxLeft - b.minLeft);
+        var top = b.minTop + Math.max(0, Math.min(1, saved.ry)) * (b.maxTop - b.minTop);
+        commitPosition(left, top, false);
+      } catch (e) {}
+    }
+
+    function finishDrag() {
+      if (activePointerId === null && !isDragging) return;
+      var didDrag = isDragging;
+      activePointerId = null;
+      isDragging = false;
+      el.classList.remove("dragging");
+      if (didDrag) {
+        var c = commitPosition(currentLeft, currentTop, true);
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 320);
+        var midX = (c.bounds.minLeft + c.bounds.maxLeft) / 2;
+        var side = c.left < midX ? "left side" : "right side";
+        announceMove("Koudeme AI moved to " + side);
+      }
+    }
+
+    el.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      var rect = el.getBoundingClientRect();
+      activePointerId = event.pointerId;
+      isDragging = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      offsetX = event.clientX - rect.left;
+      offsetY = event.clientY - rect.top;
+      baseLeft = rect.left;
+      baseTop = rect.top;
+      currentLeft = rect.left;
+      currentTop = rect.top;
+      try { el.setPointerCapture(event.pointerId); } catch (e) {}
+    });
+
+    el.addEventListener("pointermove", function (event) {
+      if (activePointerId === null || event.pointerId !== activePointerId) return;
+      if (el.hasPointerCapture && !el.hasPointerCapture(event.pointerId)) return;
+      var dx = event.clientX - startX;
+      var dy = event.clientY - startY;
+      if (!isDragging) {
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+        isDragging = true;
+        el.classList.add("dragging", "ai-launch--moved");
+        el.style.left = Math.round(baseLeft) + "px";
+        el.style.top = Math.round(baseTop) + "px";
+      }
+      var next = clampPos(event.clientX - offsetX, event.clientY - offsetY);
+      currentLeft = next.left;
+      currentTop = next.top;
+      el.style.transform = "translate3d(" + (next.left - baseLeft) + "px, " + (next.top - baseTop) + "px, 0)";
+    });
+
+    el.addEventListener("pointerup", finishDrag);
+    el.addEventListener("pointercancel", finishDrag);
+    el.addEventListener("lostpointercapture", finishDrag);
+
+    // Prevent inline onclick="openAssist()" / onclick="openBizAI()" after a drag
+    el.addEventListener("click", function (event) {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+    }, true);
+
+    // Keyboard repositioning when focused (arrow keys)
+    el.addEventListener("keydown", function (event) {
+      var step = event.shiftKey ? 40 : 20;
+      var dx = 0;
+      var dy = 0;
+      var dir = "";
+      if (event.key === "ArrowLeft") { dx = -step; dir = "left"; }
+      else if (event.key === "ArrowRight") { dx = step; dir = "right"; }
+      else if (event.key === "ArrowUp") { dy = -step; dir = "up"; }
+      else if (event.key === "ArrowDown") { dy = step; dir = "down"; }
+      else return;
+
+      event.preventDefault();
+      var rect = el.getBoundingClientRect();
+      commitPosition(rect.left + dx, rect.top + dy, true);
+      announceMove("Koudeme AI moved " + dir);
+    });
+
+    function reclampOnResize() {
+      if (!el.classList.contains("ai-launch--moved")) return;
+      restoreSavedPosition();
+      var rect = el.getBoundingClientRect();
+      commitPosition(rect.left, rect.top, false);
+    }
+
+    window.addEventListener("resize", reclampOnResize, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", reclampOnResize, { passive: true });
+    }
+
+    restoreSavedPosition();
+  }
+
+  function initDraggableAiLaunchers() {
+    var nodes = document.querySelectorAll(".ai-launch");
+    for (var i = 0; i < nodes.length; i++) {
+      makeAiLauncherDraggable(nodes[i]);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDraggableAiLaunchers);
+  } else {
+    initDraggableAiLaunchers();
+  }
+
   window.BizConnectVoice = {
     toggle: toggleVoiceTranscription,
     stop: stopActiveVoice
@@ -542,6 +755,7 @@
   window.BizConnectAI = {
     streamAsk: streamAsk,
     renderFormatted: renderSafeFormattedText,
+    initDraggableLaunchers: initDraggableAiLaunchers,
     resetHistory: function (mode) {
       if (mode) histories[mode] = [];
       else { histories.customer = []; histories.business = []; }

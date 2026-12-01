@@ -256,6 +256,37 @@ dialog.ai-sheet[open]::backdrop {
   box-shadow: 0 12px 26px rgba(17, 17, 17, 0.32), 0 0 0 3px #e3ff4d, 0 0 0 4.5px #111111;
 }
 .ai-launch:focus-visible { outline: 2px solid #111111; outline-offset: 4px; }
+.ai-launch.ai-launch--draggable {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ai-launch.ai-launch--moved {
+  right: auto !important;
+  bottom: auto !important;
+}
+.ai-launch.dragging {
+  cursor: grabbing;
+  transition: none;
+  z-index: 60;
+}
+.ai-launch.dragging:hover { transform: none; }
+.ai-launch.dragging .ai-orb {
+  transform: scale(1.08);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.42), 0 0 0 3px #D9F933, 0 0 0 5px #111111;
+}
+.ai-sr-live {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 @media (min-width: 768px) {
   .ai-launch { right: 22px; bottom: 20px; }
 }
