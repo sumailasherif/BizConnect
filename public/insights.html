@@ -53,7 +53,37 @@
     @media (min-width: 768px) { .glossary-grid { grid-template-columns: repeat(3, 1fr); } }
     .gloss-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
     .gloss-card b { font-size: 14px; }
-    .gloss-card p { font-size: 12px; color: var(--muted); line-height: 1.45; flex: 1; }
+    .gloss-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .gloss-mfe { font-size: 11.5px; color: var(--black-2); background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; line-height: 1.4; flex: 1; }
+    .gloss-mfe strong { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--lime-ink); display: block; margin-bottom: 2px; }
+
+    /* Predictive Revenue Forecast, Rival Price Radar & Catalogue Health */
+    .radar-top-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .radar-top-grid { grid-template-columns: 1.45fr 1fr; } }
+    .forecast-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .forecast-num { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; font-family: var(--font-mono, monospace); }
+    .trend-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .forecast-svg { width: 100%; height: 158px; display: block; overflow: visible; }
+    .why-strip { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 12px; line-height: 1.45; color: var(--black-2); }
+    .why-strip b { color: var(--lime-ink); font-weight: 800; margin-right: 4px; }
+    .health-bar-track { height: 10px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); overflow: hidden; margin: 10px 0 8px; }
+    .health-bar-fill { height: 100%; background: var(--lime); border-right: 2px solid var(--black); transition: width 0.35s ease; }
+    .health-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .health-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 12px; }
+    .radar-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .radar-grid { grid-template-columns: repeat(2, 1fr); } }
+    .radar-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; }
+    .radar-row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .radar-badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .radar-badge--under { background: rgba(217, 249, 51, 0.45); color: #111111; border: 1px solid #111111; }
+    .radar-badge--sweet { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .radar-badge--above { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .radar-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .radar-num-box { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+    .radar-num-box small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .radar-num-box b { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; font-family: var(--font-mono, monospace); }
+    .radar-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .signoff-done { font-size: 12px; font-weight: 800; color: #065f46; }
 
     .tax-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 860px) { .tax-grid { grid-template-columns: 1.25fr 1fr; } }
@@ -115,17 +145,55 @@
       <div class="kpi-box"><small>Overdue Invoices</small><b id="insOverdue">0</b></div>
     </section>
 
-    <!-- 1. Clickable AI Insights Based on Your Numbers -->
+    <!-- 1. Predictive Revenue Forecast & Catalogue Health -->
+    <div class="sec-title" id="radar">
+      <span>Predictive Revenue &amp; Price Radar</span>
+      <span class="sec-sub">30-day revenue projection + local Mauritius rival benchmarks — every insight explains its reason for 1-tap sign-off</span>
+    </div>
+    <section class="radar-top-grid" aria-label="Revenue forecast and catalogue quality">
+      <article class="card">
+        <div class="forecast-head">
+          <div>
+            <small style="font-size:11.5px;font-weight:700;color:var(--muted);">Projected Next 30 Days</small>
+            <div class="forecast-num" id="fcProjected">Calculating…</div>
+          </div>
+          <span class="trend-pill" id="fcTrendBadge">Loading trend…</span>
+        </div>
+        <svg id="forecastChart" class="forecast-svg" viewBox="0 0 520 158" role="img" aria-label="Actual and projected 30-day revenue trend"></svg>
+        <div class="why-strip" id="fcWhy"><b>Why:</b> Analysing your recent sales velocity and Mauritius seasonal demand…</div>
+      </article>
+
+      <article class="card">
+        <div class="forecast-head" style="margin-bottom:4px;">
+          <div>
+            <small style="font-size:11.5px;font-weight:700;color:var(--muted);">Data Quality &amp; Catalogue Health</small>
+            <div class="forecast-num" id="catHealthScore">--%</div>
+          </div>
+          <a href="dashboard.html#catalog" class="mini-btn">Manage Stock →</a>
+        </div>
+        <div class="health-bar-track"><div class="health-bar-fill" id="catHealthBar" style="width:0%"></div></div>
+        <div class="why-strip" id="catHealthWhy"><b>Why:</b> Checking product names, Rs prices, and live stock…</div>
+        <div class="health-list" id="catHealthIssues"></div>
+      </article>
+    </section>
+
+    <div class="sec-title">
+      <span>Local Mauritius Rival Price Radar</span>
+      <span class="sec-sub">Compare your prices against nearby Mauritian shops &amp; sign off changes in 1 tap</span>
+    </div>
+    <section class="radar-grid" id="priceRadarGrid" aria-live="polite"></section>
+
+    <!-- 2. Clickable AI Insights Based on Your Numbers -->
     <div class="sec-title">
       <span>Live AI Insights (Click to Dive Deeper)</span>
       <span class="sec-sub">Calculated from your ledger &amp; stock</span>
     </div>
     <section class="insight-grid" id="insightsGrid"></section>
 
-    <!-- 2. Simple Business Glossary -->
+    <!-- 3. Bilingual Business Glossary (English + Kreol Morisien) -->
     <div class="sec-title">
-      <span>Simple Business Glossary</span>
-      <span class="sec-sub">Plain-English terms — tap "Ask AI" to learn how it applies to your shop</span>
+      <span>Simple Business Glossary (EN &amp; Kreol Morisien)</span>
+      <span class="sec-sub">Plain-English &amp; Kreol terms — tap "Ask AI" to learn how it applies to your shop</span>
     </div>
     <section class="glossary-grid" id="glossaryGrid"></section>
 
@@ -271,20 +339,204 @@
     });
 
     var glossary = [
-      { term: "Gross vs Net Profit", def: "Gross profit is Sales minus direct product cost. Net profit is what you actually keep after rent, electricity, delivery & taxes." },
-      { term: "Output vs Input VAT", def: "Output VAT (15%) is what you charge buyers. Input VAT is what you pay suppliers. You only pay MRA the difference." },
-      { term: "Markup vs Margin", def: "Markup is % added to your cost. Margin is % of the final selling price that is profit. A 50% markup equals a 33% margin." },
-      { term: "Working Capital", def: "Cash available today to buy stock and pay bills. Overdue invoices lock up your working capital." },
-      { term: "Zero-Rated vs Exempt", def: "Zero-rated (0%) lets you claim back VAT on your expenses. Exempt means you cannot claim back VAT on expenses." },
-      { term: "BRN & VAT Reg", def: "Business Registration Number (BRN) identifies your SME in Mauritius. VAT registration is mandatory above Rs 6M annual turnover." }
+      {
+        term: "Gross vs Net Profit",
+        def: "Gross profit is Sales minus direct product cost. Net profit is what you actually keep after rent, electricity, delivery & taxes.",
+        mfe: "Marz brit se lavant mwin pri prodwi. Profit net se larzan ki vremem reste dan ou pos apre lwaye, kouran, livrezon ek tax."
+      },
+      {
+        term: "Output vs Input VAT",
+        def: "Output VAT (15%) is what you charge buyers. Input VAT is what you pay suppliers. You only pay MRA the difference.",
+        mfe: "TVA sorti (15%) se seki ou sarz klian. TVA rantre se seki ou peye lor bill fournisser. Ou peye MRA zis diferans-la."
+      },
+      {
+        term: "Markup vs Margin",
+        def: "Markup is % added to your cost. Margin is % of the final selling price that is profit. A 50% markup equals a 33% margin.",
+        mfe: "Markup se % ou azoute lor ou pri kout. Marz se % profit lor pri lavant final. Enn markup 50% donn enn marz 33%."
+      },
+      {
+        term: "Working Capital",
+        def: "Cash available today to buy stock and pay bills. Overdue invoices lock up your working capital.",
+        mfe: "Larzan disponib zordi pou aste stock ek peye bann bill. Bann faktir an retar blok ou larzan roulman."
+      },
+      {
+        term: "Zero-Rated vs Exempt",
+        def: "Zero-rated (0%) lets you claim back VAT on your expenses. Exempt means you cannot claim back VAT on expenses.",
+        mfe: "Zero-rated (0%) permet ou reklame TVA lor ou bann depans. Exempt vedir ou pa kapav reklame TVA."
+      },
+      {
+        term: "BRN & VAT Reg",
+        def: "Business Registration Number (BRN) identifies your SME in Mauritius. VAT registration is mandatory above Rs 6M annual turnover.",
+        mfe: "BRN se nimero ofisiel ou biznes dan Moris. Anrezistreman TVA obligatwar si ou sif d'afer depas Rs 6M par an."
+      }
     ];
     var gg = document.getElementById("glossaryGrid");
     glossary.forEach(function (g) {
       var c = document.createElement("article");
       c.className = "gloss-card";
-      c.innerHTML = '<b>' + g.term + '</b><p>' + g.def + '</p><button type="button" class="mini-btn" onclick="openAiModal(\'Explain ' + g.term.replace(/'/g, "\\'") + ' in simple terms for my business\')">Ask AI →</button>';
+      c.innerHTML =
+        '<b>' + g.term + '</b>' +
+        '<p>' + g.def + '</p>' +
+        '<div class="gloss-mfe"><strong>🇲🇺 Kreol Morisien</strong>' + g.mfe + '</div>' +
+        '<button type="button" class="mini-btn" onclick="openAiModal(\'Explain ' + g.term.replace(/'/g, "\\'") + ' in simple terms and Kreol for my business\')">Ask AI →</button>';
       gg.appendChild(c);
     });
+
+    /* ───── Predictive Revenue Forecast, Rival Price Radar & Catalogue Health ───── */
+    function escIns(s) {
+      return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function renderForecastSvg(points) {
+      var svg = document.getElementById("forecastChart");
+      if (!svg || !points || !points.length) return;
+      var W = 520, H = 158, padL = 14, padR = 54, padT = 20, padB = 26;
+      var vals = [];
+      points.forEach(function (p) {
+        if (typeof p.actual === "number") vals.push(p.actual);
+        if (typeof p.projected === "number") vals.push(p.projected);
+      });
+      var maxV = Math.max.apply(null, vals.concat([1000])) * 1.12;
+      var minV = Math.max(0, Math.min.apply(null, vals.concat([0])) * 0.8);
+      var span = Math.max(1, maxV - minV);
+      var stepX = (W - padL - padR) / Math.max(1, points.length - 1);
+      function xAt(i) { return padL + i * stepX; }
+      function yAt(v) { return padT + (H - padT - padB) * (1 - (v - minV) / span); }
+
+      var actPts = [], projPts = [];
+      points.forEach(function (p, i) {
+        if (typeof p.actual === "number") actPts.push(xAt(i).toFixed(1) + "," + yAt(p.actual).toFixed(1));
+        if (typeof p.projected === "number") projPts.push(xAt(i).toFixed(1) + "," + yAt(p.projected).toFixed(1));
+      });
+      var lastP = points[points.length - 1];
+      var lastVal = typeof lastP.projected === "number" ? lastP.projected : (lastP.actual || 0);
+      var lx = xAt(points.length - 1), ly = yAt(lastVal);
+
+      var labels = points.map(function (p, i) {
+        return '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="#6b7280" font-weight="600">' + escIns(p.label) + '</text>';
+      }).join("");
+
+      svg.innerHTML =
+        '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--line)" stroke-width="1"/>' +
+        '<polyline fill="none" stroke="var(--black)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + actPts.join(" ") + '"/>' +
+        '<polyline fill="none" stroke="#354b00" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" points="' + projPts.join(" ") + '"/>' +
+        '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="5" fill="#D9F933" stroke="#111111" stroke-width="2"/>' +
+        '<text x="' + (lx + 8).toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-size="11" font-weight="800" fill="var(--black)">' + rs(lastVal) + '</text>' +
+        labels;
+    }
+
+    function applyRadarPrice(btn, prodId, newPrice) {
+      var updated = false;
+      products = products.map(function (p) {
+        if (String(p.id || p.name) === String(prodId)) {
+          updated = true;
+          return Object.assign({}, p, { price: Number(newPrice) });
+        }
+        return p;
+      });
+      if (updated) {
+        try { localStorage.setItem("bazar-dash-products-v1" + shopKey, JSON.stringify(products)); } catch (e) {}
+      }
+      var card = btn.closest(".radar-card");
+      if (card) {
+        var yourBox = card.querySelector("[data-your-price]");
+        if (yourBox) yourBox.textContent = rs(newPrice);
+      }
+      btn.outerHTML = '<span class="signoff-done">✓ Signed off · Updated to ' + rs(newPrice) + '</span>';
+    }
+
+    function loadPriceRadar(useDemoCatalog) {
+      var grid = document.getElementById("priceRadarGrid");
+      var sampleProducts = [
+        { id: "demo-1", name: "Red Velvet Celebration Cake", category: "food", price: 850, stock: 6 },
+        { id: "demo-2", name: "Box of 6 Mauritian Cupcakes", category: "food", price: 320, stock: 12 },
+        { id: "demo-3", name: "Artisan Croissant Pack (4 pcs)", category: "food", price: 290, stock: 2 },
+        { id: "demo-4", name: "Vanilla Iced Latte Bottle", category: "food", price: 140, stock: 18 }
+      ];
+      var payloadProducts = (products && products.length && !useDemoCatalog)
+        ? products.map(function (p) {
+            return {
+              id: p.id || p.name,
+              name: p.name || "Product",
+              category: p.cat || p.category || "food",
+              price: Number(p.price) || 0,
+              stock: Number(p.stock) || 0
+            };
+          })
+        : sampleProducts;
+
+      if (grid) grid.innerHTML = '<div class="card" style="grid-column:1/-1;font-size:13px;color:var(--muted);">Scanning Mauritian rival prices &amp; building 30-day forecast…</div>';
+
+      fetch("/api/ai/price-radar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          district: "Mauritius",
+          products: payloadProducts,
+          ledger: ledger.slice(0, 120).map(function (e) {
+            return { date: e.date || "", type: e.type === "expense" ? "expense" : "sale", amount: Number(e.amount) || 0, vat: Number(e.vat) || 0 };
+          })
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          var d = res && res.data ? res.data : null;
+          if (!d) return;
+
+          // Forecast card
+          document.getElementById("fcProjected").textContent = rs(d.forecast.projected30dMur);
+          document.getElementById("fcTrendBadge").textContent = "▲ " + d.forecast.trendLabel;
+          document.getElementById("fcWhy").innerHTML = "<b>Why:</b> " + escIns(d.forecast.reason);
+          renderForecastSvg(d.forecast.points);
+
+          // Catalogue health card
+          var ch = d.catalogueHealth || { score: 100, issues: [], reason: "" };
+          document.getElementById("catHealthScore").textContent = ch.score + "%";
+          document.getElementById("catHealthBar").style.width = ch.score + "%";
+          document.getElementById("catHealthWhy").innerHTML = "<b>Why:</b> " + escIns(ch.reason);
+          var hi = document.getElementById("catHealthIssues");
+          if (hi) {
+            hi.innerHTML = ch.issues && ch.issues.length
+              ? ch.issues.slice(0, 3).map(function (it) {
+                  return '<div class="health-item"><span><b>' + escIns(it.name) + '</b> · ' + escIns(it.issue) + '</span><a href="dashboard.html#catalog" class="mini-btn">' + escIns(it.fixLabel) + ' →</a></div>';
+                }).join("")
+              : '<div class="health-item"><span>✓ All listings are clean and ready for AI replies &amp; search.</span></div>';
+          }
+
+          // Rival Price Radar cards
+          if (!grid) return;
+          if (!d.radar || !d.radar.length) {
+            grid.innerHTML = '<div class="card" style="grid-column:1/-1;"><p style="font-size:13px;color:var(--muted);">Add products in your dashboard to unlock rival price comparisons.</p></div>';
+            return;
+          }
+          grid.innerHTML = d.radar.map(function (item) {
+            var badgeCls = item.status === "underpriced" ? "radar-badge--under" : item.status === "above" ? "radar-badge--above" : "radar-badge--sweet";
+            var badgeLabel = item.status === "underpriced" ? "Below Rivals" : item.status === "above" ? "Above Rivals" : "Sweet Spot ✓";
+            var canApply = item.suggestedPrice !== item.yourPrice;
+            return '<article class="radar-card">' +
+              '<div class="radar-row-top"><div><b style="font-size:14.5px;">' + escIns(item.name) + '</b><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Compared against ' + item.rivalCount + ' Mauritius rivals</div></div><span class="radar-badge ' + badgeCls + '">' + badgeLabel + '</span></div>' +
+              '<div class="radar-nums">' +
+                '<div class="radar-num-box"><small>Your Price</small><b data-your-price>' + rs(item.yourPrice) + '</b></div>' +
+                '<div class="radar-num-box"><small>Rival Avg</small><b>' + rs(item.rivalAvg) + '</b></div>' +
+                '<div class="radar-num-box"><small>Local Range</small><b>' + rs(item.rivalMin) + '–' + Math.round(item.rivalMax).toLocaleString("en-US") + '</b></div>' +
+              '</div>' +
+              '<div class="why-strip" style="margin-top:0;"><b>Why:</b> ' + escIns(item.reason) + '</div>' +
+              '<div class="radar-actions">' +
+                (canApply
+                  ? '<button type="button" class="mini-btn lime" onclick="applyRadarPrice(this, \'' + escIns(item.id).replace(/'/g, "\\'") + '\', ' + item.suggestedPrice + ')">✓ Sign Off · Set ' + rs(item.suggestedPrice) + '</button>'
+                  : '<span class="signoff-done">✓ Optimal Price — No change needed</span>') +
+                '<button type="button" class="mini-btn" onclick="openAiModal(\'Explain rival pricing for ' + escIns(item.name).replace(/'/g, "\\'") + ' in Mauritius\')">Ask Koudeme →</button>' +
+              '</div>' +
+            '</article>';
+          }).join("");
+        })
+        .catch(function () {
+          if (grid) grid.innerHTML = '<div class="card" style="grid-column:1/-1;font-size:13px;color:var(--muted);">Unable to load rival radar right now. Refresh to retry.</div>';
+        });
+    }
+    loadPriceRadar(false);
 
     function runVatCalc() {
       var p = Number(document.getElementById("calcPrice").value) || 0;

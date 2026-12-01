@@ -540,6 +540,68 @@
     .drawer-link:hover { text-decoration: underline; }
     .drawer-close { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); display: grid; place-items: center; color: var(--black); }
     @media (max-width: 560px) { .drawer { width: 100%; } }
+    /* ───── Additive Demo Pillars: Radar Preview, Share Kit, AI Kreol Reply Drafter & Tax Invoice Sign-Off ───── */
+    .radar-teaser {
+      margin-bottom: 14px; padding: 14px 16px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .radar-teaser-left { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1; }
+    .radar-teaser-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--lime-ink); }
+    .radar-teaser b { font-size: 15px; letter-spacing: -0.015em; }
+    .radar-teaser span.sub { font-size: 12.5px; color: var(--muted); }
+    .share-kit-box, .ai-reply-box {
+      margin-top: 16px; padding: 16px; border-radius: 16px;
+      background: var(--cream); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .share-kit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .share-link-pill {
+      flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      font-family: var(--font-mono, monospace); font-size: 12.5px; font-weight: 700; color: var(--black);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .qr-preview-wrap {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .qr-preview-wrap img { width: 76px; height: 76px; border-radius: 8px; border: 1px solid var(--line); background: #fff; flex: none; }
+    .reply-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+    .reply-preset-btn {
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--line); color: var(--black-2); cursor: pointer;
+    }
+    .reply-preset-btn:hover { border-color: var(--black); background: rgba(217, 249, 51, 0.28); }
+    .reply-lang-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .reply-lang-btn {
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--line); color: var(--black-2); cursor: pointer;
+    }
+    .reply-lang-btn.on { background: var(--black); color: var(--lime); border-color: var(--black); }
+    .ai-reply-out {
+      padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--black);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-reply-out textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+      background: var(--cream); color: var(--black); font: inherit; font-size: 13px; line-height: 1.45; resize: vertical;
+    }
+    .why-chip {
+      padding: 8px 10px; border-radius: 10px; background: rgba(217, 249, 51, 0.2); border: 1px solid rgba(53, 75, 0, 0.25);
+      font-size: 12px; line-height: 1.4; color: var(--black);
+    }
+    .why-chip b { color: var(--lime-ink); font-weight: 800; }
+    .fact-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fact-pills span {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--cream); border: 1px solid var(--line); color: var(--black-2);
+    }
+    .tax-inv-opt {
+      display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px;
+      background: rgba(217, 249, 51, 0.18); border: 1px solid rgba(53, 75, 0, 0.28);
+      font-size: 12.5px; font-weight: 700; color: var(--black); margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -730,6 +792,18 @@
       <div class="ti-konsey-actions">
         <button type="button" class="pill-btn pill-btn--lime" id="tiKonseyAction" onclick="runTiKonseyAction()"></button>
         <button type="button" class="pill-btn pill-btn--outline" onclick="askKoudemeTiKonsey()">Ask Koudeme</button>
+      </div>
+    </section>
+
+    <!-- PREDICTIVE REVENUE & RIVAL PRICE RADAR PREVIEW (Links to full interactive view in insights.html) -->
+    <section class="radar-teaser" id="radarTeaserCard" aria-label="Predictive revenue and rival price radar">
+      <div class="radar-teaser-left">
+        <span class="radar-teaser-kicker">Predictive &amp; Price Radar · Mauritius</span>
+        <b id="dashRadarHeadline">30-Day Revenue Forecast &amp; Local Rival Benchmarks</b>
+        <span class="sub" id="dashRadarSub">See projected revenue trends, compare your prices against nearby Mauritian rivals, and sign off changes in 1 tap.</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="insights.html#radar" class="pill-btn pill-btn--lime" style="text-decoration:none;">Open Price Radar →</a>
       </div>
     </section>
 
@@ -990,6 +1064,75 @@
             <button type="button" class="pill-btn pill-btn--primary" id="socialSaveBtn" onclick="saveSocialSetup(this)">Save setup</button>
           </div>
         </div>
+
+        <!-- UNIFIED STOREFRONT SHARE KIT (One Link + QR Code + Cross-App Share) -->
+        <div class="share-kit-box" aria-labelledby="shareKitHeading">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <b id="shareKitHeading" style="font-size:14.5px;">Unified Storefront Share Kit</b>
+              <div style="font-size:12px;color:var(--muted);">Share one live link across WhatsApp, Facebook, Instagram &amp; TikTok — synced automatically with your catalogue.</div>
+            </div>
+            <span class="mode-chip" id="shareKitSyncChip">Live Synced ✓</span>
+          </div>
+          <div class="share-kit-row">
+            <div class="share-link-pill" id="unifiedShopUrl">https://bizconnect.mu/s/chelseas</div>
+            <button type="button" class="pill-btn pill-btn--lime" onclick="copyUnifiedShopLink(this)">Copy Link</button>
+            <button type="button" class="pill-btn pill-btn--outline" onclick="toggleShopQrBox()">Show QR Code</button>
+          </div>
+          <div class="qr-preview-wrap" id="shopQrBox" hidden>
+            <img id="shopQrImg" src="" alt="QR code for your BizConnect storefront" loading="lazy">
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+              <b>Counter &amp; Flyer QR Code</b>
+              <span style="color:var(--muted);">Customers scan to view live Rs prices, book services, or order on WhatsApp.</span>
+              <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                <a id="shopQrDownload" href="#" download="bizconnect-shop-qr.png" class="mini-pill" style="text-decoration:none;">Download QR PNG</a>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="mini-pill" onclick="shareUnifiedTo('whatsapp', this)">Share on WhatsApp ↗</button>
+            <button type="button" class="mini-pill" onclick="shareUnifiedTo('facebook', this)">Share on Facebook ↗</button>
+            <button type="button" class="mini-pill" onclick="shareUnifiedTo('instagram', this)">Copy Instagram Bio / Story</button>
+            <button type="button" class="mini-pill" onclick="shareUnifiedTo('tiktok', this)">Copy TikTok Bio</button>
+          </div>
+        </div>
+
+        <!-- AI REPLY & NATURAL LANGUAGE DRAFTER (Kreol Morisien / FR / EN + Why + 1-Tap Sign-Off) -->
+        <div class="ai-reply-box" aria-labelledby="aiReplyHeading">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <b id="aiReplyHeading" style="font-size:14.5px;">AI Customer Reply Drafter (Kreol Morisien, FR &amp; EN)</b>
+              <div style="font-size:12px;color:var(--muted);">Paste a customer question — Koudeme drafts a reply using your real stock &amp; Rs prices, explains why, and waits for your 1-tap sign-off.</div>
+            </div>
+          </div>
+          <div class="reply-presets" aria-label="Sample customer messages">
+            <button type="button" class="reply-preset-btn" onclick="pickSampleCustomerMsg('Bonswar, eski ou ena stock pou samdi ek livrezon Quatre Bornes konbien?')">🇲🇺 Sample: "Livrezon Quatre Bornes konbien?"</button>
+            <button type="button" class="reply-preset-btn" onclick="pickSampleCustomerMsg('Bonswar, ki pri pou 2 ek eski mo kapav peye par MCB Juice?')">🇲🇺 Sample: "Ki pri pou 2 · MCB Juice?"</button>
+            <button type="button" class="reply-preset-btn" onclick="pickSampleCustomerMsg('Bonjour, est-ce disponible aujourd hui pour livraison?')">🇫🇷 Sample FR</button>
+          </div>
+          <textarea id="aiReplyCustomerInput" rows="2" placeholder="Paste customer WhatsApp / Facebook message here…" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--black);font:inherit;font-size:13px;"></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div class="reply-lang-row" role="group" aria-label="Reply language">
+              <button type="button" class="reply-lang-btn on" data-rlang="mfe" onclick="setAiReplyLang('mfe', this)">🇲🇺 Kreol Morisien</button>
+              <button type="button" class="reply-lang-btn" data-rlang="fr" onclick="setAiReplyLang('fr', this)">🇫🇷 Français</button>
+              <button type="button" class="reply-lang-btn" data-rlang="en" onclick="setAiReplyLang('en', this)">🇬🇧 English</button>
+            </div>
+            <button type="button" class="pill-btn pill-btn--primary" id="aiReplyDraftBtn" onclick="draftAiCustomerReply()">Draft AI Reply ✨</button>
+          </div>
+          <div class="ai-reply-out" id="aiReplyOutBox" hidden>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <b style="font-size:12.5px;">Suggested Reply (Review &amp; Sign Off)</b>
+              <span id="aiReplyStatusTag" style="font-size:11px;font-weight:800;color:var(--lime-ink);">Ready for sign-off</span>
+            </div>
+            <textarea id="aiReplyOutputText" rows="3" aria-label="Drafted customer reply"></textarea>
+            <div class="why-chip" id="aiReplyWhy"><b>Why:</b> Grounded in your live catalogue.</div>
+            <div class="fact-pills" id="aiReplyFacts"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="pill-btn pill-btn--lime" onclick="approveAndSendAiReply(this)">✓ Sign Off &amp; Send on WhatsApp ↗</button>
+              <button type="button" class="pill-btn pill-btn--outline" onclick="copyAiDraftReply(this)">Copy Reply</button>
+            </div>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -1030,7 +1173,10 @@
             <small>Catalogue or menu PDF</small>
           </button>
         </div>
-        <p class="scan-note">Upload photos of your printed brochure, menu, catalogue page, or handwritten stock sheet. Product names, categories, prices (Rs), and quantities are filled in automatically for you to review.</p>
+        <p class="scan-note">Upload photos of your printed brochure, menu, catalogue page, supplier tax invoice (15% MRA VAT), or handwritten stock sheet. Product names, categories, prices (Rs), and quantities are filled in automatically for you to review.</p>
+        <div style="margin-top:10px;display:flex;justify-content:center;">
+          <button type="button" class="mini-pill" onclick="loadSampleMauritiusTaxInvoice()">📄 Try Sample Mauritius Tax Invoice (15% VAT → Stock)</button>
+        </div>
       </div>
 
       <!-- Step 2: Reading & AI extraction -->
@@ -1055,6 +1201,10 @@
         <div>
           <button type="button" class="mini-pill" onclick="addBrochureRow()">+ Add row</button>
         </div>
+        <label class="tax-inv-opt" id="brochureVatOptWrap" hidden>
+          <input type="checkbox" id="brochureLogVatChk" checked>
+          <span id="brochureLogVatText">Also log supplier 15% MRA Input VAT expense to ledger on sign-off</span>
+        </label>
         <div class="dlg-actions">
           <button type="button" class="pill-btn pill-btn--outline" onclick="resetBrochureModal()">Upload another</button>
           <button type="submit" class="pill-btn pill-btn--lime" id="saveBrochureBtn">Add to Stock</button>
@@ -2587,6 +2737,9 @@
         PRODUCTS.unshift(toAdd[i]);
       }
       saveCatalogProducts();
+      if (typeof window._maybeLogTaxInvoiceExpense === "function") {
+        window._maybeLogTaxInvoiceExpense(toAdd);
+      }
       closeBrochureModal();
     }
 
@@ -3522,6 +3675,250 @@
       try { localStorage.setItem("bazar-lang", code); } catch (e) {}
     }
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
+  </script>
+  <script>
+    /* ═════════ Additive Demo Pillars JS (Share Kit, AI Kreol Reply Drafter, Tax Invoice -> Stock + VAT, Radar Teaser) ═════════ */
+    var aiReplyLang = "mfe";
+    var pendingTaxInvoiceMeta = null;
+
+    function getUnifiedShopUrl() {
+      var linkEl = document.getElementById("viewPublicShopLink");
+      var path = (linkEl && linkEl.getAttribute("href")) || "/s/chelseas";
+      return location.origin + path;
+    }
+
+    function syncUnifiedShareKit() {
+      var url = getUnifiedShopUrl();
+      var el = document.getElementById("unifiedShopUrl");
+      if (el) el.textContent = url;
+      var chip = document.getElementById("shareKitSyncChip");
+      if (chip && typeof PRODUCTS !== "undefined") {
+        chip.textContent = (PRODUCTS.length || 0) + " items synced ✓";
+      }
+      var qrImg = document.getElementById("shopQrImg");
+      var qrDl = document.getElementById("shopQrDownload");
+      var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=" + encodeURIComponent(url);
+      if (qrImg) qrImg.src = qrUrl;
+      if (qrDl) qrDl.href = qrUrl;
+    }
+
+    function copyUnifiedShopLink(btn) {
+      var url = getUnifiedShopUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+      var orig = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }
+
+    function toggleShopQrBox() {
+      syncUnifiedShareKit();
+      var box = document.getElementById("shopQrBox");
+      if (box) box.hidden = !box.hidden;
+    }
+
+    function shareUnifiedTo(channel, btn) {
+      var url = getUnifiedShopUrl();
+      var shopName = (typeof BUSINESS !== "undefined" && BUSINESS.name) ? BUSINESS.name : "Our BizConnect Shop";
+      var caption = "🇲🇺 Order directly from " + shopName + " on BizConnect! Live Rs prices, MCB Juice & fast delivery: " + url;
+      if (channel === "whatsapp") {
+        window.open("https://wa.me/?text=" + encodeURIComponent(caption), "_blank", "noopener");
+        return;
+      }
+      if (channel === "facebook") {
+        window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener");
+        return;
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(caption).catch(function () {});
+      if (btn) {
+        var orig = btn.textContent;
+        btn.textContent = "Copied for " + (channel === "instagram" ? "Instagram" : "TikTok") + " ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+    }
+
+    function pickSampleCustomerMsg(msg) {
+      var inp = document.getElementById("aiReplyCustomerInput");
+      if (inp) inp.value = msg;
+      draftAiCustomerReply();
+    }
+
+    function setAiReplyLang(lang, btn) {
+      aiReplyLang = lang;
+      document.querySelectorAll(".reply-lang-btn").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-rlang") === lang);
+      });
+    }
+
+    function draftAiCustomerReply() {
+      var inp = document.getElementById("aiReplyCustomerInput");
+      var msg = inp ? inp.value.trim() : "";
+      if (!msg) {
+        msg = "Bonswar, eski ou ena stock pou samdi ek livrezon Quatre Bornes konbien?";
+        if (inp) inp.value = msg;
+      }
+      var btn = document.getElementById("aiReplyDraftBtn");
+      var outBox = document.getElementById("aiReplyOutBox");
+      var outText = document.getElementById("aiReplyOutputText");
+      var whyEl = document.getElementById("aiReplyWhy");
+      var factsEl = document.getElementById("aiReplyFacts");
+      if (btn) { btn.disabled = true; btn.textContent = "Drafting…"; }
+
+      var prods = (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS))
+        ? PRODUCTS.slice(0, 15).map(function (p) { return { name: p.name || "Item", price: Number(p.price) || 0, stock: Number(p.stock) || 0 }; })
+        : [];
+      var shopName = (typeof BUSINESS !== "undefined" && BUSINESS.name) ? BUSINESS.name : "Our Shop";
+      var district = (typeof BUSINESS !== "undefined" && BUSINESS.place) ? BUSINESS.place : "Mauritius";
+
+      fetch("/api/ai/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerMessage: msg,
+          lang: aiReplyLang,
+          shopName: shopName,
+          district: district,
+          deliveryFeeMur: 150,
+          payments: "MCB Juice, Blink & Cash on Delivery",
+          products: prods
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          var d = res && res.data ? res.data : null;
+          if (!d) return;
+          if (outBox) outBox.hidden = false;
+          if (outText) outText.value = d.reply || "";
+          if (whyEl) whyEl.innerHTML = "<b>Why:</b> " + String(d.reason || "Grounded in your live catalogue.").replace(/</g, "&lt;");
+          if (factsEl) {
+            factsEl.innerHTML = (d.factsUsed || []).map(function (f) {
+              return "<span>✓ " + String(f).replace(/</g, "&lt;") + "</span>";
+            }).join("");
+          }
+          var tag = document.getElementById("aiReplyStatusTag");
+          if (tag) tag.textContent = "Ready for 1-tap sign-off";
+        })
+        .catch(function () {})
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.textContent = "Draft AI Reply ✨"; }
+        });
+    }
+
+    function approveAndSendAiReply(btn) {
+      var txt = (document.getElementById("aiReplyOutputText") && document.getElementById("aiReplyOutputText").value.trim()) || "";
+      if (!txt) return;
+      var tag = document.getElementById("aiReplyStatusTag");
+      if (tag) tag.textContent = "✓ Signed off by seller";
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+      if (btn) {
+        var orig = btn.textContent;
+        btn.textContent = "✓ Signed Off & Opened WhatsApp";
+        setTimeout(function () { btn.textContent = orig; }, 2200);
+      }
+    }
+
+    function copyAiDraftReply(btn) {
+      var txt = (document.getElementById("aiReplyOutputText") && document.getElementById("aiReplyOutputText").value.trim()) || "";
+      if (!txt) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      var orig = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    }
+
+    function loadSampleMauritiusTaxInvoice() {
+      pendingTaxInvoiceMeta = {
+        supplier: "Mauritius Wholesale Foods Ltd (BRN C09112456)",
+        invoiceNo: "INV-MU-2026-418",
+        totalMur: 8625,
+        vatMur: 1125
+      };
+      document.getElementById("brochurePick").hidden = true;
+      document.getElementById("brochureWork").hidden = false;
+      setBrochureProgress(0.35, "Scanning MRA Tax Invoice · Reading 15% VAT & line items…");
+      setTimeout(function () {
+        setBrochureProgress(0.9, "Matching SKUs & calculating retail Rs prices…");
+        setTimeout(function () {
+          showBrochureExtractedItems([
+            { name: "Madagascar Vanilla Bean Sponge (1kg)", category: "Food & Cakes", priceMur: 650, stock: 12 },
+            { name: "Belgian Dark Cocoa Box (6 pcs)", category: "Food & Cakes", priceMur: 420, stock: 18 },
+            { name: "Salted Mauritius Butter Pack", category: "Food & Cakes", priceMur: 280, stock: 15 },
+            { name: "Artisan Gift Cake Boxes (Pack 10)", category: "Packaging", priceMur: 190, stock: 24 }
+          ]);
+          var banner = document.getElementById("brochureFoundBanner");
+          if (banner) {
+            banner.textContent = "✓ Scanned MRA Tax Invoice (" + pendingTaxInvoiceMeta.invoiceNo + ") · 4 inventory items + Rs 1,125 (15% Input VAT) ready for 1-tap sign-off.";
+          }
+          var vatWrap = document.getElementById("brochureVatOptWrap");
+          var vatTxt = document.getElementById("brochureLogVatText");
+          if (vatWrap) vatWrap.hidden = false;
+          if (vatTxt) vatTxt.textContent = "Why: Detected 15% MRA VAT (Rs 1,125 on Rs 8,625 bill from " + pendingTaxInvoiceMeta.supplier + ") — log expense to VAT ledger on sign-off";
+        }, 380);
+      }, 420);
+    }
+
+    window._maybeLogTaxInvoiceExpense = function () {
+      var wrap = document.getElementById("brochureVatOptWrap");
+      var chk = document.getElementById("brochureLogVatChk");
+      if (!pendingTaxInvoiceMeta || !wrap || wrap.hidden || !chk || !chk.checked) {
+        pendingTaxInvoiceMeta = null;
+        return;
+      }
+      try {
+        var sid = localStorage.getItem("bazar-dash-shop");
+        var key = "bazar-dash-ledger-v1" + (sid ? ":" + sid : "");
+        var arr = JSON.parse(localStorage.getItem(key) || "[]");
+        var today = new Date().toISOString().slice(0, 10);
+        arr.unshift({
+          id: "inv-tax-" + Date.now(),
+          date: today,
+          type: "expense",
+          party: pendingTaxInvoiceMeta.supplier,
+          ref: pendingTaxInvoiceMeta.invoiceNo,
+          amount: pendingTaxInvoiceMeta.totalMur,
+          vat: pendingTaxInvoiceMeta.vatMur,
+          status: "paid"
+        });
+        localStorage.setItem(key, JSON.stringify(arr));
+        if (typeof LEDGER !== "undefined" && Array.isArray(LEDGER)) {
+          LEDGER.unshift(arr[0]);
+        }
+        if (typeof renderAll === "function") renderAll();
+      } catch (e) {}
+      pendingTaxInvoiceMeta = null;
+      if (wrap) wrap.hidden = true;
+    };
+
+    function hydrateDashRadarTeaser() {
+      var prods = (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS))
+        ? PRODUCTS.slice(0, 12).map(function (p) { return { id: p.id || p.name, name: p.name || "Product", category: p.cat || "food", price: Number(p.price) || 0, stock: Number(p.stock) || 0 }; })
+        : [];
+      var led = [];
+      try {
+        var sid = localStorage.getItem("bazar-dash-shop");
+        led = JSON.parse(localStorage.getItem("bazar-dash-ledger-v1" + (sid ? ":" + sid : "")) || "[]");
+      } catch (e) {}
+      fetch("/api/ai/price-radar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ district: "Mauritius", products: prods, ledger: led.slice(0, 80) })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          var d = res && res.data ? res.data : null;
+          if (!d || !d.forecast) return;
+          var h = document.getElementById("dashRadarHeadline");
+          var s = document.getElementById("dashRadarSub");
+          if (h) h.textContent = "Next 30-Day Forecast: Rs " + Math.round(d.forecast.projected30dMur).toLocaleString("en-US") + " (" + d.forecast.trendLabel + ")";
+          var opps = (d.radar || []).filter(function (x) { return x.status !== "sweet-spot"; }).length;
+          if (s) s.textContent = (opps ? opps + " rival price opportunity(ies) detected · " : "All prices competitive vs Mauritius rivals · ") + d.forecast.reason;
+        })
+        .catch(function () {});
+    }
+
+    setTimeout(function () {
+      syncUnifiedShareKit();
+      hydrateDashRadarTeaser();
+    }, 600);
   </script>
   <script src="bazar-ai-client.js"></script>
   <script src="doc-tools.js"></script>
