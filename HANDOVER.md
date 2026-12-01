@@ -62,6 +62,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-01)
+- **Resell Header Cleanup (`public/resell.html`) (2026-12-01)**:
+  - Removed the `+ Sell Item` (`.btn-sell-top`) pill button from the top-right app bar on `resell.html`.
 - **Home Header Quick-Alert Rail (`public/home.html`) (2026-12-01)**:
   - Removed the Cart & Delivery icon from the top-right bar on `home.html` and stacked the Notifications and Messages icons neatly in a `.profile-quick-rail` column directly below the profile picture.
 - **Full EN/FR/Kreol Translation & Live Greeting Sync (`public/i18n.js`, `public/bazar-welcome.js`) (2026-12-01)**:
