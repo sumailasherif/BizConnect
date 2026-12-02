@@ -68,6 +68,10 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Resell `/verify` Welcome Step Readability (`public/verify.html`) (2026-12-02)**:
+  - Fixed bold phrases inside the privacy promise breaking onto their own lines (`.v-promise b` was `display:block`; now only the title `.v-promise > b`).
+  - Privacy promise is a clear trust box (light: `#f7fee7` + dark-green left border; dark: translucent lime + lime title); links inside `.v-wrap` are underlined `--lime-ink`; disabled buttons are neutral grey with readable text instead of 45% faded lime; consent checkbox is lime in dark mode.
+  - Measured WCAG contrast of every text on step 1: ≥ 7.4:1 in light and ≥ 9.4:1 in dark.
 - **Landing: 3 Animated Feature Boxes + New Footer (`public/business.html`, `public/i18n.js`) (2026-12-02)**:
   - New `#features` section (*Built for how Mauritius buys and sells*) between `#how` and the CTA, `.fx-grid` of 3 `.fx-card`s, each with a CSS-only animated `.fx-stage`: **camera scan** (receipt + lime laser sweep, found rows slide in), **discover shops around you** (radar sweep with category pins popping in: Bakery/Tailor/Salon), **post once, everywhere** (one post card + Facebook/WhatsApp/Instagram/TikTok icons that get ✓ ticks in turn).
   - Animations pause until the card is on screen (`[data-reveal]` → `.in-view`) and are switched off under `html[data-motion="reduce"]` (final state shown).
