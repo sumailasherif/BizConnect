@@ -67,7 +67,11 @@
 
 ---
 
-## 4. Latest Changes Completed (2026-12-02)
+## 4. Latest Changes Completed (2026-12-03)
+- **Resell Gate White-on-Cream Flash & Dark Mode Active Pill Contrast Fixes (`public/resell.html`, `public/brand.css`, `public/account.html`) (2026-12-03)**:
+  - Fixed `html.resell-gate body { visibility: hidden; }` in `public/resell.html` where `.r-slide.active { visibility: visible; }` overrode inherited `visibility: hidden` and painted white/cream/lime hero text directly onto the `#F7F8F5` cream canvas before redirecting to `/verify`. Switched to `html.resell-gate body { display: none !important; }`.
+  - Fixed `var(--black)` + `var(--lime)` / `var(--card)` tokens on `.fab-banner`, `.fab-spot`, `.buy-pill`, `.view-tabs button.on`, `.view-tabs .cnt`, `.chat-quick`, `.chat-send button`, and `.ai-fill-btn` in `public/resell.html` so dark mode never inverts dark hero backgrounds or puts white text on Electric Lemon.
+  - Added `:root[data-theme="dark"]` dark-olive + lime contrast overrides in `public/brand.css` for `.top-nav a.on`, `.tab-bar a.on`, `.app-tab-btn.on`, and `.row-head .more:hover`, and fixed `.seg input:checked + span` in `public/account.html`.
 - **Customer Dashboard Orders Icon Under Profile Rail (`public/home.html`) (2026-12-02)**:
   - Added a circular **Orders** icon button (`#homeOrdersRailBtn`, matching the merchant dashboard's 3D package icon) directly inside `.profile-quick-rail` beneath the customer profile avatar (above Notifications and Messages).
   - Clicking it opens `openDeliveryDrawer()` (auto-selecting Cart when items are ready to checkout or My Orders when orders exist).

@@ -192,6 +192,7 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
     .seg input:checked + span { background: var(--black); color: var(--lime); }
+    :root[data-theme="dark"] .seg input:checked + span { background: var(--lime); color: var(--on-lime, #111111); }
     .seg input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
     /* Switch */
