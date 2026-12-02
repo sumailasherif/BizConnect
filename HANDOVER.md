@@ -68,6 +68,12 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Landing Page Declutter (`public/business.html`, `public/i18n.js`) (2026-12-02)**:
+  - Replaced the 3 repeating cards (Before / With BizConnect / For owners) **and** the separate "Snap a receipt… Zero spreadsheets" section with one `#how` section: *One app for buying and selling in Mauritius* + 2 cards (**For shoppers** / **For shop owners**, `.sys-grid--two`), each with 3 rows and one link.
+  - Shorter final CTA (*Open your free shop in 2 minutes*), removed the floating 4-tab app dock from the landing page (it covered headings; the header **Continue →** already leads in), `main` bottom padding 104px → 40px.
+  - Rotating hero copy now sentence case, no exclamation marks, no big-brand names (dropped L'Occitane).
+  - Result on a 390px phone: page height 3,150px → 1,973px, visible words 377 → 159. EN/FR/Kreol rows added.
+  - `.suite-card` / `.scan-mock` CSS is now unused on this page (left in place).
 - **First-Visit Guided Tour + Faster Resell Verification (`public/bazar-tour.js`, `public/home.html`, `public/dashboard.html`, `public/account.html`, `public/i18n.js`, `public/verify.html`, `next.config.ts`, `public/vendor/*`) (2026-12-02)**:
   - **Tour**: `window.BazarTour` spotlight tour, shown once per role after the welcome splash closes — customers on `home.html` (8 steps: search, categories, services, products, alerts, Koudeme AI, Shop/Explore/Sell) and businesses on `dashboard.html` (7 steps: hero, KPIs, tabs, Official Report, profile rail, Koudeme AI). Steps whose element is hidden are skipped. Back/Next/Skip, Esc/arrow keys, EN/FR/Kreol rows in `i18n.js`. Replay via `?tour=1` or Account → **App tour → Replay**. Dimming uses a clip-path overlay with a hole (large box-shadows rendered unreliably).
   - **Verification speed**: the selfie loop ran the heavy face-recognition net on *every* frame, so blinks were missed and people got stuck. Now each frame runs only detector (224) + landmarks; descriptors are computed on just 3 frontal frames. Blink → "close your eyes for a moment" measured against the person's own open-eye level; head-turn thresholds relaxed to 0.40/0.60. Models download as soon as `/verify` opens and GPU shaders are warmed up in the background; the card face check runs on a ≤1024px image; OCR (letters/digits whitelist, sparse mode) runs in the background and no longer blocks **Next**.
@@ -327,7 +333,7 @@ Store as `bazar-pay-config-v1:<shopId>` (localStorage, same pattern as ledger/st
 ### D. Paid identity verification for Resell (decided, not built)
 Replace the on-device check with a paid provider (Veriff / Onfido / Smile ID). See the Resell gate entry in §4 for how to plug it in.
 
-### C. Landing page copy (plan agreed, not applied)
+### C. Landing page copy — DONE 2026-12-02 (see §4 "Landing Page Declutter")
 `public/business.html` carries ~1,177 visible words — roughly double a landing page, and about 9 phone screens.
 - **Cut the duplicate story**: §2B "Before / With Bazar" repeats §3 "How Bazar works" (same 3-card rhythm, same claims). Keep one.
 - **Remove fake proof**: `★ 4.9 Rated` and the `★★★★★` trust strip have no source and break the no-fake-reviews rule → replace with "55 real Mauritian shops" / NPCC.

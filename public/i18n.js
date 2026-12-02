@@ -27,6 +27,40 @@
   T("BizConnect — Privacy Policy", "BizConnect — Politique de confidentialité", "BizConnect — Polisi konfidansialite");
   T("BizConnect — Terms of Service", "BizConnect — Conditions d'utilisation", "BizConnect — Kondision servis");
 
+  /* ───────────── Landing page (business.html) — 2026-12-02 cleanup ───────────── */
+  T("Book a", "Réservez un", "Rezerv enn");
+  T("salon, tailor or repair", "salon, tailleur ou réparateur", "salon, tayer ouswa reparater");
+  T("in two taps.", "en deux gestes.", "dan de tap.");
+  T("Pick a time that suits you. The shop confirms on WhatsApp.", "Choisissez l'heure qui vous convient. La boutique confirme sur WhatsApp.", "Swazir ler ki konvenir ou. Laboutik konfirm lor WhatsApp.");
+  T("Run your shop with", "Gérez votre boutique avec un", "Gere ou laboutik ar");
+  T("real profit", "vrai bénéfice", "vre profi");
+  T("in Rs.", "en Rs.", "an Rs.");
+  T("Snap supplier bills, keep stock up to date and post to Facebook and WhatsApp in one tap.", "Photographiez les factures fournisseurs, gardez le stock à jour et publiez sur Facebook et WhatsApp en un geste.", "Pran foto faktir fourniser, gard stok azour ek poste lor Facebook ek WhatsApp dan enn tap.");
+  T("One app for buying and selling in Mauritius", "Une seule app pour acheter et vendre à Maurice", "Enn sel app pou aste ek vann dan Moris");
+  T("No more \"PM for price\" or orders lost in the comments.", "Fini les « PM pour le prix » et les commandes perdues dans les commentaires.", "Fini « PM pou pri » ek komann ki perdi dan komanter.");
+  T("For shoppers", "Pour les acheteurs", "Pou asteter");
+  T("See the real price before you message", "Voyez le vrai prix avant d'écrire", "Get vre pri avan ou ekrir");
+  T("Prices and stock shown", "Prix et stock affichés", "Pri ek stok afise");
+  T("No guessing", "Sans deviner", "Pa bizin devine");
+  T("Book a service", "Réserver un service", "Rezerv enn servis");
+  T("2 taps", "2 gestes", "2 tap");
+  T("Verified local shops", "Boutiques locales vérifiées", "Laboutik lokal verifie");
+  T("Real businesses", "Vraies entreprises", "Vre bisnis");
+  T("Explore shops →", "Explorer les boutiques →", "Explor laboutik →");
+  T("For shop owners", "Pour les commerçants", "Pou bann proprieter laboutik");
+  T("Orders, stock and profit on one screen", "Commandes, stock et bénéfice sur un seul écran", "Komann, stok ek profi lor enn sel ekran");
+  T("WhatsApp and Facebook orders", "Commandes WhatsApp et Facebook", "Komann WhatsApp ek Facebook");
+  T("In one place", "Au même endroit", "Dan enn sel plas");
+  T("Snap a supplier bill", "Photographiez une facture fournisseur", "Pran foto enn faktir fournisser");
+  T("Stock updated", "Stock mis à jour", "Stok azour");
+  T("Profit and 15% VAT", "Bénéfice et TVA 15 %", "Profi ek TVA 15%");
+  T("In Rs", "En Rs", "An Rs");
+  T("Open your free shop →", "Ouvrez votre boutique gratuite →", "Ouver ou laboutik gratis →");
+  T("Open your free shop in 2 minutes", "Ouvrez votre boutique gratuite en 2 minutes", "Ouver ou laboutik gratis dan 2 minit");
+  T("Add your products, share one link on WhatsApp and start taking orders.", "Ajoutez vos produits, partagez un lien sur WhatsApp et recevez vos premières commandes.", "Azout ou prodwi, partaz enn lien lor WhatsApp ek koumans pran komann.");
+  T("Open my free shop", "Ouvrir ma boutique gratuite", "Ouver mo laboutik gratis");
+  T("Browse shops near me", "Voir les boutiques près de moi", "Get laboutik pre kot mwa");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
