@@ -42,3 +42,49 @@ Small Mauritian businesses (snacks, boutiques, salons, market stalls) frequently
 3. **Confirmation & Error Recovery**: What should the confirmation card / WhatsApp reply look like when an item isn't in `PRODUCTS` or the spoken total doesn't match `qty × price`?
 4. **Offline / Busy Counter UX**: Can merchants queue multiple voice notes offline or batch-confirm them at the end of a rush?
 5. **WhatsApp Bridge**: How should `/api/whatsapp/webhook` map an incoming `whatsapp_phone` to the right `shopId` in Supabase and push confirmed sales to the dashboard securely?
+
+---
+
+## 5. Proposed design (built: WhatsApp webhook + shared brain)
+
+### 5.1 One brain, two front doors
+```
+WhatsApp voice/text ─┐                                   ┌─► sale_drafts (pending) ─► merchant taps ✅ ─► ledger_entries ─► dashboard (Realtime)
+                     ├─► STT (voice only) ─► SALE BRAIN ──┤                                                     └─► products.stock −= qty, low-stock alert
+Dashboard 🎙 / text ─┘      src/lib/sales/stt.ts           └─► draft card with ✅ Save / ✏️ Fix / ❌ Cancel
+```
+**SALE BRAIN** (`src/lib/sales/`), used by both channels:
+1. `normalize.ts` — rulebook, no AI, no key: Kreol/French/English number words (enn, de, trwa · deux · two), joiners (ek/et/and), money (Rs, roupi), payment (kas, MCB Juice, Blink, kart, kredi/pa ankor peye), sale verbs (sold/vendu/mo finn vann), spelling aliases (gato→gâteau, kafe→café, pima→piment).
+2. `draft.ts` — splits into lines, fuzzy-matches each against the shop's real `products` (Dice similarity + "all words contained"), fills prices from the catalogue, works out totals and flags anything doubtful: `unknown_item`, `check_item`, `line_price_differs`, `not_enough_stock`, `total_mismatch`, `no_price`.
+3. `ai-parse.ts` — only if the rulebook couldn't match an item AND `AI_API_KEY` is set. The AI only extracts `{qty, item, price}`; our code still matches, prices and totals, so the AI can never invent a price or write anything.
+4. `ledger.ts` — writes a **confirmed** draft to `ledger_entries` (ref `WA-YYMMDD-XXXX`, 15% VAT-included figure), deducts stock, returns low-stock items; `voidEntry` (Undo) puts stock back.
+
+### 5.2 Why merchants can trust it
+- **Nothing is saved without a tap.** Every sale comes back as a card (items, total, payment, VAT, warnings). ✅ saves, ✏️ drops it so they resend, ❌ cancels. "YES / WI / OUI" also works.
+- **Every sale has a reference** (`WA-261203-K4F2`) and appears on the dashboard straight away.
+- **UNDO / DEFER** within 30 minutes voids the last sale and restores stock; older ones are fixed from the dashboard (void, never deleted, so the books stay auditable).
+- **TODAY / JODI** gives today's paid total, credit and per-method split, so cash in the drawer can be checked against WhatsApp.
+- **Replies in the merchant's language** (Kreol, French, English), guessed from their message.
+- **Voice notes are echoed back as text** ("🎙 “de kafe ek enn panini…”") so they see what was heard.
+- **Double-tap safe:** a draft is claimed atomically before saving; Meta's duplicate deliveries are ignored (`whatsapp_events`).
+
+### 5.3 Security
+- `POST /api/whatsapp/webhook` rejects anything without a valid `X-Hub-Signature-256` (HMAC of the raw body with `WHATSAPP_APP_SECRET`). Without the secret, it accepts nothing (503).
+- A phone can only record sales after proving it: the owner taps **Link WhatsApp** on the dashboard (`POST /api/whatsapp/link` → 6-digit code, 15 min, single use) and sends `LINK 123456` **from that phone**. Knowing a shop's number is not enough. Several numbers (staff) can be linked; `DELETE /api/whatsapp/link` unlinks one.
+- All writes use the service role on the server; owners can only read their own rows (RLS). Meta gets a 200 at once and the work runs in `after()`.
+
+### 5.4 Sync with the dashboard
+- Today the dashboard ledger lives in `localStorage`. `GET /api/ledger?since=` returns server rows (WhatsApp sales) so the dashboard can merge them by id; `ledger_entries` is in the `supabase_realtime` publication so the dashboard can update live.
+- **Next step:** the dashboard should also write its own manual entries to `ledger_entries` (one ledger, every device), then the in-app 🎙 button posts to the same brain.
+
+### 5.5 Setup checklist (owner)
+1. Run `supabase/migrations/20261203000100_whatsapp_ledger.sql` in the Supabase SQL editor.
+2. Meta: create a Business app → add WhatsApp → note **Phone number ID**; create a System User with a **permanent token** (`whatsapp_business_messaging`); copy the **App secret**.
+3. Vercel env: `WHATSAPP_VERIFY_TOKEN` (any random string), `WHATSAPP_APP_SECRET`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, optional `WHATSAPP_DISPLAY_NUMBER`. Voice notes: `STT_API_KEY` (+ `STT_BASE_URL`, `STT_MODEL`; Groq `whisper-large-v3` recommended for speed/cost).
+4. Meta → WhatsApp → Configuration: Callback URL `https://<domain>/api/whatsapp/webhook`, Verify token = `WHATSAPP_VERIFY_TOKEN`, subscribe to **messages**.
+5. Dashboard UI for "Link WhatsApp" (calls `/api/whatsapp/link`) and merging `/api/ledger` — still to build.
+
+### 5.6 Open decisions
+- Are shop prices VAT-inclusive? (Currently the 15% VAT-included figure is stored; non-VAT-registered shops can ignore it.)
+- Should very confident drafts (all exact matches, totals agree) auto-save with Undo, instead of asking? Currently always asks.
+- Per-shop learned aliases ("ti kafe" → Iced coffee) after a merchant fixes a match: `buildSaleDraft` already accepts an `aliases` map; a table to store them is the next step.

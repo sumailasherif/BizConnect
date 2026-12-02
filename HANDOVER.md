@@ -68,6 +68,12 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+
+### WhatsApp bookkeeper: webhook + shared sale brain (3 Dec 2026)
+- `src/lib/sales/` parses Kreol/French/English sales (rulebook first, optional AI), matches the shop's products, flags doubts; `ledger.ts` saves only CONFIRMED drafts and deducts stock.
+- `POST/GET /api/whatsapp/webhook` (Meta signature checked, work in `after()`), `/api/whatsapp/link` (6-digit LINK code), `GET /api/ledger`.
+- Needs migration `20261203000100_whatsapp_ledger.sql` + WhatsApp/STT env vars (see `.env.example`, `HANDOFF_VOICE_LEDGER.md` §5). Without them everything else works; the webhook just refuses messages.
+- To do: dashboard "Link WhatsApp" button and merging `/api/ledger` into the local ledger.
 - **`/verify` accuracy pass: tilt correction, document faces, dim-light selfies (`public/verify.html`, `public/vendor/face-api-1.7.15/model/ssd_mobilenetv1_*`) (2026-12-02)**:
   - Measured with a benchmark of **44 realistic phone photos** (22 passports from 8 countries + 22 Mauritian ID cards built around the 22 real faces in face-api's sample images; 12 MP, EXIF-rotated, tilted −8°…+8°, 45–75% fill, blur, glare, brightness). Before → after, through the real page: **passport number 10/22 → 22/22, ID number 11/22 → 22/22, face on document 35/44 → 44/44**, ~1.3 s per photo.
   - **Tilt correction** (`estimateTilt` + `straighten`): try ±12° in 0.5° steps and keep the rotation where row-to-row brightness changes peak (text lines/edges horizontal), then greyscale + 2–98% contrast stretch before OCR. Word boxes map back to the photo via `canvas._toSource` for the lemon highlight. Using the printed face's eye line for tilt was tried and rejected (head tilt in portraits made it wrong). MRZ zoom pass now tries Tesseract PSM 6 (block) before 11.
