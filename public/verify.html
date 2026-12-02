@@ -162,10 +162,12 @@
         <li id="lvTurn">Turn your head slowly to one side, then the other</li>
         <li id="lvMatch">Selfie matches your ID card photo</li>
       </ul>
+      <div id="selfieMsg" class="v-msg err" hidden role="alert"></div>
+      <p class="v-msg info" id="selfieTip" hidden></p>
       <div class="v-row">
         <button type="button" class="v-btn v-btn--ghost" id="selfieRestart" hidden>Try the selfie again</button>
+        <button type="button" class="v-btn v-btn--ghost" id="selfieBackToCard" hidden>Retake the ID card photo</button>
       </div>
-      <div id="selfieMsg" class="v-msg err" hidden role="alert"></div>
     </section>
 
     <!-- STEP 4 · Done -->
@@ -174,7 +176,9 @@
       <p id="doneText">One moment.</p>
       <div class="v-row">
         <a class="v-btn" id="doneGo" href="/resell" hidden>Go to Resell →</a>
+        <button type="button" class="v-btn" id="doneRetry" hidden>Start again</button>
       </div>
+      <p class="v-hint" id="doneHelp" hidden>Still stuck? Email <a href="mailto:admin@bizconnect.mu">admin@bizconnect.mu</a> and we'll help.</p>
     </section>
 
     <!-- Already verified -->
@@ -195,11 +199,12 @@
 
     /* ---------- Settings ---------- */
     var FACE_MODELS = "/vendor/face-api-1.7.15/model";
-    var MATCH_MAX_DISTANCE = 0.55;     // face-api euclidean distance; 0.6 is the library's usual cut-off
+    var MATCH_MAX_DISTANCE = 0.6;      // face-api's standard same-person cut-off (ID photos are small/printed, so stricter values reject real owners)
     var TURN_LOW = 0.40, TURN_HIGH = 0.60;   // nose position between the jaw sides (0.5 = facing camera)
     var EYES_CLOSED = 0.72, EYES_REOPEN = 0.86; // eye openness relative to this person's own open-eye level
     var MATCH_SAMPLES = 3;
-    var SELFIE_TIMEOUT_MS = 60000;
+    var SELFIE_TIMEOUT_MS = 60000;     // counted from the first camera frame, not from page/camera loading
+    var HINT_AFTER_MS = 15000;         // show tips if a step hasn't passed after this long
 
     var params = new URLSearchParams(location.search);
     var next = params.get("next");
@@ -214,7 +219,7 @@
       nicFormat: "That ID number doesn't look right. It has 14 characters and starts with a letter.",
       nicDate: "The birth date inside that ID number isn't a real date. Please check the number.",
       nicUnderage: "You must be 18 or older to use Resell.",
-      idInUse: "This National ID card has already verified another BizConnect account.",
+      idInUse: "This National ID card has already verified another BizConnect account. If that wasn't you, email admin@bizconnect.mu.",
       checksIncomplete: "Some checks didn't finish. Please try again.",
       verifyNotSetUp: "Verification isn't switched on yet on this site. Please try again later.",
       tooManyRequests: "Too many attempts. Please wait a few minutes and try again.",
@@ -456,6 +461,7 @@
       return (dist(p[1], p[5]) + dist(p[2], p[4])) / (2 * dist(p[0], p[3]));
     }
     function stopCamera() {
+      if (state.stream && $("selfiePrompt").textContent.indexOf("✓") < 0) $("selfiePrompt").textContent = t("Camera off");
       if (state.loop) { clearTimeout(state.loop); state.loop = null; }
       if (state.stream) { state.stream.getTracks().forEach(function (tr) { tr.stop(); }); state.stream = null; }
       $("selfieVideo").srcObject = null;
@@ -465,9 +471,16 @@
       var prompt = $("selfiePrompt"), msg = $("selfieMsg"), video = $("selfieVideo");
       hide(msg); $("selfieRestart").hidden = true;
       ["lvFace", "lvBlink", "lvTurn", "lvMatch"].forEach(function (id) { done(id, false); });
-      prompt.textContent = t("Starting camera…");
+      $("selfieBackToCard").hidden = true; hide($("selfieTip"));
+      prompt.textContent = t(faceReady ? "Starting camera…" : "Getting the checks ready…");
 
-      var live = { openLevel: 0, closedSeen: false, blinked: false, sawLow: false, sawHigh: false, distances: [], started: Date.now() };
+      // started/stepSince are set on the first processed frame, so slow downloads or the
+      // camera-permission prompt never eat into the time limit.
+      var live = { openLevel: 0, closedSeen: false, blinked: false, sawLow: false, sawHigh: false, distances: [], started: 0, stepSince: 0, step: "" };
+      function enterStep(name) { if (live.step !== name) { live.step = name; live.stepSince = Date.now(); hide($("selfieTip")); } }
+      function tipIfSlow(text) {
+        if (Date.now() - live.stepSince > HINT_AFTER_MS && $("selfieTip").hidden) show($("selfieTip"), text, "info");
+      }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         show(msg, "This browser can't open the camera. Please use Chrome or Safari on your phone.");
@@ -492,10 +505,12 @@
 
       function tick() {
         if (!state.stream) return;
+        if (!live.started) { live.started = Date.now(); prompt.textContent = t("Put your face inside the oval."); }
         if (Date.now() - live.started > SELFIE_TIMEOUT_MS) {
           stopCamera();
           show(msg, "That took too long. Make sure your face is well lit, then try again.");
           $("selfieRestart").hidden = false;
+          $("selfieBackToCard").hidden = false;
           return;
         }
         if (!opts) opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 });
@@ -505,6 +520,8 @@
         faceapi.detectAllFaces(video, opts).withFaceLandmarks().then(function (faces) {
           var oval = $("selfieOval");
           if (faces.length !== 1) {
+            enterStep("face");
+            tipIfSlow("Tip: hold the phone at arm's length, face a window or a light, and keep only your face in view.");
             oval.classList.remove("good");
             prompt.textContent = t(faces.length ? "Only one person in the picture, please." : "Put your face inside the oval.");
             done("lvFace", false);
@@ -533,6 +550,8 @@
           // different eye shapes still work. Closing for a moment is enough.
           var e = (ear(pts.slice(36, 42)) + ear(pts.slice(42, 48))) / 2;
           if (!live.blinked) {
+            enterStep("eyes");
+            tipIfSlow("Tip: close your eyes fully for about one second, then open them. If you wear glasses, try taking them off.");
             if (!live.closedSeen) live.openLevel = Math.max(live.openLevel * 0.98, e);
             if (live.openLevel > 0.18 && e < live.openLevel * EYES_CLOSED) live.closedSeen = true;
             if (live.closedSeen && e > live.openLevel * EYES_REOPEN) live.blinked = true;
@@ -545,12 +564,15 @@
           if (r < TURN_LOW) live.sawLow = true;
           if (r > TURN_HIGH) live.sawHigh = true;
           if (!(live.sawLow && live.sawHigh)) {
+            enterStep("turn");
+            tipIfSlow("Tip: turn your head slowly like saying \"no\", far enough to see the side of your face, while keeping it inside the oval.");
             prompt.textContent = t(live.sawLow || live.sawHigh ? "Now turn slowly the other way" : "Turn your head slowly to one side");
             return matching;
           }
           done("lvTurn", true);
 
           if (live.distances.length < MATCH_SAMPLES) {
+            enterStep("look");
             prompt.textContent = t("Look straight at the camera");
             return matching;
           }
@@ -563,8 +585,12 @@
             prompt.textContent = t("All checks passed ✓");
             submit(median);
           } else {
-            show(msg, "Your selfie doesn't match the photo on the ID card. Use your own card, take the selfie in good light, and try again.");
+            state.matchFails = (state.matchFails || 0) + 1;
+            show(msg, state.matchFails < 3
+              ? "Your selfie doesn't match the photo on the ID card. A blurry card photo is the usual cause: retake the card photo close up, or try the selfie again in good light."
+              : "We still can't match your selfie to the card. Email admin@bizconnect.mu and we'll help you verify.");
             $("selfieRestart").hidden = false;
+            $("selfieBackToCard").hidden = false;
           }
         }).catch(function () { /* skip a bad frame */ }).then(function () {
           if (state.stream) state.loop = setTimeout(tick, 40);
@@ -572,6 +598,17 @@
       }
     }
     $("selfieRestart").addEventListener("click", startSelfie);
+    $("selfieBackToCard").addEventListener("click", function () { stopCamera(); goToCardStep(); });
+
+    // Back to the ID card step with a clean slate (used after a mismatch or a failed save).
+    function goToCardStep() {
+      state.idDescriptor = null; state.ocrNics = []; state.ocrPending = false; state.idAttempts = 0;
+      $("nicInput").value = ""; $("idResult").hidden = true; hide($("idMsg"));
+      done("idFaceOk", false); done("idTextOk", false);
+      var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
+      $("idFile").value = "";
+      setStep(2);
+    }
 
     /* ---------- Step 4: save ---------- */
     function clearSensitive() {
@@ -608,14 +645,25 @@
         } else {
           $("doneTitle").textContent = t("Not verified");
           $("doneText").textContent = t(ERRORS[res.error] || "Something went wrong. Please try again.");
+          $("doneRetry").hidden = false;
+          $("doneHelp").hidden = false;
           if (res.error === "signInFirst") location.replace("/auth?next=" + encodeURIComponent("/verify?next=" + encodeURIComponent(next)));
         }
       }).catch(function () {
         clearSensitive();
         $("doneTitle").textContent = t("Not verified");
         $("doneText").textContent = t("You seem to be offline. Connect to the internet and start again.");
+        $("doneRetry").hidden = false;
+        $("doneHelp").hidden = false;
       });
     }
+
+    $("doneRetry").addEventListener("click", function () {
+      $("doneRetry").hidden = true; $("doneHelp").hidden = true; $("doneGo").hidden = true;
+      $("doneTitle").textContent = t("Saving…"); $("doneText").textContent = t("One moment.");
+      state.matchFails = 0;
+      goToCardStep();
+    });
 
     /* ---------- Remove verification ---------- */
     $("vRemove").addEventListener("click", function () {
