@@ -584,6 +584,55 @@
       });
     }
     function sizeOf(src) { return { w: src.naturalWidth || src.width, h: src.naturalHeight || src.height }; }
+    // How tilted is the document? Try small rotations and keep the one where text lines and
+    // document edges are most horizontal (row-to-row brightness changes line up). ±12°, 0.5° steps.
+    function estimateTilt(src) {
+      var W = 700, H = Math.round(src.height * W / src.width);
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var x = c.getContext("2d", { willReadFrequently: true });
+      var best = 0, bestScore = -1;
+      for (var deg = -12; deg <= 12; deg += 0.5) {
+        var a = deg * Math.PI / 180;
+        x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#808080"; x.fillRect(0, 0, W, H);
+        x.translate(W / 2, H / 2); x.rotate(-a); x.drawImage(src, -W / 2, -H / 2, W, H);
+        var px = x.getImageData(0, 0, W, H).data, rows = new Float64Array(H), mean = 0;
+        for (var y = 1; y < H; y++) {
+          var sum = 0, o = y * W * 4, q = (y - 1) * W * 4;
+          for (var i = 0; i < W * 4; i += 8) sum += Math.abs(px[o + i + 1] - px[q + i + 1]);
+          rows[y] = sum; mean += sum;
+        }
+        mean /= H; var v = 0;
+        for (var y2 = 0; y2 < H; y2++) v += (rows[y2] - mean) * (rows[y2] - mean);
+        if (v > bestScore) { bestScore = v; best = a; }
+      }
+      return best;
+    }
+    // Rotate by -angle (straighten), scale, greyscale and stretch contrast: cleaner input for OCR.
+    // Returns the canvas plus a function mapping its points back to the source image.
+    function straighten(src, angle, scale) {
+      var w = src.width * scale, h = src.height * scale;
+      var cw = Math.abs(w * Math.cos(angle)) + Math.abs(h * Math.sin(angle)), ch = Math.abs(w * Math.sin(angle)) + Math.abs(h * Math.cos(angle));
+      var c = document.createElement("canvas"); c.width = Math.round(cw); c.height = Math.round(ch);
+      var x = c.getContext("2d", { willReadFrequently: true });
+      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      x.translate(cw / 2, ch / 2); x.rotate(-angle); x.drawImage(src, -w / 2, -h / 2, w, h);
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      var id = x.getImageData(0, 0, c.width, c.height), px = id.data, hist = new Array(256).fill(0), n = px.length / 4, g = new Uint8ClampedArray(n);
+      for (var i = 0, j = 0; i < px.length; i += 4, j++) { g[j] = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]; hist[g[j]]++; }
+      var lo = 0, hi = 255, acc = 0;
+      for (var v = 0; v < 256; v++) { acc += hist[v]; if (acc <= n * 0.02) lo = v; if (acc >= n * 0.98) { hi = v; break; } }
+      var k = 255 / Math.max(1, hi - lo);
+      for (var i2 = 0, j2 = 0; i2 < px.length; i2 += 4, j2++) { var val = (g[j2] - lo) * k; px[i2] = px[i2 + 1] = px[i2 + 2] = val; }
+      x.putImageData(id, 0, 0);
+      var cos = Math.cos(angle), sin = Math.sin(angle);
+      c._toSource = function (px2, py2) {
+        var dx = px2 - cw / 2, dy = py2 - ch / 2;
+        // undo rotate(-angle): rotate by +angle
+        var rx = dx * cos - dy * sin, ry = dx * sin + dy * cos;
+        return [(rx + w / 2) / scale, (ry + h / 2) / scale];
+      };
+      return c;
+    }
     function scaledCanvas(src, max, target) {
       var d = sizeOf(src), sc = Math.min(1, max / Math.max(d.w, d.h));
       var c = target || document.createElement("canvas");
@@ -623,8 +672,17 @@
         state.previewBase = base; state.sharp = canvases.sharp;
         readNumber(canvases.preview, canvases.sharp);
         return loadFace().then(function () {
-          return faceapi.detectSingleFace(canvases.preview, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }))
+          // Document photos are small: look at the sharper copy (finds far more faces than the preview).
+          return faceapi.detectSingleFace(canvases.sharp, new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.25 }))
             .withFaceLandmarks().withFaceDescriptor();
+        }).then(function (face) {
+          if (face) return face;
+          // Fallback: the stronger (5 MB) detector, downloaded only when needed.
+          var net = faceapi.nets.ssdMobilenetv1;
+          return (net.isLoaded ? Promise.resolve() : net.loadFromUri(FACE_MODELS)).then(function () {
+            return faceapi.detectSingleFace(canvases.sharp, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.3 }))
+              .withFaceLandmarks().withFaceDescriptor();
+          }).catch(function () { return null; });
         });
       }).then(function (face) {
         done("idFaceOk", !!face);
@@ -662,8 +720,10 @@
     function stopScan() { $("idScan").hidden = true; $("idScanLabel").hidden = true; }
 
     // OCR one canvas; word boxes come back converted to preview-canvas coordinates.
-    function ocrRead(c, toPreview) {
-      return loadOcr().then(function (w) { return w.recognize(c, {}, { text: true, blocks: true }); }).then(function (r) {
+    function ocrRead(c, toPreview, psm) {
+      return loadOcr().then(function (w) {
+        return w.setParameters({ tessedit_pageseg_mode: psm || "11" }).then(function () { return w.recognize(c, {}, { text: true, blocks: true }); });
+      }).then(function (r) {
         var words = (r.data.words || []).map(function (wd) {
           var a = toPreview(wd.bbox.x0, wd.bbox.y0), b = toPreview(wd.bbox.x1, wd.bbox.y1);
           return { text: String(wd.text || "").toUpperCase().replace(/[«‹]/g, "<"), box: { x0: a[0], y0: a[1], x1: b[0], y1: b[1] } };
@@ -766,8 +826,12 @@
       hint.textContent = t("Reading the ID number…");
       startScan();
       var kPrev = canvas.width / sharp.width;
-      var same = function (x, y) { return [x, y]; };
-      var fromSharp = function (x, y) { return [x * kPrev, y * kPrev]; };
+      // Straighten the tilt first (phones are rarely held perfectly level) and clean the image up.
+      var tilt = estimateTilt(canvas);
+      var small = straighten(sharp, tilt, canvas.width / sharp.width), big = straighten(sharp, tilt, 1);
+      var same = function (x, y) { var s0 = small._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
+      var fromSharp = function (x, y) { var s0 = big._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
+      canvas = small; sharp = big;
       // 1) quick pass on the preview; 2) if nothing found, a sharper pass; 3) passports: zoom on the bottom lines.
       ocrRead(canvas, same).then(function (r1) {
         var found = findNumbers(r1);
@@ -782,8 +846,12 @@
           }
           // Found but ambiguous: the MRZ zoom can't settle look-alikes (the printed number isn't in it), so stop here.
           if (f2.list.length || f2.choices || docType() !== "passport" || attempt !== state.idAttempts) return f2;
-          var z = bottomZoom(sharp);
-          return ocrRead(z, function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); }).then(findNumbers);
+          var z = bottomZoom(sharp), zmap = function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); };
+          // The two machine-readable lines are a neat block of text: read them as a block first.
+          return ocrRead(z, zmap, "6").then(function (r3) {
+            var f3 = findNumbers(r3);
+            return f3.list.length || f3.choices ? f3 : ocrRead(z, zmap).then(findNumbers);
+          });
         });
       })
         .then(function (found) {
@@ -914,11 +982,33 @@
           $("selfieBackToCard").hidden = false;
           return;
         }
-        if (!opts) opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 });
+        if (!opts) {
+          opts = { fast: new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 }),
+                   wide: new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.35 }) };
+          live.misses = 0; live.hits = 0; live.useWide = false;
+        }
+        // Dark room? Brighten the frame before looking for the face (measured on a tiny copy).
+        var frame = video;
+        try {
+          var vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+          var probe = live.probe || (live.probe = document.createElement("canvas")); probe.width = 32; probe.height = 24;
+          var pc = probe.getContext("2d", { willReadFrequently: true }); pc.drawImage(video, 0, 0, 32, 24);
+          var pd = pc.getImageData(0, 0, 32, 24).data, lum = 0;
+          for (var pi = 0; pi < pd.length; pi += 4) lum += 0.299 * pd[pi] + 0.587 * pd[pi + 1] + 0.114 * pd[pi + 2];
+          lum /= pd.length / 4;
+          if (lum < 80) {
+            var bc = live.bright || (live.bright = document.createElement("canvas")); bc.width = vw; bc.height = vh;
+            var bx = bc.getContext("2d"); bx.filter = "brightness(" + Math.min(2.6, 125 / Math.max(lum, 20)).toFixed(2) + ") contrast(1.15)";
+            bx.drawImage(video, 0, 0, vw, vh); bx.filter = "none"; frame = bc;
+          }
+        } catch (e) { frame = video; }
 
         // Each frame: find faces + landmarks only (fast). The heavy face-matching model runs
-        // only on the few frames where the person looks straight at the camera.
-        faceapi.detectAllFaces(video, opts).withFaceLandmarks().then(function (faces) {
+        // only on the few frames where the person looks straight at the camera. After a few frames
+        // with no face (far away / dim light) switch to a larger, slower detection size.
+        faceapi.detectAllFaces(frame, live.useWide ? opts.wide : opts.fast).withFaceLandmarks().then(function (faces) {
+          if (faces.length === 1) { live.misses = 0; if (++live.hits > 12) live.useWide = false; }
+          else { live.hits = 0; if (++live.misses >= 4) live.useWide = true; }
           var oval = $("selfieOval");
           if (faces.length !== 1) {
             enterStep("face");
@@ -940,7 +1030,7 @@
           // Compare to the ID photo only while looking straight at the camera.
           var matching = null;
           if (facingCamera && live.distances.length < MATCH_SAMPLES) {
-            matching = faceapi.extractFaces(video, [f.alignedRect]).then(function (crops) {
+            matching = faceapi.extractFaces(frame, [f.alignedRect]).then(function (crops) {
               return faceapi.computeFaceDescriptor(crops[0]).then(function (d) {
                 live.distances.push(faceapi.euclideanDistance(d, state.idDescriptor));
               });
