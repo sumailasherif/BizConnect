@@ -306,7 +306,11 @@
         body: JSON.stringify(payload)
       });
 
-      if (!res.ok || !res.body) throw new Error("http_" + res.status);
+      if (!res.ok || !res.body) {
+        var httpErr = new Error("http_" + res.status);
+        httpErr.status = res.status;
+        throw httpErr;
+      }
 
       var reader = res.body.getReader();
       var decoder = new TextDecoder();
@@ -360,7 +364,10 @@
         appendWhatsappDraft(bubbleEl, doneData.whatsappDraft);
       }
 
-      if (fullText) {
+      // Offline answers are not real AI turns: keeping them in the history made the
+      // model (once back) repeat the same canned text.
+      var isOffline = doneData && doneData.source === "live-db-fallback";
+      if (fullText && !isOffline) {
         hist.push({ role: "user", content: message });
         hist.push({ role: "assistant", content: fullText });
         if (hist.length > 12) histories[mode] = hist.slice(-12);
@@ -368,7 +375,10 @@
       autoScroll();
     } catch (err) {
       removeStatusCleanly();
-      renderSafeFormattedText(bodyNode, opts.fallbackText || "👋 Ready! Ask me about any Mauritian shop, price, or service.");
+      var why = err && err.status === 429
+        ? "⏳ Koudeme AI is getting a lot of questions right now. Please wait a minute and ask again."
+        : "⚠️ Koudeme AI couldn't connect. Check your internet and ask again.";
+      renderSafeFormattedText(bodyNode, opts.fallbackText ? why + "\n\n" + opts.fallbackText : why);
       autoScroll();
     }
   }

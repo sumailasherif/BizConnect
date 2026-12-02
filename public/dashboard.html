@@ -3801,7 +3801,7 @@
               return { id: p.id, name: String(p.name || p.title || "Item"), price: Number(p.price) || 0, stock: typeof p.stock === "number" ? p.stock : undefined, category: p.cat || p.category || "" };
             })
           },
-          fallbackText: "Summary: " + shortRs(liveMetricsSnapshot.revenueMur) + " revenue, " + shortRs(liveMetricsSnapshot.netProfitMur) + " net profit, " + shortRs(liveMetricsSnapshot.vatDueMur) + " VAT due."
+          fallbackText: ""
         });
         return;
       }

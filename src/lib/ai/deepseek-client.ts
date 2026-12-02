@@ -138,15 +138,21 @@ export async function callDeepSeekCompletion(options: {
   // When hidden reasoning IS enabled, keep >= 4096 max_tokens so reasoning_content never truncates content to "".
   const effort: ReasoningEffort =
     options.reasoningEffort ?? (options.useProModel ? "medium" : "none");
-  const safeMaxTokens =
-    effort === "none"
-      ? (options.maxTokens ?? 1800)
-      : Math.max(4096, options.maxTokens ?? 4096);
+  // Some models cannot switch reasoning off (glm-5.3 / kimi-k3.1 turn "none" into "low"),
+  // so decide the token floor from the effort actually SENT, not the one asked for.
+  // Otherwise hidden reasoning eats the whole budget, `content` comes back empty
+  // and every question falls through to the same fixed fallback reply.
+  const reasoningParams = buildReasoningParams(chosenModel, effort);
+  const sentEffort = reasoningParams.reasoning_effort;
+  const reasoningOn = sentEffort !== undefined && sentEffort !== "none";
+  const safeMaxTokens = reasoningOn
+    ? Math.max(4096, options.maxTokens ?? 4096)
+    : (options.maxTokens ?? 1800);
   const body: Record<string, unknown> = {
     model: chosenModel,
     temperature: options.temperature ?? 0.55,
     max_tokens: safeMaxTokens,
-    ...buildReasoningParams(chosenModel, effort),
+    ...reasoningParams,
     messages: options.messages,
     stream: Boolean(options.stream),
   };

@@ -24,6 +24,19 @@
   T("BizConnect — Sign in or Sign up", "BizConnect — Connexion ou inscription", "BizConnect — Konekte ouswa enskri");
   T("BizConnect — Home", "BizConnect — Accueil", "BizConnect — Lakey");
   T("BizConnect — Account", "BizConnect — Compte", "BizConnect — Kont");
+  T("BizConnect — Privacy Policy", "BizConnect — Politique de confidentialité", "BizConnect — Polisi konfidansialite");
+  T("BizConnect — Terms of Service", "BizConnect — Conditions d'utilisation", "BizConnect — Kondision servis");
+
+  /* ───────────── Sign-in legal notice (auth.html, keyed so FR/Kreol can reorder) ───────────── */
+  T("#legal.lead", "Consultez la", "Get");
+  T("#legal.privacy", "Politique de confidentialité", "Polisi konfidansialite");
+  T("#legal.and", "et les", "ek");
+  T("#legal.terms", "Conditions d'utilisation", "Kondision servis");
+  T("#legal.tail", "de BizConnect pour comprendre comment BizConnect traite et protège vos données.", "BizConnect pou konpran kouma BizConnect servi ek protez ou bann done.");
+  T("#legal.change", "Pour faire des modifications à tout moment, rendez-vous sur votre", "Pou fer sanzman nenport ki ler, al dan ou");
+  T("#legal.account", "compte BizConnect", "kont BizConnect");
+  T("#legal.learn", "En savoir plus sur", "Konn plis lor");
+  T("#legal.google", "la connexion avec Google", "konekte ar Google");
 
   /* ───────────── Account screen + account menu ───────────── */
   T("Account & Settings", "Compte et paramètres", "Kont ek paramet");

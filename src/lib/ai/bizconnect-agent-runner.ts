@@ -161,8 +161,26 @@ export async function buildLiveDatabaseFallback(
   const q = question.toLowerCase();
   const mode = state.clientContext.mode ?? "customer";
   const t = fallbackText(appLang(state.clientContext));
+  const withOffline = (lines: string[]) => [t.offline, "", ...lines].join("\n");
 
-  if (mode === "business" || /vat|tva|mra|profit|margin|revenue|overdue|invoice|stock|inventory/.test(q)) {
+  const asksAboutMoney =
+    /vat|tva|mra|tax|profit|margin|revenue|sales|lavant|vente|expense|overdue|unpaid|invoice|faktir|facture|stock|stok|inventory|summary|report/.test(q);
+  const asksAboutServices = /book|spa|salon|slot|appointment|taxi|airport|cctv|repair|service|rezerv|réserv/.test(q);
+
+  // Business owners only get their numbers when they asked about numbers.
+  // Answering every question with the same summary made Koudeme look broken.
+  if (mode === "business" && !asksAboutMoney) {
+    return {
+      reply: withOffline(t.tryAgain),
+      whatsappDraft: null,
+      toolsUsed: state.toolsUsed,
+      shopLinks: state.shopLinks,
+      model: "live-db-engine",
+      source: "live-db-fallback",
+    };
+  }
+
+  if (asksAboutMoney && (mode === "business" || state.auth.merchantShop)) {
     const data = (await executeBizConnectTool(
       "query_merchant_ledger_and_stock",
       JSON.stringify({ focus: "all" }),
@@ -204,7 +222,7 @@ export async function buildLiveDatabaseFallback(
     });
 
     return {
-      reply: lines.join("\n"),
+      reply: withOffline(lines),
       whatsappDraft: draft,
       toolsUsed: state.toolsUsed,
       shopLinks: state.shopLinks,
@@ -213,7 +231,7 @@ export async function buildLiveDatabaseFallback(
     };
   }
 
-  if (/book|spa|salon|slot|appointment|taxi|airport|cctv|repair|service/.test(q)) {
+  if (asksAboutServices) {
     const res = (await executeBizConnectTool(
       "check_service_bookings",
       JSON.stringify({ serviceOrShop: question }),
@@ -235,7 +253,7 @@ export async function buildLiveDatabaseFallback(
         )
       : t.noServices;
     return {
-      reply: lines.join("\n"),
+      reply: withOffline(lines),
       whatsappDraft: null,
       toolsUsed: state.toolsUsed,
       shopLinks: state.shopLinks,
@@ -263,7 +281,7 @@ export async function buildLiveDatabaseFallback(
   };
 
   const topShops = shopRes.matches.slice(0, 3);
-  const reply = (
+  const reply = withOffline(
     topShops.length
       ? t.shops(
           topShops.map(
@@ -271,8 +289,8 @@ export async function buildLiveDatabaseFallback(
               `📍 **${s.name}** (${s.location})${s.sampleItems[0] ? ` — ${s.sampleItems[0]}` : ""}`,
           ),
         )
-      : t.noShops
-  ).join("\n");
+      : t.noShops,
+  );
 
   return {
     reply,
@@ -400,6 +418,8 @@ export async function runBizConnectAgentJson(
       });
 
       if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        console.error(`[Koudeme AI json] upstream_${res.status} ${detail.slice(0, 300)}`);
         return buildLiveDatabaseFallback(options.message, state);
       }
 
@@ -490,6 +510,7 @@ export function createBizConnectAgentStream(
 
       const cfg = getDeepSeekConfig();
       if (!cfg) {
+        console.warn("[Koudeme AI] AI_API_KEY (or SUPABASE_SECRET_KEY) is not set; using offline fallback.");
         const fb = await buildLiveDatabaseFallback(options.message, state);
         controller.enqueue(encodeSse("delta", { text: fb.reply }));
         controller.enqueue(encodeSse("done", fb));
@@ -521,7 +542,8 @@ export function createBizConnectAgentStream(
           });
 
           if (!streamRes.ok || !streamRes.body) {
-            throw new Error(`upstream_${streamRes.status}`);
+            const detail = await streamRes.text().catch(() => "");
+            throw new Error(`upstream_${streamRes.status} ${detail.slice(0, 300)}`);
           }
 
           const reader = streamRes.body.getReader();
@@ -656,6 +678,7 @@ export function createBizConnectAgentStream(
           flushSafe(true);
           const { reply, whatsappDraft } = splitWhatsappDraft(accumulated);
           if (!reply) {
+            console.warn(`[Koudeme AI] ${activeModel} returned no text on round ${round}; using offline fallback.`);
             break;
           }
 

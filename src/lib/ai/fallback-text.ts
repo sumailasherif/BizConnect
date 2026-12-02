@@ -12,6 +12,10 @@ interface BusinessFacts {
 }
 
 interface FallbackText {
+  /** First line of every fallback, so nobody mistakes it for a real AI answer. */
+  offline: string;
+  /** Used when the question isn't about anything the fallback can look up. */
+  tryAgain: string[];
   yourShop: string;
   ourShop: string;
   reminder: (name: string, shop: string, ref: string, amount: string) => string;
@@ -24,6 +28,8 @@ interface FallbackText {
 
 const TEXT: Record<AppLang, FallbackText> = {
   en: {
+    offline: "⚠️ Koudeme AI can't reach its brain right now, so this is a basic offline answer.",
+    tryAgain: ["Please ask again in a moment. Meanwhile I can still look up shops, services, your sales, stock and VAT."],
     yourShop: "your shop",
     ourShop: "our shop",
     reminder: (name, shop, ref, amount) =>
@@ -47,6 +53,8 @@ const TEXT: Record<AppLang, FallbackText> = {
     noShops: ["🇲🇺 **Explore Mauritian shops and services:**", "", "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe and more.", "🚚 Same-day delivery or free store pickup."],
   },
   fr: {
+    offline: "⚠️ Koudeme AI n'est pas joignable pour le moment, voici donc une réponse de base hors ligne.",
+    tryAgain: ["Merci de reposer la question dans un instant. En attendant, je peux toujours chercher des boutiques, des services, vos ventes, votre stock et la TVA."],
     yourShop: "votre boutique",
     ourShop: "notre boutique",
     reminder: (name, shop, ref, amount) =>
@@ -70,6 +78,8 @@ const TEXT: Record<AppLang, FallbackText> = {
     noShops: ["🇲🇺 **Découvrez les boutiques et services de Maurice :**", "", "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe et plus.", "🚚 Livraison le jour même ou retrait gratuit en boutique."],
   },
   mfe: {
+    offline: "⚠️ Koudeme AI pa pe kapav konekte aster, alor sa enn repons bazik san internet.",
+    tryAgain: ["Re-demann mwa dan enn ti moman. Pandan sa, mo kapav touzour rod laboutik, servis, ou lavant, stok ek TVA."],
     yourShop: "ou laboutik",
     ourShop: "nou laboutik",
     reminder: (name, shop, ref, amount) =>
