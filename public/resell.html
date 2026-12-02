@@ -16,38 +16,119 @@
   <meta name="apple-mobile-web-app-title" content="BizConnect">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>BizConnect — Resell Marketplace - Cash on Meetup</title>
-  <!-- Resell gate: only signed-in people who passed the Face + National ID check (/verify) see this page.
-       The page stays hidden until /api/me answers. Note: this is a browser-side gate; the verified flag
-       itself can only be set by the server (/api/verify/resell). -->
-  <style>html.resell-gate body { display: none !important; }</style>
+  <!-- Resell gate: only signed-in people who passed the Face + ID check (/verify) see the marketplace.
+       While /api/me is checked, and for anyone not yet verified, a welcome screen (#resellGate, first
+       child of <body>) is shown instead of a blank page. Browser-side gate: the verified flag itself
+       can only be set by the server (/api/verify/resell). -->
+  <style>
+    html.resell-gate body > *:not(#resellGate) { display: none !important; }
+    html:not(.resell-gate) #resellGate { display: none !important; }
+    #resellGate {
+      --rg-ink: #111111; --rg-muted: #4b4d46; --rg-card: #ffffff; --rg-line: #e2e4dd; --rg-soft: #f7fee7; --rg-edge: #4d7c0f;
+      min-height: 100dvh; background: #f7f8f5; color: var(--rg-ink);
+      font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column;
+    }
+    :root[data-theme="dark"] #resellGate { --rg-ink: #f8faf3; --rg-muted: #c2ccb2; --rg-card: #161913; --rg-line: #323929; --rg-soft: rgba(217,249,51,.07); --rg-edge: #d9f933; background: #0e100c; }
+    .rg-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .rg-top img { height: 30px; width: auto; display: block; }
+    :root[data-theme="dark"] .rg-top img { content: url("/icons/bizconnect-logo-dark.png"); }
+    .rg-top a { font-size: 13px; font-weight: 600; color: var(--rg-muted); text-decoration: none; }
+    .rg-wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 4px 16px 40px; box-sizing: border-box; display: grid; gap: 18px; }
+    @media (min-width: 880px) { .rg-wrap { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 28px; padding-top: 18px; } }
+    .rg-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+    .rg-photos::-webkit-scrollbar { display: none; }
+    .rg-photos img { flex: 0 0 104px; width: 104px; height: 104px; object-fit: cover; border-radius: 16px; display: block; background: #eceee8; scroll-snap-align: start; }
+    @media (min-width: 880px) {
+      .rg-photos { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); aspect-ratio: 1; overflow: visible; margin: 0; padding: 0; }
+      .rg-photos img { width: 100%; height: 100%; }
+      .rg-photos img:nth-child(1) { grid-column: span 2; grid-row: span 2; border-radius: 22px; }
+    }
+    .rg-go--top { margin-top: 14px; }
+    @media (min-width: 880px) { .rg-go--top { display: none !important; } }
+    .rg-intro { display: grid; }
+    .rg-content { display: grid; gap: 14px; }
+    .rg-intro--phone { display: none; }
+    @media (max-width: 879px) {
+      .rg-wrap { display: flex; flex-direction: column; }
+      .rg-wrap > .rg-photos { order: 2; }
+      .rg-content { display: contents; }
+      .rg-content > .rg-intro { order: 1; }
+      .rg-content > .rg-box { order: 3; }
+      .rg-content > .rg-actions { order: 4; }
+    }
+    .rg-kicker { display: inline-block; background: #d9f933; color: #111 !important; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+    .rg-hello { margin: 10px 0 6px; font: 800 clamp(1.7rem, 1.2rem + 2.4vw, 2.5rem)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: -.025em; }
+    .rg-lead { margin: 0; font-size: 15px; line-height: 1.55; color: var(--rg-muted); }
+    .rg-box { background: var(--rg-card); border: 1px solid var(--rg-line); border-radius: 18px; padding: 14px 16px; }
+    .rg-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+    .rg-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .rg-box li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; }
+    .rg-box li b { display: block; font-size: 14px; }
+    .rg-box li span.t { color: var(--rg-muted); }
+    .rg-ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; background: #f3f4f6; }
+    :root[data-theme="dark"] .rg-ico { background: #20251b; }
+    .rg-safe { background: var(--rg-soft); border-color: #c5e86c; border-left: 4px solid var(--rg-edge); }
+    :root[data-theme="dark"] .rg-safe { border-color: rgba(217,249,51,.28); border-left-color: var(--rg-edge); }
+    .rg-actions { display: grid; gap: 8px; }
+    .rg-go { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; background: #d9f933; color: #111 !important; border: 1px solid #111; font-weight: 800; font-size: 15.5px; text-decoration: none; }
+    .rg-go[aria-disabled="true"] { background: #eceee6; color: #4b4d46 !important; border-color: var(--rg-line); pointer-events: none; }
+    .rg-back { display: flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 700; font-size: 14px; color: var(--rg-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .rg-note { font-size: 12.5px; color: var(--rg-muted); margin: 0; text-align: center; }
+    .rg-wait { display: inline-flex; align-items: center; gap: 8px; }
+    .rg-spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: rgspin .8s linear infinite; }
+    @keyframes rgspin { to { transform: rotate(360deg); } }
+    html[data-motion="reduce"] .rg-spin { animation-duration: 2.4s; }
+  </style>
   <script>
   (function () {
     var d = document.documentElement;
     d.classList.add("resell-gate");
     function open() { d.classList.remove("resell-gate"); }
-    function go(url) { location.replace(url); }
+    function when(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
     var here = location.pathname + location.search + location.hash;
     var verifyUrl = "/verify?next=" + encodeURIComponent(here);
+    function t(s) { return window.bazarT ? window.bazarT(s) : s; }
+    function firstName(me) {
+      var p = (me && me.profile) || {}, u = (me && me.user) || {};
+      var n = p.full_name || u.name || "";
+      if (!n) { try { n = localStorage.getItem("bazar-user-name") || ""; } catch (e) {} }
+      if (!n && u.email) n = String(u.email).split("@")[0];
+      n = String(n).trim().split(/\s+/)[0] || "";
+      return n ? n.charAt(0).toUpperCase() + n.slice(1, 30) : "";
+    }
+    function paint(state, me) {
+      when(function () {
+        var g = document.getElementById("resellGate"); if (!g) return;
+        var hello = g.querySelector(".rg-hello"), lead = g.querySelector(".rg-lead"), gos = g.querySelectorAll(".rg-go");
+        var go = { set textContent(v) { gos.forEach(function (b) { b.textContent = v; }); }, set href(v) { gos.forEach(function (b) { b.href = v; }); },
+                   removeAttribute: function (a) { gos.forEach(function (b) { b.removeAttribute(a); }); } };
+        var name = firstName(me);
+        if (state === "error") {
+          hello.textContent = t("We couldn't check your verification");
+          lead.textContent = t("Resell is only open to verified members. Check your internet connection and try again.");
+          go.textContent = t("Try again"); go.href = here; go.removeAttribute("aria-disabled");
+          return;
+        }
+        hello.textContent = name ? t("Welcome to Resell,") + " " + name + " 👋" : t("Welcome to Resell 👋");
+        if (state === "signin") {
+          go.textContent = t("Sign in to continue →");
+          go.href = "/auth?next=" + encodeURIComponent(verifyUrl);
+        } else {
+          go.textContent = t("Verify in about a minute →");
+          go.href = verifyUrl;
+        }
+        go.removeAttribute("aria-disabled");
+      });
+    }
     fetch("/api/me", { credentials: "same-origin", cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (me) {
         if (me && me.error === "notConfigured") return open();      // preview copy without accounts
-        if (!me || !me.signedIn) return go("/auth?next=" + encodeURIComponent(verifyUrl));
-        if (!me.resellVerified) return go(verifyUrl);
-        open();
+        if (!me || !me.signedIn) return paint("signin", null);
+        if (!me.resellVerified) return paint("verify", me);
+        open();                                                     // verified: straight into the marketplace
       })
-      .catch(function () {
-        // Fail closed: offline or server error never shows the page unverified.
-        function showError() {
-          document.body.innerHTML = '<main style="max-width:480px;margin:80px auto;padding:0 16px;font-family:system-ui;text-align:center">' +
-            '<h1 style="font-size:1.25rem">We couldn\'t check your verification</h1>' +
-            '<p>Resell is only open to verified members. Check your internet connection and try again.</p>' +
-            '<p><a href="" style="font-weight:700">Try again</a> · <a href="/index">Back to shop</a></p></main>';
-          open();
-        }
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showError);
-        else showError();
-      });
+      .catch(function () { paint("error", null); });                // fail closed: never shows Resell unverified
   })();
   </script>
   <link rel="stylesheet" href="brand.css">
@@ -955,6 +1036,54 @@
   </style>
 </head>
 <body>
+  <!-- Resell welcome screen (see the gate in <head>) -->
+  <div id="resellGate" role="main" aria-labelledby="rgHello">
+    <div class="rg-top">
+      <a href="/index" aria-label="BizConnect home"><img src="/icons/bizconnect-logo-light.png" alt="BizConnect."></a>
+      <a href="/index">← Back to shop</a>
+    </div>
+    <div class="rg-wrap">
+      <div class="rg-photos" aria-hidden="true">
+        <img src="photos/resell-welcome/resell-real-iphone-1.webp" alt="" width="480" height="480" fetchpriority="high">
+        <img src="photos/resell-welcome/resell-real-scooter-1.webp" alt="" width="480" height="480">
+        <img src="photos/resell-welcome/resell-real-laptop.webp" alt="" width="480" height="480">
+        <img src="photos/resell-welcome/resell-sofa.webp" alt="" width="480" height="480">
+        <img src="photos/resell-welcome/resell-sneakers.webp" alt="" width="480" height="480">
+        <img src="photos/resell-welcome/resell-watch.webp" alt="" width="480" height="480">
+      </div>
+      <div class="rg-content">
+        <div class="rg-intro">
+          <span class="rg-kicker" style="justify-self:start">BizConnect Resell</span>
+          <h1 class="rg-hello" id="rgHello">Welcome to Resell 👋</h1>
+          <p class="rg-lead">Buy and sell second-hand items with real, verified people near you in Mauritius.</p>
+          <a class="rg-go rg-go--top" href="/verify?next=/resell" aria-disabled="true"><span class="rg-wait"><span class="rg-spin" aria-hidden="true"></span> Getting Resell ready…</span></a>
+        </div>
+        <section class="rg-box" aria-labelledby="rgWhy">
+          <h2 id="rgWhy">Why use Resell</h2>
+          <ul>
+            <li><span class="rg-ico" aria-hidden="true">📸</span><span><b>Sell in minutes</b><span class="t">Snap a photo and Koudeme AI writes the title and details and suggests a fair price in Rs. Posting an ad is free.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">📣</span><span><b>Reach more buyers</b><span class="t">Share your ad to Facebook Marketplace and WhatsApp in one tap.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">📍</span><span><b>Buy close to home</b><span class="t">Search by town or mall and sort by what's nearest to you.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">💬</span><span><b>Talk before you meet</b><span class="t">Message the seller in the app to ask questions and agree on a place.</span></span></li>
+          </ul>
+        </section>
+        <section class="rg-box rg-safe" aria-labelledby="rgSafe">
+          <h2 id="rgSafe">How you're protected</h2>
+          <ul>
+            <li><span class="rg-ico" aria-hidden="true">✅</span><span><b>Only verified members</b><span class="t">Everyone passes a one-time Face Check with their ID card or passport. One document, one account.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">🤝</span><span><b>Cash on meetup</b><span class="t">See and test the item before you pay. Never pay in advance or send money to a stranger.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">🔒</span><span><b>Your ID stays private</b><span class="t">Your ID photo and selfie are checked on your phone and never stored.</span></span></li>
+            <li><span class="rg-ico" aria-hidden="true">🏬</span><span><b>Meet safely</b><span class="t">Meet in a busy public place, like a mall, during the day.</span></span></li>
+          </ul>
+        </section>
+        <div class="rg-actions">
+          <a class="rg-go" href="/verify?next=/resell" aria-disabled="true"><span class="rg-wait"><span class="rg-spin" aria-hidden="true"></span> Getting Resell ready…</span></a>
+          <p class="rg-note">One-time check · about 1 minute · then you're in.</p>
+          <a class="rg-back" href="/index">Not now, back to shop</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- APP BAR -->
   <header class="app-bar">
