@@ -68,6 +68,11 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Landing: 3 Animated Feature Boxes + New Footer (`public/business.html`, `public/i18n.js`) (2026-12-02)**:
+  - New `#features` section (*Built for how Mauritius buys and sells*) between `#how` and the CTA, `.fx-grid` of 3 `.fx-card`s, each with a CSS-only animated `.fx-stage`: **camera scan** (receipt + lime laser sweep, found rows slide in), **discover shops around you** (radar sweep with category pins popping in: Bakery/Tailor/Salon), **post once, everywhere** (one post card + Facebook/WhatsApp/Instagram/TikTok icons that get ✓ ticks in turn).
+  - Animations pause until the card is on screen (`[data-reveal]` → `.in-view`) and are switched off under `html[data-motion="reduce"]` (final state shown).
+  - New dark `.site-foot` footer: logo + one-line promise + **Open a free shop / Explore shops**, link columns **Shop** · **For business** · **BizConnect** (account, Privacy, Terms, AI Promise), **Pay your way** chips (MCB Juice, Visa & Mastercard, Blink, Cash on delivery), © line + languages. The footer "Shop" heading uses `data-text="foot.shop"` because "Shop" already has two other translations.
+  - Old `.clean-footer` / `.foot-*` CSS (two competing blocks) is now unused on this page.
 - **Landing Page Declutter (`public/business.html`, `public/i18n.js`) (2026-12-02)**:
   - Replaced the 3 repeating cards (Before / With BizConnect / For owners) **and** the separate "Snap a receipt… Zero spreadsheets" section with one `#how` section: *One app for buying and selling in Mauritius* + 2 cards (**For shoppers** / **For shop owners**, `.sys-grid--two`), each with 3 rows and one link.
   - Shorter final CTA (*Open your free shop in 2 minutes*), removed the floating 4-tab app dock from the landing page (it covered headings; the header **Continue →** already leads in), `main` bottom padding 104px → 40px.
