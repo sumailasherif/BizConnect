@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  * Next.js serves them as they are, and adds the backend under /api.
  */
 // index is not listed: it is served from home.html (see the rewrites below).
-const SCREENS = "account|auth|business|dashboard|home|map|preview|privacy|resell|onboarding|terms";
+const SCREENS = "account|auth|business|dashboard|home|map|preview|privacy|resell|onboarding|terms|verify";
 
 const nextConfig: NextConfig = {
   // The agent reads its caption skill from disk, so ship it with the AI routes.

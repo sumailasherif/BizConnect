@@ -228,6 +228,19 @@
     .go:hover { border-color: var(--lime-ink); }
     .danger { color: #b83232; }
     :root[data-theme="dark"] .danger { color: #ff8f8f; }
+    .del-dialog {
+      width: min(440px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+      background: var(--card); color: var(--black);
+    }
+    .del-dialog::backdrop { background: rgba(14, 14, 12, 0.55); }
+    .del-dialog h2 { margin: 0 0 8px; font-size: var(--h3); font-weight: 800; }
+    .del-dialog p, .del-dialog li { font-size: var(--body); color: var(--black-2); }
+    .del-dialog ul { margin: 6px 0 10px; padding-left: 20px; }
+    .del-dialog .del-note { font-size: var(--caption); color: var(--muted); }
+    .del-dialog label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: var(--label); }
+    .del-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .del-go { background: #b83232; border-color: #b83232; color: #fff !important; }
+    .del-go[disabled] { opacity: 0.45; cursor: not-allowed; }
     .pw-box { display: none; margin-top: 12px; }
     .pw-box.open { display: block; }
 
@@ -462,11 +475,45 @@
               <a class="go" id="signInLink" href="auth.html?next=/account">Sign in</a>
               <button type="button" class="go danger" id="signOutBtn" onclick="signOut()" hidden>Sign out</button>
             </div>
+            <div class="row-item" id="resellRow" hidden>
+              <div>
+                <b>Resell verification</b>
+                <span class="s" id="resellSub">Face + National ID check, needed to buy and sell on Resell.</span>
+              </div>
+              <a class="go" id="resellLink" href="/verify?next=/account">Verify</a>
+            </div>
+            <div class="row-item" id="deleteRow" hidden>
+              <div>
+                <b class="danger">Delete account</b>
+                <span class="s">Permanently delete your account, profile, shop, products and photos.</span>
+              </div>
+              <button type="button" class="go danger" onclick="openDelete()">Delete</button>
+            </div>
           </div>
         </section>
       </div>
     </div>
   </main>
+
+  <dialog id="deleteDialog" class="del-dialog" aria-labelledby="delTitle">
+    <form method="dialog" onsubmit="deleteAccount(event)">
+      <h2 id="delTitle">Delete your account?</h2>
+      <p>This can't be undone. We will permanently delete:</p>
+      <ul>
+        <li>your sign-in, profile and photo</li>
+        <li>your shop, its products and photos (if you have one)</li>
+        <li>your Resell verification</li>
+      </ul>
+      <p class="del-note">Orders you placed or received stay in the shop's records for tax purposes, but are no longer linked to you. Data saved only on this device is cleared too.</p>
+      <label for="delConfirm">Type <b>DELETE</b> to confirm</label>
+      <input class="input" id="delConfirm" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="$('delGo').disabled = this.value.trim() !== 'DELETE'">
+      <p class="err" id="delErr" hidden></p>
+      <div class="del-actions">
+        <button type="button" class="go" onclick="closeDelete()">Cancel</button>
+        <button type="submit" class="go del-go" id="delGo" disabled>Delete my account</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -506,6 +553,9 @@
       databaseNotReady: "Account storage isn't set up yet, so this can't be saved.",
       passwordShort: "Passwords need at least 6 characters.",
       network: "You seem to be offline. Please try again.",
+      deleteFailed: "Your account couldn't be deleted. Please try again.",
+      confirmDelete: "Type DELETE to confirm.",
+      signInFirst: "Please sign in again, then delete your account.",
       generic: "Something went wrong. Please try again."
     };
 
@@ -742,6 +792,45 @@
       fetch("/api/auth/sign-out", { method: "POST" }).finally(function () { window.location.href = "/"; });
     }
 
+    /* ───── Delete account ───── */
+    function openDelete() {
+      $("delConfirm").value = "";
+      $("delGo").disabled = true;
+      showErr("delErr", null);
+      $("deleteDialog").showModal();
+      $("delConfirm").focus();
+    }
+    function closeDelete() { $("deleteDialog").close(); }
+    function clearDeviceData() {
+      // Keep only display choices (theme, language, motion); everything else belonged to the account.
+      var keep = { "bazar-theme": 1, "bazar-palette": 1, "bazar-lang": 1, "bazar-motion": 1 };
+      try {
+        Object.keys(localStorage).forEach(function (k) { if (/^bazar-/.test(k) && !keep[k]) localStorage.removeItem(k); });
+        sessionStorage.clear();
+      } catch (e) {}
+    }
+    function deleteAccount(e) {
+      e.preventDefault();
+      if ($("delConfirm").value.trim() !== "DELETE") return;
+      var btn = $("delGo");
+      btn.disabled = true;
+      btn.textContent = t("Deleting…");
+      fetch("/api/account", {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirm: "DELETE" })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.ok) throw res;
+        clearDeviceData();
+        window.location.href = "/?deleted=1";
+      }).catch(function (res) {
+        showErr("delErr", (res && res.error) || "generic");
+        btn.disabled = false;
+        btn.textContent = t("Delete my account");
+      });
+    }
+
     /* ───── Start ───── */
     function applySignedIn() {
       var me = state.me;
@@ -756,6 +845,12 @@
       $("signInLink").hidden = true;
       $("signOutBtn").hidden = false;
       $("pwRow").hidden = false;
+      $("deleteRow").hidden = false;
+      $("resellRow").hidden = false;
+      if (me.resellVerified) {
+        $("resellSub").textContent = t("Verified") + (me.resellVerifiedAt ? " · " + new Date(me.resellVerifiedAt).toLocaleDateString() : "");
+        $("resellLink").textContent = t("Manage");
+      }
       if (me.shop) {
         $("shopTitle").textContent = me.shop.name;
         $("shopSub").textContent = t("Manage products, orders and invoices.");

@@ -30,6 +30,13 @@ alter table public.profiles add column if not exists phone text;
 alter table public.profiles add column if not exists preferred_language text default 'en';
 alter table public.profiles add column if not exists avatar_url text;
 
+-- Resell verification (see supabase/migrations/20261202000100_resell_verification.sql).
+-- Only the server writes these: they are deliberately NOT in the update grant below.
+alter table public.profiles add column if not exists resell_verified_at timestamptz;
+alter table public.profiles add column if not exists resell_nic_hash text;
+create unique index if not exists profiles_resell_nic_hash_key
+  on public.profiles (resell_nic_hash) where resell_nic_hash is not null;
+
 grant select on public.profiles to authenticated;
 grant update (full_name, phone, preferred_language, avatar_url) on public.profiles to authenticated;
 
