@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
     // otherwise makes Next warn and walk outside the repo.
     root: process.cwd(),
   },
+  async headers() {
+    return [
+      {
+        // Versioned folders (see public/vendor/README.md): safe to cache for a year,
+        // so verification downloads its ~15 MB of checks only once per phone.
+        source: "/vendor/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async rewrites() {
     return [
       // The site opens on the Bazar landing page (business.html) first.

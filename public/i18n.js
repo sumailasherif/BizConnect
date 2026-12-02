@@ -27,6 +27,45 @@
   T("BizConnect — Privacy Policy", "BizConnect — Politique de confidentialité", "BizConnect — Polisi konfidansialite");
   T("BizConnect — Terms of Service", "BizConnect — Conditions d'utilisation", "BizConnect — Kondision servis");
 
+  /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
+  T("Skip", "Passer", "Sote");
+  T("Back", "Retour", "Retour");
+  T("Next", "Suivant", "Swivan");
+  T("Done", "Terminé", "Fini");
+  T("App tour", "Visite de l'app", "Vizit app");
+  T("See the quick guide to BizConnect again.", "Revoir le guide rapide de BizConnect.", "Re-get gid rapid BizConnect.");
+  T("Replay", "Revoir", "Re-get");
+  T("Welcome to BizConnect 🇲🇺", "Bienvenue sur BizConnect 🇲🇺", "Byenveni lor BizConnect 🇲🇺");
+  T("A 30-second tour of how to find shops, book services and order. You can skip at any time.", "Une visite de 30 secondes pour trouver des boutiques, réserver des services et commander. Vous pouvez passer à tout moment.", "Enn vizit 30 segonn pou trouv laboutik, rezerv servis ek komann. Ou kapav sote nenport ki ler.");
+  T("Search near you", "Rechercher près de vous", "Rod pre kot ou");
+  T("Set your town or a mall, then search shops, products and services close to you.", "Choisissez votre ville ou un centre commercial, puis cherchez des boutiques, produits et services près de vous.", "Swazir ou lavil ouswa enn mall, apre rod laboutik, prodwi ek servis pre kot ou.");
+  T("Browse by category", "Parcourir par catégorie", "Get par kategori");
+  T("Tap a category to see real Mauritian businesses: food, fashion, beauty, gifts, tech and home.", "Touchez une catégorie pour voir de vraies entreprises mauriciennes : alimentation, mode, beauté, cadeaux, tech et maison.", "Tap lor enn kategori pou trouv vre bisnis morisien: manze, lamod, bote, kado, tek ek lakaz.");
+  T("Book a service in 2 taps", "Réservez un service en 2 gestes", "Rezerv enn servis dan 2 tap");
+  T("Pick a day and time with a salon, tailor, repair or taxi. The shop confirms on WhatsApp.", "Choisissez un jour et une heure avec un salon, un tailleur, un réparateur ou un taxi. La boutique confirme sur WhatsApp.", "Swazir enn zour ek ler ar enn salon, tayer, reparater ouswa taxi. Laboutik konfirm lor WhatsApp.");
+  T("Order products", "Commander des produits", "Komann prodwi");
+  T("Add items to your cart and choose delivery or pick-up. Pay with MCB Juice, card or cash on delivery.", "Ajoutez des articles au panier et choisissez livraison ou retrait. Payez avec MCB Juice, carte ou en espèces à la livraison.", "Azout zafer dan ou panye ek swazir livrezon ouswa al pran. Pey ar MCB Juice, kart ouswa kas kan livre.");
+  T("Alerts and messages", "Alertes et messages", "Alert ek mesaz");
+  T("Order updates and chats with shops arrive here.", "Les suivis de commande et les discussions avec les boutiques arrivent ici.", "Nouvel komann ek koze ar laboutik vinn isi.");
+  T("Ask Koudeme AI", "Demandez à Koudeme AI", "Demann Koudeme AI");
+  T("Ask anything in English, French or Kreol, like \"cake shop open now in Curepipe\". You can drag this button anywhere.", "Demandez ce que vous voulez en anglais, français ou kreol, par exemple « pâtisserie ouverte à Curepipe ». Vous pouvez déplacer ce bouton où vous voulez.", "Demann nenport ki an angle, franse ouswa kreol, parey « laboutik gato ouver Curepipe ». Ou kapav bouz sa bouton-la kot ou le.");
+  T("Shop, Explore, Sell", "Acheter, Explorer, Vendre", "Aste, Explor, Vann");
+  T("Shop is home. Explore opens the live island map with directions. Sell is Resell for second-hand items, after a one-time ID check.", "Acheter, c'est l'accueil. Explorer ouvre la carte de l'île avec l'itinéraire. Vendre, c'est Resell pour l'occasion, après une vérification d'identité unique.", "Aste se lakey. Explor ouver kart lil ar direksion. Vann se Resell pou zafer segonn-min, apre enn sel verifikasion ID.");
+  T("Welcome to your shop dashboard", "Bienvenue sur le tableau de bord de votre boutique", "Byenveni lor tablo-bor ou laboutik");
+  T("A quick tour of the tools that run your business. You can skip at any time.", "Une visite rapide des outils qui font tourner votre entreprise. Vous pouvez passer à tout moment.", "Enn vizit rapid bann zouti ki fer ou bisnis marse. Ou kapav sote nenport ki ler.");
+  T("Your shop at a glance", "Votre boutique en un coup d'œil", "Ou laboutik dan enn koudey");
+  T("Today's greeting, orders to pack and sales this month. Switch your shop open or closed here.", "Le message du jour, les commandes à préparer et les ventes du mois. Ouvrez ou fermez votre boutique ici.", "Bonzour zordi, komann pou prepare ek lavant sa mwa-la. Ouver ouswa ferm ou laboutik isi.");
+  T("Your key numbers", "Vos chiffres clés", "Ou bann sif prinsipal");
+  T("Revenue, profit you keep, 15% VAT to set aside and active orders, always in Rs.", "Chiffre d'affaires, bénéfice gardé, TVA de 15 % à mettre de côté et commandes en cours, toujours en Rs.", "Lavant, profi ki reste, TVA 15% pou met de kote ek komann an kour, touzour an Rs.");
+  T("Everything in one place", "Tout au même endroit", "Tou dan enn sel plas");
+  T("Products & stock, orders or bookings, invoices & VAT and cash flow each have their own tab.", "Produits et stock, commandes ou réservations, factures et TVA, et trésorerie ont chacun leur onglet.", "Prodwi ek stok, komann ouswa rezervasion, faktir ek TVA ek kas ena zot prop tab.");
+  T("Official reports", "Rapports officiels", "Rapor ofisiel");
+  T("Make a PDF, Excel, CSV or Word report for any period, ready for your accountant or the MRA.", "Créez un rapport PDF, Excel, CSV ou Word pour n'importe quelle période, prêt pour votre comptable ou la MRA.", "Fer enn rapor PDF, Excel, CSV ouswa Word pou nenport ki peryod, pare pou ou kontab ouswa MRA.");
+  T("Shop menu, orders and social", "Menu, commandes et réseaux sociaux", "Meni, komann ek rezo sosial");
+  T("Open your shop menu, jump to orders, and set up Facebook and WhatsApp with AI-written posts and replies.", "Ouvrez le menu de votre boutique, allez aux commandes et configurez Facebook et WhatsApp avec des publications et réponses écrites par l'IA.", "Ouver meni ou laboutik, al dan komann, ek prepar Facebook ek WhatsApp ar post ek repons ki AI ekrir.");
+  T("Koudeme AI, your business helper", "Koudeme AI, votre assistant d'entreprise", "Koudeme AI, ou led pou bisnis");
+  T("Ask about your sales, stock, VAT or prices, or get a WhatsApp reply drafted. You can drag this button anywhere.", "Posez des questions sur vos ventes, votre stock, la TVA ou vos prix, ou faites rédiger une réponse WhatsApp. Vous pouvez déplacer ce bouton où vous voulez.", "Demann lor ou lavant, stok, TVA ouswa pri, ouswa fer ekrir enn repons WhatsApp. Ou kapav bouz sa bouton-la kot ou le.");
+
   /* ───────────── Sign-in legal notice (auth.html, keyed so FR/Kreol can reorder) ───────────── */
   T("#legal.lead", "Consultez la", "Get");
   T("#legal.privacy", "Politique de confidentialité", "Polisi konfidansialite");
