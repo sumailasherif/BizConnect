@@ -68,6 +68,12 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+
+### WhatsApp bookkeeper: webhook + shared sale brain (3 Dec 2026)
+- `src/lib/sales/` parses Kreol/French/English sales (rulebook first, optional AI), matches the shop's products, flags doubts; `ledger.ts` saves only CONFIRMED drafts and deducts stock.
+- `POST/GET /api/whatsapp/webhook` (Meta signature checked, work in `after()`), `/api/whatsapp/link` (6-digit LINK code), `GET /api/ledger`.
+- Needs migration `20261203000100_whatsapp_ledger.sql` + WhatsApp/STT env vars (see `.env.example`, `HANDOFF_VOICE_LEDGER.md` §5). Without them everything else works; the webhook just refuses messages.
+- To do: dashboard "Link WhatsApp" button and merging `/api/ledger` into the local ledger.
 - **Dark minimal Canopi-style Resell welcome gate (`public/resell.html`, `public/i18n.js`) (2026-12-03)**:
   - Redesigned `#resellGate` (the first screen shown when clicking Resell before verification) with a deep obsidian + subtle emerald/lime radial glow backdrop, centered brand pin mark, muted `"Welcome to"` eyebrow, bold `"Resell"` display heading, 2-line subtitle, 5 tilted squircle showcase cards (`.rg-cards` mixing real item photos and dark glass `Verified` / `Meetup` UI cards), Electric Lemon pill CTA (`.rg-go`), trust micro-line, and `"Not now, back to shop"` link.
 - **`/verify` accuracy pass: tilt correction, document faces, dim-light selfies (`public/verify.html`, `public/vendor/face-api-1.7.15/model/ssd_mobilenetv1_*`) (2026-12-02)**:
