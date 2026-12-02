@@ -66,6 +66,19 @@
     .v-checklist li { display: flex; gap: 8px; align-items: center; font-size: 0.875rem; }
     .v-checklist li::before { content: "○"; width: 18px; text-align: center; color: var(--muted); }
     .v-checklist li.done::before { content: "✓"; color: var(--lime-ink); font-weight: 800; }
+    .v-doc { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
+    .v-doc legend { font-weight: 800; font-size: 0.9375rem; margin-bottom: 8px; color: var(--black); }
+    .v-doc-opt { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; }
+    .v-doc-opt:has(input:checked) { border-color: var(--lime-ink); background: #f7fee7; }
+    :root[data-theme="dark"] .v-doc-opt:has(input:checked) { border-color: var(--lime); background: rgba(217, 249, 51, 0.07); }
+    .v-doc-opt input { width: 20px; height: 20px; accent-color: #111; flex: none; }
+    :root[data-theme="dark"] .v-doc-opt input { accent-color: var(--lime); }
+    .v-doc-opt b { display: block; font-size: 0.9375rem; color: var(--black); }
+    .v-doc-opt small { display: block; font-size: 0.8125rem; color: var(--muted); }
+    .v-field select {
+      width: 100%; box-sizing: border-box; min-block-size: 46px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card); color: var(--black); font: 600 0.9375rem var(--font);
+    }
     .v-field label { display: block; font-size: 0.8125rem; font-weight: 700; margin: 12px 0 4px; }
     .v-field input {
       width: 100%; box-sizing: border-box; min-block-size: 46px; padding: 0 12px; border-radius: 12px;
@@ -98,10 +111,10 @@
 
     <!-- STEP 1 · What happens + consent -->
     <section class="v-card" id="step1">
-      <h2>Face Check + National ID check</h2>
+      <h2>Face Check + ID check</h2>
       <p>Everyone who buys or sells on Resell is checked once, so you always meet a real person. It takes about a minute.</p>
       <ol style="padding-left:18px;margin:8px 0;display:grid;gap:4px;">
-        <li>Take a photo of the front of your Mauritius National Identity Card.</li>
+        <li>Take a photo of your Mauritian National Identity Card, or your passport's photo page if you're not Mauritian.</li>
         <li>Take a quick live selfie: close your eyes for a moment, then turn your head.</li>
         <li>We check the selfie matches the photo on your card.</li>
       </ol>
@@ -109,39 +122,48 @@
       <div class="v-promise" id="vPolicy">
         <b>🔒 Your data is not kept. It is used only to verify you.</b>
         <ul>
-          <li>Your ID card photo and your selfie are checked <b>on this phone</b>. They are never uploaded or saved.</li>
-          <li>Your ID number is sent once over a secure connection to check it is valid and to make a one-way code, so the same card cannot verify several accounts. <b>The number itself is not stored.</b></li>
+          <li>The photo of your ID card or passport and your selfie are checked <b>on this phone</b>. They are never uploaded or saved.</li>
+          <li>Your ID card or passport number is sent once over a secure connection to check it is valid and to make a one-way code, so the same document cannot verify several accounts. <b>The number itself is not stored.</b></li>
           <li>We keep only: "verified" and the date.</li>
           <li>You can remove your verification at any time on this page.</li>
         </ul>
       </div>
       <p class="v-hint">Details in our <a href="/privacy#verify">Privacy Policy</a>.</p>
 
-      <label class="v-consent"><input type="checkbox" id="vConsent"> <span>I agree to this one-time check for Resell, under the terms above.</span></label>
+      <label class="v-consent"><input type="checkbox" id="vConsent"> <span>I am 18 or older and agree to this one-time check for Resell, under the terms above.</span></label>
       <button type="button" class="v-btn" id="vStart" disabled>Start verification</button>
     </section>
 
-    <!-- STEP 2 · ID card -->
+    <!-- STEP 2 · ID card or passport -->
     <section class="v-card" id="step2" hidden>
-      <h2>Your National Identity Card</h2>
-      <p>Lay the card flat in good light, fill the frame and avoid glare.</p>
-      <div class="v-media v-media--id"><canvas id="idCanvas" aria-label="ID card preview"></canvas></div>
+      <fieldset class="v-doc">
+        <legend>Which document will you use?</legend>
+        <label class="v-doc-opt"><input type="radio" name="docType" value="nic" checked> <span><b>Mauritian National ID card</b><small>For citizens of Mauritius</small></span></label>
+        <label class="v-doc-opt"><input type="radio" name="docType" value="passport"> <span><b>Passport</b><small>For foreign residents and visitors</small></span></label>
+      </fieldset>
+      <div class="v-field" id="countryField" hidden>
+        <label for="docCountry">Country that issued your passport</label>
+        <select id="docCountry"><option value="">Choose a country…</option></select>
+      </div>
+      <h2 id="docTitle">Your National Identity Card</h2>
+      <p id="docInstr">Lay the card flat in good light, fill the frame and avoid glare.</p>
+      <div class="v-media v-media--id"><canvas id="idCanvas" aria-label="Document photo preview"></canvas></div>
       <input type="file" id="idFile" accept="image/*" capture="environment" hidden>
       <button type="button" class="v-btn" id="idPick">📷 Take photo of ID card</button>
 
       <div id="idResult" hidden>
         <ul class="v-checklist">
-          <li id="idFaceOk">Face photo found on the card</li>
-          <li id="idTextOk">ID number read from the card</li>
+          <li id="idFaceOk">Face photo found on the document</li>
+          <li id="idTextOk">Number read from the document</li>
         </ul>
         <div class="v-field">
-          <label for="nicInput">National ID number (14 characters)</label>
+          <label for="nicInput" id="numLabel">National ID number (14 characters)</label>
           <input id="nicInput" maxlength="18" autocomplete="off" spellcheck="false" inputmode="text" placeholder="e.g. A0101900123456">
           <p class="v-hint">Check it matches your card. It starts with the first letter of your surname.</p>
         </div>
         <div class="v-row">
           <button type="button" class="v-btn" id="idNext" disabled>Next: live selfie →</button>
-          <button type="button" class="v-btn v-btn--ghost" id="idRetake">Retake card photo</button>
+          <button type="button" class="v-btn v-btn--ghost" id="idRetake">Retake the photo</button>
         </div>
       </div>
       <div id="idMsg" class="v-msg err" hidden role="alert"></div>
@@ -160,13 +182,13 @@
         <li id="lvFace">One face, looking at the camera</li>
         <li id="lvBlink">Close your eyes for a moment</li>
         <li id="lvTurn">Turn your head slowly to one side, then the other</li>
-        <li id="lvMatch">Selfie matches your ID card photo</li>
+        <li id="lvMatch">Selfie matches your document photo</li>
       </ul>
       <div id="selfieMsg" class="v-msg err" hidden role="alert"></div>
       <p class="v-msg info" id="selfieTip" hidden></p>
       <div class="v-row">
         <button type="button" class="v-btn v-btn--ghost" id="selfieRestart" hidden>Try the selfie again</button>
-        <button type="button" class="v-btn v-btn--ghost" id="selfieBackToCard" hidden>Retake the ID card photo</button>
+        <button type="button" class="v-btn v-btn--ghost" id="selfieBackToCard" hidden>Retake the document photo</button>
       </div>
     </section>
 
@@ -216,10 +238,10 @@
     /* ---------- Messages ---------- */
     var ERRORS = {
       signInFirst: "Please sign in first.",
-      nicFormat: "That ID number doesn't look right. It has 14 characters and starts with a letter.",
-      nicDate: "The birth date inside that ID number isn't a real date. Please check the number.",
-      nicUnderage: "You must be 18 or older to use Resell.",
-      idInUse: "This National ID card has already verified another BizConnect account. If that wasn't you, email admin@bizconnect.mu.",
+      nicFormat: "That ID card number doesn't look right. It has 14 characters and starts with a letter.",
+      passportFormat: "That passport number doesn't look right. Type it exactly as printed on the photo page (letters and numbers, no spaces).",
+      countryMissing: "Choose the country that issued your passport.",
+      idInUse: "This ID card or passport has already verified another BizConnect account. If that wasn't you, email admin@bizconnect.mu.",
       checksIncomplete: "Some checks didn't finish. Please try again.",
       verifyNotSetUp: "Verification isn't switched on yet on this site. Please try again later.",
       tooManyRequests: "Too many attempts. Please wait a few minutes and try again.",
@@ -238,21 +260,50 @@
     }
     function done(id, yes) { $(id).classList.toggle("done", !!yes); }
 
-    /* ---------- NIC rules (same as src/lib/nic.ts) ---------- */
-    function normalizeNic(s) { return String(s || "").toUpperCase().replace(/[\s\-_.]/g, ""); }
+    /* ---------- Document number rules (same as src/lib/id-documents.ts) ---------- */
+    // Format only: no birth date is read from the number.
+    function docType() { var r = document.querySelector('input[name="docType"]:checked'); return r ? r.value : "nic"; }
+    function normalizeNic(s) { return String(s || "").toUpperCase().replace(/[\s\-_.<]/g, ""); }
     function checkNic(raw) {
       var nic = normalizeNic(raw);
-      if (!/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(nic)) return "nicFormat";
-      var dd = +nic.slice(1, 3), mm = +nic.slice(3, 5), yy = +nic.slice(5, 7);
-      var now = new Date(), thisYY = now.getUTCFullYear() % 100;
-      var year = (yy > thisYY ? 1900 : 2000) + yy;
-      var b = new Date(Date.UTC(year, mm - 1, dd));
-      if (mm < 1 || mm > 12 || dd < 1 || b.getUTCMonth() !== mm - 1 || b.getUTCDate() !== dd) return "nicDate";
-      var age = now.getUTCFullYear() - year;
-      if (now.getUTCMonth() < mm - 1 || (now.getUTCMonth() === mm - 1 && now.getUTCDate() < dd)) age--;
-      if (age < 18) return "nicUnderage";
-      return null;
+      if (docType() === "passport") {
+        if (!$("docCountry").value) return "countryMissing";
+        return /^(?=.*\d)[A-Z0-9]{5,12}$/.test(nic) ? null : "passportFormat";
+      }
+      return /^[A-Z][A-Z0-9]{13}$/.test(nic) ? null : "nicFormat";
     }
+    // ICAO 9303 check digit (weights 7,3,1; A-Z = 10-35; "<" = 0)
+    function mrzCheckDigit(field) {
+      var w = [7, 3, 1], sum = 0;
+      for (var i = 0; i < field.length; i++) {
+        var ch = field[i], v = ch === "<" ? 0 : /\d/.test(ch) ? +ch : ch.charCodeAt(0) - 55;
+        sum += v * w[i % 3];
+      }
+      return sum % 10;
+    }
+    // Reads the passport's machine-readable zone (the two lines of letters and "<" at the bottom).
+    function parseMrz(text) {
+      var lines = String(text).toUpperCase().replace(/[«‹]/g, "<").split(/\n+/).map(function (l) { return l.replace(/\s+/g, ""); });
+      var joined = lines.join("");
+      var digits = function (x) { return x.replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8"); };
+      // Only the start of line 2 matters: passport number (9) + its check digit + nationality (3) + 6 date digits.
+      // The check digit proves the number was read correctly, so later OCR slips on the line don't matter.
+      var re = /([A-Z0-9<]{9})([0-9OILSB])([A-Z<]{3})([0-9OILSB]{6})/g, m, best = null;
+      [joined].concat(lines).forEach(function (src) {
+        re.lastIndex = 0;
+        while ((m = re.exec(src)) && !best) {
+          var docField = m[1], cd = +digits(m[2]);
+          if (mrzCheckDigit(docField) === cd) best = { number: docField.replace(/</g, ""), nationality: m[3].replace(/</g, "") };
+          re.lastIndex = m.index + 1;
+        }
+      });
+      if (!best) return null;
+      // Line 1 starts "P<" + issuing country (3 chars, padded with "<", e.g. "D<<") + surname "<<" given names.
+      var l1 = joined.match(/P[A-Z<]([A-Z]{3}|[A-Z]{2}<|[A-Z]<<)[A-Z]+<</);
+      best.country = l1 ? l1[1].replace(/</g, "") : "";
+      return best;
+    }
+
     // OCR often confuses letters and digits; fix the digit-only part (birth date).
     function nicCandidates(text) {
       var flat = String(text).toUpperCase().replace(/[^A-Z0-9]/g, " ");
@@ -318,7 +369,7 @@
           });
         }).then(function (w) {
           state.worker = w;
-          return w.setParameters({ tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", tessedit_pageseg_mode: "11" })
+          return w.setParameters({ tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<", tessedit_pageseg_mode: "11" })
             .then(function () { return w; });
         });
         ocrReady.catch(function () { ocrReady = null; });
@@ -357,6 +408,7 @@
     $("vConsent").addEventListener("change", function () { $("vStart").disabled = !this.checked; });
     $("vStart").addEventListener("click", function () {
       setStep(2);
+      applyDocType();
       loadFace().catch(function () {}); // warm up in the background
       loadOcr().catch(function () {});
     });
@@ -409,13 +461,13 @@
         done("idFaceOk", !!face);
         if (face) state.idDescriptor = face.descriptor;
         $("idResult").hidden = false;
-        if (!face) show(msg, "We couldn't find the face photo on your card. Retake the photo closer, flat and without glare.");
+        if (!face) show(msg, "We couldn't find the face photo on your document. Retake the photo closer, flat and without glare.");
         validateIdStep();
       }).catch(function () {
         show(msg, "Something went wrong reading the photo. Please try again.");
       }).then(function () {
         $("idPick").disabled = false;
-        $("idPick").textContent = t("📷 Take photo of ID card");
+        $("idPick").textContent = t(pickLabel());
       });
     }
 
@@ -429,13 +481,31 @@
         .then(function (text) {
           if (attempt !== state.idAttempts) return; // a newer photo was taken meanwhile
           state.ocrPending = false;
-          state.ocrNics = nicCandidates(text);
+          state.mrz = null;
+          if (docType() === "passport") {
+            var mrz = parseMrz(text);
+            state.mrz = mrz;
+            state.ocrNics = mrz ? [mrz.number] : [];
+            // The passport says which country issued it: select it (if it's in our list).
+            if (mrz) {
+              [mrz.country, mrz.nationality].some(function (code) {
+                if (code && $("docCountry").querySelector('option[value="' + code + '"]')) { $("docCountry").value = code; return true; }
+                return false;
+              });
+            }
+          } else {
+            state.ocrNics = nicCandidates(text);
+          }
           done("idTextOk", state.ocrNics.length > 0);
           if (state.ocrNics.length && !$("nicInput").value) $("nicInput").value = state.ocrNics[0];
           if (!state.ocrNics.length && state.idDescriptor) {
-            show($("idMsg"), state.idAttempts < 2
-              ? "We couldn't read the ID number. Type it below, or retake the photo."
-              : "Type the number exactly as it appears on your card.", "info");
+            show($("idMsg"), docType() === "passport"
+              ? (state.idAttempts < 2
+                ? "We couldn't read the two lines at the bottom of the photo page. Type your passport number below, or retake the photo with those lines in view."
+                : "Type your passport number exactly as it appears on the photo page.")
+              : (state.idAttempts < 2
+                ? "We couldn't read the ID number. Type it below, or retake the photo."
+                : "Type the number exactly as it appears on your card."), "info");
           }
           validateIdStep();
         });
@@ -445,12 +515,16 @@
       var nic = normalizeNic($("nicInput").value);
       var problem = nic.length ? checkNic(nic) : "nicFormat";
       // Typed number must match what we read, unless the card text couldn't be read (or is still being read).
-      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return nearlyEqual(c, nic); });
+      // A passport number confirmed by its MRZ check digit is certain, so it must match exactly;
+      // ID-card text is read less reliably, so one differing character is tolerated there.
+      var exact = docType() === "passport" && state.mrz;
+      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return exact ? c === nic : nearlyEqual(c, nic); });
       $("idNext").disabled = !state.idDescriptor || !!problem || !matchesCard;
       var hint = $("nicInput").nextElementSibling;
-      if (nic.length >= 14 && problem) hint.textContent = t(ERRORS[problem]);
-      else if (nic.length >= 14 && !matchesCard) hint.textContent = t("This doesn't match the number we read on your card.");
-      else if (!state.ocrPending) hint.textContent = t("Check it matches your card. It starts with the first letter of your surname.");
+      var longEnough = docType() === "passport" ? nic.length >= 5 : nic.length >= 14;
+      if (longEnough && problem) hint.textContent = t(ERRORS[problem]);
+      else if (longEnough && !matchesCard) hint.textContent = t("This doesn't match the number we read on your document.");
+      else if (!state.ocrPending) hint.textContent = t(numberHint());
     }
     $("nicInput").addEventListener("input", validateIdStep);
     $("idNext").addEventListener("click", function () { setStep(3); startSelfie(); });
@@ -587,8 +661,8 @@
           } else {
             state.matchFails = (state.matchFails || 0) + 1;
             show(msg, state.matchFails < 3
-              ? "Your selfie doesn't match the photo on the ID card. A blurry card photo is the usual cause: retake the card photo close up, or try the selfie again in good light."
-              : "We still can't match your selfie to the card. Email admin@bizconnect.mu and we'll help you verify.");
+              ? "Your selfie doesn't match the photo on your ID card or passport. A blurry document photo is the usual cause: retake it close up, or try the selfie again in good light."
+              : "We still can't match your selfie to your document. Email admin@bizconnect.mu and we'll help you verify.");
             $("selfieRestart").hidden = false;
             $("selfieBackToCard").hidden = false;
           }
@@ -600,13 +674,52 @@
     $("selfieRestart").addEventListener("click", startSelfie);
     $("selfieBackToCard").addEventListener("click", function () { stopCamera(); goToCardStep(); });
 
-    // Back to the ID card step with a clean slate (used after a mismatch or a failed save).
-    function goToCardStep() {
-      state.idDescriptor = null; state.ocrNics = []; state.ocrPending = false; state.idAttempts = 0;
+    /* ---------- Document choice: Mauritian ID card or passport ---------- */
+    function pickLabel() { return docType() === "passport" ? "📷 Take photo of passport page" : "📷 Take photo of ID card"; }
+    function numberHint() {
+      return docType() === "passport"
+        ? "Type it exactly as printed on your passport's photo page."
+        : "Check it matches your card. It starts with the first letter of your surname.";
+    }
+    function applyDocType() {
+      var pass = docType() === "passport";
+      $("countryField").hidden = !pass;
+      $("docTitle").textContent = t(pass ? "Your passport" : "Your National Identity Card");
+      $("docInstr").textContent = t(pass
+        ? "Open the page with your photo. Include the two lines of letters and < signs at the bottom, flat, in good light and without glare."
+        : "Lay the card flat in good light, fill the frame and avoid glare.");
+      $("numLabel").textContent = t(pass ? "Passport number" : "National ID number (14 characters)");
+      $("nicInput").placeholder = pass ? "e.g. A12345678" : "e.g. A0101900123456";
+      $("nicInput").maxLength = pass ? 14 : 18;
+      $("idPick").textContent = t(pickLabel());
+      $("idPick").disabled = pass && !$("docCountry").value;
+      $("idPick").title = $("idPick").disabled ? t("Choose a country first") : "";
+    }
+    document.querySelectorAll('input[name="docType"]').forEach(function (r) {
+      r.addEventListener("change", function () { resetCardStep(); applyDocType(); });
+    });
+    $("docCountry").addEventListener("change", function () { applyDocType(); validateIdStep(); });
+    fetch("/data/passport-countries.json").then(function (r) { return r.json(); }).then(function (data) {
+      var sel = $("docCountry");
+      data.groups.forEach(function (g) {
+        var og = document.createElement("optgroup"); og.label = g.label;
+        g.countries.forEach(function (c) { var o = document.createElement("option"); o.value = c.code; o.textContent = c.name; og.appendChild(o); });
+        sel.appendChild(og);
+      });
+    }).catch(function () {});
+
+    function resetCardStep() {
+      state.idDescriptor = null; state.ocrNics = []; state.ocrPending = false; state.idAttempts = 0; state.mrz = null;
       $("nicInput").value = ""; $("idResult").hidden = true; hide($("idMsg"));
       done("idFaceOk", false); done("idTextOk", false);
       var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
       $("idFile").value = "";
+    }
+
+    // Back to the ID card step with a clean slate (used after a mismatch or a failed save).
+    function goToCardStep() {
+      resetCardStep();
+      applyDocType();
       setStep(2);
     }
 
@@ -623,15 +736,19 @@
     function submit(distance) {
       var nic = normalizeNic($("nicInput").value);
       var idTextMatched = state.ocrNics.length > 0;
+      var isPassport = docType() === "passport";
       setStep(4);
       fetch("/api/verify/resell", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          nic: nic,
+          docType: isPassport ? "passport" : "nic",
+          country: isPassport ? $("docCountry").value : undefined,
+          number: nic,
           consent: true,
-          checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched }
+          checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched,
+                    mrzValid: isPassport ? Boolean(state.mrz) : undefined }
         })
       }).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); }).then(function (res) {
         $("nicInput").value = "";
