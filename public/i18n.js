@@ -159,6 +159,12 @@
   T("This doesn't match the number we read on your document.", "Cela ne correspond pas au numéro lu sur votre document.", "Sa pa koresponn ar nimero nou finn lir lor ou dokiman.");
   T("I am 18 or older and agree to this one-time check for Resell, under the terms above.", "J'ai 18 ans ou plus et j'accepte cette vérification unique pour Resell, selon les conditions ci-dessus.", "Mo ena 18 an ouswa plis ek mo dakor ar sa verifikasion enn sel fwa pou Resell, dapre kondision anwar.");
 
+  /* ───────────── /verify upload & OCR fixes (2026-12-02) ───────────── */
+  T("🖼️ Upload from gallery", "🖼️ Importer depuis la galerie", "🖼️ Met depi galri");
+  T("Choose the country that issued your passport first.", "Choisissez d'abord le pays qui a délivré votre passeport.", "Swazir pei ki finn donn ou paspor avan.");
+  T("This photo can't be opened here (some phones save photos as HEIC). Use \"Take photo\", or upload a JPG or PNG, for example a screenshot of the photo.", "Cette photo ne peut pas être ouverte ici (certains téléphones enregistrent en HEIC). Utilisez « Prendre une photo » ou importez un JPG ou PNG, par exemple une capture d'écran de la photo.", "Sa foto-la pa kapav ouver isi (serten telefonn sov foto an HEIC). Servi « Pran foto », ouswa met enn JPG ouswa PNG, par egzanp enn screenshot foto-la.");
+  T("Reading the ID number…", "Lecture du numéro…", "Pe lir nimero-la…");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
