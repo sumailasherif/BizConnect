@@ -68,6 +68,12 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Landing Infographic: "BizConnect across Mauritius" (`public/business.html` `#island`, `public/i18n.js`) (2026-12-02)**:
+  - Real data only, from the OSM import filters in `scripts/import-osm-shops.mjs` (2,664 mainland businesses, 45 malls/hubs, all 9 districts). Stat tiles: **2,600+** businesses mapped · **45** malls & hubs · **9 of 9** districts · **3** languages.
+  - Inline SVG **dot map** (one `<path>` of round-capped dots per district, ~16 KB, half-pixel precision, 55% opacity so density shows) with orientation town labels.
+  - **Ranked horizontal bars** of businesses per district (one hue: `#4d7c0f` light / `#65a30d` dark, both passed the dataviz palette validator; ≤24px bars, 4px rounded data-end, values at the tips). Hover / keyboard focus / tap a district → its dots light up on the map and a live readout shows count + share; a second tap clears it. **Show as table** view with totals. Narrow phones (<480px): name + value on one line, bar underneath; rows ≥ 40px tall.
+  - OSM attribution line (ODbL). To refresh the numbers after a new import, re-run the import filters and regenerate the paths/counts (see this entry's commit).
+  - Table headers use `data-text="mu.businesses"` / `mu.share` so the generic word "Share" elsewhere isn't retranslated.
 - **Landing CTA & Footer Mobile Pass (`public/business.html`, `public/photos/cta-owner-iphone18-{720,1200}.webp`) (2026-12-02)**:
   - Reviewed the CTA owner photo + 4-column footer commit at 360px / 390px / 1280px: no sideways scroll, CTA works well on phones.
   - CTA photo now served via `<picture>` WebP (`720w` 24 KB / `1200w` 47 KB) with the original 663 KB JPEG as fallback only.

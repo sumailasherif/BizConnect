@@ -98,6 +98,23 @@
   T("Cash on delivery", "Espèces à la livraison", "Kas kan livre");
   T("© 2026 BizConnect Mauritius · Made in Mauritius 🇲🇺", "© 2026 BizConnect Mauritius · Fait à Maurice 🇲🇺", "© 2026 BizConnect Mauritius · Fer dan Moris 🇲🇺");
 
+  /* ───────────── Landing infographic #island (2026-12-02) ───────────── */
+  T("BizConnect across Mauritius", "BizConnect partout à Maurice", "BizConnect partou dan Moris");
+  T("Every dot is a real local business already on our map.", "Chaque point est une vraie entreprise locale déjà sur notre carte.", "Sak pwin se enn vre bisnis lokal ki deza lor nou kart.");
+  T("local businesses mapped", "entreprises locales sur la carte", "bisnis lokal lor kart");
+  T("malls & shopping hubs", "centres commerciaux", "mall ek sant komersial");
+  T("9 of 9", "9 sur 9", "9 lor 9");
+  T("districts covered", "districts couverts", "distrik kouver");
+  T("languages: EN, FR, Kreol", "langues : EN, FR, Kreol", "lang: EN, FR, Kreol");
+  T("Businesses by district", "Entreprises par district", "Bisnis par distrik");
+  T("Tap or hover a district to see it on the map.", "Touchez ou survolez un district pour le voir sur la carte.", "Tap ouswa pas lor enn distrik pou trouv li lor kart.");
+  T("businesses in", "entreprises à", "bisnis dan");
+  T("Show as table", "Afficher en tableau", "Montre kouma tablo");
+  T("District", "District", "Distrik");
+  T("#mu.businesses", "Entreprises", "Bisnis");
+  T("#mu.share", "Part", "Par");
+  T("Total", "Total", "Total");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
