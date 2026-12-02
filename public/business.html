@@ -106,45 +106,6 @@
       border: 1px solid rgba(17, 17, 17, 0.08);
       box-shadow: 0 8px 26px rgba(17, 17, 17, 0.035);
     }
-    .cta-card {
-      background: linear-gradient(180deg, rgba(217, 249, 51, 0.22) 0%, #f7f8f5 100%);
-    }
-    .clean-footer {
-      margin-top: 40px;
-      padding: 22px 24px;
-      border-radius: 22px;
-      background: #f7f8f5;
-      border: 1px solid rgba(17, 17, 17, 0.07);
-    }
-    .foot-simple {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--black-2);
-    }
-    .foot-links a:hover { color: var(--black); }
-    .foot-meta {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(17, 17, 17, 0.07);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
 
     .hero-left {
       padding-bottom: 26px;
@@ -1045,58 +1006,389 @@
       width: 40px; height: 40px; border-radius: 999px; background: var(--lime); color: #0e0e0c; font-weight: 800; display: grid; place-items: center;
     }
 
-    /* ───── 7. GET STARTED CTA CARD ───── */
-
+    /* ───── 7. GET STARTED CTA CARD (Split Copy + Happy Owner with iPhone 18 Monthly Sales PDF) ───── */
     .cta-card {
-      background: linear-gradient(135deg, #f3f4f6 0%, #f9fafb 60%, #ecfccb 100%);
-      border: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #f8faf7 0%, #f4f7f1 55%, #ecfccb 100%);
+      border: 1px solid rgba(17, 17, 17, 0.08);
       border-radius: 28px;
-      padding: 40px 24px;
-      text-align: center;
+      padding: 32px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(17, 17, 17, 0.045);
+    }
+    @media (min-width: 860px) {
+      .cta-card {
+        grid-template-columns: 1.06fr 0.94fr;
+        padding: 38px 40px;
+        gap: 36px;
+      }
     }
     :root[data-theme="dark"] .cta-card {
       background: linear-gradient(135deg, #181c15 0%, #1f2814 100%);
       border-color: var(--line);
     }
-    .cta-card h2 { margin-top: 10px; font-weight: 800; letter-spacing: -0.03em; color: var(--black); }
-    .cta-card p { margin: 10px auto 0; max-width: 540px; color: var(--black-2); font-size: 0.98rem; line-height: 1.55; }
-    .cta-row { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .cta-copy {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .cta-card h2 {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--black);
+      line-height: 1.12;
+    }
+    .cta-card p {
+      margin: 0;
+      max-width: 48ch;
+      color: var(--black-2);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .cta-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .cta-perk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    :root[data-theme="dark"] .cta-perk {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+    }
+    .cta-perk i {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #65a30d;
+      display: inline-block;
+    }
+    .cta-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .cta-visual {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      aspect-ratio: 4 / 3;
+      min-width: 0;
+    }
+    :root[data-theme="dark"] .cta-visual {
+      background: #22271e;
+      border-color: var(--line);
+    }
+    .cta-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .cta-photo-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .cta-photo-badge .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--lime);
+      flex: none;
+    }
+    .cta-photo-badge strong {
+      color: var(--lime);
+      font-weight: 800;
+    }
 
-    /* ───── 8. CLEAN LIGHT 3-COLUMN FOOTER (Reconciled Links + Legal Dialog, Zero Dark Matrix Noise) ───── */
+    /* ───── 8. RICH LIGHTWEIGHT LANDING FOOTER (4-Column Structured + Mauritius Hubs + Trust + Legal) ───── */
     .clean-footer {
       margin-top: 40px;
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
+      background: #f7f8f5;
+      border: 1px solid rgba(17, 17, 17, 0.08);
       border-radius: 28px;
-      padding: 32px 28px 24px;
+      padding: 36px 32px 24px;
+      box-shadow: 0 10px 30px rgba(17, 17, 17, 0.03);
     }
-    :root[data-theme="dark"] .clean-footer { background: #181c15; border-color: var(--line); }
+    :root[data-theme="dark"] .clean-footer {
+      background: #181c15;
+      border-color: var(--line);
+    }
     .foot-grid {
-      display: grid; grid-template-columns: 1fr; gap: 28px;
-      padding-bottom: 24px; border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
     }
-    @media (min-width: 768px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; } }
+    @media (min-width: 640px) {
+      .foot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 960px) {
+      .foot-grid {
+        grid-template-columns: 1.55fr 0.9fr 0.95fr 1.15fr;
+        gap: 32px;
+      }
+    }
+    .foot-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .foot-tagline {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--black-2);
+      max-width: 38ch;
+    }
     .foot-status {
-      display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px;
-      background: #ffffff; border: 1px solid #e5e7eb; font-size: 11px; font-weight: 800; color: var(--black);
-      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--black);
     }
-    :root[data-theme="dark"] .foot-status { background: #22271e; border-color: var(--line); }
-    .foot-status i { width: 7px; height: 7px; border-radius: 999px; background: #65a30d; display: inline-block; }
-    .foot-col h4 {
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted); margin: 0 0 12px;
+    :root[data-theme="dark"] .foot-status {
+      background: #22271e;
+      border-color: var(--line);
     }
-    .foot-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
-    .foot-col a { font-size: 13.5px; font-weight: 700; color: var(--black); }
-    .foot-col a:hover { text-decoration: underline; }
+    .foot-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #65a30d;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.22);
+    }
+    .foot-trust-pills {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .foot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--black-2);
+    }
+    :root[data-theme="dark"] .foot-pill {
+      background: #22271e;
+      border-color: var(--line);
+    }
+    .foot-col h3 {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 13px;
+    }
+    .foot-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .foot-col a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--black);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .foot-col a:hover {
+      color: var(--lime-ink);
+      text-decoration: underline;
+    }
+    :root[data-theme="dark"] .foot-col a:hover {
+      color: var(--lime);
+    }
+    .foot-hub-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .foot-hub-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--black);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .foot-hub-tag:hover {
+      background: var(--lime);
+      border-color: #c2e325;
+      color: #0e0e0c;
+      text-decoration: none !important;
+    }
+    :root[data-theme="dark"] .foot-hub-tag {
+      background: #22271e;
+      border-color: var(--line);
+      color: var(--black);
+    }
+    .foot-npcc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(217, 249, 51, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .foot-npcc-btn:hover {
+      transform: translateY(-1px);
+      background: #1f2937;
+    }
+    .foot-npcc-btn span {
+      color: var(--lime);
+      font-weight: 800;
+    }
+    .foot-langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .foot-lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--black-2);
+      cursor: pointer;
+    }
+    .foot-lang-btn:hover {
+      background: var(--lime);
+      border-color: #c2e325;
+      color: #0e0e0c;
+    }
+    :root[data-theme="dark"] .foot-lang-btn {
+      border-color: var(--line);
+    }
     .foot-bottom {
-      padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; font-size: 12.5px; color: var(--muted); font-weight: 600;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
     }
-    .foot-legal { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-legal a { color: var(--black-2); font-weight: 700; }
-    .foot-legal a:hover { text-decoration: underline; }
+    .foot-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .foot-legal-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--black-2);
+      cursor: pointer;
+    }
+    .foot-legal-btn:hover {
+      color: var(--black);
+      text-decoration: underline;
+    }
+    .foot-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+      cursor: pointer;
+    }
+    .foot-top-btn:hover {
+      background: var(--lime);
+      border-color: #c2e325;
+      color: #0e0e0c;
+    }
+    :root[data-theme="dark"] .foot-top-btn {
+      background: #22271e;
+      border-color: var(--line);
+    }
 
     /* ───── 9. PHONE SCREEN FIT & NATIVE MOBILE APP POLISH (<= 767px) ───── */
     @media (max-width: 767px) {
@@ -1227,9 +1519,12 @@
       .assist-log { padding: 12px; min-height: 148px; }
       .assist-chips { padding: 0 12px 10px; gap: 6px; }
 
-      .cta-card { padding: 28px 16px; border-radius: 22px; }
+      .cta-card { padding: 24px 16px; border-radius: 22px; gap: 20px; }
+      .cta-row { width: 100%; }
       .cta-row a { width: 100%; justify-content: center; }
-      .clean-footer { padding: 22px 16px 18px; border-radius: 22px; margin-top: 28px; }
+      .cta-photo-badge { left: 8px; bottom: 8px; padding: 6px 10px; font-size: 10.5px; }
+      .clean-footer { padding: 24px 18px 20px; border-radius: 22px; margin-top: 28px; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 350px) {
       .hero-promos { grid-template-columns: 1fr; }
@@ -1373,58 +1668,103 @@
 
     <section class="sec-block" id="start">
       <div class="cta-card">
-        <h2 class="t-h1">Open your free shop in 2 minutes</h2>
-        <p>Add your products, share one link on WhatsApp and start taking orders.</p>
-        <div class="cta-row">
-          <a href="auth.html?role=business&amp;mode=signup" class="btn btn-black" style="min-block-size:44px;padding:0 22px;font-size:13.5px;font-weight:800;" >Open my free shop</a>
-          <a href="index.html" class="btn" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;background:#ffffff;border:1px solid #d1d5db;color:#111827;" >Browse shops near me</a>
+        <div class="cta-copy">
+          <span class="sec-pill sec-pill--lime" data-text="cta.eyebrow">Get Started Today</span>
+          <h2 class="t-h1" data-text="cta.title">Open your free shop in 2 minutes</h2>
+          <p data-text="cta.sub">Add your products, share one link on WhatsApp, and view your Monthly Sales Report PDF and real profit in Rs straight from your phone.</p>
+          <div class="cta-perks">
+            <span class="cta-perk"><i aria-hidden="true"></i>Free to start</span>
+            <span class="cta-perk"><i aria-hidden="true"></i>1-tap Monthly Sales PDF</span>
+            <span class="cta-perk"><i aria-hidden="true"></i>MCB Juice &amp; WhatsApp</span>
+          </div>
+          <div class="cta-row">
+            <a href="auth.html?role=business&amp;mode=signup" class="btn btn-black" style="min-block-size:44px;padding:0 22px;font-size:13.5px;font-weight:800;" data-text="cta.1">Open my free shop</a>
+            <a href="index.html" class="btn" style="min-block-size:44px;padding:0 20px;font-size:13.5px;font-weight:700;background:#ffffff;border:1px solid #d1d5db;color:#111827;" data-text="cta.2">Browse shops near me</a>
+          </div>
         </div>
+
+        <figure class="cta-visual" style="margin:0;">
+          <img src="photos/cta-owner-iphone18.jpg" alt="Happy Mauritian business owner smiling while viewing his Monthly Sales Report PDF dashboard on an iPhone 18" width="1200" height="896" loading="lazy" decoding="async">
+          <figcaption class="cta-photo-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Monthly Sales Report · PDF</span>
+            <strong>+28%</strong>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 7. FOOTER: brand promise, the most useful links, how people pay, legal -->
-    <footer class="site-foot" aria-label="Footer">
-      <div class="sf-top">
-        <div class="sf-brand">
-          <a href="business.html" class="logo" aria-label="BizConnect home"><img src="/icons/bizconnect-logo-light.png" alt="BizConnect." style="height:30px;width:auto;display:block;"></a>
-          <p>Every Mauritian business, one simple app. Find real local shops, or run yours with orders, stock and profit in Rs.</p>
-          <div class="sf-ctas">
-            <a href="auth.html?role=business&amp;mode=signup" class="sf-btn sf-btn--lime">Open a free shop</a>
-            <a href="index.html" class="sf-btn">Explore shops</a>
+    <!-- 7. RICH LIGHTWEIGHT LANDING FOOTER -->
+    <footer class="clean-footer">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="business.html" class="logo" style="display:inline-flex;" aria-label="BizConnect Home"><img src="/icons/bizconnect-logo-light.png" alt="BizConnect." width="126" height="30" loading="lazy" style="height:30px;width:auto;display:block;"></a>
+          <p class="foot-tagline">Every Mauritian business, one intelligent app — discover verified local shops, book services in 2 taps, and run your store with instant PDF sales reports &amp; 15% MRA VAT tracking.</p>
+          <span class="foot-status"><i aria-hidden="true"></i>All systems live · Mauritius (MUT)</span>
+          <ul class="foot-trust-pills" role="list">
+            <li class="foot-pill">MCB Juice</li>
+            <li class="foot-pill">Visa &amp; Mastercard</li>
+            <li class="foot-pill">Blink</li>
+            <li class="foot-pill">Cash on delivery</li>
+            <li class="foot-pill">WhatsApp Orders</li>
+            <li class="foot-pill">MRA 15% VAT PDF</li>
+          </ul>
+          <div class="foot-langs" role="group" aria-label="Choose language">
+            <button type="button" class="foot-lang-btn" onclick="setLang('en')">English</button>
+            <button type="button" class="foot-lang-btn" onclick="setLang('fr')">Français</button>
+            <button type="button" class="foot-lang-btn" onclick="setLang('mfe')">Kreol Morisien</button>
           </div>
         </div>
-        <nav class="sf-col" aria-label="Shop">
-          <h4 data-text="foot.shop">Shop</h4>
-          <a href="index.html">Marketplace</a>
-          <a href="index.html#services">Book a service</a>
-          <a href="map.html">Live map &amp; directions</a>
-          <a href="resell.html">Resell (verified members)</a>
+
+        <nav class="foot-col" aria-label="Marketplace">
+          <h3>Marketplace</h3>
+          <ul>
+            <li><a href="index.html">Explore Local Shops</a></li>
+            <li><a href="map.html">Live Mauritius Map</a></li>
+            <li><a href="index.html#services">Book Local Services</a></li>
+            <li><a href="resell.html">Peer-to-Peer Resell</a></li>
+            <li><a href="account.html">My Account</a></li>
+          </ul>
         </nav>
-        <nav class="sf-col" aria-label="For business">
-          <h4>For business</h4>
-          <a href="auth.html?role=business&amp;mode=signup">Open a free shop</a>
-          <a href="dashboard.html">Business dashboard</a>
-          <a href="insights.html">Insights &amp; MRA VAT guide</a>
-          <a href="dashboard.html?tour=1">Take the tour</a>
+
+        <nav class="foot-col" aria-label="For Merchants">
+          <h3>For Merchants</h3>
+          <ul>
+            <li><a href="auth.html?role=business&amp;mode=signup">Open Free Shop (2 mins)</a></li>
+            <li><a href="dashboard.html">Merchant Dashboard</a></li>
+            <li><a href="insights.html">Monthly Sales PDF &amp; VAT</a></li>
+            <li><a href="insights.html#radar">Price Radar &amp; Insights</a></li>
+            <li><a href="dashboard.html?tour=1">Take the App Tour</a></li>
+          </ul>
         </nav>
-        <nav class="sf-col" aria-label="BizConnect">
-          <h4>BizConnect</h4>
-          <a href="account.html">Your account</a>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms">Terms of Service</a>
-          <a href="#ai-promise" onclick="openInfoModal('ai'); return false;">AI Promise</a>
-        </nav>
+
+        <div class="foot-col">
+          <h3>Island Hubs &amp; Trust</h3>
+          <div class="foot-hub-tags">
+            <a href="map.html" class="foot-hub-tag">Port Louis</a>
+            <a href="map.html" class="foot-hub-tag">Bagatelle</a>
+            <a href="map.html" class="foot-hub-tag">Grand Baie</a>
+            <a href="map.html" class="foot-hub-tag">Ébène</a>
+            <a href="map.html" class="foot-hub-tag">Curepipe</a>
+            <a href="map.html" class="foot-hub-tag">Tribeca</a>
+            <a href="map.html" class="foot-hub-tag">Caudan</a>
+            <a href="map.html" class="foot-hub-tag">Tamarin</a>
+          </div>
+          <button type="button" class="foot-npcc-btn" onclick="openInfoModal('npcc')">
+            <span>NPCC</span>
+            National AI Startups Lab · Mauritius
+          </button>
+        </div>
       </div>
-      <div class="sf-pay" aria-label="Ways to pay">
-        <span class="sf-pay-label">Pay your way</span>
-        <span class="sf-chip">MCB Juice</span>
-        <span class="sf-chip">Visa &amp; Mastercard</span>
-        <span class="sf-chip">Blink</span>
-        <span class="sf-chip">Cash on delivery</span>
-      </div>
-      <div class="sf-bottom">
-        <span>© 2026 BizConnect Mauritius · Made in Mauritius 🇲🇺</span>
-        <span>English · Français · Kreol Morisien</span>
+
+      <div class="foot-bottom">
+        <span>© 2026 BizConnect Mauritius · Built in Mauritius</span>
+        <div class="foot-legal">
+          <a href="/privacy" class="foot-legal-btn">Privacy Policy</a>
+          <a href="/terms" class="foot-legal-btn">Terms of Service</a>
+          <button type="button" class="foot-legal-btn" onclick="openInfoModal('ai')">AI Promise</button>
+          <button type="button" class="foot-top-btn" onclick="window.scrollTo({top:0,behavior:isMotionReduced()?'auto':'smooth'})" aria-label="Back to top">↑ Top</button>
+        </div>
       </div>
     </footer>
 
