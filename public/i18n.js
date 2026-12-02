@@ -61,6 +61,43 @@
   T("Open my free shop", "Ouvrir ma boutique gratuite", "Ouver mo laboutik gratis");
   T("Browse shops near me", "Voir les boutiques près de moi", "Get laboutik pre kot mwa");
 
+  /* ───────────── Landing: feature boxes + footer (2026-12-02) ───────────── */
+  T("Built for how Mauritius buys and sells", "Pensé pour la façon dont Maurice achète et vend", "Fer pou fason Moris aste ek vann");
+  T("Supplier bill", "Facture fournisseur", "Faktir fourniser");
+  T("Flour 25 kg", "Farine 25 kg", "Lafarinn 25 kg");
+  T("Butter ×12", "Beurre ×12", "Diber ×12");
+  T("✓ Stock & profit updated", "✓ Stock et bénéfice à jour", "✓ Stok ek profi azour");
+  T("Snap a bill, stock updates itself", "Photographiez une facture, le stock se met à jour", "Pran foto enn faktir, stok met li azour tousel");
+  T("Point your camera at a supplier bill. Items, prices and VAT go straight into your stock and profit.", "Pointez la caméra sur une facture fournisseur. Articles, prix et TVA vont directement dans votre stock et votre bénéfice.", "Pwint ou kamera lor enn faktir fourniser. Zafer, pri ek TVA al direk dan ou stok ek profi.");
+  T("Bakery", "Boulangerie", "Boulanzri");
+  T("Tailor", "Tailleur", "Tayer");
+  T("Salon", "Salon", "Salon");
+  T("Discover shops around you", "Découvrez les boutiques autour de vous", "Dekouver laboutik otour ou");
+  T("One scan of your area shows verified local shops and services nearby, with directions inside the app.", "Un scan de votre quartier affiche les boutiques et services locaux vérifiés à proximité, avec l'itinéraire dans l'app.", "Enn sel scan ou landrwa montre laboutik ek servis lokal verifie pre kot ou, ar direksion dan app.");
+  T("Fresh cakes today 🎂", "Gâteaux frais aujourd'hui 🎂", "Gato fre zordi 🎂");
+  T("Rs 450 · Order on WhatsApp", "Rs 450 · Commandez sur WhatsApp", "Rs 450 · Komann lor WhatsApp");
+  T("Post once, everywhere", "Publiez une fois, partout", "Poste enn fwa, partou");
+  T("Write one post (or let Koudeme AI write it) and share the same price and photo to Facebook, WhatsApp, Instagram and TikTok.", "Écrivez une publication (ou laissez Koudeme AI l'écrire) et partagez le même prix et la même photo sur Facebook, WhatsApp, Instagram et TikTok.", "Ekrir enn post (ouswa les Koudeme AI ekrir li) ek partaz mem pri ek mem foto lor Facebook, WhatsApp, Instagram ek TikTok.");
+  T("Every Mauritian business, one simple app. Find real local shops, or run yours with orders, stock and profit in Rs.", "Chaque entreprise mauricienne, une seule app simple. Trouvez de vrais commerces locaux, ou gérez le vôtre : commandes, stock et bénéfice en Rs.", "Tou bisnis morisien, enn sel app sinp. Trouv vre laboutik lokal, ouswa gere pou ou ar komann, stok ek profi an Rs.");
+  T("Open a free shop", "Ouvrir une boutique gratuite", "Ouver enn laboutik gratis");
+  T("Explore shops", "Explorer les boutiques", "Explor laboutik");
+  T("#foot.shop", "Acheter", "Aste");
+  T("Marketplace", "Marché", "Bazar");
+  T("Book a service", "Réserver un service", "Rezerv enn servis");
+  T("Live map & directions", "Carte en direct et itinéraire", "Kart an dirak ek direksion");
+  T("Resell (verified members)", "Resell (membres vérifiés)", "Resell (manb verifie)");
+  T("For business", "Pour les entreprises", "Pou bisnis");
+  T("Business dashboard", "Tableau de bord", "Tablo-bor bisnis");
+  T("Insights & MRA VAT guide", "Analyses et guide TVA MRA", "Analiz ek gid TVA MRA");
+  T("Take the tour", "Faire la visite", "Fer vizit");
+  T("Your account", "Votre compte", "Ou kont");
+  T("Privacy Policy", "Politique de confidentialité", "Polisi konfidansialite");
+  T("Terms of Service", "Conditions d'utilisation", "Kondision servis");
+  T("AI Promise", "Engagement IA", "Promes AI");
+  T("Pay your way", "Payez comme vous voulez", "Pey kouma ou le");
+  T("Cash on delivery", "Espèces à la livraison", "Kas kan livre");
+  T("© 2026 BizConnect Mauritius · Made in Mauritius 🇲🇺", "© 2026 BizConnect Mauritius · Fait à Maurice 🇲🇺", "© 2026 BizConnect Mauritius · Fer dan Moris 🇲🇺");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
