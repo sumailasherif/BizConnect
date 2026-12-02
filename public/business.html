@@ -1529,7 +1529,17 @@
     @media (max-width: 350px) {
       .hero-promos { grid-template-columns: 1fr; }
     }
-  </style>
+    /* Footer on phones & tablets: shorter (links side by side) and thumb-sized tap targets (>= 40px) */
+    @media (max-width: 959px) {
+      .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+      .foot-brand, .foot-grid > .foot-col:last-child { grid-column: 1 / -1; }
+      .foot-col ul { gap: 0; }
+      .foot-col a { min-height: 40px; }
+      .foot-lang-btn, .foot-legal-btn, .foot-top-btn, .foot-hub-tag { min-height: 40px; }
+      .foot-legal-btn { display: inline-flex; align-items: center; }
+    }
+
+</style>
 </head>
 <body>
 
@@ -1684,7 +1694,10 @@
         </div>
 
         <figure class="cta-visual" style="margin:0;">
-          <img src="photos/cta-owner-iphone18.jpg" alt="Happy Mauritian business owner smiling while viewing his Monthly Sales Report PDF dashboard on an iPhone 18" width="1200" height="896" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="photos/cta-owner-iphone18-720.webp 720w, photos/cta-owner-iphone18-1200.webp 1200w" sizes="(min-width: 960px) 560px, 100vw">
+            <img src="photos/cta-owner-iphone18.jpg" alt="Happy Mauritian business owner smiling while viewing his Monthly Sales Report PDF dashboard on an iPhone 18" width="1200" height="896" loading="lazy" decoding="async">
+          </picture>
           <figcaption class="cta-photo-badge">
             <span class="badge-dot" aria-hidden="true"></span>
             <span>Monthly Sales Report · PDF</span>
@@ -1700,7 +1713,6 @@
         <div class="foot-brand">
           <a href="business.html" class="logo" style="display:inline-flex;" aria-label="BizConnect Home"><img src="/icons/bizconnect-logo-light.png" alt="BizConnect." width="126" height="30" loading="lazy" style="height:30px;width:auto;display:block;"></a>
           <p class="foot-tagline">Every Mauritian business, one intelligent app — discover verified local shops, book services in 2 taps, and run your store with instant PDF sales reports &amp; 15% MRA VAT tracking.</p>
-          <span class="foot-status"><i aria-hidden="true"></i>All systems live · Mauritius (MUT)</span>
           <ul class="foot-trust-pills" role="list">
             <li class="foot-pill">MCB Juice</li>
             <li class="foot-pill">Visa &amp; Mastercard</li>
@@ -1741,14 +1753,14 @@
         <div class="foot-col">
           <h3>Island Hubs &amp; Trust</h3>
           <div class="foot-hub-tags">
-            <a href="map.html" class="foot-hub-tag">Port Louis</a>
-            <a href="map.html" class="foot-hub-tag">Bagatelle</a>
-            <a href="map.html" class="foot-hub-tag">Grand Baie</a>
-            <a href="map.html" class="foot-hub-tag">Ébène</a>
-            <a href="map.html" class="foot-hub-tag">Curepipe</a>
-            <a href="map.html" class="foot-hub-tag">Tribeca</a>
-            <a href="map.html" class="foot-hub-tag">Caudan</a>
-            <a href="map.html" class="foot-hub-tag">Tamarin</a>
+            <a href="map.html?lat=-20.1597774&amp;lng=57.5008856&amp;label=Port%20Louis" class="foot-hub-tag">Port Louis</a>
+            <a href="map.html?lat=-20.2246309&amp;lng=57.4968609&amp;label=Bagatelle%20Mall" class="foot-hub-tag">Bagatelle</a>
+            <a href="map.html?lat=-20.0211928&amp;lng=57.5785817&amp;label=La%20Croisette%2C%20Grand%20Baie" class="foot-hub-tag">Grand Baie</a>
+            <a href="map.html?lat=-20.2435875&amp;lng=57.4883617&amp;label=Ebene%20Commercial%20Centre" class="foot-hub-tag">Ébène</a>
+            <a href="map.html?lat=-20.3165895&amp;lng=57.5246518&amp;label=Curepipe%20town%20centre" class="foot-hub-tag">Curepipe</a>
+            <a href="map.html?lat=-20.245156&amp;lng=57.4984752&amp;label=Tribeca%2C%20Moka" class="foot-hub-tag">Tribeca</a>
+            <a href="map.html?lat=-20.1631396&amp;lng=57.4992977&amp;label=Caudan%2C%20Port%20Louis" class="foot-hub-tag">Caudan</a>
+            <a href="map.html?lat=-20.3578728&amp;lng=57.3687268&amp;label=Ruisseau%20Cr%C3%A9ole%2C%20Black%20River" class="foot-hub-tag">Black River</a>
           </div>
           <button type="button" class="foot-npcc-btn" onclick="openInfoModal('npcc')">
             <span>NPCC</span>
