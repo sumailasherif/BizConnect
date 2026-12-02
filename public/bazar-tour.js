@@ -34,8 +34,8 @@
   };
 
   var KEY = function (role) { return "bazar-tour-done-" + role; };
-  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch {} }
   function t(s) { return window.bazarT ? window.bazarT(s) : s; }
   function reduced() {
     return document.documentElement.getAttribute("data-motion") === "reduce";
@@ -171,7 +171,7 @@
       spot.remove();
       card.remove();
       active = null;
-      if (prevFocus && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch (e) {}
+      if (prevFocus && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch {}
     }
     function nextStep() { if (i < steps.length - 1) { i++; show(); } else end(); }
     function backStep() { if (i > 0) { i--; show(); } }
@@ -205,7 +205,7 @@
   }
 
   function reset() {
-    try { localStorage.removeItem(KEY("buyer")); localStorage.removeItem(KEY("business")); } catch (e) {}
+    try { localStorage.removeItem(KEY("buyer")); localStorage.removeItem(KEY("business")); } catch {}
   }
 
   window.BazarTour = { start: start, auto: auto, reset: reset, steps: STEPS };

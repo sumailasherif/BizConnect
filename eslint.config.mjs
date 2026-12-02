@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party minified libraries, self-hosted for /verify (see public/vendor/README.md).
+    "public/vendor/**",
   ]),
 ]);
 
