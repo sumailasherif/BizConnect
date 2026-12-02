@@ -14,6 +14,9 @@ const serverSchema = z.object({
   AI_MODEL: z.string().min(1).default("glm-5.3-flash"),
   AI_PRO_MODEL: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
+  // Key for the one-way fingerprint of National ID numbers (resell verification).
+  // Falls back to SUPABASE_SECRET_KEY; set it separately so the two can rotate independently.
+  VERIFY_HASH_SECRET: z.string().min(16).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -26,6 +29,7 @@ export function getServerEnv(): ServerEnv {
     AI_MODEL: process.env.AI_MODEL || undefined,
     AI_PRO_MODEL: process.env.AI_PRO_MODEL || undefined,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+    VERIFY_HASH_SECRET: process.env.VERIFY_HASH_SECRET || undefined,
   });
   if (!result.success) {
     throw new Error(

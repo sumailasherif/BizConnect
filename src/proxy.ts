@@ -4,11 +4,13 @@ import { rateLimit } from "@/lib/rate-limit";
 import { updateSession } from "@/lib/supabase/proxy";
 
 /**
- * Next.js 16 "proxy" (formerly middleware): limits calls to the AI routes and
+ * Next.js 16 "proxy" (formerly middleware): limits calls to the AI and verification routes and
  * keeps Supabase sessions fresh.
  */
 export async function proxy(request: NextRequest) {
-  if (request.method === "POST" && request.nextUrl.pathname.startsWith("/api/ai/")) {
+  const path = request.nextUrl.pathname;
+  // AI calls cost money; verification attempts are limited to slow down ID guessing.
+  if (request.method === "POST" && (path.startsWith("/api/ai/") || path.startsWith("/api/verify/"))) {
     // Vercel sets these headers itself, so a caller cannot fake them there.
     const client =
       request.headers.get("x-real-ip") ||

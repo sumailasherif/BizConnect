@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 /**
  * Who is signed in? Used by every screen to show the right top bar and to
  * protect the business dashboard.
- * → { ok, signedIn: false }  or  { ok, signedIn: true, user, profile, shop }
+ * → { ok, signedIn: false }  or  { ok, signedIn: true, user, profile, shop, resellVerified }
  */
 export async function GET() {
   const blocked = notConfigured();
@@ -23,10 +23,22 @@ export async function GET() {
     .maybeSingle();
   const shop = await getMyShop(user.id);
 
+  // Separate query: if the resell-verification migration hasn't run yet, sign-in
+  // still works and the person is simply treated as not verified.
+  const { data: verification } = await supabase
+    .from("profiles")
+    .select("resell_verified_at")
+    .eq("id", user.id)
+    .maybeSingle();
+  const resellVerifiedAt =
+    (verification as { resell_verified_at?: string | null } | null)?.resell_verified_at ?? null;
+
   return ok({
     signedIn: true,
     user,
     profile,
     shop: shop ? { ...shop, url: shopUrl(shop.slug) } : null,
+    resellVerified: Boolean(resellVerifiedAt),
+    resellVerifiedAt,
   });
 }
