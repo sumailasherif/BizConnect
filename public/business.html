@@ -794,6 +794,63 @@
     :root[data-theme="dark"] .bd-kpi--vat small, :root[data-theme="dark"] .bd-kpi--vat em { color: #fcd34d; }
 
 
+    /* ───── Infographic: businesses across Mauritius (#island) ───── */
+    #island { --mu-data: #4d7c0f; --mu-track: #eef2e6; }
+    :root[data-theme="dark"] #island { --mu-data: #65a30d; --mu-track: #262c20; }
+    .mu-stats { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 860px) { .mu-stats { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .mu-stats li { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+    :root[data-theme="dark"] .mu-stats li { background: #181c15; border-color: var(--line); }
+    .mu-stats b { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; color: var(--black); line-height: 1.1; }
+    .mu-stats span { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .mu-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 24px; padding: 18px;
+      display: grid; grid-template-columns: 1fr; gap: 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    :root[data-theme="dark"] .mu-card { background: #181c15; border-color: var(--line); }
+    @media (min-width: 860px) { .mu-card { grid-template-columns: minmax(260px, 0.9fr) 1.1fr; padding: 24px; gap: 28px; align-items: center; } }
+    .mu-map { margin: 0; display: grid; place-items: center; }
+    .mu-map svg { width: 100%; max-width: 340px; height: auto; display: block; }
+    .mu-dots { fill: none; stroke: var(--mu-data); stroke-width: 3.2; stroke-linecap: round; opacity: 0.55; transition: opacity .2s ease; }
+    .mu-map.focus .mu-dots { opacity: 0.2; }
+    .mu-map.focus .mu-dots.on { opacity: 1; }
+    .mu-towns text {
+      font: 700 9px/1 var(--font, Inter, system-ui, sans-serif); fill: var(--black); text-anchor: middle;
+      paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+    }
+    :root[data-theme="dark"] .mu-towns text { stroke: #181c15; }
+    .mu-chart h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--black); }
+    .mu-hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 10px; }
+    .mu-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .mu-row {
+      width: 100%; display: grid; grid-template-columns: 9.5rem 1fr 3.2rem; align-items: center; gap: 10px;
+      min-height: 40px; padding: 4px 6px; border-radius: 10px; background: transparent; border: 0;
+      font: inherit; color: var(--black); text-align: left; cursor: pointer;
+    }
+    .mu-row:hover, .mu-row:focus-visible, .mu-row.on { background: var(--surface-2); }
+    .mu-row:focus-visible { outline: 2px solid var(--mu-data); outline-offset: 1px; }
+    .mu-name { font-size: 13px; font-weight: 700; }
+    .mu-track { height: 14px; display: block; }
+    .mu-bar { display: block; height: 100%; background: var(--mu-data); border-radius: 0 4px 4px 0; min-width: 3px; }
+    .mu-val { font-size: 13px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    @media (max-width: 479px) {
+      /* Narrow phones: name and value on one line, the bar underneath */
+      .mu-row { grid-template-columns: 1fr auto; grid-template-areas: "name val" "bar bar"; row-gap: 5px; padding: 6px; }
+      .mu-name { grid-area: name; } .mu-val { grid-area: val; } .mu-track { grid-area: bar; height: 10px; }
+    }
+    .mu-tip { margin-top: 8px; font-size: 13px; color: var(--black-2); min-height: 20px; }
+    .mu-tip b { color: var(--black); font-size: 15px; }
+    .mu-table { margin-top: 10px; font-size: 13px; }
+    .mu-table summary { cursor: pointer; font-weight: 700; color: var(--lime-ink); min-height: 40px; display: flex; align-items: center; }
+    :root[data-theme="dark"] .mu-table summary { color: var(--lime); }
+    .mu-table table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    .mu-table th, .mu-table td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+    .mu-table td { text-align: right; font-variant-numeric: tabular-nums; }
+    .mu-table thead th:not(:first-child) { text-align: right; }
+    .mu-source { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); margin: 0; }
+    .mu-source a { color: inherit; text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
     /* ───── 3 live feature boxes (#features) ───── */
     .fx-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 860px) { .fx-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -1704,6 +1761,44 @@
       </div>
     </section>
 
+    <!-- 4. INFOGRAPHIC: real OpenStreetMap businesses across Mauritius (data: scripts/import-osm-shops.mjs, Dec 2026) -->
+    <section class="sec-block" id="island" aria-labelledby="islandTitle">
+      <div class="section-head">
+        <h2 class="t-h1" id="islandTitle">BizConnect across Mauritius</h2>
+        <p>Every dot is a real local business already on our map.</p>
+      </div>
+      <ul class="mu-stats" role="list">
+        <li><b>2,600+</b><span>local businesses mapped</span></li>
+        <li><b>45</b><span>malls &amp; shopping hubs</span></li>
+        <li><b>9 of 9</b><span>districts covered</span></li>
+        <li><b>3</b><span>languages: EN, FR, Kreol</span></li>
+      </ul>
+      <div class="mu-card reveal" data-reveal>
+        <figure class="mu-map">
+          <svg viewBox="0 0 247 285" role="img" aria-labelledby="muMapTitle">
+            <title id="muMapTitle">Dot map of 2,664 local businesses across mainland Mauritius, densest around Port Louis and the Plaines Wilhems towns.</title>
+            <g class="mu-dotlayer"><path class="mu-dots" data-d="savanne" d="M100 274.5h0M100.5 275h0M101 270.5h0M101 271h0M103.5 271h0M105.5 273h0M106.5 228.5h0M107 274h0M110.5 276.5h0M110.5 277h0M114 229h0M116 265.5h0M117 265.5h0M121 273.5h0M124 260h0M126 264h0M127.5 238h0M24.5 251.5h0M25 253h0M28 255.5h0M38.5 260.5h0M39.5 261h0M46 264.5h0M47.5 264.5h0M48 234.5h0M48 264.5h0M48.5 234.5h0M50 266h0M50 266.5h0M56.5 270h0M57.5 227.5h0M57.5 270h0M58 270h0M58.5 270h0M60 229.5h0M82.5 260h0"/><path class="mu-dots" data-d="flacq" d="M158 136.5h0M159 136h0M159.5 136h0M160 135.5h0M160 136h0M160.5 135.5h0M161 135.5h0M161.5 135.5h0M163 136.5h0M164 136.5h0M164.5 135h0M164.5 136h0M164.5 136.5h0M165 137h0M165.5 137h0M166 137h0M166.5 137h0M166.5 137.5h0M167 137h0M167 137.5h0M167.5 137h0M167.5 137.5h0M168 137.5h0M168 97.5h0M168.5 137h0M168.5 156h0M168.5 98h0M169.5 100h0M171.5 102.5h0M171.5 157.5h0M173 159.5h0M175 110.5h0M177 133.5h0M200 110.5h0M200 114h0M200.5 109.5h0M200.5 112.5h0M200.5 114.5h0M201 106.5h0M201 107h0M201 110h0M201.5 110.5h0M202.5 110.5h0M203 101h0M204 100h0M205 100h0M205 120h0M206 98.5h0M208 96.5h0M208.5 123h0M208.5 85h0M208.5 85.5h0M209 122.5h0M209.5 123h0M209.5 125.5h0M214 143h0M214.5 143h0M215.5 119.5h0M217 143h0M217.5 143.5h0M219 145.5h0M219.5 97.5h0M221 98h0M221.5 183.5h0M221.5 98.5h0M222 122h0M223 102.5h0M223 118.5h0M223.5 119.5h0M223.5 173.5h0M224.5 164h0M225 113h0M225 113.5h0M225.5 112h0M225.5 113h0M225.5 113.5h0M226 113.5h0M228.5 114h0M229 133h0M229 138.5h0M229.5 134h0M229.5 135.5h0M230 117.5h0M230.5 134.5h0M230.5 135h0M231 160.5h0M231 161h0M231.5 134h0M232 134h0M232 134.5h0M232.5 134h0M233.5 134h0M234 133.5h0M234.5 133h0M236 140h0M236 140.5h0M238.5 147h0M239 147h0"/><path class="mu-dots" data-d="black_river" d="M22 247.5h0M22.5 248h0M22.5 248.5h0M220.5 189h0M23 249h0M27 234h0M28 231h0M29.5 230h0M30 229h0M30 229.5h0M30.5 228h0M30.5 228.5h0M31 228h0M31.5 227h0M31.5 227.5h0M32 158.5h0M32 190h0M32 226.5h0M32.5 157h0M32.5 158.5h0M32.5 159.5h0M32.5 160h0M32.5 161h0M32.5 161.5h0M32.5 164h0M32.5 186.5h0M32.5 187h0M32.5 187.5h0M32.5 188h0M32.5 189h0M33 155.5h0M33 156h0M33 156.5h0M33 157h0M33 161.5h0M33 162h0M33 164h0M33 186.5h0M33 191.5h0M33.5 154.5h0M33.5 160h0M33.5 192h0M33.5 192.5h0M33.5 193h0M34 155h0M34 170.5h0M34 194h0M34.5 154h0M34.5 154.5h0M34.5 155h0M34.5 193h0M34.5 193.5h0M34.5 197.5h0M35 153h0M35 153.5h0M35 154h0M35 194h0M35 216h0M35 217h0M35.5 152h0M35.5 152.5h0M35.5 153h0M36 152.5h0M36 182h0M36 195h0M36.5 152.5h0M36.5 179.5h0M36.5 180.5h0M36.5 181h0M36.5 195h0M36.5 195.5h0M36.5 196h0M37 195.5h0M37 235h0M38 196h0M38 197.5h0M38.5 146.5h0M38.5 152.5h0M38.5 178h0M38.5 178.5h0M38.5 179h0M39 178h0M39 178.5h0M39 179h0M39 180h0M39 196.5h0M39.5 197h0M40 179.5h0M40 197h0M40 198.5h0M40.5 196.5h0M41.5 178.5h0M41.5 199h0M42 147.5h0M42 178.5h0M42.5 178h0M42.5 178.5h0M43 225.5h0M44.5 229h0M44.5 234.5h0M45 227.5h0M45 230.5h0M45.5 231.5h0M46.5 173.5h0M47 153h0M47.5 228.5h0M50.5 123.5h0M50.5 153.5h0M50.5 154h0M50.5 154.5h0M51 154h0M51 154.5h0M51 157.5h0M51 158h0M51.5 114h0M51.5 154h0M52 119.5h0M52 120h0M52 160.5h0M52 166h0M53 121.5h0M54.5 146.5h0M55 143h0M55.5 143h0M56 143h0M56 159.5h0M56.5 118.5h0M57 118h0M57 118.5h0M57 143h0M57 147h0M57.5 145.5h0M58 143h0M58.5 145.5h0M58.5 150.5h0M59 139h0M61 155h0M61 155.5h0M61.5 155.5h0M8 242h0M9 248.5h0"/><path class="mu-dots" data-d="port_louis" d="M100 91h0M100 92.5h0M100 93.5h0M100 94.5h0M100 98.5h0M100 99h0M100.5 100.5h0M100.5 101.5h0M100.5 91h0M100.5 92h0M100.5 93h0M100.5 94h0M100.5 94.5h0M100.5 95.5h0M100.5 97.5h0M101 92.5h0M101 93.5h0M101 94h0M101 97.5h0M101.5 102.5h0M101.5 88.5h0M101.5 93h0M101.5 94h0M101.5 94.5h0M102 100.5h0M102 101h0M102 102h0M102 103h0M102 94h0M102 94.5h0M102 95h0M102.5 88.5h0M102.5 92.5h0M102.5 93.5h0M102.5 94h0M102.5 94.5h0M102.5 95h0M103 102.5h0M103 87h0M103 88.5h0M103 91h0M103 92h0M103 93.5h0M103 94.5h0M103 95h0M103.5 89.5h0M103.5 91h0M103.5 91.5h0M103.5 92h0M103.5 95.5h0M103.5 97.5h0M103.5 98h0M103.5 98.5h0M104 87.5h0M104 92.5h0M104 95.5h0M104 97h0M104 98h0M104.5 88h0M104.5 91.5h0M104.5 92h0M104.5 92.5h0M104.5 95h0M104.5 96h0M104.5 97h0M104.5 97.5h0M104.5 99h0M105 88h0M105 88.5h0M105 95.5h0M105 96h0M105 97h0M105 99h0M105.5 88.5h0M105.5 89h0M105.5 95.5h0M105.5 96.5h0M106 89.5h0M106 90.5h0M106 91h0M106.5 89.5h0M106.5 90.5h0M107 89h0M107 89.5h0M107 90h0M65.5 103.5h0M66 105.5h0M67 102h0M67 103.5h0M67.5 106h0M68.5 102h0M69 102h0M69.5 102h0M69.5 102.5h0M70 101.5h0M71.5 102h0M72 101.5h0M72 102.5h0M77.5 98h0M79 102.5h0M80.5 100h0M81 103h0M81 106h0M81 99.5h0M81.5 101.5h0M81.5 102.5h0M81.5 106h0M82 101h0M82 102.5h0M82 104h0M82 104.5h0M82 105.5h0M82.5 102.5h0M82.5 103.5h0M82.5 104.5h0M82.5 105h0M82.5 105.5h0M82.5 98h0M82.5 98.5h0M84 101.5h0M84 103h0M84.5 101.5h0M85 101h0M85 101.5h0M86.5 100h0M86.5 99.5h0M87 102h0M87 97.5h0M87 99.5h0M87.5 102.5h0M87.5 104h0M87.5 105.5h0M87.5 106h0M87.5 106.5h0M87.5 109h0M87.5 109.5h0M88 110h0M88 96.5h0M88.5 99h0M89 98.5h0M89.5 98h0M89.5 99h0M90 98.5h0M90.5 98h0M91 110h0M91 97.5h0M91 98h0M91.5 110.5h0M91.5 95.5h0M91.5 97.5h0M91.5 98h0M92 109.5h0M92 110h0M92 95h0M92 96.5h0M92 97h0M92 97.5h0M92.5 97.5h0M92.5 98h0M93 97.5h0M93.5 95.5h0M93.5 97h0M93.5 97.5h0M94 94.5h0M94 97h0M94 97.5h0M94.5 90h0M94.5 97h0M94.5 97.5h0M94.5 98h0M94.5 98.5h0M95 96.5h0M95 98h0M95 98.5h0M95.5 95h0M95.5 96h0M95.5 96.5h0M95.5 98h0M95.5 98.5h0M96 95h0M96 96h0M96 96.5h0M96 97h0M96 97.5h0M96 98h0M96 98.5h0M96.5 101h0M96.5 94.5h0M96.5 95h0M96.5 95.5h0M96.5 96h0M96.5 96.5h0M96.5 97h0M96.5 97.5h0M96.5 98.5h0M96.5 99h0M97 101h0M97 95h0M97 95.5h0M97 96h0M97 96.5h0M97 98.5h0M97 99.5h0M97.5 100h0M97.5 88h0M97.5 94.5h0M97.5 95h0M97.5 95.5h0M97.5 97h0M97.5 98.5h0M98 101.5h0M98 94h0M98 94.5h0M98 95h0M98 95.5h0M98 96h0M98 96.5h0M98 99h0M98.5 93.5h0M98.5 94h0M98.5 94.5h0M98.5 95h0M98.5 95.5h0M98.5 96h0M98.5 96.5h0M98.5 97h0M98.5 99h0M99 101h0M99 92.5h0M99 94h0M99 95h0M99 95.5h0M99 96h0M99 96.5h0M99 97.5h0M99 98h0M99.5 101h0M99.5 91h0M99.5 93h0M99.5 93.5h0M99.5 94.5h0M99.5 95h0M99.5 95.5h0M99.5 98h0"/><path class="mu-dots" data-d="moka" d="M100.5 123.5h0M100.5 125h0M101 124.5h0M102 126.5h0M104.5 124h0M104.5 126.5h0M105 125.5h0M106.5 121.5h0M107 121h0M108 127h0M108.5 126.5h0M108.5 127h0M108.5 144h0M109 126.5h0M109.5 126.5h0M110 123h0M113 126.5h0M113.5 126.5h0M113.5 127h0M113.5 127.5h0M114 126.5h0M114 127h0M114.5 127h0M115 126h0M115 127h0M115.5 127h0M120.5 123h0M87.5 138h0M87.5 138.5h0M88 111h0M88 113h0M88 113.5h0M88 114h0M88 138.5h0M88 139h0M88.5 113h0M88.5 113.5h0M88.5 114h0M88.5 138.5h0M89 112h0M89.5 134.5h0M89.5 136h0M90.5 136h0M90.5 136.5h0M90.5 139h0M91 135.5h0M91 136h0M91.5 126h0M91.5 135.5h0M91.5 136h0M92 111h0M92 128h0M92 135.5h0M92 140h0M93.5 126.5h0M94 126.5h0M94 127h0M94.5 126.5h0M94.5 127h0M94.5 131h0M95 126.5h0M95 127h0M95 127.5h0M95 128.5h0M95 131h0M95 131.5h0M95.5 127.5h0M95.5 129.5h0M95.5 130h0M95.5 131.5h0M96 127h0M96 129.5h0M96 130h0M97 125.5h0M97.5 122h0M97.5 125.5h0M99 124h0M99 127h0M99.5 127h0M99.5 127.5h0"/><path class="mu-dots" data-d="plaines_wilhems" d="M100 157.5h0M100 158h0M100 178.5h0M100 179h0M100 180h0M100.5 159h0M100.5 167h0M100.5 167.5h0M101 159h0M101 159.5h0M101.5 158.5h0M101.5 159.5h0M101.5 163h0M101.5 165.5h0M101.5 183h0M102 157.5h0M102 159.5h0M102 160h0M102 169.5h0M102.5 160h0M102.5 170h0M102.5 170.5h0M103 160h0M103 160.5h0M103.5 165h0M103.5 178.5h0M104 148.5h0M104 165h0M104 167h0M104 171h0M104 173h0M104.5 161.5h0M104.5 164.5h0M104.5 174.5h0M105 158h0M105 161.5h0M105 164.5h0M105 171h0M105 174.5h0M105.5 161h0M105.5 171.5h0M105.5 172.5h0M105.5 175.5h0M106 157.5h0M106 167h0M106 167.5h0M106 174.5h0M106 180.5h0M106.5 162h0M106.5 166h0M106.5 168h0M106.5 174.5h0M106.5 176.5h0M106.5 180.5h0M107 160h0M107 166.5h0M107 171h0M107 171.5h0M107 172h0M107 172.5h0M107 174.5h0M107.5 167h0M107.5 170h0M107.5 170.5h0M107.5 171h0M107.5 171.5h0M107.5 172h0M107.5 174h0M107.5 179h0M108 157.5h0M108 158h0M108 168h0M108 168.5h0M108 169h0M108 173.5h0M108 174h0M108 179h0M108 179.5h0M108 180h0M108.5 167.5h0M108.5 172h0M108.5 173.5h0M108.5 179h0M108.5 179.5h0M108.5 181.5h0M109 173.5h0M109 179h0M109.5 173h0M109.5 173.5h0M109.5 174h0M109.5 174.5h0M109.5 179h0M109.5 181h0M110 168.5h0M110 179h0M110 181.5h0M110.5 167.5h0M110.5 168.5h0M111 167h0M111 173.5h0M111 179.5h0M111.5 167h0M111.5 178.5h0M111.5 180h0M112 180.5h0M112.5 172.5h0M112.5 179.5h0M114 171h0M117.5 185.5h0M117.5 186h0M118 187h0M63 125.5h0M63.5 107h0M63.5 125.5h0M65.5 121h0M66 103.5h0M66 121h0M66.5 106h0M67 103.5h0M67 104h0M67.5 119h0M68 112.5h0M69 159h0M69.5 112.5h0M69.5 113h0M70 104.5h0M70 112.5h0M70 113h0M71 112.5h0M71.5 111.5h0M71.5 112h0M71.5 112.5h0M71.5 134h0M72 111.5h0M72 112h0M72.5 111.5h0M73.5 156h0M74 110.5h0M74.5 110h0M74.5 135.5h0M74.5 138h0M76 139h0M77 154h0M77.5 153.5h0M78 130.5h0M78 137.5h0M78 140.5h0M78 151h0M78.5 137h0M78.5 140.5h0M78.5 153h0M79 124.5h0M79 126h0M79 129.5h0M79 130h0M79 131h0M79 131.5h0M79 133.5h0M79 138.5h0M79 153h0M79.5 124h0M79.5 127h0M79.5 134.5h0M79.5 136.5h0M79.5 138.5h0M79.5 139.5h0M79.5 145h0M79.5 145.5h0M79.5 147.5h0M79.5 152.5h0M80 123h0M80 144.5h0M80 145h0M80 152h0M80 156h0M80.5 135h0M80.5 136.5h0M80.5 144.5h0M80.5 152h0M80.5 155.5h0M81 127.5h0M81 128.5h0M81 129h0M81 129.5h0M81 130h0M81 137.5h0M81 140h0M81 143.5h0M81 144h0M81 154.5h0M81.5 122h0M81.5 123.5h0M81.5 124h0M81.5 124.5h0M81.5 125h0M81.5 125.5h0M81.5 126h0M81.5 126.5h0M81.5 127.5h0M81.5 130.5h0M81.5 131h0M81.5 137.5h0M81.5 138h0M81.5 138.5h0M81.5 140h0M81.5 142.5h0M81.5 143h0M81.5 151.5h0M81.5 154h0M82 111h0M82 111.5h0M82 112.5h0M82 113h0M82 114h0M82 114.5h0M82 116.5h0M82 117h0M82 118.5h0M82 120h0M82 120.5h0M82 121h0M82 121.5h0M82 122h0M82 122.5h0M82 123h0M82 123.5h0M82 125h0M82 131h0M82 131.5h0M82 138.5h0M82 139h0M82 139.5h0M82 142h0M82 142.5h0M82 151.5h0M82 153.5h0M82.5 112h0M82.5 113h0M82.5 119.5h0M82.5 120h0M82.5 121h0M82.5 127.5h0M82.5 131.5h0M82.5 132h0M82.5 134h0M82.5 135.5h0M82.5 139.5h0M82.5 140h0M82.5 140.5h0M82.5 141h0M82.5 141.5h0M82.5 151h0M82.5 152.5h0M82.5 153h0M82.5 154.5h0M83 127h0M83 131.5h0M83 132.5h0M83 133h0M83 133.5h0M83 134h0M83 135.5h0M83 137h0M83 141h0M83 149.5h0M83 150.5h0M83 151h0M83.5 128h0M83.5 135h0M83.5 135.5h0M83.5 136.5h0M83.5 138.5h0M83.5 141h0M83.5 150.5h0M83.5 152.5h0M84 121h0M84 130h0M84 133.5h0M84 135.5h0M84 136h0M84 138.5h0M84 139.5h0M84 150.5h0M84 169.5h0M84.5 133.5h0M84.5 135.5h0M84.5 136h0M84.5 136.5h0M84.5 137h0M84.5 149h0M84.5 149.5h0M84.5 150h0M84.5 150.5h0M84.5 167h0M84.5 180h0M85 122.5h0M85 129h0M85 135h0M85 135.5h0M85 136.5h0M85 137h0M85 149.5h0M85 150h0M85 150.5h0M85 152h0M85 181h0M85.5 132h0M85.5 136.5h0M85.5 137h0M85.5 148.5h0M85.5 149h0M85.5 151h0M85.5 152h0M85.5 152.5h0M85.5 153h0M85.5 153.5h0M85.5 167.5h0M86 136h0M86 137h0M86 137.5h0M86 143.5h0M86 148h0M86 153.5h0M86 154h0M86 158h0M86 164h0M86 165.5h0M86.5 137.5h0M86.5 138h0M86.5 147.5h0M86.5 149.5h0M86.5 153.5h0M86.5 155.5h0M86.5 156.5h0M86.5 160.5h0M86.5 171.5h0M87 138h0M87 138.5h0M87 142.5h0M87 146.5h0M87 147h0M87 147.5h0M87 156.5h0M87 177h0M87.5 143h0M87.5 146h0M87.5 146.5h0M87.5 156h0M87.5 159h0M87.5 160h0M87.5 168h0M88 145h0M88 145.5h0M88 146.5h0M88 147h0M88 156h0M88 160h0M88.5 144.5h0M88.5 145h0M88.5 145.5h0M88.5 148.5h0M88.5 162h0M88.5 162.5h0M88.5 163h0M88.5 163.5h0M88.5 165h0M89 140.5h0M89 141h0M89 144h0M89 144.5h0M89 147h0M89 164h0M89 164.5h0M89 166h0M89 167.5h0M89 174h0M89 174.5h0M89 175h0M89 175.5h0M89.5 141h0M89.5 163h0M89.5 165.5h0M89.5 166h0M89.5 167.5h0M89.5 168h0M89.5 168.5h0M89.5 169h0M89.5 174h0M90 141.5h0M90 142h0M90 149h0M90 157h0M90 161.5h0M90 165.5h0M90 166.5h0M90 178.5h0M90.5 154.5h0M90.5 164h0M90.5 165h0M90.5 167.5h0M90.5 171h0M91 144h0M91 149.5h0M91 164h0M91 165h0M91 165.5h0M91 166h0M91 167.5h0M91 170.5h0M91.5 147.5h0M91.5 154h0M91.5 163h0M91.5 164.5h0M91.5 166h0M91.5 169h0M91.5 170h0M91.5 170.5h0M92 160.5h0M92 163h0M92 164.5h0M92 165.5h0M92 168h0M92 168.5h0M92.5 141h0M92.5 141.5h0M92.5 161.5h0M92.5 162h0M92.5 164h0M92.5 164.5h0M92.5 165h0M92.5 166h0M92.5 166.5h0M92.5 167h0M92.5 167.5h0M92.5 168h0M93 162.5h0M93 163.5h0M93 164h0M93 166.5h0M93.5 148.5h0M93.5 152h0M93.5 187h0M94 145.5h0M94 156.5h0M94.5 151.5h0M94.5 152.5h0M94.5 163.5h0M95 152.5h0M95 153h0M95 154.5h0M95 155.5h0M95 165.5h0M95.5 149h0M95.5 165h0M95.5 166.5h0M96 150.5h0M96 166h0M96.5 150.5h0M97 154.5h0M97 157h0M97.5 155.5h0M97.5 163.5h0M97.5 164h0M98 158.5h0M98 159h0M98.5 156.5h0M98.5 167.5h0M98.5 171h0M99 152.5h0M99 156.5h0M99 157h0M99 157.5h0M99 168h0M99 171.5h0M99.5 156h0M99.5 157h0M99.5 157.5h0M99.5 167h0M99.5 168h0"/><path class="mu-dots" data-d="grand_port" d="M114.5 226h0M115 228h0M117.5 225.5h0M119 225h0M128 201h0M128.5 201.5h0M128.5 202h0M129 202.5h0M139 236h0M141 213.5h0M142 215.5h0M142 232.5h0M144 215.5h0M150 235.5h0M159 227h0M169 229.5h0M169.5 230h0M170 230h0M170.5 230h0M170.5 230.5h0M171 230.5h0M171 231.5h0M171.5 230.5h0M171.5 231h0M172 230.5h0M172.5 230.5h0M173 230.5h0M173.5 230h0M173.5 230.5h0M174 230h0M175 228.5h0M176 229.5h0M179 231h0M188 214.5h0M188.5 215h0M188.5 219h0M189 215.5h0M189.5 226.5h0M190.5 218.5h0M190.5 227h0M190.5 240h0M191 217h0M191 218h0M191.5 206.5h0M191.5 217.5h0M191.5 218h0M191.5 224.5h0M191.5 238h0M192 219h0M192 237h0M192 237.5h0M192.5 218h0M192.5 218.5h0M192.5 219h0M192.5 220h0M192.5 220.5h0M192.5 221h0M192.5 221.5h0M192.5 222h0M192.5 222.5h0M192.5 237h0M193 218h0M193 218.5h0M193 219h0M193 219.5h0M193 220h0M193 220.5h0M193.5 217.5h0M193.5 218h0M193.5 218.5h0M193.5 219h0M193.5 219.5h0M193.5 221.5h0M193.5 239h0M194 217.5h0M194 218.5h0M194 219h0M194 221.5h0M194 226h0M194.5 218h0M194.5 218.5h0M194.5 219h0M194.5 219.5h0M194.5 220h0M195 219h0M195 220h0M195 220.5h0M195 224h0M195.5 219h0M197 201h0M197 235.5h0M197.5 225.5h0M198 236h0M198 236.5h0M198.5 202h0M198.5 236h0M198.5 236.5h0M198.5 237h0M200.5 234.5h0"/><path class="mu-dots" data-d="pamplemousses" d="M100 82.5h0M102 86h0M102.5 86.5h0M103 82.5h0M103 86.5h0M103.5 82.5h0M103.5 87h0M104 57.5h0M105.5 47.5h0M105.5 86.5h0M105.5 87.5h0M105.5 88h0M106 88.5h0M106.5 57h0M106.5 88h0M107 43.5h0M107 81h0M107 81.5h0M107 83.5h0M107 84h0M107 84.5h0M107 88h0M107 88.5h0M107 89h0M107.5 70h0M107.5 85h0M107.5 85.5h0M107.5 86.5h0M107.5 87h0M107.5 87.5h0M108 84h0M108 84.5h0M108 85h0M108 85.5h0M108.5 83h0M108.5 83.5h0M108.5 84h0M109 38h0M109 82h0M109 82.5h0M109 83h0M109.5 80.5h0M109.5 81h0M109.5 81.5h0M109.5 82h0M110 38h0M110 79.5h0M110 80h0M110.5 79.5h0M111 78.5h0M112 91.5h0M113 37h0M115 78h0M115.5 35.5h0M116 35.5h0M116 77.5h0M116.5 34.5h0M117 33h0M117 33.5h0M117 79.5h0M117.5 31h0M117.5 32.5h0M117.5 33.5h0M117.5 36h0M118 29h0M118 29.5h0M118 32.5h0M118 33h0M118.5 29.5h0M118.5 33h0M119 34h0M119 34.5h0M119.5 27.5h0M119.5 42h0M119.5 48h0M119.5 76.5h0M120 46.5h0M120.5 27.5h0M120.5 43h0M120.5 43.5h0M120.5 44h0M121 42h0M121 42.5h0M121 43h0M122 26h0M123 18h0M123.5 18h0M123.5 18.5h0M124 28h0M124 70.5h0M124.5 18.5h0M125 19.5h0M126.5 20h0M126.5 54h0M127 53.5h0M128 49.5h0M128.5 49h0M130.5 66h0M131 63.5h0M131 64h0M132 68h0M132 68.5h0M133 49h0M133 67h0M133 67.5h0M133 78h0M133.5 78h0M134.5 45.5h0M135 64.5h0M141.5 71h0M144 81h0M145 54.5h0M145.5 54h0"/><path class="mu-dots" data-d="riviere_du_rempart" d="M128 20.5h0M128.5 22h0M128.5 22.5h0M129 22.5h0M129.5 22.5h0M130 22h0M130.5 22h0M131 22.5h0M131.5 22.5h0M132 22.5h0M132 26.5h0M132.5 25.5h0M133 18.5h0M133 25h0M133 25.5h0M133 26h0M133.5 23.5h0M133.5 24h0M133.5 25h0M133.5 25.5h0M133.5 26h0M134 22.5h0M134 24.5h0M134.5 18h0M134.5 19h0M134.5 19.5h0M134.5 22h0M134.5 25.5h0M135 15.5h0M135 18h0M135 22h0M135.5 19.5h0M135.5 20h0M135.5 21h0M135.5 21.5h0M135.5 22h0M135.5 24.5h0M136 20h0M136 20.5h0M136 21h0M136 21.5h0M136.5 21h0M136.5 21.5h0M136.5 23.5h0M137 13h0M137 21h0M137 21.5h0M137 23.5h0M137 36.5h0M137.5 21.5h0M138.5 12h0M138.5 12.5h0M138.5 22h0M139 11h0M139 12h0M139.5 11.5h0M139.5 31.5h0M140 10h0M140 11h0M140.5 10h0M140.5 28h0M141 17.5h0M141 9h0M143.5 30h0M143.5 8h0M146 16.5h0M148.5 10.5h0M149 11h0M149.5 11h0M149.5 42h0M149.5 43.5h0M150 12h0M150 43.5h0M150.5 50h0M151 50h0M151.5 19.5h0M151.5 51h0M152 49.5h0M155 32h0M160.5 29h0M161 35h0M163 18.5h0M164.5 29.5h0M164.5 51.5h0M165 15.5h0M165.5 16h0M166 15h0M166 16h0M166.5 33.5h0M167.5 67.5h0M168 24.5h0M168 38h0M169 35h0M169.5 68h0M170 35.5h0M171 15.5h0M171.5 16.5h0M172.5 15h0M173.5 17.5h0M174 69.5h0M175 18.5h0M175.5 18.5h0M176 19.5h0M176.5 19h0M176.5 70.5h0M184.5 69.5h0M185 69.5h0M185.5 69h0M185.5 69.5h0M186 68h0M186 69h0M186.5 68.5h0M186.5 69h0M187 69h0M188.5 68h0M192 64h0M194 61.5h0M194.5 62h0M198.5 67h0"/></g>
+            <g class="mu-towns" aria-hidden="true"><text x="96.8" y="95.0">Port Louis</text><text x="134.5" y="19.0">Grand Baie</text><text x="108.5" y="172.9">Curepipe</text><text x="190.1" y="218.6">Mahébourg</text><text x="32.0" y="151.7">Flic en Flac</text><text x="199.2" y="111.2">Centre de Flacq</text></g>
+          </svg>
+        </figure>
+        <div class="mu-chart">
+          <h3 id="muBarsTitle">Businesses by district</h3>
+          <p class="mu-hint">Tap or hover a district to see it on the map.</p>
+          <ol class="mu-bars" aria-labelledby="muBarsTitle"><li><button type="button" class="mu-row" data-d="plaines_wilhems" aria-label="Plaines Wilhems: 891 businesses, 33% of the total"><span class="mu-name">Plaines Wilhems</span><span class="mu-track"><span class="mu-bar" style="width:100.0%"></span></span><span class="mu-val">891</span></button></li><li><button type="button" class="mu-row" data-d="port_louis" aria-label="Port Louis: 567 businesses, 21% of the total"><span class="mu-name">Port Louis</span><span class="mu-track"><span class="mu-bar" style="width:63.6%"></span></span><span class="mu-val">567</span></button></li><li><button type="button" class="mu-row" data-d="black_river" aria-label="Black River: 278 businesses, 10% of the total"><span class="mu-name">Black River</span><span class="mu-track"><span class="mu-bar" style="width:31.2%"></span></span><span class="mu-val">278</span></button></li><li><button type="button" class="mu-row" data-d="riviere_du_rempart" aria-label="Rivière du Rempart: 212 businesses, 8% of the total"><span class="mu-name">Rivière du Rempart</span><span class="mu-track"><span class="mu-bar" style="width:23.8%"></span></span><span class="mu-val">212</span></button></li><li><button type="button" class="mu-row" data-d="grand_port" aria-label="Grand Port: 211 businesses, 8% of the total"><span class="mu-name">Grand Port</span><span class="mu-track"><span class="mu-bar" style="width:23.7%"></span></span><span class="mu-val">211</span></button></li><li><button type="button" class="mu-row" data-d="pamplemousses" aria-label="Pamplemousses: 190 businesses, 7% of the total"><span class="mu-name">Pamplemousses</span><span class="mu-track"><span class="mu-bar" style="width:21.3%"></span></span><span class="mu-val">190</span></button></li><li><button type="button" class="mu-row" data-d="moka" aria-label="Moka: 145 businesses, 5% of the total"><span class="mu-name">Moka</span><span class="mu-track"><span class="mu-bar" style="width:16.3%"></span></span><span class="mu-val">145</span></button></li><li><button type="button" class="mu-row" data-d="flacq" aria-label="Flacq: 134 businesses, 5% of the total"><span class="mu-name">Flacq</span><span class="mu-track"><span class="mu-bar" style="width:15.0%"></span></span><span class="mu-val">134</span></button></li><li><button type="button" class="mu-row" data-d="savanne" aria-label="Savanne: 36 businesses, 1% of the total"><span class="mu-name">Savanne</span><span class="mu-track"><span class="mu-bar" style="width:4.0%"></span></span><span class="mu-val">36</span></button></li></ol>
+          <div class="mu-tip" id="muTip" role="status" aria-live="polite" hidden></div>
+          <details class="mu-table">
+            <summary>Show as table</summary>
+            <table><caption class="sr-only">Local businesses by district</caption>
+              <thead><tr><th scope="col">District</th><th scope="col" data-text="mu.businesses">Businesses</th><th scope="col" data-text="mu.share">Share</th></tr></thead>
+              <tbody><tr><th scope="row">Plaines Wilhems</th><td>891</td><td>33%</td></tr><tr><th scope="row">Port Louis</th><td>567</td><td>21%</td></tr><tr><th scope="row">Black River</th><td>278</td><td>10%</td></tr><tr><th scope="row">Rivière du Rempart</th><td>212</td><td>8%</td></tr><tr><th scope="row">Grand Port</th><td>211</td><td>8%</td></tr><tr><th scope="row">Pamplemousses</th><td>190</td><td>7%</td></tr><tr><th scope="row">Moka</th><td>145</td><td>5%</td></tr><tr><th scope="row">Flacq</th><td>134</td><td>5%</td></tr><tr><th scope="row">Savanne</th><td>36</td><td>1%</td></tr></tbody>
+              <tfoot><tr><th scope="row">Total</th><td>2,664</td><td>100%</td></tr></tfoot>
+            </table>
+          </details>
+        </div>
+        <p class="mu-source">Source: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, cleaned by BizConnect (mainland only; banks, chains and duplicates removed), December 2026.</p>
+      </div>
+    </section>
+
     <section class="sec-block" id="start">
       <div class="cta-card">
         <div class="cta-copy">
@@ -2073,5 +2168,38 @@
   <script src="bizconnect-ai-client.js"></script>
   <script src="i18n.js"></script>
   <script src="edit-text.js"></script>
+
+  <script>
+    /* Infographic: link the district bars to the dot map (hover, tap or keyboard focus) */
+    (function () {
+      var map = document.querySelector("#island .mu-map");
+      var tip = document.getElementById("muTip");
+      if (!map || !tip) return;
+      var total = 2664;
+      var rows = document.querySelectorAll("#island .mu-row");
+      var locked = null;
+      function show(row) {
+        var d = row ? row.getAttribute("data-d") : null;
+        map.classList.toggle("focus", !!d);
+        map.querySelectorAll(".mu-dots").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-d") === d); });
+        rows.forEach(function (r) { r.classList.toggle("on", r === row); });
+        if (!row) { tip.hidden = true; tip.textContent = ""; return; }
+        var name = row.querySelector(".mu-name").textContent;
+        var n = parseInt(row.querySelector(".mu-val").textContent.replace(/,/g, ""), 10);
+        tip.textContent = "";
+        var b = document.createElement("b"); b.textContent = n.toLocaleString("en-US");
+        tip.appendChild(b);
+        tip.appendChild(document.createTextNode(" " + (window.bazarT ? window.bazarT("businesses in") : "businesses in") + " " + name + " · " + Math.round(n * 100 / total) + "%"));
+        tip.hidden = false;
+      }
+      rows.forEach(function (row) {
+        row.addEventListener("pointerenter", function () { if (!locked) show(row); });
+        row.addEventListener("pointerleave", function () { if (!locked) show(null); });
+        row.addEventListener("focus", function () { if (!locked) show(row); });
+        row.addEventListener("blur", function () { if (!locked) show(null); });
+        row.addEventListener("click", function () { locked = locked === row ? null : row; show(locked); });
+      });
+    })();
+  </script>
 </body>
 </html>
