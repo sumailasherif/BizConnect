@@ -165,6 +165,44 @@
   T("This photo can't be opened here (some phones save photos as HEIC). Use \"Take photo\", or upload a JPG or PNG, for example a screenshot of the photo.", "Cette photo ne peut pas être ouverte ici (certains téléphones enregistrent en HEIC). Utilisez « Prendre une photo » ou importez un JPG ou PNG, par exemple une capture d'écran de la photo.", "Sa foto-la pa kapav ouver isi (serten telefonn sov foto an HEIC). Servi « Pran foto », ouswa met enn JPG ouswa PNG, par egzanp enn screenshot foto-la.");
   T("Reading the ID number…", "Lecture du numéro…", "Pe lir nimero-la…");
 
+  /* ───────────── Resell welcome screen + ID scan (2026-12-02) ───────────── */
+  T("Welcome to Resell,", "Bienvenue sur Resell,", "Byenveni lor Resell,");
+  T("Welcome to Resell 👋", "Bienvenue sur Resell 👋", "Byenveni lor Resell 👋");
+  T("Buy and sell second-hand items with real, verified people near you in Mauritius.", "Achetez et vendez des articles d'occasion avec de vraies personnes vérifiées près de chez vous à Maurice.", "Aste ek vann zafer segonn-min ar vre dimounn verifie pre kot ou dan Moris.");
+  T("Why use Resell", "Pourquoi utiliser Resell", "Kifer servi Resell");
+  T("Sell in minutes", "Vendez en quelques minutes", "Vann dan detrwa minit");
+  T("Snap a photo and Koudeme AI writes the title and details and suggests a fair price in Rs. Posting an ad is free.", "Prenez une photo : Koudeme AI rédige le titre et les détails et propose un prix juste en Rs. Publier une annonce est gratuit.", "Pran enn foto ek Koudeme AI ekrir tit ek detay ek propoz enn pri zis an Rs. Poste enn anons gratis.");
+  T("Reach more buyers", "Touchez plus d'acheteurs", "Zwenn plis asteter");
+  T("Share your ad to Facebook Marketplace and WhatsApp in one tap.", "Partagez votre annonce sur Facebook Marketplace et WhatsApp en un geste.", "Partaz ou anons lor Facebook Marketplace ek WhatsApp dan enn tap.");
+  T("Buy close to home", "Achetez près de chez vous", "Aste pre kot ou");
+  T("Search by town or mall and sort by what's nearest to you.", "Cherchez par ville ou centre commercial et triez par proximité.", "Rod par lavil ouswa mall ek klas par seki pli pre.");
+  T("Talk before you meet", "Discutez avant de vous rencontrer", "Koz avan zot zwenn");
+  T("Message the seller in the app to ask questions and agree on a place.", "Écrivez au vendeur dans l'app pour poser vos questions et convenir d'un lieu.", "Ekrir vander dan app pou poz kestion ek dakor lor enn plas.");
+  T("How you're protected", "Comment vous êtes protégé", "Kouma ou proteze");
+  T("Only verified members", "Uniquement des membres vérifiés", "Zis manb verifie");
+  T("Everyone passes a one-time Face Check with their ID card or passport. One document, one account.", "Chacun passe une vérification unique du visage avec sa carte d'identité ou son passeport. Un document, un compte.", "Tou dimounn pas enn verifikasion figir enn sel fwa ar zot lakart ID ouswa paspor. Enn dokiman, enn kont.");
+  T("Cash on meetup", "Paiement en espèces lors du rendez-vous", "Kas kan zot zwenn");
+  T("See and test the item before you pay. Never pay in advance or send money to a stranger.", "Voyez et testez l'article avant de payer. Ne payez jamais d'avance et n'envoyez pas d'argent à un inconnu.", "Get ek teste zafer-la avan ou pey. Zame pey davans ouswa avoy kas enn dimounn ou pa kone.");
+  T("Your ID stays private", "Votre identité reste privée", "Ou ID res prive");
+  T("Your ID photo and selfie are checked on your phone and never stored.", "Votre photo d'identité et votre selfie sont vérifiés sur votre téléphone et jamais conservés.", "Ou foto ID ek selfie verifie lor ou telefonn ek zame gard.");
+  T("Meet safely", "Rencontrez-vous en sécurité", "Zwenn an sekirite");
+  T("Meet in a busy public place, like a mall, during the day.", "Retrouvez-vous dans un lieu public fréquenté, comme un centre commercial, en journée.", "Zwenn dan enn plas piblik ki ena dimounn, kouma enn mall, pandan lazourne.");
+  T("Verify in about a minute →", "Vérifiez-vous en une minute environ →", "Verifie dan apepre enn minit →");
+  T("Sign in to continue →", "Connectez-vous pour continuer →", "Konekte pou kontinye →");
+  T("One-time check · about 1 minute · then you're in.", "Vérification unique · environ 1 minute · ensuite vous y êtes.", "Enn sel verifikasion · apepre 1 minit · apre ou ladan.");
+  T("Not now, back to shop", "Pas maintenant, retour aux boutiques", "Pa aster, retour dan laboutik");
+  T("Getting Resell ready…", "Préparation de Resell…", "Pe prepar Resell…");
+  T("Scanning for the passport number…", "Recherche du numéro de passeport…", "Pe rod nimero paspor…");
+  T("Scanning for the ID number…", "Recherche du numéro d'identité…", "Pe rod nimero ID…");
+  T("✓ Number found on your document", "✓ Numéro trouvé sur votre document", "✓ Nimero trouve lor ou dokiman");
+  T("Filled in automatically", "Rempli automatiquement", "Ranpli otomatikman");
+  T("✏️ Something wrong? Edit the number", "✏️ Une erreur ? Modifier le numéro", "✏️ Ena enn erer? Modifie nimero-la");
+  T("⌨️ I can't get a clear photo, type the number myself", "⌨️ Je n'arrive pas à faire une photo nette, je saisis le numéro", "⌨️ Mo pa resi pran enn foto kler, mo tap nimero-la mwa-mem");
+  T("This passport's machine-readable lines say a different number. If the photo is wrong, retake it.", "Les lignes lisibles par machine de ce passeport indiquent un autre numéro. Si la photo est mauvaise, reprenez-la.", "Bann lign lekter masinn sa paspor-la dir enn lot nimero. Si foto-la pa bon, repran li.");
+  T("This is too different from the number on your document. Retake the photo if it was misread.", "Trop différent du numéro sur votre document. Reprenez la photo s'il a été mal lu.", "Sa tro diferan ar nimero lor ou dokiman. Repran foto-la si li finn mal lir.");
+  T("We couldn't find the passport number. Retake the photo with the two lines at the bottom of the photo page sharp and in view.", "Nous n'avons pas trouvé le numéro de passeport. Reprenez la photo avec les deux lignes en bas de la page photo nettes et visibles.", "Nou pa finn trouv nimero paspor. Repran foto-la ar bann de lign anba paz foto kler ek vizib.");
+  T("We couldn't find the ID number. Retake the photo closer, flat, in good light and without glare.", "Nous n'avons pas trouvé le numéro d'identité. Reprenez la photo de plus près, à plat, avec une bonne lumière et sans reflet.", "Nou pa finn trouv nimero ID. Repran foto-la pli pre, plat, dan bon limier ek san refle.");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");

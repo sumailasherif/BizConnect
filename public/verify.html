@@ -66,6 +66,22 @@
     .v-checklist li { display: flex; gap: 8px; align-items: center; font-size: 0.875rem; }
     .v-checklist li::before { content: "○"; width: 18px; text-align: center; color: var(--muted); }
     .v-checklist li.done::before { content: "✓"; color: var(--lime-ink); font-weight: 800; }
+    /* Scan animation over the document photo while the number is read */
+    .v-scan { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(217,249,51,0) 0%, rgba(217,249,51,0.10) 100%); }
+    .v-scan-line { position: absolute; left: 0; right: 0; top: 4%; height: 3px; background: #d9f933; box-shadow: 0 0 16px 5px rgba(217,249,51,0.65); animation: vscan 1.6s ease-in-out infinite alternate; }
+    @keyframes vscan { from { top: 4%; } to { top: 94%; } }
+    html[data-motion="reduce"] .v-scan-line { animation: none; top: 50%; }
+    .v-scan-label { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; background: rgba(17,17,17,0.82); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .v-found { margin: 10px 0 4px; padding: 10px; border-radius: 14px; border: 1.5px solid #4d7c0f; background: #f7fee7; display: grid; gap: 8px; }
+    :root[data-theme="dark"] .v-found { border-color: #d9f933; background: rgba(217,249,51,0.07); }
+    .v-found-k { font-size: 13px; font-weight: 800; color: #1a2e05; }
+    :root[data-theme="dark"] .v-found-k { color: #d9f933; }
+    .v-found canvas { max-width: 100%; height: auto; max-height: 90px; border-radius: 10px; display: block; justify-self: start; }
+    .v-field input[readonly] { background: var(--surface-2); cursor: default; }
+    .v-field input.v-auto { border: 1.5px solid #4d7c0f; }
+    :root[data-theme="dark"] .v-field input.v-auto { border-color: #d9f933; }
+    .v-link { margin-top: 6px; min-height: 40px; padding: 0; background: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--lime-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    :root[data-theme="dark"] .v-link { color: #d9f933; }
     .v-pick { display: grid; gap: 8px; }
     @media (min-width: 480px) { .v-pick { grid-template-columns: 1fr 1fr; } }
     .v-doc { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
@@ -149,7 +165,15 @@
       </div>
       <h2 id="docTitle">Your National Identity Card</h2>
       <p id="docInstr">Lay the card flat in good light, fill the frame and avoid glare.</p>
-      <div class="v-media v-media--id"><canvas id="idCanvas" aria-label="Document photo preview"></canvas></div>
+      <div class="v-media v-media--id">
+        <canvas id="idCanvas" aria-label="Document photo preview"></canvas>
+        <div class="v-scan" id="idScan" hidden aria-hidden="true"><span class="v-scan-line"></span></div>
+        <div class="v-scan-label" id="idScanLabel" hidden aria-live="polite">Scanning for the number…</div>
+      </div>
+      <div class="v-found" id="idFound" hidden>
+        <span class="v-found-k">✓ Number found on your document</span>
+        <canvas id="idNumCrop" aria-hidden="true"></canvas>
+      </div>
       <input type="file" id="idFile" accept="image/*" capture="environment" hidden>
       <input type="file" id="idFileGallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" hidden>
       <div class="v-pick">
@@ -164,8 +188,9 @@
         </ul>
         <div class="v-field">
           <label for="nicInput" id="numLabel">National ID number (14 characters)</label>
-          <input id="nicInput" maxlength="18" autocomplete="off" spellcheck="false" inputmode="text" placeholder="e.g. A0101900123456">
+          <input id="nicInput" maxlength="18" autocomplete="off" spellcheck="false" inputmode="text" placeholder="Filled in automatically" readonly>
           <p class="v-hint">Check it matches your card. It starts with the first letter of your surname.</p>
+          <button type="button" class="v-link" id="nicEdit" hidden>✏️ Something wrong? Edit the number</button>
         </div>
         <div class="v-row">
           <button type="button" class="v-btn" id="idNext" disabled>Next: live selfie →</button>
@@ -299,7 +324,7 @@
         re.lastIndex = 0;
         while ((m = re.exec(src)) && !best) {
           var docField = m[1], cd = +digits(m[2]);
-          if (mrzCheckDigit(docField) === cd) best = { number: docField.replace(/</g, ""), nationality: m[3].replace(/</g, "") };
+          if (mrzCheckDigit(docField) === cd) best = { number: docField.replace(/</g, ""), docField: docField, nationality: m[3].replace(/</g, "") };
           re.lastIndex = m.index + 1;
         }
       });
@@ -315,6 +340,15 @@
     // which produced false matches. Common OCR swaps are repaired: a digit read in place of the
     // first letter (5→S, 0→O, 1→I, 8→B, 2→Z, 6→G, 4→A) and letters read inside the 6 digits after it.
     var FIRST_LETTER = { "5": "S", "0": "O", "1": "I", "8": "B", "2": "Z", "6": "G", "4": "A", "7": "T" };
+    function repairNic(w) {
+      if (!w || w.length !== 14) return null;
+      if (/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(w)) return w;
+      var first = /\d/.test(w[0]) ? FIRST_LETTER[w[0]] : w[0];
+      if (!first) return null;
+      var mid = w.slice(1, 7).replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/G/g, "6");
+      var fixed = first + mid + w.slice(7);
+      return /^[A-Z]\d{6}[A-Z0-9]{7}$/.test(fixed) ? fixed : null;
+    }
     function nicCandidates(text) {
       var words = String(text).toUpperCase().replace(/[^A-Z0-9\s]/g, "").split(/\s+/).filter(Boolean);
       var pieces = [];
@@ -324,14 +358,10 @@
       });
       var exact = [], repaired = [];
       pieces.forEach(function (w) {
-        if (w.length !== 14) return;
-        var c = w;
-        if (/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(c)) { if (exact.indexOf(c) < 0) exact.push(c); return; }
-        var first = /\d/.test(c[0]) ? FIRST_LETTER[c[0]] : c[0];
-        if (!first) return;
-        var mid = c.slice(1, 7).replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/G/g, "6");
-        var fixed = first + mid + c.slice(7);
-        if (/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(fixed) && repaired.indexOf(fixed) < 0) repaired.push(fixed);
+        var r = repairNic(w);
+        if (!r) return;
+        if (r === w) { if (exact.indexOf(r) < 0) exact.push(r); }
+        else if (repaired.indexOf(r) < 0) repaired.push(r);
       });
       return exact.concat(repaired.filter(function (r) { return exact.indexOf(r) < 0; }));
     }
@@ -491,11 +521,16 @@
       state.idDescriptor = null;
       state.ocrNics = [];
       if (state.nicAuto) { $("nicInput").value = ""; state.nicAuto = false; } // drop a number filled from the previous photo
+      $("nicInput").readOnly = true; $("nicInput").classList.remove("v-auto"); $("nicEdit").hidden = true; state.edited = false;
+      $("idFound").hidden = true;
       done("idTextOk", false);
       var unsupported = false;
 
       drawToCanvas(file).catch(function (err) { unsupported = true; throw err; }).then(function (canvases) {
         // The number is read in the background; only the face photo holds up the next step.
+        var base = document.createElement("canvas"); base.width = canvases.preview.width; base.height = canvases.preview.height;
+        base.getContext("2d").drawImage(canvases.preview, 0, 0);
+        state.previewBase = base; state.sharp = canvases.sharp;
         readNumber(canvases.preview, canvases.sharp);
         return loadFace().then(function () {
           return faceapi.detectSingleFace(canvases.preview, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }))
@@ -524,30 +559,122 @@
       var h = src.height - top, sc = Math.min(2, 2000 / src.width);
       c.width = Math.round(src.width * sc); c.height = Math.round(h * sc);
       c.getContext("2d").drawImage(src, 0, top, src.width, h, 0, 0, c.width, c.height);
+      c._top = top; c._sc = sc;
       return c;
     }
-    function findNumbers(text) {
-      if (docType() === "passport") { var mrz = parseMrz(text); return { mrz: mrz, list: mrz ? [mrz.number] : [] }; }
-      return { mrz: null, list: nicCandidates(text) };
+
+    /* Scan animation over the photo while the number is being read */
+    function startScan() {
+      $("idScan").hidden = false; $("idScanLabel").hidden = false;
+      $("idScanLabel").textContent = t(docType() === "passport" ? "Scanning for the passport number…" : "Scanning for the ID number…");
+      $("idFound").hidden = true;
     }
+    function stopScan() { $("idScan").hidden = true; $("idScanLabel").hidden = true; }
+
+    // OCR one canvas; word boxes come back converted to preview-canvas coordinates.
+    function ocrRead(c, toPreview) {
+      return loadOcr().then(function (w) { return w.recognize(c, {}, { text: true, blocks: true }); }).then(function (r) {
+        var words = (r.data.words || []).map(function (wd) {
+          var a = toPreview(wd.bbox.x0, wd.bbox.y0), b = toPreview(wd.bbox.x1, wd.bbox.y1);
+          return { text: String(wd.text || "").toUpperCase().replace(/[«‹]/g, "<"), box: { x0: a[0], y0: a[1], x1: b[0], y1: b[1] } };
+        });
+        return { text: r.data.text, words: words };
+      }).catch(function () { return { text: "", words: [] }; });
+    }
+    function union(a, b) { return { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }; }
+    // Where on the photo is the number?
+    function locate(words, number, mrz) {
+      // 1) the number printed on its own (easiest for people to read), e.g. "Passport No. A12345678"
+      for (var e = 0; e < words.length; e++) {
+        if (words[e].text.replace(/[^A-Z0-9]/g, "") === number) return words[e].box;
+      }
+      // 2) passport: inside a merged word or the machine-readable line, sized by character position
+      if (mrz) {
+        var key = mrz.docField;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i].text.replace(/[^A-Z0-9<]/g, ""), at = w.indexOf(key), len = key.replace(/<+$/, "").length;
+          if (at < 0) { at = w.indexOf(number); len = number.length; }
+          if (at < 0) continue;
+          var bx = words[i].box, cw = (bx.x1 - bx.x0) / Math.max(1, w.length);
+          return { x0: bx.x0 + cw * at, y0: bx.y0, x1: bx.x0 + cw * (at + len), y1: bx.y1 };
+        }
+        return null;
+      }
+      var clean = function (t) { return t.replace(/[^A-Z0-9]/g, ""); };
+      for (var j = 0; j < words.length; j++) {
+        if (repairNic(clean(words[j].text)) === number) return words[j].box;
+        if (words[j + 1] && repairNic(clean(words[j].text) + clean(words[j + 1].text)) === number) return union(words[j].box, words[j + 1].box);
+      }
+      return null;
+    }
+    function findNumbers(res) {
+      if (docType() === "passport") {
+        var mrz = parseMrz(res.text);
+        return { mrz: mrz, list: mrz ? [mrz.number] : [], box: mrz ? locate(res.words, mrz.number, mrz) : null };
+      }
+      var list = nicCandidates(res.text);
+      return { mrz: null, list: list, box: list.length ? locate(res.words, list[0], null) : null };
+    }
+    // Dim the photo except the number, frame it in lime, and show a zoomed close-up below.
+    function showNumberOnPhoto(box) {
+      var c = $("idCanvas"), base = state.previewBase, sharp = state.sharp;
+      if (!box || !base) return;
+      var padX = 4, padY = (box.y1 - box.y0) * 0.35 + 3;
+      var x = Math.max(0, box.x0 - padX), y = Math.max(0, box.y0 - padY);
+      var w = Math.min(c.width - x, box.x1 - box.x0 + padX * 2), h = Math.min(c.height - y, box.y1 - box.y0 + padY * 2);
+      var ctx = c.getContext("2d");
+      ctx.drawImage(base, 0, 0);
+      ctx.save();
+      ctx.fillStyle = "rgba(17,17,17,0.55)";
+      ctx.beginPath(); ctx.rect(0, 0, c.width, c.height); ctx.rect(x, y, w, h); ctx.fill("evenodd");
+      ctx.strokeStyle = "#d9f933"; ctx.lineWidth = Math.max(3, c.width / 260);
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
+      if (sharp) {
+        var k = sharp.width / c.width, crop = $("idNumCrop");
+        crop.width = Math.round(Math.min(900, w * k * 1.5)); crop.height = Math.round(crop.width * h / w);
+        crop.getContext("2d").drawImage(sharp, x * k, y * k, w * k, h * k, 0, 0, crop.width, crop.height);
+        $("idFound").hidden = false;
+      }
+    }
+    function lockNumber(value) {
+      var input = $("nicInput");
+      input.value = value; input.readOnly = true; input.classList.add("v-auto");
+      state.nicAuto = true; state.edited = false;
+      $("nicEdit").textContent = t("✏️ Something wrong? Edit the number");
+      $("nicEdit").hidden = false;
+    }
+    $("nicEdit").addEventListener("click", function () {
+      var input = $("nicInput");
+      input.readOnly = false; input.classList.remove("v-auto");
+      state.edited = true; $("nicEdit").hidden = true;
+      input.focus(); try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+      validateIdStep();
+    });
+
     function readNumber(canvas, sharp) {
       var attempt = state.idAttempts;
       state.ocrPending = true;
       var hint = $("nicInput").nextElementSibling;
       hint.textContent = t("Reading the ID number…");
-      var ocr = function (c) { return loadOcr().then(function (w) { return w.recognize(c); }).then(function (r) { return r.data.text; }).catch(function () { return ""; }); };
+      startScan();
+      var kPrev = canvas.width / sharp.width;
+      var same = function (x, y) { return [x, y]; };
+      var fromSharp = function (x, y) { return [x * kPrev, y * kPrev]; };
       // 1) quick pass on the preview; 2) if nothing found, a sharper pass; 3) passports: zoom on the bottom lines.
-      ocr(canvas).then(function (text) {
-        var found = findNumbers(text);
+      ocrRead(canvas, same).then(function (r1) {
+        var found = findNumbers(r1);
         if (found.list.length || attempt !== state.idAttempts) return found;
-        return ocr(sharp).then(function (t2) {
-          var f2 = findNumbers(t2);
+        return ocrRead(sharp, fromSharp).then(function (r2) {
+          var f2 = findNumbers(r2);
           if (f2.list.length || docType() !== "passport" || attempt !== state.idAttempts) return f2;
-          return ocr(bottomZoom(sharp)).then(findNumbers);
+          var z = bottomZoom(sharp);
+          return ocrRead(z, function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); }).then(findNumbers);
         });
       })
         .then(function (found) {
           if (attempt !== state.idAttempts) return; // a newer photo was taken meanwhile
+          stopScan();
           state.ocrPending = false;
           state.mrz = null;
           if (docType() === "passport") {
@@ -565,15 +692,16 @@
             state.ocrNics = found.list;
           }
           done("idTextOk", state.ocrNics.length > 0);
-          if (state.ocrNics.length && !$("nicInput").value) { $("nicInput").value = state.ocrNics[0]; state.nicAuto = true; }
-          if (!state.ocrNics.length && state.idDescriptor) {
+          if (state.ocrNics.length) {
+            lockNumber(state.ocrNics[0]);
+            showNumberOnPhoto(found.box);
+          } else {
+            // Nothing readable: ask for a clearer photo first; typing is only unlocked on request.
+            $("nicEdit").textContent = t("⌨️ I can't get a clear photo, type the number myself");
+            $("nicEdit").hidden = false;
             show($("idMsg"), docType() === "passport"
-              ? (state.idAttempts < 2
-                ? "We couldn't read the two lines at the bottom of the photo page. Type your passport number below, or retake the photo with those lines in view."
-                : "Type your passport number exactly as it appears on the photo page.")
-              : (state.idAttempts < 2
-                ? "We couldn't read the ID number. Type it below, or retake the photo."
-                : "Type the number exactly as it appears on your card."), "info");
+              ? "We couldn't find the passport number. Retake the photo with the two lines at the bottom of the photo page sharp and in view."
+              : "We couldn't find the ID number. Retake the photo closer, flat, in good light and without glare.", "info");
           }
           validateIdStep();
         });
@@ -585,16 +713,22 @@
       // Typed number must match what we read, unless the card text couldn't be read (or is still being read).
       // A passport number confirmed by its MRZ check digit is certain, so it must match exactly;
       // ID-card text is read less reliably, so one differing character is tolerated there.
+      // Passport numbers confirmed by the MRZ check digit must match exactly (retake the photo if wrong).
+      // ID-card text is read less reliably: 1 differing character is accepted, or 2 if the person edited it.
       var exact = docType() === "passport" && state.mrz;
-      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return exact ? c === nic : nearlyEqual(c, nic); });
+      var allowed = state.edited ? 2 : 1;
+      var close = function (a, b) { if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d <= allowed; };
+      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return exact ? c === nic : close(c, nic); });
       $("idNext").disabled = !state.idDescriptor || !!problem || !matchesCard;
       var hint = $("nicInput").nextElementSibling;
       var longEnough = docType() === "passport" ? nic.length >= 5 : nic.length >= 14;
       if (longEnough && problem) hint.textContent = t(ERRORS[problem]);
-      else if (longEnough && !matchesCard) hint.textContent = t("This doesn't match the number we read on your document.");
+      else if (longEnough && !matchesCard) hint.textContent = t(exact
+        ? "This passport's machine-readable lines say a different number. If the photo is wrong, retake it."
+        : "This is too different from the number on your document. Retake the photo if it was misread.");
       else if (!state.ocrPending) hint.textContent = t(numberHint());
     }
-    $("nicInput").addEventListener("input", function () { state.nicAuto = false; validateIdStep(); });
+    $("nicInput").addEventListener("input", function () { if (!this.readOnly) { state.nicAuto = false; validateIdStep(); } });
     $("idNext").addEventListener("click", function () { setStep(3); startSelfie(); });
 
     /* ---------- Step 3: live selfie ---------- */
@@ -781,6 +915,8 @@
       done("idFaceOk", false); done("idTextOk", false);
       var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
       $("idFile").value = ""; $("idFileGallery").value = ""; state.nicAuto = false;
+      $("nicInput").readOnly = true; $("nicInput").classList.remove("v-auto"); $("nicEdit").hidden = true; state.edited = false;
+      $("idFound").hidden = true; stopScan(); state.previewBase = null; state.sharp = null;
     }
 
     // Back to the ID card step with a clean slate (used after a mismatch or a failed save).
@@ -797,12 +933,14 @@
       state.ocrNics = [];
       var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height); c.width = c.height = 0;
       $("idFile").value = ""; $("idFileGallery").value = "";
+      var crop = $("idNumCrop"); crop.width = crop.height = 0; $("idFound").hidden = true;
+      state.previewBase = null; state.sharp = null;
       if (state.worker) { state.worker.terminate().catch(function () {}); state.worker = null; ocrReady = null; }
     }
 
     function submit(distance) {
       var nic = normalizeNic($("nicInput").value);
-      var idTextMatched = state.ocrNics.length > 0;
+      var idTextMatched = state.ocrNics.length > 0 && !state.edited;
       var isPassport = docType() === "passport";
       setStep(4);
       fetch("/api/verify/resell", {
