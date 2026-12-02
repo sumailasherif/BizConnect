@@ -1153,7 +1153,7 @@
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </button>
           <div class="profile-quick-rail" aria-label="Quick orders and alerts">
-            <button type="button" class="icon-btn" id="homeOrdersRailBtn" aria-label="Orders" title="Orders" onclick="openDeliveryDrawer('orders')">
+            <button type="button" class="icon-btn" id="homeOrdersRailBtn" aria-label="Orders" title="Orders" onclick="openDeliveryDrawer()">
               <span class="cnt-badge" id="homeOrdersRailBadge" style="display:none">0</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
             </button>
@@ -3035,8 +3035,37 @@
       if (ev.key === CART_STORAGE_KEY) {
         loadCartFromStorage();
         renderCart();
+      } else if (ev.key === "bazar-orders") {
+        if (ev.storageArea) {
+          loadCustomerOrders();
+        } else {
+          customerOrders = mergeOrdersWithLocal([]);
+          renderCustomerOrders();
+        }
       }
     });
+
+    function updateOrdersRailBadge(animate) {
+      var railBadge = document.getElementById("homeOrdersRailBadge");
+      var railBtn = document.getElementById("homeOrdersRailBtn");
+      var cartQty = (cart || []).reduce(function (s, it) { return s + (Number(it && it.qty) || 1); }, 0);
+      var activeOrders = (customerOrders || []).filter(function (o) {
+        return o && o.status !== "cancelled" && o.status !== "delivered" && o.status !== "completed";
+      }).length;
+      var total = cartQty + activeOrders;
+      if (railBadge) {
+        railBadge.textContent = total > 99 ? "99+" : String(total);
+        railBadge.style.display = total > 0 ? "grid" : "none";
+        if (animate && total > 0) {
+          railBadge.classList.remove("pop-anim");
+          void railBadge.offsetWidth;
+          railBadge.classList.add("pop-anim");
+        }
+      }
+      if (railBtn) {
+        railBtn.setAttribute("aria-label", total > 0 ? ("Orders (" + total + ")") : "Orders");
+      }
+    }
 
     var activeDrawerView = "cart";
     var fulfillment = "delivery";
@@ -3104,6 +3133,7 @@
         badge.textContent = String(count);
         badge.style.display = count > 0 ? "grid" : "none";
       }
+      updateOrdersRailBadge(false);
       var tabCnt = document.getElementById("drawerCartCnt");
       if (tabCnt) tabCnt.textContent = String(count);
       if (window.BazarFabMenu) window.BazarFabMenu.setBadge("cart", count);
@@ -3196,6 +3226,7 @@
       renderCart();
       var badge = document.getElementById("cartBadge");
       if (badge) { badge.classList.remove("pop-anim"); void badge.offsetWidth; badge.classList.add("pop-anim"); }
+      updateOrdersRailBadge(true);
       if (btn) {
         var orig = btn.__origLabel || btn.textContent;
         btn.__origLabel = orig;
@@ -3588,6 +3619,7 @@
       document.getElementById("coJuiceRef").value = "";
       renderCart();
       renderCustomerOrders();
+      updateOrdersRailBadge(true);
       renderNotifications();
 
       var msg = document.getElementById("orderPlacedMsg");
@@ -3602,17 +3634,81 @@
       switchDrawerView("orders");
     }
 
+    function readLocalMirroredOrders() {
+      try {
+        var raw = JSON.parse(localStorage.getItem("bazar-orders") || "[]");
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(Boolean).map(function (m) {
+          var st = m.status === "pending" ? "new" : (m.status || "new");
+          return {
+            id: m.dbId || m.id || ("local-" + (m.createdAt || "")),
+            order_no: m.id || m.order_no || "BZR",
+            shop_slug: m.shopSlug || m.shop_slug || "bazar",
+            shop_name: m.shopName || m.shop_name || "BizConnect Shop",
+            buyer_name: m.customer || m.buyer_name || "",
+            buyer_phone: m.phone || m.buyer_phone || "",
+            status: st,
+            fulfillment_method: m.fulfillment || m.fulfillment_method || "delivery",
+            delivery_tier: m.delivery_tier || "express",
+            district: m.district || "",
+            town: m.town || "",
+            street_address: m.street_address || null,
+            payment_method: m.payment === "MCB Juice" ? "mcb_juice" : (m.payment === "Card (POS)" ? "card_on_delivery" : (m.payment_method || "cash_on_delivery")),
+            total_mur: Number(m.total != null ? m.total : m.total_mur) || 0,
+            rider_info: m.rider || m.rider_info || "",
+            created_at: m.createdAt || m.created_at || new Date().toISOString(),
+            updated_at: m.updatedAt || m.updated_at || m.createdAt || new Date().toISOString(),
+            items: Array.isArray(m.items) ? m.items.map(function (it) {
+              return {
+                title_snapshot: it.title_snapshot || it.title || "Item",
+                unit_price_mur: it.unit_price_mur != null ? it.unit_price_mur : (Number(it.price) || 0),
+                qty: Number(it.qty) || 1
+              };
+            }) : []
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function mergeOrdersWithLocal(serverOrders) {
+      var seen = {};
+      var merged = [];
+      function addOrder(o) {
+        if (!o) return;
+        var k1 = o.id ? String(o.id) : "";
+        var k2 = o.order_no ? String(o.order_no) : "";
+        if ((k1 && seen[k1]) || (k2 && seen[k2])) return;
+        if (k1) seen[k1] = true;
+        if (k2) seen[k2] = true;
+        merged.push(o);
+      }
+      (Array.isArray(serverOrders) ? serverOrders : []).forEach(addOrder);
+      (Array.isArray(customerOrders) ? customerOrders : []).forEach(addOrder);
+      readLocalMirroredOrders().forEach(addOrder);
+      merged.sort(function (a, b) {
+        return (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0);
+      });
+      return merged;
+    }
+
     function loadCustomerOrders() {
+      customerOrders = mergeOrdersWithLocal([]);
+      renderCustomerOrders();
       fetch("/api/orders")
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (res && res.ok && Array.isArray(res.orders)) {
-            customerOrders = res.orders;
+            customerOrders = mergeOrdersWithLocal(res.orders);
+          } else {
+            customerOrders = mergeOrdersWithLocal([]);
           }
           renderCustomerOrders();
           renderNotifications();
         })
         .catch(function () {
+          customerOrders = mergeOrdersWithLocal([]);
           renderCustomerOrders();
           renderNotifications();
         });
@@ -3636,12 +3732,7 @@
       if (cntEl) {
         cntEl.textContent = String(activeCount);
       }
-      var railBadge = document.getElementById("homeOrdersRailBadge");
-      if (railBadge) {
-        var pendingCount = customerOrders.filter(function (o) { return o.status !== "cancelled" && o.status !== "delivered"; }).length;
-        railBadge.textContent = pendingCount > 9 ? "9+" : String(pendingCount);
-        railBadge.style.display = pendingCount > 0 ? "grid" : "none";
-      }
+      updateOrdersRailBadge(false);
       if (!listEl) return;
 
       if (!customerOrders.length) {
