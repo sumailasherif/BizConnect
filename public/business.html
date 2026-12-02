@@ -1247,22 +1247,38 @@
       font-weight: 800;
       line-height: 1;
     }
+    .partners-marquee {
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0 12px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
     .partners-track {
       display: flex;
       flex-wrap: nowrap;
+      width: max-content;
       gap: 14px;
-      overflow-x: auto;
-      padding: 4px 4px 10px;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      justify-content: flex-start;
+      padding: 4px 14px 4px 0;
+      will-change: transform;
+      animation: partnersMarquee 26s linear infinite;
     }
-    .partners-track::-webkit-scrollbar { display: none; }
-    @media (min-width: 1120px) {
-      .partners-track {
-        justify-content: center;
-      }
+    .partners-marquee:hover .partners-track,
+    .partners-marquee:focus-within .partners-track {
+      animation-play-state: paused;
+    }
+    @keyframes partnersMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    html[data-motion="reduce"] .partners-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    html[data-motion="reduce"] .partners-track {
+      animation: none;
+      transform: none;
     }
     .partner-tile {
       flex: 0 0 auto;
@@ -1870,27 +1886,51 @@
           <span class="partners-cta-dot" aria-hidden="true">+</span>
         </a>
       </div>
-      <div class="partners-track" role="list" aria-label="BizConnect partners">
-        <div class="partner-tile" role="listitem" title="NPCC Mauritius">
-          <img src="/partners/npcc.svg" alt="NPCC Mauritius" loading="lazy">
-        </div>
-        <div class="partner-tile partner-tile--dark" role="listitem" title="Grabbit Express">
-          <img src="/partners/grabbit.jpg" alt="Grabbit Express" loading="lazy">
-        </div>
-        <div class="partner-tile" role="listitem" title="SmarVe">
-          <img src="/partners/smarve.png" alt="SmarVe" loading="lazy">
-        </div>
-        <div class="partner-tile partner-tile--red" role="listitem" title="Snack Time Corner">
-          <img src="/partners/snack-time.jpg" alt="Snack Time Corner" loading="lazy">
-        </div>
-        <div class="partner-tile" role="listitem" title="CLOOVAL">
-          <img src="/partners/clooval.png" alt="CLOOVAL" loading="lazy">
-        </div>
-        <div class="partner-tile" role="listitem" title="KC Blendz">
-          <img src="/partners/kc-blendz.png" alt="KC Blendz" loading="lazy">
-        </div>
-        <div class="partner-tile partner-tile--cream" role="listitem" title="Campus Boka">
-          <img src="/partners/campus-boka.png" alt="Campus Boka" loading="lazy">
+      <div class="partners-marquee">
+        <div class="partners-track" role="list" aria-label="BizConnect partners">
+          <div class="partner-tile" role="listitem" title="NPCC Mauritius">
+            <img src="/partners/npcc.png" alt="NPCC Mauritius" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--dark" role="listitem" title="Grabbit Express">
+            <img src="/partners/grabbit.jpg" alt="Grabbit Express" loading="lazy">
+          </div>
+          <div class="partner-tile" role="listitem" title="SmarVe">
+            <img src="/partners/smarve.png" alt="SmarVe" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--red" role="listitem" title="Snack Time Corner">
+            <img src="/partners/snack-time.jpg" alt="Snack Time Corner" loading="lazy">
+          </div>
+          <div class="partner-tile" role="listitem" title="CLOOVAL">
+            <img src="/partners/clooval.png" alt="CLOOVAL" loading="lazy">
+          </div>
+          <div class="partner-tile" role="listitem" title="KC Blendz">
+            <img src="/partners/kc-blendz.png" alt="KC Blendz" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--cream" role="listitem" title="Campus Boka">
+            <img src="/partners/campus-boka.png" alt="Campus Boka" loading="lazy">
+          </div>
+          <!-- Seamless loop duplicate -->
+          <div class="partner-tile" aria-hidden="true" title="NPCC Mauritius">
+            <img src="/partners/npcc.png" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--dark" aria-hidden="true" title="Grabbit Express">
+            <img src="/partners/grabbit.jpg" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile" aria-hidden="true" title="SmarVe">
+            <img src="/partners/smarve.png" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--red" aria-hidden="true" title="Snack Time Corner">
+            <img src="/partners/snack-time.jpg" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile" aria-hidden="true" title="CLOOVAL">
+            <img src="/partners/clooval.png" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile" aria-hidden="true" title="KC Blendz">
+            <img src="/partners/kc-blendz.png" alt="" loading="lazy">
+          </div>
+          <div class="partner-tile partner-tile--cream" aria-hidden="true" title="Campus Boka">
+            <img src="/partners/campus-boka.png" alt="" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
