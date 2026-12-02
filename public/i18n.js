@@ -77,7 +77,7 @@
   T("Fresh cakes today 🎂", "Gâteaux frais aujourd'hui 🎂", "Gato fre zordi 🎂");
   T("Rs 450 · Order on WhatsApp", "Rs 450 · Commandez sur WhatsApp", "Rs 450 · Komann lor WhatsApp");
   T("Post once, everywhere", "Publiez une fois, partout", "Poste enn fwa, partou");
-  T("Write one post (or let Koudeme AI write it) and share the same price and photo to Facebook, WhatsApp, Instagram and TikTok.", "Écrivez une publication (ou laissez Koudeme AI l'écrire) et partagez le même prix et la même photo sur Facebook, WhatsApp, Instagram et TikTok.", "Ekrir enn post (ouswa les Koudeme AI ekrir li) ek partaz mem pri ek mem foto lor Facebook, WhatsApp, Instagram ek TikTok.");
+  T("Write one post (or let Koudeme AI write it) and share the same price and photo to Facebook, WhatsApp and Instagram.", "Écrivez une publication (ou laissez Koudeme AI l'écrire) et partagez le même prix et la même photo sur Facebook, WhatsApp et Instagram.", "Ekrir enn post (ouswa les Koudeme AI ekrir li) ek partaz mem pri ek mem foto lor Facebook, WhatsApp ek Instagram.");
   T("Every Mauritian business, one simple app. Find real local shops, or run yours with orders, stock and profit in Rs.", "Chaque entreprise mauricienne, une seule app simple. Trouvez de vrais commerces locaux, ou gérez le vôtre : commandes, stock et bénéfice en Rs.", "Tou bisnis morisien, enn sel app sinp. Trouv vre laboutik lokal, ouswa gere pou ou ar komann, stok ek profi an Rs.");
   T("Open a free shop", "Ouvrir une boutique gratuite", "Ouver enn laboutik gratis");
   T("Explore shops", "Explorer les boutiques", "Explor laboutik");

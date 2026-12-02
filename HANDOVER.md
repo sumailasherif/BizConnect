@@ -68,6 +68,7 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **TikTok removed from the landing page (`public/business.html`, `public/i18n.js`) (2026-12-02)**: the "Post once, everywhere" box now shows Facebook, WhatsApp and Instagram only (icon, `.fx-net.tt` style and copy, EN/FR/Kreol), and the TikTok footer social link is gone. **Open item**: footer social links still point to the generic facebook.com / instagram.com / linkedin.com home pages and a placeholder WhatsApp number (`wa.me/23050000000`); replace them with BizConnect's real accounts or remove them.
 - **Lemon App Icon (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, all `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
   - Installed-app icons switched from Obsidian Black to **Electric Lemon `#D9F933`** so the app stands out on the home screen: black "Biz Connect." lettering, the map-pin `o` and the dot in **white with a black outline** (white alone vanishes on lemon). Recoloured from the existing logo pixels, so shapes are unchanged.
   - `maskable-192/512` + `apple-touch-icon`: full-bleed lemon. `icon-192/512`, `icon.svg`, `favicon-32`, `favicon.ico`: rounded lemon tile with a thin black border.
