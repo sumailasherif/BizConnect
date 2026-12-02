@@ -58,6 +58,17 @@
       transition: border-color 160ms ease;
     }
     .v-oval.good { border-color: var(--lime); border-style: solid; }
+    /* Face matched: the oval becomes a lemon circle with a tick */
+    .v-oval.matched {
+      inset: auto; left: 50%; top: 46%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      border: 4px solid #111; border-radius: 50%; background: #d9f933;
+      box-shadow: 0 0 0 8px rgba(217, 249, 51, 0.35), 0 0 40px rgba(217, 249, 51, 0.6);
+      display: grid; place-items: center; animation: vMatchPop .5s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+    .v-oval.matched::after { content: "✓"; font: 900 clamp(48px, 18vw, 84px)/1 Inter, system-ui, sans-serif; color: #111; text-shadow: 0 2px 0 rgba(255,255,255,.5); }
+    @keyframes vMatchPop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+    html[data-motion="reduce"] .v-oval.matched { animation: none; }
+    .v-code { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); font-family: var(--font-mono, monospace); }
     .v-prompt {
       position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 12px;
       background: rgba(17,17,17,0.78); color: #fff; font-weight: 700; font-size: 0.9375rem; text-align: center;
@@ -283,7 +294,8 @@
       verifyNotSetUp: "Verification isn't switched on yet on this site. Please try again later.",
       tooManyRequests: "Too many attempts. Please wait a few minutes and try again.",
       badOrigin: "Please open this page directly on BizConnect and try again.",
-      saveFailed: "We couldn't save your verification. Please try again."
+      saveFailed: "We couldn't save your verification. Please try again.",
+      serverError: "Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizconnect.mu with the code below."
     };
     function t(s) { return window.bazarT ? window.bazarT(s) : s; }
     function show(el, text, kind) { el.textContent = t(text); el.className = "v-msg " + (kind || "err"); el.hidden = false; }
@@ -506,7 +518,17 @@
           location.replace("/auth?next=" + encodeURIComponent("/verify?next=" + encodeURIComponent(next)));
           return;
         }
-        if (!me.resellVerified) preload();
+        if (!me.resellVerified) {
+          preload();
+          // Make sure the server can save a verification before the person scans anything.
+          fetch("/api/verify/resell", { credentials: "same-origin", cache: "no-store" }).then(function (r) {
+            return r.text().then(function (b) { var j; try { j = JSON.parse(b); } catch (e) { j = { ok: false, error: "serverError", detail: "http-" + r.status }; } j.status = r.status; return j; });
+          }).then(function (j) {
+            if (j.ok || j.error === "signInFirst") return;
+            show($("vGlobalMsg"), (ERRORS[j.error] || ERRORS.serverError) + " " + t("Error code:") + " " + j.error + (j.detail ? "-" + j.detail : "") + " (" + j.status + ")");
+            $("vStart").disabled = true; $("vConsent").disabled = true;
+          }).catch(function () {});
+        }
         if (me.resellVerified) {
           $("verifiedWhen").textContent = t("Verified on") + " " + new Date(me.resellVerifiedAt).toLocaleDateString() + ".";
           $("verifiedGo").href = next;
@@ -834,7 +856,7 @@
       else if (!state.ocrPending) hint.textContent = t(numberHint());
     }
     $("nicInput").addEventListener("input", function () { if (!this.readOnly) { state.nicAuto = false; validateIdStep(); } });
-    $("idNext").addEventListener("click", function () { setStep(3); startSelfie(); });
+    $("idNext").addEventListener("click", function () { unlockSound(); setStep(3); startSelfie(); });
 
     /* ---------- Step 3: live selfie ---------- */
     function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
@@ -947,7 +969,8 @@
           stopCamera();
           if (median <= MATCH_MAX_DISTANCE) {
             done("lvMatch", true);
-            prompt.textContent = t("All checks passed ✓");
+            $("selfieOval").classList.add("matched");
+            prompt.textContent = t("Face matched ✓ Saving…");
             submit(median);
           } else {
             state.matchFails = (state.matchFails || 0) + 1;
@@ -962,7 +985,7 @@
         });
       }
     }
-    $("selfieRestart").addEventListener("click", startSelfie);
+    $("selfieRestart").addEventListener("click", function () { unlockSound(); $("selfieOval").classList.remove("matched"); startSelfie(); });
     $("selfieBackToCard").addEventListener("click", function () { stopCamera(); goToCardStep(); });
 
     /* ---------- Document choice: Mauritian ID card or passport ---------- */
@@ -1015,6 +1038,53 @@
       setStep(2);
     }
 
+    /* ---------- "Verified" sound: chime + spoken word in the app language ---------- */
+    var audio = { ctx: null, primed: false };
+    function appLang() {
+      var l = ""; try { l = localStorage.getItem("bazar-lang") || ""; } catch (e) {}
+      l = l || document.documentElement.lang || "en";
+      return l === "fr" || l === "mfe" ? l : "en";
+    }
+    // Phones only allow sound after a tap: call this from the "Next: live selfie" tap.
+    function unlockSound() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !audio.ctx) audio.ctx = new AC();
+        if (audio.ctx && audio.ctx.state === "suspended") audio.ctx.resume();
+        if (window.speechSynthesis && !audio.primed) {
+          var u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); audio.primed = true;
+        }
+      } catch (e) {}
+    }
+    function chime() {
+      var c = audio.ctx; if (!c) return;
+      try {
+        [[659.25, 0], [987.77, 0.14]].forEach(function (n) {
+          var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + n[1];
+          o.type = "sine"; o.frequency.value = n[0];
+          g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+          o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.5);
+        });
+      } catch (e) {}
+    }
+    function sayVerified() {
+      if (!window.speechSynthesis) return;
+      var lang = appLang();
+      // Kreol Morisien has no phone voice: a French voice reads the Kreol word naturally.
+      var text = { en: "Verified", fr: "Vérifié", mfe: "Verifie" }[lang];
+      var want = lang === "en" ? "en" : "fr";
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = want === "en" ? "en-GB" : "fr-FR"; u.rate = 0.95; u.pitch = 1.05;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var v = voices.filter(function (x) { return (x.lang || "").toLowerCase().indexOf(want) === 0; })[0];
+        if (v) u.voice = v;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function celebrateVerified() { chime(); setTimeout(sayVerified, 450); }
+
     /* ---------- Step 4: save ---------- */
     function clearSensitive() {
       stopCamera();
@@ -1031,7 +1101,6 @@
       var nic = normalizeNic($("nicInput").value);
       var idTextMatched = state.ocrNics.length > 0 && !state.edited;
       var isPassport = docType() === "passport";
-      setStep(4);
       fetch("/api/verify/resell", {
         method: "POST",
         credentials: "same-origin",
@@ -1044,24 +1113,41 @@
           checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched,
                     mrzValid: isPassport ? Boolean(state.mrz) : undefined }
         })
-      }).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); }).then(function (res) {
+      }).then(function (r) {
+        // Always get a result we can show, even if the server answered with an error page instead of JSON.
+        return r.text().then(function (body) {
+          var j; try { j = JSON.parse(body); } catch (e) { j = { ok: false, error: "serverError", detail: "http-" + r.status }; }
+          j.status = r.status; return j;
+        });
+      }).then(function (res) {
         $("nicInput").value = "";
         clearSensitive();
         if (res.ok) {
+          celebrateVerified();
+          $("selfiePrompt").textContent = t("Verified ✓");
+          setTimeout(function () { setStep(4); }, 1600);
           $("doneTitle").textContent = t("✓ You're verified");
           $("doneText").textContent = t("Your photos were never uploaded and have been cleared from this page. Welcome to Resell!");
           $("doneGo").href = next;
           $("doneGo").hidden = false;
           try { sessionStorage.setItem("bazar-resell-verified", "1"); } catch (e) {}
         } else {
+          setStep(4);
+          $("selfieOval").classList.remove("matched");
           $("doneTitle").textContent = t("Not verified");
           $("doneText").textContent = t(ERRORS[res.error] || "Something went wrong. Please try again.");
+          // A short code helps support find the exact cause.
+          var code = document.createElement("span"); code.className = "v-code";
+          code.textContent = t("Error code:") + " " + (res.error || "unknown") + (res.detail ? "-" + res.detail : "") + " (" + (res.status || "?") + ")";
+          $("doneText").appendChild(code);
           $("doneRetry").hidden = false;
           $("doneHelp").hidden = false;
           if (res.error === "signInFirst") location.replace("/auth?next=" + encodeURIComponent("/verify?next=" + encodeURIComponent(next)));
         }
       }).catch(function () {
         clearSensitive();
+        setStep(4);
+        $("selfieOval").classList.remove("matched");
         $("doneTitle").textContent = t("Not verified");
         $("doneText").textContent = t("You seem to be offline. Connect to the internet and start again.");
         $("doneRetry").hidden = false;

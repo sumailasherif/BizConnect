@@ -209,6 +209,15 @@
   T("Which number is on your passport? Some letters and numbers look alike (like G and 6).", "Quel numéro figure sur votre passeport ? Certaines lettres et certains chiffres se ressemblent (comme G et 6).", "Ki nimero ki lor ou paspor? Serten let ek sif resanble (kouma G ek 6).");
   T("That doesn't match your passport's machine-readable lines. You can only swap look-alike characters (like G and 6, or B and 8); otherwise retake the photo.", "Cela ne correspond pas aux lignes lisibles par machine de votre passeport. Vous ne pouvez changer que des caractères qui se ressemblent (comme G et 6, ou B et 8) ; sinon, reprenez la photo.", "Sa pa koresponn ar bann lign lekter masinn ou paspor. Ou kapav sanz zis bann karakter ki resanble (kouma G ek 6, ouswa B ek 8); sinon repran foto-la.");
 
+  /* ───────────── /verify save + celebration (2026-12-02) ───────────── */
+  T("Face matched ✓ Saving…", "Visage reconnu ✓ Enregistrement…", "Figir koresponn ✓ Pe sov…");
+  T("Verified ✓", "Vérifié ✓", "Verifie ✓");
+  T("✓ You're verified", "✓ Vous êtes vérifié", "✓ Ou finn verifie");
+  T("Your photos were never uploaded and have been cleared from this page. Welcome to Resell!", "Vos photos n'ont jamais été envoyées et ont été effacées de cette page. Bienvenue sur Resell !", "Ou bann foto zame finn avoye ek inn efase lor sa paz-la. Byenveni lor Resell!");
+  T("Not verified", "Non vérifié", "Pa verifie");
+  T("Error code:", "Code d'erreur :", "Kod erer:");
+  T("Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizconnect.mu with the code below.", "La vérification ne peut pas être enregistrée pour le moment à cause d'un problème de notre côté. Réessayez plus tard ou écrivez à admin@bizconnect.mu avec le code ci-dessous.", "Verifikasion-la pa kapav sove aster akoz enn problem kot nou. Reesey pli tar, ouswa ekrir admin@bizconnect.mu ar kod anba.");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");

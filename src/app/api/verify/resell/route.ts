@@ -50,6 +50,9 @@ const bodySchema = z.object({
 function docFingerprint(docType: DocType, country: string, number: string): string {
   const env = getServerEnv();
   const key = env.VERIFY_HASH_SECRET || env.SUPABASE_SECRET_KEY;
+  if (env.VERIFY_HASH_SECRET && env.VERIFY_HASH_SECRET.length < 16) {
+    console.warn("[verify/resell] VERIFY_HASH_SECRET is shorter than 16 characters; use a longer random value.");
+  }
   const input = docType === "nic" ? `bizconnect-nic-v1:${number}` : `bizconnect-passport-v1:${country}:${number}`;
   return createHmac("sha256", key).update(input).digest("hex");
 }
@@ -60,12 +63,19 @@ export async function GET() {
   const user = await getUser();
   if (!user) return fail(401, "signInFirst");
 
-  const { data, error } = await createAdminClient()
-    .from("profiles")
-    .select("resell_verified_at")
-    .eq("id", user.id)
-    .maybeSingle();
-  if (error) return fail(503, "verifyNotSetUp");
+  let data: unknown = null;
+  try {
+    getServerEnv(); // throws if the server's secret settings are missing
+    const res = await createAdminClient().from("profiles").select("resell_verified_at, resell_nic_hash").eq("id", user.id).maybeSingle();
+    if (res.error) {
+      console.error("[verify/resell] GET failed", res.error.code, res.error.message);
+      return fail(503, "verifyNotSetUp", { detail: res.error.code || "db" });
+    }
+    data = res.data;
+  } catch (err) {
+    console.error("[verify/resell] GET crashed", err instanceof Error ? err.message : err);
+    return fail(500, "serverError", { detail: "config" });
+  }
   const verifiedAt = (data as { resell_verified_at: string | null } | null)?.resell_verified_at ?? null;
   return ok({ verified: Boolean(verifiedAt), verifiedAt });
 }
@@ -93,20 +103,32 @@ export async function POST(request: Request) {
   if (!doc.ok) return fail(400, doc.error);
 
   const verifiedAt = new Date().toISOString();
-  const { error } = await createAdminClient()
-    .from("profiles")
-    .upsert(
-      { id: user.id, resell_verified_at: verifiedAt, resell_nic_hash: docFingerprint(doc.docType, doc.country, doc.number) },
-      { onConflict: "id" },
-    );
+  let fingerprint: string;
+  let admin: ReturnType<typeof createAdminClient>;
+  try {
+    fingerprint = docFingerprint(doc.docType, doc.country, doc.number);
+    admin = createAdminClient();
+  } catch (err) {
+    // Missing/invalid server settings (e.g. SUPABASE_SECRET_KEY): answer in JSON instead of crashing.
+    console.error("[verify/resell] server settings problem", err instanceof Error ? err.message : err);
+    return fail(500, "serverError", { detail: "config" });
+  }
+
+  // Update the existing profile row; create it only if this account has none yet.
+  const row = { resell_verified_at: verifiedAt, resell_nic_hash: fingerprint };
+  let { data: updated, error } = await admin.from("profiles").update(row).eq("id", user.id).select("id");
+  if (!error && (!updated || updated.length === 0)) {
+    ({ error } = await admin.from("profiles").insert({ id: user.id, ...row }));
+    updated = error ? updated : [{ id: user.id }];
+  }
 
   if (error) {
     // 23505 = unique violation: this ID card / passport already verified a different account.
     if (error.code === "23505") return fail(409, "idInUse");
-    // 42703 = column missing: the migration has not been run yet.
-    if (error.code === "42703" || error.code === "PGRST204") return fail(503, "verifyNotSetUp");
-    console.error("[verify/resell] save failed", error.code);
-    return fail(500, "saveFailed");
+    // 42703 / PGRST204 = column missing: the migration has not been run yet.
+    if (error.code === "42703" || error.code === "PGRST204") return fail(503, "verifyNotSetUp", { detail: error.code });
+    console.error("[verify/resell] save failed", error.code, error.message);
+    return fail(500, "saveFailed", { detail: error.code || "db" });
   }
 
   return ok({ verified: true, verifiedAt });
