@@ -68,6 +68,13 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Landing CTA & Footer Mobile Pass (`public/business.html`, `public/photos/cta-owner-iphone18-{720,1200}.webp`) (2026-12-02)**:
+  - Reviewed the CTA owner photo + 4-column footer commit at 360px / 390px / 1280px: no sideways scroll, CTA works well on phones.
+  - CTA photo now served via `<picture>` WebP (`720w` 24 KB / `1200w` 47 KB) with the original 663 KB JPEG as fallback only.
+  - Footer on phones & tablets (`max-width: 959px`, placed after the base footer CSS so it wins): Marketplace and For Merchants link columns side by side, every link/button/chip ≥ 40px tall (were 19–30px). Footer height on a 390px phone 1,133px → 1,000px.
+  - Removed the "All systems live · Mauritius (MUT)" pill (not backed by any status check; conflicts with the no-fake-proof rule).
+  - Island hub chips now open the map at that place (`map.html?lat=…&lng=…&label=…`, coordinates from `public/osm-hubs.json`). "Tamarin" (not in our hub data) became **Black River** → Ruisseau Créole. Could not be tested here (map library/tiles blocked in the build sandbox).
+  - **Rule going forward**: check every UI change at 360px and 390px as well as laptop before shipping.
 - **Resell `/verify` Welcome Step Readability (`public/verify.html`) (2026-12-02)**:
   - Fixed bold phrases inside the privacy promise breaking onto their own lines (`.v-promise b` was `display:block`; now only the title `.v-promise > b`).
   - Privacy promise is a clear trust box (light: `#f7fee7` + dark-green left border; dark: translucent lime + lime title); links inside `.v-wrap` are underlined `--lime-ink`; disabled buttons are neutral grey with readable text instead of 45% faded lime; consent checkbox is lime in dark mode.
