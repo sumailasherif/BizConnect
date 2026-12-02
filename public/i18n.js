@@ -115,6 +115,23 @@
   T("#mu.share", "Part", "Par");
   T("Total", "Total", "Total");
 
+  /* ───────────── /verify prompts & tips (2026-12-02) ───────────── */
+  T("Tip: hold the phone at arm's length, face a window or a light, and keep only your face in view.", "Astuce : tenez le téléphone à bout de bras, face à une fenêtre ou une lumière, avec seulement votre visage dans le cadre.", "Konsey: tini telefonn lwin ar ou lebra, get vers enn lafnet ouswa enn limier, ek gard zis ou figir dan kad.");
+  T("Tip: close your eyes fully for about one second, then open them. If you wear glasses, try taking them off.", "Astuce : fermez complètement les yeux environ une seconde, puis ouvrez-les. Si vous portez des lunettes, essayez de les enlever.", "Konsey: ferm ou lizie net pandan enn segonn, apre ouver zot. Si ou met linet, esey tir zot.");
+  T("Tip: turn your head slowly like saying \"no\", far enough to see the side of your face, while keeping it inside the oval.", "Astuce : tournez lentement la tête comme pour dire « non », assez pour voir le côté de votre visage, en restant dans l'ovale.", "Konsey: tourn ou latet dousman kouma pou dir « non », ase pou trouv bor ou figir, me res dan oval-la.");
+  T("Retake the ID card photo", "Reprendre la photo de la carte", "Repran foto lakart ID");
+  T("Try the selfie again", "Refaire le selfie", "Refer selfie-la");
+  T("Start again", "Recommencer", "Rekoumanse");
+  T("Camera off", "Caméra éteinte", "Kamera tegn");
+  T("Getting the checks ready…", "Préparation des vérifications…", "Pe prepar bann verifikasion…");
+  T("Put your face inside the oval.", "Placez votre visage dans l'ovale.", "Met ou figir dan oval-la.");
+  T("Close your eyes for a moment, then open them", "Fermez les yeux un instant, puis ouvrez-les", "Ferm ou lizie enn ti moman, apre ouver zot");
+  T("Now open your eyes", "Ouvrez maintenant les yeux", "Aster ouver ou lizie");
+  T("Turn your head slowly to one side", "Tournez lentement la tête d'un côté", "Tourn ou latet dousman enn kote");
+  T("Now turn slowly the other way", "Tournez maintenant lentement de l'autre côté", "Aster tourn dousman lot kote");
+  T("Look straight at the camera", "Regardez droit vers la caméra", "Get drwat dan kamera");
+  T("All checks passed ✓", "Toutes les vérifications sont réussies ✓", "Tou verifikasion inn pase ✓");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
