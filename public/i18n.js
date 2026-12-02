@@ -166,6 +166,10 @@
   T("Reading the ID number…", "Lecture du numéro…", "Pe lir nimero-la…");
 
   /* ───────────── Resell welcome screen + ID scan (2026-12-02) ───────────── */
+  T("Welcome to", "Bienvenue sur", "Byenveni lor");
+  T("Welcome,", "Bienvenue,", "Byenveni,");
+  T("Connection issue", "Problème de connexion", "Problem koneksion");
+  T("Verified members only · Cash on meetup · ID stays private", "Membres vérifiés uniquement · Paiement en main propre · Pièce d'identité privée", "Manb verifie selman · Kas lor rankont · ID reste prive");
   T("Welcome to Resell,", "Bienvenue sur Resell,", "Byenveni lor Resell,");
   T("Welcome to Resell 👋", "Bienvenue sur Resell 👋", "Byenveni lor Resell 👋");
   T("Buy and sell second-hand items with real, verified people near you in Mauritius.", "Achetez et vendez des articles d'occasion avec de vraies personnes vérifiées près de chez vous à Maurice.", "Aste ek vann zafer segonn-min ar vre dimounn verifie pre kot ou dan Moris.");
