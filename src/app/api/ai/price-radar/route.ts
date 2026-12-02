@@ -245,7 +245,7 @@ export async function POST(request: NextRequest) {
   // 3. Catalogue Health & Data Quality Score
   const issues: Array<{ productId: string | number; name: string; issue: string; fixLabel: string }> = [];
   let checksPassed = 0;
-  let totalChecks = Math.max(1, products.length * 3);
+  const totalChecks = Math.max(1, products.length * 3);
 
   products.forEach((p) => {
     const pid = p.id ?? p.name;
