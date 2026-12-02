@@ -68,6 +68,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Our Proud Partners Strip & Rounded-Top Dark Footer (`public/business.html`, `public/partners/*`) (2026-12-03)**:
+  - Added `#partners` ("Our proud partners" + "Become a partner +" pill) above the landing footer with a responsive horizontal strip of 7 partner logo tiles (`public/partners/npcc.svg`, `grabbit.jpg`, `smarve.png`, `snack-time.jpg`, `clooval.png`, `kc-blendz.png`, `campus-boka.png`).
+  - Redesigned `.clean-footer` into a rounded-top dark card (`#141612`, `border-radius: 32px`) with a straddling Electric Lemon map-pin emblem, centered `BizConnect.` wordmark + dual pill CTAs (`Explore shops`, `Open a free shop`), Contact & 2-column Quick links, language switcher, and legal/copyright bar.
 - **`/verify` photo upload & ID-number reading fixes (`public/verify.html`, `public/i18n.js`) (2026-12-02)**:
   - Reproduced with a production build and realistic 12 MP phone photos (EXIF-rotated, tilted, blurred, document filling ~55% of the frame): OCR read the ID card number as `50101900123456` (S→5), and the old finder rejected it and then matched a wrong 14-character run across *all the text glued together*, pre-filling `N5010190012345`. The finder now checks each word and neighbouring-word pairs only, repairs a digit read in place of the first letter (5→S, 0→O, 1→I, 8→B, 2→Z, 6→G, 4→A, 7→T) and letters inside the 6 digits after it; exact matches rank first.
   - OCR now runs a quick pass on the 1024px preview, then (only if nothing is found) a sharper 1800px pass, and for passports a 2× zoom on the bottom 45% where the MRZ lines are.

@@ -1195,286 +1195,321 @@
       font-weight: 800;
     }
 
-    /* ───── 8. RICH LIGHTWEIGHT LANDING FOOTER (4-Column Structured + Mauritius Hubs + Trust + Legal) ───── */
-    .clean-footer {
-      margin-top: 40px;
-      background: #f7f8f5;
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      border-radius: 28px;
-      padding: 36px 32px 24px;
-      box-shadow: 0 10px 30px rgba(17, 17, 17, 0.03);
+    /* ───── 8. OUR PROUD PARTNERS + ROUNDED-TOP DARK FOOTER ───── */
+    .partners-band {
+      margin-top: 44px;
+      padding: 36px 0 46px;
+      text-align: center;
     }
-    :root[data-theme="dark"] .clean-footer {
-      background: #181c15;
-      border-color: var(--line);
-    }
-    .foot-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-    }
-    @media (min-width: 640px) {
-      .foot-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 960px) {
-      .foot-grid {
-        grid-template-columns: 1.55fr 0.9fr 0.95fr 1.15fr;
-        gap: 32px;
-      }
-    }
-    .foot-brand {
+    .partners-head {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
+      margin-bottom: 24px;
+    }
+    .partners-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--black);
+    }
+    .partners-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 5px 8px 5px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--black);
+      box-shadow: 0 4px 12px rgba(17, 17, 17, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .partners-cta-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--black);
+    }
+    .partners-cta-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #111111;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .partners-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 4px 10px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+    }
+    .partners-track::-webkit-scrollbar { display: none; }
+    @media (min-width: 1120px) {
+      .partners-track {
+        justify-content: center;
+      }
+    }
+    .partner-tile {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      width: 144px;
+      height: 98px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+    }
+    .partner-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.1);
+    }
+    .partner-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .partner-tile--dark { background: #0b0e09; border-color: rgba(217, 249, 51, 0.22); }
+    .partner-tile--red { background: linear-gradient(160deg, #b81509 0%, #6f0903 100%); border-color: rgba(184, 21, 9, 0.3); }
+    .partner-tile--cream { background: #fbf0d9; border-color: rgba(180, 140, 80, 0.22); }
+
+    /* Rounded-top dark footer card with straddling brand emblem */
+    .clean-footer {
+      position: relative;
+      margin-top: 26px;
+      background: #141612;
+      color: #f3f4f6;
+      border-radius: 32px;
+      padding: 48px 32px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 48px rgba(14, 14, 12, 0.22);
+    }
+    .foot-emblem {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--lime);
+      color: #111111;
+      border: 3px solid var(--cream);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.22);
+    }
+    .foot-center-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .foot-center-hero .logo img {
+      content: url("/icons/bizconnect-logo-dark.png");
+      height: 36px;
+      width: auto;
     }
     .foot-tagline {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--black-2);
-      max-width: 38ch;
+      line-height: 1.5;
+      color: #c7cad1;
+      max-width: 44ch;
     }
-    .foot-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.09);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--black);
-    }
-    :root[data-theme="dark"] .foot-status {
-      background: #22271e;
-      border-color: var(--line);
-    }
-    .foot-status i {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #65a30d;
-      display: inline-block;
-      box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.22);
-    }
-    .foot-trust-pills {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .foot-hero-ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
     }
-    .foot-pill {
+    .foot-cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 8px 6px 18px;
       border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--black-2);
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.16s ease;
     }
-    :root[data-theme="dark"] .foot-pill {
-      background: #22271e;
-      border-color: var(--line);
+    .foot-cta-btn:hover { transform: translateY(-1px); }
+    .foot-cta-btn--lime {
+      background: var(--lime);
+      color: #111111 !important;
+    }
+    .foot-cta-btn--dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .foot-cta-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .foot-cta-btn--lime .foot-cta-ico { background: #111111; color: var(--lime); }
+    .foot-cta-btn--dark .foot-cta-ico { background: var(--lime); color: #111111; }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding: 26px 0 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    @media (min-width: 820px) {
+      .foot-grid {
+        grid-template-columns: 1.1fr 1.3fr;
+        gap: 36px;
+        align-items: start;
+      }
     }
     .foot-col h3 {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 13px;
+      color: var(--lime);
+      margin: 0 0 12px;
     }
-    .foot-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .foot-contact-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
+      font-size: 13px;
+      color: #d1d5db;
     }
-    .foot-col a {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--black);
+    .foot-contact {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-    .foot-col a:hover {
-      color: var(--lime-ink);
-      text-decoration: underline;
-    }
-    :root[data-theme="dark"] .foot-col a:hover {
-      color: var(--lime);
-    }
-    .foot-hub-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .foot-hub-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.08);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--black);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .foot-hub-tag:hover {
-      background: var(--lime);
-      border-color: #c2e325;
-      color: #0e0e0c;
-      text-decoration: none !important;
-    }
-    :root[data-theme="dark"] .foot-hub-tag {
-      background: #22271e;
-      border-color: var(--line);
-      color: var(--black);
-    }
-    .foot-slogan {
-      margin: 2px 0 12px;
+      min-height: 40px;
       font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--black);
-    }
-    .foot-slogan em {
-      font-style: normal;
-      background: var(--lime);
-      color: #0e0e0c;
-      padding: 1px 7px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-    .foot-contact { display: inline-flex; align-items: center; min-height: 40px; font-size: 13.5px; font-weight: 700; color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
-    .foot-contact:hover { color: var(--lime-ink); }
-    .foot-socials {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .foot-social-link {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.1);
-      color: var(--black);
-      display: inline-grid;
-      place-items: center;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-    .foot-social-link:hover {
-      background: var(--lime);
-      border-color: #c2e325;
-      color: #0e0e0c;
-      transform: translateY(-2px);
-      text-decoration: none !important;
-    }
-    .foot-social-link svg {
-      width: 17px;
-      height: 17px;
-      display: block;
-    }
-    :root[data-theme="dark"] .foot-social-link {
-      background: #22271e;
-      border-color: var(--line);
-      color: var(--black);
-    }
-    .foot-langs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-    .foot-lang-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: transparent;
-      border: 1px solid rgba(17, 17, 17, 0.14);
-      font-size: 11.5px;
       font-weight: 700;
-      color: var(--black-2);
-      cursor: pointer;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .foot-lang-btn:hover {
-      background: var(--lime);
-      border-color: #c2e325;
-      color: #0e0e0c;
+    .foot-contact:hover { color: var(--lime); }
+    .foot-quick-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 20px;
     }
-    :root[data-theme="dark"] .foot-lang-btn {
-      border-color: var(--line);
+    .foot-quick-cols a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f3f4f6;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
     }
+    .foot-quick-cols a:hover { color: var(--lime); text-decoration: underline; }
+
     .foot-bottom {
       padding-top: 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: #9ca3af;
       font-weight: 600;
+    }
+    .foot-langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .foot-lang-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      color: #f3f4f6;
+      cursor: pointer;
+    }
+    .foot-lang-btn:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #111111;
     }
     .foot-legal {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 6px 12px;
     }
     .foot-legal-btn {
       background: none;
       border: 0;
-      padding: 0;
+      padding: 4px 2px;
       font: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--black-2);
+      color: #f3f4f6;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
     }
-    .foot-legal-btn:hover {
-      color: var(--black);
-      text-decoration: underline;
-    }
+    .foot-legal-btn:hover { color: var(--lime); text-decoration: underline; }
     .foot-top-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.1);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--black);
+      background: var(--lime);
+      border: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #111111;
       cursor: pointer;
     }
-    .foot-top-btn:hover {
-      background: var(--lime);
-      border-color: #c2e325;
-      color: #0e0e0c;
-    }
-    :root[data-theme="dark"] .foot-top-btn {
-      background: #22271e;
-      border-color: var(--line);
-    }
+    .foot-top-btn:hover { filter: brightness(1.06); }
 
     /* ───── 9. PHONE SCREEN FIT & NATIVE MOBILE APP POLISH (<= 767px) ───── */
     @media (max-width: 767px) {
@@ -1609,20 +1644,16 @@
       .cta-row { width: 100%; }
       .cta-row a { width: 100%; justify-content: center; }
       .cta-photo-badge { left: 8px; bottom: 8px; padding: 6px 10px; font-size: 10.5px; }
-      .clean-footer { padding: 24px 18px 20px; border-radius: 22px; margin-top: 28px; }
+      .clean-footer { padding: 44px 18px 20px; border-radius: 26px; margin-top: 24px; }
       .foot-bottom { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 350px) {
       .hero-promos { grid-template-columns: 1fr; }
     }
-    /* Footer on phones & tablets: shorter (links side by side) and thumb-sized tap targets (>= 40px) */
+    /* Footer on phones & tablets: thumb-sized tap targets (>= 40px) */
     @media (max-width: 959px) {
-      .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-      .foot-brand, .foot-grid > .foot-col:last-child { grid-column: 1 / -1; }
-      .foot-col ul { gap: 0; }
-      .foot-col a { min-height: 40px; }
-      .foot-lang-btn, .foot-legal-btn, .foot-top-btn, .foot-hub-tag { min-height: 40px; }
-      .foot-legal-btn { display: inline-flex; align-items: center; }
+      .foot-quick-cols a { min-height: 40px; }
+      .foot-lang-btn, .foot-legal-btn { min-height: 40px; }
     }
 
 </style>
@@ -1830,72 +1861,96 @@
       </div>
     </section>
 
-    <!-- 7. RICH LIGHTWEIGHT LANDING FOOTER -->
-    <footer class="clean-footer">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a href="business.html" class="logo" style="display:inline-flex;" aria-label="BizConnect Home"><img src="/icons/bizconnect-logo-light.png" alt="BizConnect." width="126" height="30" loading="lazy" style="height:30px;width:auto;display:block;"></a>
-          <p class="foot-tagline">Every Mauritian business, one intelligent app — discover verified local shops, book services in 2 taps, and run your store with instant PDF sales reports &amp; 15% MRA VAT tracking.</p>
-          <ul class="foot-trust-pills" role="list">
-            <li class="foot-pill">MCB Juice</li>
-            <li class="foot-pill">Visa &amp; Mastercard</li>
-            <li class="foot-pill">Blink</li>
-            <li class="foot-pill">Cash on delivery</li>
-            <li class="foot-pill">WhatsApp Orders</li>
-            <li class="foot-pill">MRA 15% VAT PDF</li>
-          </ul>
-          <div class="foot-langs" role="group" aria-label="Choose language">
-            <button type="button" class="foot-lang-btn" onclick="setLang('en')">English</button>
-            <button type="button" class="foot-lang-btn" onclick="setLang('fr')">Français</button>
-            <button type="button" class="foot-lang-btn" onclick="setLang('mfe')">Kreol Morisien</button>
-          </div>
+    <!-- 7. OUR PROUD PARTNERS + ROUNDED-TOP DARK FOOTER -->
+    <section class="partners-band" id="partners" aria-labelledby="partnersHeading">
+      <div class="partners-head">
+        <h2 id="partnersHeading">Our proud partners</h2>
+        <a href="auth.html?role=business&amp;mode=signup" class="partners-cta-pill">
+          <span>Become a partner</span>
+          <span class="partners-cta-dot" aria-hidden="true">+</span>
+        </a>
+      </div>
+      <div class="partners-track" role="list" aria-label="BizConnect partners">
+        <div class="partner-tile" role="listitem" title="NPCC Mauritius">
+          <img src="/partners/npcc.svg" alt="NPCC Mauritius" loading="lazy">
         </div>
+        <div class="partner-tile partner-tile--dark" role="listitem" title="Grabbit Express">
+          <img src="/partners/grabbit.jpg" alt="Grabbit Express" loading="lazy">
+        </div>
+        <div class="partner-tile" role="listitem" title="SmarVe">
+          <img src="/partners/smarve.png" alt="SmarVe" loading="lazy">
+        </div>
+        <div class="partner-tile partner-tile--red" role="listitem" title="Snack Time Corner">
+          <img src="/partners/snack-time.jpg" alt="Snack Time Corner" loading="lazy">
+        </div>
+        <div class="partner-tile" role="listitem" title="CLOOVAL">
+          <img src="/partners/clooval.png" alt="CLOOVAL" loading="lazy">
+        </div>
+        <div class="partner-tile" role="listitem" title="KC Blendz">
+          <img src="/partners/kc-blendz.png" alt="KC Blendz" loading="lazy">
+        </div>
+        <div class="partner-tile partner-tile--cream" role="listitem" title="Campus Boka">
+          <img src="/partners/campus-boka.png" alt="Campus Boka" loading="lazy">
+        </div>
+      </div>
+    </section>
 
-        <nav class="foot-col" aria-label="Marketplace">
-          <h3>Marketplace</h3>
-          <ul>
-            <li><a href="index.html">Explore Local Shops</a></li>
-            <li><a href="map.html">Live Mauritius Map</a></li>
-            <li><a href="index.html#services">Book Local Services</a></li>
-            <li><a href="resell.html">Peer-to-Peer Resell</a></li>
-            <li><a href="account.html">My Account</a></li>
-          </ul>
-        </nav>
+    <footer class="clean-footer">
+      <div class="foot-emblem" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/></svg>
+      </div>
 
-        <nav class="foot-col" aria-label="For Merchants">
-          <h3>For Merchants</h3>
-          <ul>
-            <li><a href="auth.html?role=business&amp;mode=signup">Open Free Shop (2 mins)</a></li>
-            <li><a href="dashboard.html">Merchant Dashboard</a></li>
-            <li><a href="insights.html">Monthly Sales PDF &amp; VAT</a></li>
-            <li><a href="insights.html#radar">Price Radar &amp; Insights</a></li>
-            <li><a href="dashboard.html?tour=1">Take the App Tour</a></li>
-          </ul>
-        </nav>
-
-        <div class="foot-col">
-          <h3>Island Hubs &amp; Follow Us</h3>
-          <div class="foot-hub-tags">
-            <a href="map.html?lat=-20.1597774&amp;lng=57.5008856&amp;label=Port%20Louis" class="foot-hub-tag">Port Louis</a>
-            <a href="map.html?lat=-20.2246309&amp;lng=57.4968609&amp;label=Bagatelle%20Mall" class="foot-hub-tag">Bagatelle</a>
-            <a href="map.html?lat=-20.0211928&amp;lng=57.5785817&amp;label=La%20Croisette%2C%20Grand%20Baie" class="foot-hub-tag">Grand Baie</a>
-            <a href="map.html?lat=-20.2435875&amp;lng=57.4883617&amp;label=Ebene%20Commercial%20Centre" class="foot-hub-tag">Ébène</a>
-            <a href="map.html?lat=-20.3165895&amp;lng=57.5246518&amp;label=Curepipe%20town%20centre" class="foot-hub-tag">Curepipe</a>
-            <a href="map.html?lat=-20.245156&amp;lng=57.4984752&amp;label=Tribeca%2C%20Moka" class="foot-hub-tag">Tribeca</a>
-            <a href="map.html?lat=-20.1631396&amp;lng=57.4992977&amp;label=Caudan%2C%20Port%20Louis" class="foot-hub-tag">Caudan</a>
-            <a href="map.html?lat=-20.3578728&amp;lng=57.3687268&amp;label=Ruisseau%20Cr%C3%A9ole%2C%20Black%20River" class="foot-hub-tag">Black River</a>
-          </div>
-          <p class="foot-slogan">Endless possibilities for <em>Mauritian business.</em></p>
-          <a class="foot-contact" href="mailto:admin@bizconnect.mu">Contact us: admin@bizconnect.mu</a>
+      <div class="foot-center-hero">
+        <a href="business.html" class="logo" style="display:inline-flex;" aria-label="BizConnect Home"><img src="/icons/bizconnect-logo-dark.png" alt="BizConnect." width="136" height="36" loading="lazy"></a>
+        <p class="foot-tagline">Endless possibilities for Mauritian business — discover local shops, book services in 2 taps, and run your store with instant MRA 15% VAT PDFs.</p>
+        <div class="foot-hero-ctas">
+          <a href="index.html" class="foot-cta-btn foot-cta-btn--lime">
+            <span>Explore shops</span>
+            <span class="foot-cta-ico" aria-hidden="true">→</span>
+          </a>
+          <a href="auth.html?role=business&amp;mode=signup" class="foot-cta-btn foot-cta-btn--dark">
+            <span>Open a free shop</span>
+            <span class="foot-cta-ico" aria-hidden="true">+</span>
+          </a>
         </div>
       </div>
 
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <div class="foot-contact-list">
+            <span>Mauritius · Island-wide SME Marketplace</span>
+            <span>MCB Juice · Visa &amp; Mastercard · Blink · Cash on delivery</span>
+            <a class="foot-contact" href="mailto:admin@bizconnect.mu">admin@bizconnect.mu</a>
+          </div>
+        </div>
+
+        <nav class="foot-col" aria-label="Quick links">
+          <h3>Quick links</h3>
+          <div class="foot-quick-cols">
+            <a href="index.html">Explore Local Shops</a>
+            <a href="auth.html?role=business&amp;mode=signup">Open Free Shop</a>
+            <a href="map.html">Live Mauritius Map</a>
+            <a href="dashboard.html">Merchant Dashboard</a>
+            <a href="index.html#services">Book Local Services</a>
+            <a href="insights.html">Monthly Sales PDF &amp; VAT</a>
+            <a href="resell.html">Peer-to-Peer Resell</a>
+            <a href="account.html">My Account</a>
+          </div>
+        </nav>
+      </div>
+
       <div class="foot-bottom">
-        <span>© 2026 BizConnect Mauritius · Built in Mauritius</span>
+        <div class="foot-langs" role="group" aria-label="Choose language">
+          <button type="button" class="foot-lang-btn" onclick="setLang('en')">English</button>
+          <button type="button" class="foot-lang-btn" onclick="setLang('fr')">Français</button>
+          <button type="button" class="foot-lang-btn" onclick="setLang('mfe')">Kreol Morisien</button>
+        </div>
         <div class="foot-legal">
           <a href="/privacy" class="foot-legal-btn">Privacy Policy</a>
           <a href="/terms" class="foot-legal-btn">Terms of Service</a>
           <button type="button" class="foot-legal-btn" onclick="openInfoModal('ai')">AI Promise</button>
+          <span>© 2026 BizConnect Mauritius</span>
           <button type="button" class="foot-top-btn" onclick="window.scrollTo({top:0,behavior:isMotionReduced()?'auto':'smooth'})" aria-label="Back to top">↑ Top</button>
         </div>
       </div>
