@@ -205,6 +205,10 @@
 
   T("Take a quick live selfie: turn your head slowly to one side, then the other.", "Prenez un selfie en direct : tournez lentement la tête d'un côté, puis de l'autre.", "Pran enn selfie an dirak: tourn ou latet dousman enn kote, apre lot kote.");
 
+  /* ───────────── /verify passport look-alikes (2026-12-02) ───────────── */
+  T("Which number is on your passport? Some letters and numbers look alike (like G and 6).", "Quel numéro figure sur votre passeport ? Certaines lettres et certains chiffres se ressemblent (comme G et 6).", "Ki nimero ki lor ou paspor? Serten let ek sif resanble (kouma G ek 6).");
+  T("That doesn't match your passport's machine-readable lines. You can only swap look-alike characters (like G and 6, or B and 8); otherwise retake the photo.", "Cela ne correspond pas aux lignes lisibles par machine de votre passeport. Vous ne pouvez changer que des caractères qui se ressemblent (comme G et 6, ou B et 8) ; sinon, reprenez la photo.", "Sa pa koresponn ar bann lign lekter masinn ou paspor. Ou kapav sanz zis bann karakter ki resanble (kouma G ek 6, ouswa B ek 8); sinon repran foto-la.");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");

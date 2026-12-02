@@ -82,6 +82,10 @@
     :root[data-theme="dark"] .v-field input.v-auto { border-color: #d9f933; }
     .v-link { margin-top: 6px; min-height: 40px; padding: 0; background: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--lime-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     :root[data-theme="dark"] .v-link { color: #d9f933; }
+    .v-choices { margin: 8px 0 4px; }
+    .v-choices-q { font-size: 13.5px; font-weight: 700; color: var(--black); margin: 0 0 8px; }
+    .v-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .v-chip { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #111; background: #d9f933; color: #111; font: 800 1rem/1 var(--font-mono, monospace); letter-spacing: .06em; cursor: pointer; }
     .v-pick { display: grid; gap: 8px; }
     @media (min-width: 480px) { .v-pick { grid-template-columns: 1fr 1fr; } }
     .v-doc { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
@@ -190,6 +194,10 @@
           <label for="nicInput" id="numLabel">National ID number (14 characters)</label>
           <input id="nicInput" maxlength="18" autocomplete="off" spellcheck="false" inputmode="text" placeholder="Filled in automatically" readonly>
           <p class="v-hint">Check it matches your card. It starts with the first letter of your surname.</p>
+          <div class="v-choices" id="numChoices" hidden>
+            <p class="v-choices-q">Which number is on your passport? Some letters and numbers look alike (like G and 6).</p>
+            <div class="v-chip-row"></div>
+          </div>
           <button type="button" class="v-link" id="nicEdit" hidden>✏️ Something wrong? Edit the number</button>
         </div>
         <div class="v-row">
@@ -310,27 +318,89 @@
       }
       return sum % 10;
     }
+    // Look-alike characters OCR mixes up in the passport font (OCR-B).
+    var LOOKALIKE = { "0": "OD", "O": "0D", "D": "0O", "Q": "0O", "1": "IL", "I": "1L", "L": "1I", "2": "Z", "Z": "2",
+                      "5": "S", "S": "5", "6": "G", "G": "6", "8": "B", "B": "8", "4": "A", "A": "4", "7": "T", "T": "7" };
+    var TO_DIGIT = { O: "0", D: "0", Q: "0", I: "1", L: "1", Z: "2", S: "5", G: "6", B: "8", A: "4", T: "7" };
+    var TO_LETTER = { "0": "O", "1": "I", "2": "Z", "5": "S", "6": "G", "8": "B", "4": "A", "7": "T" };
+    // Possible true numbers behind a 9-character MRZ document field that pass its check digit.
+    // Passport numbers are (a few) letters then digits, so: each of the first 3 characters may be its
+    // letter or digit look-alike; after that, look-alike letters are read as digits (or kept as read).
+    // NB: the check digit can't tell some pairs apart at all (6/G, 1/L), so several may remain.
+    function mrzReadings(field, cd) {
+      var core = field.replace(/<+$/, ""), fill = field.slice(core.length);
+      var head = core.slice(0, 3), tail = core.slice(3);
+      var tails = [tail, tail.replace(/[A-Z]/g, function (c) { return TO_DIGIT[c] || c; })];
+      var heads = [""];
+      for (var i = 0; i < head.length; i++) {
+        var c = head[i], opts = [c];
+        if (TO_DIGIT[c] && opts.indexOf(TO_DIGIT[c]) < 0) opts.push(TO_DIGIT[c]);
+        if (TO_LETTER[c] && opts.indexOf(TO_LETTER[c]) < 0) opts.push(TO_LETTER[c]);
+        var next = [];
+        heads.forEach(function (h) { opts.forEach(function (o) { next.push(h + o); }); });
+        heads = next;
+      }
+      var out = [];
+      heads.forEach(function (h) { tails.forEach(function (tl) {
+        var f = h + tl + fill;
+        if (mrzCheckDigit(f) === cd && out.indexOf(f) < 0) out.push(f);
+      }); });
+      // as-read first, then fewest changes
+      var diff = function (f) { var d = 0; for (var k = 0; k < f.length; k++) if (f[k] !== field[k]) d++; return d; };
+      return out.sort(function (a, b) { return diff(a) - diff(b); });
+    }
+    // Passport number formats we are sure of (used only to choose between look-alike readings).
+    var PASSPORT_FORMATS = { GHA: /^G\d{7}$/, NGA: /^[A-Z]\d{8}$/, ZAF: /^[A-Z]\d{8}$/, IND: /^[A-Z]\d{7}$/ };
     // Reads the passport's machine-readable zone (the two lines of letters and "<" at the bottom).
+    // Line 2: number(9) + check digit, nationality(3), 6+1, sex, 6+1 … Only check digits are used:
+    // the number's, plus at least one of the two date fields' to prove we're really on that line.
+    // The dates themselves are not read or kept.
     function parseMrz(text) {
-      var lines = String(text).toUpperCase().replace(/[«‹]/g, "<").split(/\n+/).map(function (l) { return l.replace(/\s+/g, ""); });
-      var joined = lines.join("");
-      var digits = function (x) { return x.replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8"); };
-      // Only the start of line 2 matters: passport number (9) + its check digit + nationality (3) + 6 date digits.
-      // The check digit proves the number was read correctly, so later OCR slips on the line don't matter.
-      var re = /([A-Z0-9<]{9})([0-9OILSB])([A-Z<]{3})([0-9OILSB]{6})/g, m, best = null;
-      [joined].concat(lines).forEach(function (src) {
-        re.lastIndex = 0;
-        while ((m = re.exec(src)) && !best) {
-          var docField = m[1], cd = +digits(m[2]);
-          if (mrzCheckDigit(docField) === cd) best = { number: docField.replace(/</g, ""), docField: docField, nationality: m[3].replace(/</g, "") };
-          re.lastIndex = m.index + 1;
+      var lines = String(text).toUpperCase().replace(/[«‹]/g, "<").split(/\n+/).map(function (l) { return l.replace(/[^A-Z0-9<]/g, ""); });
+      var dig = function (x) { return x.replace(/O|D|Q/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/G/g, "6").replace(/A/g, "4").replace(/T/g, "7"); };
+      var okDate = function (six, c) { var d = dig(six), k = dig(c); return /^\d{6}$/.test(d) && /^\d$/.test(k) && mrzCheckDigit(d) === +k; };
+      var best = null;
+      lines.forEach(function (line) {
+        if (best) return;
+        // The number starts the line; allow up to 3 stray characters before it. Each line is read on its own.
+        for (var off = 0; off <= 3 && !best && line.length - off >= 20; off++) {
+          // Country codes are always letters: turn look-alike digits back into letters (e.g. "UT0" → "UTO").
+          var w = line.slice(off), field = w.slice(0, 9), cdc = dig(w[9] || ""),
+              nat = w.slice(10, 13).replace(/[0-9]/g, function (d) { return TO_LETTER[d] || d; });
+          if (!/^\d$/.test(cdc) || !/^[A-Z<]{3}$/.test(nat)) continue;
+          // a date check digit must pass too (tolerate one extra/missing character before the second date)
+          var strong = okDate(w.slice(13, 19), w[19] || "") || [20, 21, 22].some(function (s0) { return okDate(w.slice(s0, s0 + 6), w[s0 + 6] || ""); });
+          if (!strong) continue;
+          var reads = mrzReadings(field, +cdc);
+          if (!reads.length) continue;
+          best = { readings: reads, cd: +cdc, nationality: nat.replace(/</g, "") };
         }
       });
       if (!best) return null;
+      best.docField = best.readings[0];
+      best.number = best.docField.replace(/</g, "");
+      best.numbers = best.readings.map(function (r) { return r.replace(/</g, ""); }).slice(0, 4);
       // Line 1 starts "P<" + issuing country (3 chars, padded with "<", e.g. "D<<") + surname "<<" given names.
-      var l1 = joined.match(/P[A-Z<]([A-Z]{3}|[A-Z]{2}<|[A-Z]<<)[A-Z]+<</);
+      var l1 = null;
+      lines.some(function (line) { l1 = line.match(/^.{0,3}P[A-Z<]([A-Z]{3}|[A-Z]{2}<|[A-Z]<<)[A-Z]+<</); return !!l1; });
       best.country = l1 ? l1[1].replace(/</g, "") : "";
       return best;
+    }
+    // Choose between readings: the country's known number format, then the number printed in large
+    // type elsewhere on the photo page. Returns null if it's still unclear (the person taps the right one).
+    function pickMrzReading(mrz, words, text) {
+      if (mrz.numbers.length === 1) return mrz.numbers[0];
+      var fmt = PASSPORT_FORMATS[mrz.country] || PASSPORT_FORMATS[mrz.nationality] || PASSPORT_FORMATS[$("docCountry") ? $("docCountry").value : ""];
+      if (fmt) {
+        var fit = mrz.numbers.filter(function (n) { return fmt.test(n); });
+        if (fit.length === 1) return fit[0];
+        if (fit.length > 1) mrz.numbers = fit;
+      }
+      var tokens = [];
+      (words || []).forEach(function (w) { tokens.push(w.text.replace(/[^A-Z0-9]/g, "")); });
+      String(text || "").toUpperCase().split(/\s+/).forEach(function (t) { tokens.push(t.replace(/[^A-Z0-9]/g, "")); });
+      var hit = mrz.numbers.filter(function (n) { return tokens.some(function (t) { return t === n || (t.length > n.length && t.slice(-n.length) === n); }); });
+      return hit.length === 1 ? hit[0] : null; // null = still ambiguous: ask the person to tap the right one
     }
 
     // Find the 14-character ID card number in the OCR text. Look at each word (and pairs of
@@ -520,7 +590,7 @@
       state.ocrNics = [];
       if (state.nicAuto) { $("nicInput").value = ""; state.nicAuto = false; } // drop a number filled from the previous photo
       $("nicInput").readOnly = true; $("nicInput").classList.remove("v-auto"); $("nicEdit").hidden = true; state.edited = false;
-      $("idFound").hidden = true;
+      $("idFound").hidden = true; $("numChoices").hidden = true;
       done("idTextOk", false);
       var unsupported = false;
 
@@ -608,7 +678,10 @@
     function findNumbers(res) {
       if (docType() === "passport") {
         var mrz = parseMrz(res.text);
-        return { mrz: mrz, list: mrz ? [mrz.number] : [], box: mrz ? locate(res.words, mrz.number, mrz) : null };
+        if (!mrz) return { mrz: null, list: [], box: null };
+        var pick = pickMrzReading(mrz, res.words, res.text);
+        if (pick) { mrz.number = pick; mrz.docField = (pick + "<<<<<<<<<").slice(0, 9); }
+        return { mrz: mrz, list: pick ? [pick] : [], choices: pick ? null : mrz.numbers, box: locate(res.words, mrz.number, mrz) };
       }
       var list = nicCandidates(res.text);
       return { mrz: null, list: list, box: list.length ? locate(res.words, list[0], null) : null };
@@ -634,6 +707,20 @@
         crop.getContext("2d").drawImage(sharp, x * k, y * k, w * k, h * k, 0, 0, crop.width, crop.height);
         $("idFound").hidden = false;
       }
+    }
+    function showChoices(list) {
+      var box = $("numChoices"), row = box.querySelector(".v-chip-row");
+      row.textContent = "";
+      list.forEach(function (n) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "v-chip"; b.textContent = n;
+        b.addEventListener("click", function () {
+          state.ocrNics = [n]; if (state.mrz) { state.mrz.number = n; state.mrz.docField = (n + "<<<<<<<<<").slice(0, 9); }
+          box.hidden = true; lockNumber(n); validateIdStep();
+        });
+        row.appendChild(b);
+      });
+      box.hidden = false;
+      state.ocrNics = [];
     }
     function lockNumber(value) {
       var input = $("nicInput");
@@ -665,7 +752,14 @@
         if (found.list.length || attempt !== state.idAttempts) return found;
         return ocrRead(sharp, fromSharp).then(function (r2) {
           var f2 = findNumbers(r2);
-          if (f2.list.length || docType() !== "passport" || attempt !== state.idAttempts) return f2;
+          if (!f2.list.length && found.choices) {
+            // The sharper pass may have read the printed number: use it to settle the look-alikes.
+            var p2 = pickMrzReading(found.mrz, r2.words, r2.text);
+            if (p2) { found.mrz.number = p2; found.mrz.docField = (p2 + "<<<<<<<<<").slice(0, 9); found.list = [p2]; found.choices = null; found.box = locate(r2.words, p2, found.mrz) || found.box; return found; }
+            if (!f2.choices) f2 = found;
+          }
+          // Found but ambiguous: the MRZ zoom can't settle look-alikes (the printed number isn't in it), so stop here.
+          if (f2.list.length || f2.choices || docType() !== "passport" || attempt !== state.idAttempts) return f2;
           var z = bottomZoom(sharp);
           return ocrRead(z, function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); }).then(findNumbers);
         });
@@ -689,9 +783,13 @@
           } else {
             state.ocrNics = found.list;
           }
-          done("idTextOk", state.ocrNics.length > 0);
+          done("idTextOk", state.ocrNics.length > 0 || !!found.choices);
           if (state.ocrNics.length) {
             lockNumber(state.ocrNics[0]);
+            showNumberOnPhoto(found.box);
+          } else if (found.choices && found.choices.length) {
+            // Look-alike characters (e.g. G and 6) both pass the check digit: let the person tap the right one.
+            showChoices(found.choices);
             showNumberOnPhoto(found.box);
           } else {
             // Nothing readable: ask for a clearer photo first; typing is only unlocked on request.
@@ -716,13 +814,22 @@
       var exact = docType() === "passport" && state.mrz;
       var allowed = state.edited ? 2 : 1;
       var close = function (a, b) { if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d <= allowed; };
-      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return exact ? c === nic : close(c, nic); });
+      // Passport: the typed number must be one of the readings that pass the check digit, or differ from the
+      // read number only by look-alike characters and still pass it (fixes e.g. 65417816 → G5417816).
+      var passportOk = function (c) {
+        if (c === nic) return true;
+        if (!state.edited || c.length !== nic.length || nic.length > 9) return false;
+        if (state.mrz.numbers && state.mrz.numbers.indexOf(nic) >= 0) return true;
+        for (var i = 0; i < c.length; i++) if (c[i] !== nic[i] && (LOOKALIKE[c[i]] || "").indexOf(nic[i]) < 0) return false;
+        return mrzCheckDigit((nic + "<<<<<<<<<").slice(0, 9)) === state.mrz.cd;
+      };
+      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return exact ? passportOk(c) : close(c, nic); });
       $("idNext").disabled = !state.idDescriptor || !!problem || !matchesCard;
       var hint = $("nicInput").nextElementSibling;
       var longEnough = docType() === "passport" ? nic.length >= 5 : nic.length >= 14;
       if (longEnough && problem) hint.textContent = t(ERRORS[problem]);
       else if (longEnough && !matchesCard) hint.textContent = t(exact
-        ? "This passport's machine-readable lines say a different number. If the photo is wrong, retake it."
+        ? "That doesn't match your passport's machine-readable lines. You can only swap look-alike characters (like G and 6, or B and 8); otherwise retake the photo."
         : "This is too different from the number on your document. Retake the photo if it was misread.");
       else if (!state.ocrPending) hint.textContent = t(numberHint());
     }
