@@ -5,28 +5,34 @@ import { z } from "zod";
 import { fail, notConfigured, ok, sameOrigin } from "@/lib/api";
 import { getUser } from "@/lib/auth";
 import { getServerEnv } from "@/lib/env.server";
-import { checkNic } from "@/lib/nic";
+import { checkDocument, type DocType } from "@/lib/id-documents";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
- * Resell verification (Face Check + National ID check).
+ * Resell verification (Face Check + Mauritian National ID card or passport).
  *
  * The photo checks run on the user's phone (public/verify.html); nothing visual
- * is uploaded. The browser sends the ID number once so we can:
- *   1. check its shape, birth date and that the holder is 18+, and
- *   2. store a one-way HMAC fingerprint so one card can't verify many accounts.
- * The ID number itself is never stored or logged.
+ * is uploaded. The browser sends the document number once so we can:
+ *   1. check its format (NIC: 14 characters; passport: listed issuing country +
+ *      5-12 letters/digits). No birth date is read or checked, and
+ *   2. store a one-way HMAC fingerprint so one document can't verify many accounts.
+ * The document number itself is never stored or logged. Age (18+) is self-declared
+ * in the consent box.
  *
  * Because the face checks run in the browser, a technically skilled person could
  * fake them. HANDOVER.md tracks the planned move to a paid verification provider.
  *
  * GET    → { verified, verifiedAt }
- * POST   { nic, checks } → { verified: true, verifiedAt }
+ * POST   { docType, country?, number, consent, checks } → { verified: true, verifiedAt }
+ *        (older pages may still send { nic } — treated as docType "nic")
  * DELETE → removes the verification (and the fingerprint)
  */
 
 const bodySchema = z.object({
-  nic: z.string().trim().min(10).max(24),
+  docType: z.enum(["nic", "passport"]).optional(),
+  country: z.string().trim().max(4).optional(),
+  number: z.string().trim().min(5).max(24).optional(),
+  nic: z.string().trim().min(10).max(24).optional(),
   consent: z.literal(true),
   checks: z.object({
     liveness: z.literal(true),
@@ -34,13 +40,18 @@ const bodySchema = z.object({
     // Lower = more alike (face-api euclidean distance); the page only sends < 0.6.
     faceDistance: z.number().min(0).max(0.6),
     idTextMatched: z.boolean(),
+    // Passport only: the machine-readable zone was read and its check digit was valid.
+    mrzValid: z.boolean().optional(),
   }),
 });
 
-function nicFingerprint(nic: string): string {
+/** One-way fingerprint of the document. NIC keeps its original prefix so cards verified before
+ *  passports were added still count as "already used". */
+function docFingerprint(docType: DocType, country: string, number: string): string {
   const env = getServerEnv();
   const key = env.VERIFY_HASH_SECRET || env.SUPABASE_SECRET_KEY;
-  return createHmac("sha256", key).update(`bizconnect-nic-v1:${nic}`).digest("hex");
+  const input = docType === "nic" ? `bizconnect-nic-v1:${number}` : `bizconnect-passport-v1:${country}:${number}`;
+  return createHmac("sha256", key).update(input).digest("hex");
 }
 
 export async function GET() {
@@ -76,19 +87,21 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) return fail(400, "checksIncomplete");
 
-  const nic = checkNic(parsed.data.nic);
-  if (!nic.ok) return fail(400, nic.error);
+  const d = parsed.data;
+  const docType: DocType = d.docType ?? "nic";
+  const doc = checkDocument(docType, d.number ?? d.nic ?? "", d.country);
+  if (!doc.ok) return fail(400, doc.error);
 
   const verifiedAt = new Date().toISOString();
   const { error } = await createAdminClient()
     .from("profiles")
     .upsert(
-      { id: user.id, resell_verified_at: verifiedAt, resell_nic_hash: nicFingerprint(nic.nic) },
+      { id: user.id, resell_verified_at: verifiedAt, resell_nic_hash: docFingerprint(doc.docType, doc.country, doc.number) },
       { onConflict: "id" },
     );
 
   if (error) {
-    // 23505 = unique violation: this ID already verified a different account.
+    // 23505 = unique violation: this ID card / passport already verified a different account.
     if (error.code === "23505") return fail(409, "idInUse");
     // 42703 = column missing: the migration has not been run yet.
     if (error.code === "42703" || error.code === "PGRST204") return fail(503, "verifyNotSetUp");

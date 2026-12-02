@@ -132,6 +132,33 @@
   T("Look straight at the camera", "Regardez droit vers la caméra", "Get drwat dan kamera");
   T("All checks passed ✓", "Toutes les vérifications sont réussies ✓", "Tou verifikasion inn pase ✓");
 
+  /* ───────────── /verify: ID card or passport (2026-12-02) ───────────── */
+  T("Face Check + ID check", "Vérification du visage + pièce d'identité", "Verifikasion figir + ID");
+  T("Which document will you use?", "Quel document allez-vous utiliser ?", "Ki dokiman ou pou servi?");
+  T("Mauritian National ID card", "Carte d'identité nationale mauricienne", "Lakart ID nasional morisien");
+  T("For citizens of Mauritius", "Pour les citoyens mauriciens", "Pou sitwayen Moris");
+  T("Passport", "Passeport", "Paspor");
+  T("For foreign residents and visitors", "Pour les résidents étrangers et les visiteurs", "Pou bann rezidan etranze ek viziter");
+  T("Country that issued your passport", "Pays qui a délivré votre passeport", "Pei ki finn donn ou paspor");
+  T("Choose a country…", "Choisissez un pays…", "Swazir enn pei…");
+  T("Choose a country first", "Choisissez d'abord un pays", "Swazir enn pei avan");
+  T("Your National Identity Card", "Votre carte d'identité nationale", "Ou lakart idantite nasional");
+  T("Your passport", "Votre passeport", "Ou paspor");
+  T("Lay the card flat in good light, fill the frame and avoid glare.", "Posez la carte à plat, avec une bonne lumière, en remplissant le cadre et sans reflet.", "Poz lakart plat dan bon limier, ranpli kad-la ek evit refle.");
+  T("Open the page with your photo. Include the two lines of letters and < signs at the bottom, flat, in good light and without glare.", "Ouvrez la page avec votre photo. Incluez les deux lignes de lettres et de signes < en bas, à plat, avec une bonne lumière et sans reflet.", "Ouver paz ar ou foto. Met bann de lign let ek sinn < anba dan foto-la, plat, dan bon limier ek san refle.");
+  T("📷 Take photo of ID card", "📷 Photographier la carte d'identité", "📷 Pran foto lakart ID");
+  T("📷 Take photo of passport page", "📷 Photographier la page du passeport", "📷 Pran foto paz paspor");
+  T("Face photo found on the document", "Photo du visage trouvée sur le document", "Foto figir trouve lor dokiman");
+  T("Number read from the document", "Numéro lu sur le document", "Nimero lir lor dokiman");
+  T("National ID number (14 characters)", "Numéro d'identité nationale (14 caractères)", "Nimero ID nasional (14 karakter)");
+  T("Passport number", "Numéro de passeport", "Nimero paspor");
+  T("Type it exactly as printed on your passport's photo page.", "Saisissez-le exactement comme sur la page photo de votre passeport.", "Tap li ekzakteman kouma li ekrir lor paz foto ou paspor.");
+  T("Retake the photo", "Reprendre la photo", "Repran foto-la");
+  T("Retake the document photo", "Reprendre la photo du document", "Repran foto dokiman");
+  T("Selfie matches your document photo", "Le selfie correspond à la photo du document", "Selfie koresponn ar foto dokiman");
+  T("This doesn't match the number we read on your document.", "Cela ne correspond pas au numéro lu sur votre document.", "Sa pa koresponn ar nimero nou finn lir lor ou dokiman.");
+  T("I am 18 or older and agree to this one-time check for Resell, under the terms above.", "J'ai 18 ans ou plus et j'accepte cette vérification unique pour Resell, selon les conditions ci-dessus.", "Mo ena 18 an ouswa plis ek mo dakor ar sa verifikasion enn sel fwa pou Resell, dapre kondision anwar.");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");

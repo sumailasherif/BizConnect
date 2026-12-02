@@ -1,0 +1,303 @@
+{
+ "_note": "Passport issuing countries offered on /verify. Codes are the ones printed in the passport's machine-readable zone (ICAO 9303: ISO 3166 alpha-3, except Germany = D). Used by public/verify.html and src/lib/id-documents.ts.",
+ "groups": [
+  {
+   "label": "Africa",
+   "countries": [
+    {
+     "code": "DZA",
+     "name": "Algeria"
+    },
+    {
+     "code": "AGO",
+     "name": "Angola"
+    },
+    {
+     "code": "BEN",
+     "name": "Benin"
+    },
+    {
+     "code": "BWA",
+     "name": "Botswana"
+    },
+    {
+     "code": "BFA",
+     "name": "Burkina Faso"
+    },
+    {
+     "code": "BDI",
+     "name": "Burundi"
+    },
+    {
+     "code": "CPV",
+     "name": "Cabo Verde"
+    },
+    {
+     "code": "CMR",
+     "name": "Cameroon"
+    },
+    {
+     "code": "CAF",
+     "name": "Central African Republic"
+    },
+    {
+     "code": "TCD",
+     "name": "Chad"
+    },
+    {
+     "code": "COM",
+     "name": "Comoros"
+    },
+    {
+     "code": "COG",
+     "name": "Congo (Republic)"
+    },
+    {
+     "code": "COD",
+     "name": "Congo (Democratic Republic)"
+    },
+    {
+     "code": "CIV",
+     "name": "Côte d'Ivoire"
+    },
+    {
+     "code": "DJI",
+     "name": "Djibouti"
+    },
+    {
+     "code": "EGY",
+     "name": "Egypt"
+    },
+    {
+     "code": "GNQ",
+     "name": "Equatorial Guinea"
+    },
+    {
+     "code": "ERI",
+     "name": "Eritrea"
+    },
+    {
+     "code": "SWZ",
+     "name": "Eswatini"
+    },
+    {
+     "code": "ETH",
+     "name": "Ethiopia"
+    },
+    {
+     "code": "GAB",
+     "name": "Gabon"
+    },
+    {
+     "code": "GMB",
+     "name": "Gambia"
+    },
+    {
+     "code": "GHA",
+     "name": "Ghana"
+    },
+    {
+     "code": "GIN",
+     "name": "Guinea"
+    },
+    {
+     "code": "GNB",
+     "name": "Guinea-Bissau"
+    },
+    {
+     "code": "KEN",
+     "name": "Kenya"
+    },
+    {
+     "code": "LSO",
+     "name": "Lesotho"
+    },
+    {
+     "code": "LBR",
+     "name": "Liberia"
+    },
+    {
+     "code": "LBY",
+     "name": "Libya"
+    },
+    {
+     "code": "MDG",
+     "name": "Madagascar"
+    },
+    {
+     "code": "MWI",
+     "name": "Malawi"
+    },
+    {
+     "code": "MLI",
+     "name": "Mali"
+    },
+    {
+     "code": "MRT",
+     "name": "Mauritania"
+    },
+    {
+     "code": "MUS",
+     "name": "Mauritius"
+    },
+    {
+     "code": "MAR",
+     "name": "Morocco"
+    },
+    {
+     "code": "MOZ",
+     "name": "Mozambique"
+    },
+    {
+     "code": "NAM",
+     "name": "Namibia"
+    },
+    {
+     "code": "NER",
+     "name": "Niger"
+    },
+    {
+     "code": "NGA",
+     "name": "Nigeria"
+    },
+    {
+     "code": "RWA",
+     "name": "Rwanda"
+    },
+    {
+     "code": "STP",
+     "name": "São Tomé and Príncipe"
+    },
+    {
+     "code": "SEN",
+     "name": "Senegal"
+    },
+    {
+     "code": "SYC",
+     "name": "Seychelles"
+    },
+    {
+     "code": "SLE",
+     "name": "Sierra Leone"
+    },
+    {
+     "code": "SOM",
+     "name": "Somalia"
+    },
+    {
+     "code": "ZAF",
+     "name": "South Africa"
+    },
+    {
+     "code": "SSD",
+     "name": "South Sudan"
+    },
+    {
+     "code": "SDN",
+     "name": "Sudan"
+    },
+    {
+     "code": "TZA",
+     "name": "Tanzania"
+    },
+    {
+     "code": "TGO",
+     "name": "Togo"
+    },
+    {
+     "code": "TUN",
+     "name": "Tunisia"
+    },
+    {
+     "code": "UGA",
+     "name": "Uganda"
+    },
+    {
+     "code": "ZMB",
+     "name": "Zambia"
+    },
+    {
+     "code": "ZWE",
+     "name": "Zimbabwe"
+    }
+   ]
+  },
+  {
+   "label": "Other countries",
+   "countries": [
+    {
+     "code": "AUS",
+     "name": "Australia"
+    },
+    {
+     "code": "BGD",
+     "name": "Bangladesh"
+    },
+    {
+     "code": "CAN",
+     "name": "Canada"
+    },
+    {
+     "code": "CHN",
+     "name": "China"
+    },
+    {
+     "code": "FRA",
+     "name": "France (incl. Réunion)"
+    },
+    {
+     "code": "D",
+     "name": "Germany"
+    },
+    {
+     "code": "IND",
+     "name": "India"
+    },
+    {
+     "code": "ITA",
+     "name": "Italy"
+    },
+    {
+     "code": "NPL",
+     "name": "Nepal"
+    },
+    {
+     "code": "PAK",
+     "name": "Pakistan"
+    },
+    {
+     "code": "PHL",
+     "name": "Philippines"
+    },
+    {
+     "code": "RUS",
+     "name": "Russia"
+    },
+    {
+     "code": "LKA",
+     "name": "Sri Lanka"
+    },
+    {
+     "code": "CHE",
+     "name": "Switzerland"
+    },
+    {
+     "code": "ARE",
+     "name": "United Arab Emirates"
+    },
+    {
+     "code": "GBR",
+     "name": "United Kingdom"
+    },
+    {
+     "code": "USA",
+     "name": "United States"
+    },
+    {
+     "code": "OTH",
+     "name": "Other country (not listed)"
+    }
+   ]
+  }
+ ]
+}
