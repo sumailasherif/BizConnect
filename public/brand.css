@@ -325,13 +325,7 @@ button:active:not(:disabled) { transform: scale(0.97); }
 :root[data-theme="dark"] .msg-unread,
 :root[data-theme="dark"] .ad-msg,
 :root[data-theme="dark"] .sys-plus,
-:root[data-theme="dark"] .assist-fab,
-:root[data-theme="dark"] .top-nav a.on,
-:root[data-theme="dark"] .top-nav a[aria-current="page"],
-:root[data-theme="dark"] .tab-bar a.on,
-:root[data-theme="dark"] .tab-bar a[aria-current="page"],
-:root[data-theme="dark"] .app-tab-btn.on,
-:root[data-theme="dark"] .row-head .more:hover {
+:root[data-theme="dark"] .assist-fab {
   background: #222719 !important;
   color: var(--lime) !important;
   border: 1px solid rgba(212, 245, 60, 0.38);
