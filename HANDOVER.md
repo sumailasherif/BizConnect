@@ -68,6 +68,10 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Resell `/verify` Welcome Step Readability (`public/verify.html`) (2026-12-02)**:
+  - Fixed bold phrases inside the privacy promise breaking onto their own lines (`.v-promise b` was `display:block`; now only the title `.v-promise > b`).
+  - Privacy promise is a clear trust box (light: `#f7fee7` + dark-green left border; dark: translucent lime + lime title); links inside `.v-wrap` are underlined `--lime-ink`; disabled buttons are neutral grey with readable text instead of 45% faded lime; consent checkbox is lime in dark mode.
+  - Measured WCAG contrast of every text on step 1: ≥ 7.4:1 in light and ≥ 9.4:1 in dark.
 - **Landing Page CTA Owner Photo (iPhone 18 Monthly Sales PDF) & Rich 4-Column Footer (`public/business.html`, `public/photos/cta-owner-iphone18.jpg`) (2026-12-02)**:
   - Upgraded the `#start` `.cta-card` ("Open your free shop in 2 minutes") into a responsive 2-column split card featuring a custom editorial photo (`public/photos/cta-owner-iphone18.jpg`, `1200×896`, `loading="lazy"`) of a smiling Mauritian business owner viewing his **Monthly Sales Report PDF** dashboard (`+28%`, `Rs 485K`) on an iPhone 18, paired with a bottom-left floating status pill and quick benefit chips (`Free to start`, `1-tap Monthly Sales PDF`, `MCB Juice & WhatsApp`).
   - Upgraded `.clean-footer` into a structured 4-column light/dark-ready footer with the BizConnect tagline, live Mauritius (MUT) status pill, payment/compliance trust pills (`MCB Juice`, `Visa & Mastercard`, `Blink`, `Cash on delivery`, `WhatsApp Orders`, `MRA 15% VAT PDF`), footer EN/FR/Kreol switcher, semantic `<nav>` Marketplace & For Merchants columns (including `Take the App Tour`), interactive Mauritius hub links (`Port Louis`, `Bagatelle`, `Grand Baie`, `Ébène`, `Curepipe`, `Tribeca`, `Caudan`, `Tamarin` → `map.html`), an NPCC National AI Startups Lab modal trigger, direct `/privacy` and `/terms` links + `AI Promise` modal button, and a smooth `↑ Top` button.
