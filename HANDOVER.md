@@ -68,6 +68,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Removed "Why use Resell" card from Resell welcome screen (`public/resell.html`) (2026-12-03)**:
+  - Removed the `<section class="rg-box" aria-labelledby="rgWhy">` ("Why use Resell") block from `#resellGate`, keeping the intro, "How you're protected" card, and action buttons.
 - **`/verify` accuracy pass: tilt correction, document faces, dim-light selfies (`public/verify.html`, `public/vendor/face-api-1.7.15/model/ssd_mobilenetv1_*`) (2026-12-02)**:
   - Measured with a benchmark of **44 realistic phone photos** (22 passports from 8 countries + 22 Mauritian ID cards built around the 22 real faces in face-api's sample images; 12 MP, EXIF-rotated, tilted −8°…+8°, 45–75% fill, blur, glare, brightness). Before → after, through the real page: **passport number 10/22 → 22/22, ID number 11/22 → 22/22, face on document 35/44 → 44/44**, ~1.3 s per photo.
   - **Tilt correction** (`estimateTilt` + `straighten`): try ±12° in 0.5° steps and keep the rotation where row-to-row brightness changes peak (text lines/edges horizontal), then greyscale + 2–98% contrast stretch before OCR. Word boxes map back to the photo via `canvas._toSource` for the lemon highlight. Using the printed face's eye line for tilt was tried and rejected (head tilt in portraits made it wrong). MRZ zoom pass now tries Tesseract PSM 6 (block) before 11.
