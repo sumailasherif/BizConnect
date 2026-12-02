@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
     return fail(400, "validation");
   }
 
-  const { image, ocrText, fileName, lang, town } = parsed.data;
+  const { image, ocrText, fileName, lang } = parsed.data;
   if (!image && !ocrText) {
     return fail(400, "missingImage");
   }
