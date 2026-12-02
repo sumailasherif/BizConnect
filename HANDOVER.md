@@ -68,6 +68,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Customer Dashboard Orders Icon Under Profile Rail (`public/home.html`) (2026-12-02)**:
+  - Added a circular **Orders** icon button (`#homeOrdersRailBtn`, matching the merchant dashboard's 3D package icon) directly inside `.profile-quick-rail` beneath the customer profile avatar (above Notifications and Messages).
+  - Clicking it opens the **My Orders** drawer (`openDeliveryDrawer('orders')`), and `#homeOrdersRailBadge` stays synced with active (non-cancelled, non-delivered) customer orders inside `renderCustomerOrders()`.
 - **TikTok removed from the landing page (`public/business.html`, `public/i18n.js`) (2026-12-02)**: the "Post once, everywhere" box now shows Facebook, WhatsApp and Instagram only (icon, `.fx-net.tt` style and copy, EN/FR/Kreol), and the TikTok footer social link is gone. **Open item**: footer social links still point to the generic facebook.com / instagram.com / linkedin.com home pages and a placeholder WhatsApp number (`wa.me/23050000000`); replace them with BizConnect's real accounts or remove them.
 - **Lemon App Icon (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, all `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
   - Installed-app icons switched from Obsidian Black to **Electric Lemon `#D9F933`** so the app stands out on the home screen: black "Biz Connect." lettering, the map-pin `o` and the dot in **white with a black outline** (white alone vanishes on lemon). Recoloured from the existing logo pixels, so shapes are unchanged.
