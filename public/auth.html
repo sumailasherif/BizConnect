@@ -256,6 +256,15 @@
       .google-btn, .google-btn:hover, .google-btn:active { transition: none; transform: none; }
     }
 
+    /* Privacy & terms notice under the Google button (same wording style as Google's consent screen) */
+    .legal-note {
+      margin-top: 4px; display: grid; gap: 8px;
+      font-size: 0.75rem; line-height: 1.55; color: rgba(251, 248, 241, 0.72); text-wrap: pretty;
+    }
+    .legal-note a { color: var(--lime); font-weight: 600; text-underline-offset: 2px; }
+    .legal-note a:hover { text-decoration: underline; }
+    .legal-note a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: 4px; }
+
     /* 6-Digit Verification & New Password Boxes */
     .otp-box {
       margin-top: 18px; padding: 16px; border-radius: 18px;
@@ -440,6 +449,14 @@
           <span class="g-chip"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg></span>
           Continue with Google
         </button>
+
+        <!-- Privacy & terms notice (shown on both Login and Sign up). Each piece has a
+             data-text key so FR/Kreol can reorder the sentence (see i18n.js "Sign-in legal notice"). -->
+        <div class="legal-note" id="authLegalNote">
+          <p><span data-text="legal.lead">Review BizConnect's</span> <a href="/privacy" data-text="legal.privacy">Privacy Policy</a> <span data-text="legal.and">and</span> <a href="/terms" data-text="legal.terms">Terms of Service</a> <span data-text="legal.tail">to understand how BizConnect will process and protect your data.</span></p>
+          <p><span data-text="legal.change">To make changes at any time, go to your</span> <a href="/account" data-text="legal.account">BizConnect Account</a>.</p>
+          <p><span data-text="legal.learn">Learn more about</span> <a href="https://support.google.com/accounts/answer/12849458" target="_blank" rel="noopener noreferrer" data-text="legal.google">Sign in with Google</a>.</p>
+        </div>
       </form>
 
       <!-- Email Verification Box (6 to 8 digit code) -->

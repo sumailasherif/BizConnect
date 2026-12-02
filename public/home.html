@@ -4017,7 +4017,7 @@
           location: curLoc,
           bubbleEl: b,
           scrollEl: scrollBox,
-          fallbackText: fallbackAns || ("Checking verified shops near " + curLoc + "…")
+          fallbackText: fallbackAns || ""
         });
       } else {
         b.textContent = fallbackAns || ("Checking nearby shops in " + curLoc + " for \"" + q + "\".");
@@ -4030,7 +4030,7 @@
       if (!q) return;
       var cityEl = document.getElementById("loc-city");
       var curLoc = (cityEl && cityEl.textContent.trim()) || "Mauritius";
-      pushChat(q, "Checking nearby shops in " + curLoc + " for \"" + q + "\" — matches available with same-day Grabbit delivery.");
+      pushChat(q, "");
       inp.value = "";
     }
 
