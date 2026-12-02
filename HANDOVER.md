@@ -68,6 +68,11 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-02)
+- **Lemon App Icon (`public/icons/*`, `public/favicon.ico`, `public/manifest.webmanifest`, `public/sw.js`, all `public/*.html`, `src/app/layout.tsx`) (2026-12-02)**:
+  - Installed-app icons switched from Obsidian Black to **Electric Lemon `#D9F933`** so the app stands out on the home screen: black "Biz Connect." lettering, the map-pin `o` and the dot in **white with a black outline** (white alone vanishes on lemon). Recoloured from the existing logo pixels, so shapes are unchanged.
+  - `maskable-192/512` + `apple-touch-icon`: full-bleed lemon. `icon-192/512`, `icon.svg`, `favicon-32`, `favicon.ico`: rounded lemon tile with a thin black border.
+  - Splash screen: manifest `background_color` `#111111` → `#D9F933` (`theme_color` unchanged).
+  - Cache-busting `?v=4` → `?v=5` on every icon/manifest link and `public/sw.js` → `bizconnect-v6`. Android refreshes an installed app's icon on its own after a while; iPhone needs the app removed and re-added to the home screen.
 - **Landing Infographic: "BizConnect across Mauritius" (`public/business.html` `#island`, `public/i18n.js`) (2026-12-02)**:
   - Real data only, from the OSM import filters in `scripts/import-osm-shops.mjs` (2,664 mainland businesses, 45 malls/hubs, all 9 districts). Stat tiles: **2,600+** businesses mapped · **45** malls & hubs · **9 of 9** districts · **3** languages.
   - Inline SVG **dot map** (one `<path>` of round-capped dots per district, ~16 KB, half-pixel precision, 55% opacity so density shows) with orientation town labels.

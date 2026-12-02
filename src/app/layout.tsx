@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Endless possibilities for business. Discover verified Mauritian SMEs or open your own shop in 2 minutes.",
   // Installable app (PWA): same manifest and icons as the HTML screens.
-  manifest: "/manifest.webmanifest?v=4",
+  manifest: "/manifest.webmanifest?v=5",
   icons: {
     icon: [
-      { url: "/icons/icon.svg?v=4", type: "image/svg+xml" },
-      { url: "/icons/favicon-32.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon.svg?v=5", type: "image/svg+xml" },
+      { url: "/icons/favicon-32.png?v=5", sizes: "32x32", type: "image/png" },
     ],
-    apple: "/icons/apple-touch-icon.png?v=4",
+    apple: "/icons/apple-touch-icon.png?v=5",
   },
   appleWebApp: { capable: true, title: "BizConnect", statusBarStyle: "black-translucent" },
 };
