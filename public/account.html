@@ -475,6 +475,13 @@
               <a class="go" id="signInLink" href="auth.html?next=/account">Sign in</a>
               <button type="button" class="go danger" id="signOutBtn" onclick="signOut()" hidden>Sign out</button>
             </div>
+            <div class="row-item">
+              <div>
+                <b>App tour</b>
+                <span class="s">See the quick guide to BizConnect again.</span>
+              </div>
+              <a class="go" id="tourLink" href="/index?tour=1">Replay</a>
+            </div>
             <div class="row-item" id="resellRow" hidden>
               <div>
                 <b>Resell verification</b>
@@ -852,6 +859,7 @@
         $("resellLink").textContent = t("Manage");
       }
       if (me.shop) {
+        $("tourLink").href = "/dashboard?tour=1";
         $("shopTitle").textContent = me.shop.name;
         $("shopSub").textContent = t("Manage products, orders and invoices.");
         $("shopLink").textContent = t("Open dashboard");

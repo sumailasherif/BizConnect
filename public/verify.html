@@ -88,7 +88,7 @@
       <p>Everyone who buys or sells on Resell is checked once, so you always meet a real person. It takes about a minute.</p>
       <ol style="padding-left:18px;margin:8px 0;display:grid;gap:4px;">
         <li>Take a photo of the front of your Mauritius National Identity Card.</li>
-        <li>Take a quick live selfie: blink, then turn your head.</li>
+        <li>Take a quick live selfie: close your eyes for a moment, then turn your head.</li>
         <li>We check the selfie matches the photo on your card.</li>
       </ol>
 
@@ -144,7 +144,7 @@
       </div>
       <ul class="v-checklist">
         <li id="lvFace">One face, looking at the camera</li>
-        <li id="lvBlink">Blink</li>
+        <li id="lvBlink">Close your eyes for a moment</li>
         <li id="lvTurn">Turn your head slowly to one side, then the other</li>
         <li id="lvMatch">Selfie matches your ID card photo</li>
       </ul>
@@ -180,10 +180,11 @@
     "use strict";
 
     /* ---------- Settings ---------- */
-    var FACE_MODELS = "/vendor/face-api/model";
+    var FACE_MODELS = "/vendor/face-api-1.7.15/model";
     var MATCH_MAX_DISTANCE = 0.55;     // face-api euclidean distance; 0.6 is the library's usual cut-off
-    var TURN_LOW = 0.36, TURN_HIGH = 0.64;
-    var EAR_OPEN = 0.25, EAR_CLOSED = 0.19;
+    var TURN_LOW = 0.40, TURN_HIGH = 0.60;   // nose position between the jaw sides (0.5 = facing camera)
+    var EYES_CLOSED = 0.72, EYES_REOPEN = 0.86; // eye openness relative to this person's own open-eye level
+    var MATCH_SAMPLES = 3;
     var SELFIE_TIMEOUT_MS = 60000;
 
     var params = new URLSearchParams(location.search);
@@ -191,7 +192,7 @@
     if (!next || !/^\/(?!\/)[\w\-/?=&%.]*$/.test(next)) next = "/resell";
 
     var $ = function (id) { return document.getElementById(id); };
-    var state = { idDescriptor: null, ocrNics: [], idAttempts: 0, stream: null, loop: null, worker: null };
+    var state = { idDescriptor: null, ocrNics: [], ocrPending: false, idAttempts: 0, stream: null, loop: null, worker: null };
 
     /* ---------- Messages ---------- */
     var ERRORS = {
@@ -268,35 +269,54 @@
     var faceReady = null;
     function loadFace() {
       if (!faceReady) {
-        faceReady = loadScript("/vendor/face-api/face-api.js").then(function () {
+        faceReady = loadScript("/vendor/face-api-1.7.15/face-api.js").then(function () {
           return Promise.all([
             faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODELS),
             faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODELS),
             faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODELS)
           ]);
+        }).then(function () {
+          // The first run compiles the GPU programs (2-3 s). Do it now, while the person
+          // is still reading or photographing their card, not during the check itself.
+          var c = document.createElement("canvas"); c.width = c.height = 160;
+          return faceapi.detectAllFaces(c, new faceapi.TinyFaceDetectorOptions({ inputSize: 160 })).withFaceLandmarks()
+            .then(function () { return faceapi.computeFaceDescriptor(c); })
+            .catch(function () {});
         });
+        faceReady.catch(function () { faceReady = null; }); // allow a retry after a network error
       }
       return faceReady;
     }
     var ocrReady = null;
     function loadOcr() {
       if (!ocrReady) {
-        ocrReady = loadScript("/vendor/tesseract/tesseract.min.js").then(function () {
+        ocrReady = loadScript("/vendor/tesseract-5.1.1/tesseract.min.js").then(function () {
           return Tesseract.createWorker("eng", 1, {
-            workerPath: "/vendor/tesseract/worker.min.js",
-            corePath: "/vendor/tesseract/core",
-            langPath: "/vendor/tesseract/lang",
+            workerPath: "/vendor/tesseract-5.1.1/worker.min.js",
+            corePath: "/vendor/tesseract-5.1.1/core",
+            langPath: "/vendor/tesseract-5.1.1/lang",
             gzip: true
           });
-        }).then(function (w) { state.worker = w; return w; });
+        }).then(function (w) {
+          state.worker = w;
+          return w.setParameters({ tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", tessedit_pageseg_mode: "11" })
+            .then(function () { return w; });
+        });
+        ocrReady.catch(function () { ocrReady = null; });
       }
       return ocrReady;
+    }
+
+    // Start downloading the checks while the person reads step 1 (face first: it's needed first).
+    function preload() {
+      loadFace().catch(function () {}).then(function () { return loadOcr(); }).catch(function () {});
     }
 
     /* ---------- Start: who is this, already verified? ---------- */
     function start() {
       fetch("/api/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (me) {
         if (me && me.error === "notConfigured") {
+          preload();
           show($("vGlobalMsg"), "Preview mode: accounts aren't connected on this copy of the site, so verification can't be saved.", "info");
           return;
         }
@@ -304,6 +324,7 @@
           location.replace("/auth?next=" + encodeURIComponent("/verify?next=" + encodeURIComponent(next)));
           return;
         }
+        if (!me.resellVerified) preload();
         if (me.resellVerified) {
           $("verifiedWhen").textContent = t("Verified on") + " " + new Date(me.resellVerifiedAt).toLocaleDateString() + ".";
           $("verifiedGo").href = next;
@@ -335,7 +356,7 @@
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
-          var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          var scale = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
           var c = $("idCanvas");
           c.width = Math.round(img.naturalWidth * scale);
           c.height = Math.round(img.naturalHeight * scale);
@@ -352,34 +373,24 @@
       var msg = $("idMsg"); hide(msg);
       $("idResult").hidden = true;
       $("idPick").disabled = true;
-      $("idPick").innerHTML = '<span class="v-busy" aria-hidden="true"></span> ' + t("Reading your card…");
+      $("idPick").innerHTML = '<span class="v-busy" aria-hidden="true"></span> ' + t(faceReady ? "Checking your card…" : "Getting the checks ready…");
       state.idAttempts++;
       state.idDescriptor = null;
+      state.ocrNics = [];
+      done("idTextOk", false);
 
       drawToCanvas(file).then(function (canvas) {
-        return Promise.all([
-          loadFace().then(function () {
-            return faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.3 }))
-              .withFaceLandmarks().withFaceDescriptor();
-          }),
-          loadOcr().then(function (w) { return w.recognize(canvas); }).then(function (r) { return r.data.text; }).catch(function () { return ""; })
-        ]);
-      }).then(function (out) {
-        var face = out[0], text = out[1];
-        state.ocrNics = nicCandidates(text);
+        // The number is read in the background; only the face photo holds up the next step.
+        readNumber(canvas);
+        return loadFace().then(function () {
+          return faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }))
+            .withFaceLandmarks().withFaceDescriptor();
+        });
+      }).then(function (face) {
         done("idFaceOk", !!face);
-        done("idTextOk", state.ocrNics.length > 0);
         if (face) state.idDescriptor = face.descriptor;
         $("idResult").hidden = false;
-        if (state.ocrNics.length) $("nicInput").value = state.ocrNics[0];
-
-        if (!face) {
-          show(msg, "We couldn't find the face photo on your card. Retake the photo closer, flat and without glare.");
-        } else if (!state.ocrNics.length) {
-          show(msg, state.idAttempts < 2
-            ? "We couldn't read the ID number. Retake the photo, or type the number below."
-            : "We still couldn't read the number. Type it exactly as it appears on your card.", "info");
-        }
+        if (!face) show(msg, "We couldn't find the face photo on your card. Retake the photo closer, flat and without glare.");
         validateIdStep();
       }).catch(function () {
         show(msg, "Something went wrong reading the photo. Please try again.");
@@ -389,16 +400,38 @@
       });
     }
 
+    function readNumber(canvas) {
+      var attempt = state.idAttempts;
+      state.ocrPending = true;
+      var hint = $("nicInput").nextElementSibling;
+      hint.textContent = t("Reading the ID number…");
+      loadOcr().then(function (w) { return w.recognize(canvas); }).then(function (r) { return r.data.text; })
+        .catch(function () { return ""; })
+        .then(function (text) {
+          if (attempt !== state.idAttempts) return; // a newer photo was taken meanwhile
+          state.ocrPending = false;
+          state.ocrNics = nicCandidates(text);
+          done("idTextOk", state.ocrNics.length > 0);
+          if (state.ocrNics.length && !$("nicInput").value) $("nicInput").value = state.ocrNics[0];
+          if (!state.ocrNics.length && state.idDescriptor) {
+            show($("idMsg"), state.idAttempts < 2
+              ? "We couldn't read the ID number. Type it below, or retake the photo."
+              : "Type the number exactly as it appears on your card.", "info");
+          }
+          validateIdStep();
+        });
+    }
+
     function validateIdStep() {
       var nic = normalizeNic($("nicInput").value);
       var problem = nic.length ? checkNic(nic) : "nicFormat";
-      // Typed number must match what we read, unless the card text could not be read at all.
-      var matchesCard = !state.ocrNics.length || state.ocrNics.some(function (c) { return nearlyEqual(c, nic); });
+      // Typed number must match what we read, unless the card text couldn't be read (or is still being read).
+      var matchesCard = state.ocrPending || !state.ocrNics.length || state.ocrNics.some(function (c) { return nearlyEqual(c, nic); });
       $("idNext").disabled = !state.idDescriptor || !!problem || !matchesCard;
       var hint = $("nicInput").nextElementSibling;
       if (nic.length >= 14 && problem) hint.textContent = t(ERRORS[problem]);
       else if (nic.length >= 14 && !matchesCard) hint.textContent = t("This doesn't match the number we read on your card.");
-      else hint.textContent = t("Check it matches your card. It starts with the first letter of your surname.");
+      else if (!state.ocrPending) hint.textContent = t("Check it matches your card. It starts with the first letter of your surname.");
     }
     $("nicInput").addEventListener("input", validateIdStep);
     $("idNext").addEventListener("click", function () { setStep(3); startSelfie(); });
@@ -420,7 +453,7 @@
       ["lvFace", "lvBlink", "lvTurn", "lvMatch"].forEach(function (id) { done(id, false); });
       prompt.textContent = t("Starting camera…");
 
-      var live = { eyesOpenSeen: false, blinked: false, sawLow: false, sawHigh: false, distances: [], started: Date.now() };
+      var live = { openLevel: 0, closedSeen: false, blinked: false, sawLow: false, sawHigh: false, distances: [], started: Date.now() };
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         show(msg, "This browser can't open the camera. Please use Chrome or Safari on your phone.");
@@ -451,9 +484,11 @@
           $("selfieRestart").hidden = false;
           return;
         }
-        if (!opts) opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 });
+        if (!opts) opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 });
 
-        faceapi.detectAllFaces(video, opts).withFaceLandmarks().withFaceDescriptors().then(function (faces) {
+        // Each frame: find faces + landmarks only (fast). The heavy face-matching model runs
+        // only on the few frames where the person looks straight at the camera.
+        faceapi.detectAllFaces(video, opts).withFaceLandmarks().then(function (faces) {
           var oval = $("selfieOval");
           if (faces.length !== 1) {
             oval.classList.remove("good");
@@ -471,17 +506,25 @@
           var facingCamera = r > 0.42 && r < 0.58;
 
           // Compare to the ID photo only while looking straight at the camera.
-          if (facingCamera && live.distances.length < 6) {
-            live.distances.push(faceapi.euclideanDistance(f.descriptor, state.idDescriptor));
+          var matching = null;
+          if (facingCamera && live.distances.length < MATCH_SAMPLES) {
+            matching = faceapi.extractFaces(video, [f.alignedRect]).then(function (crops) {
+              return faceapi.computeFaceDescriptor(crops[0]).then(function (d) {
+                live.distances.push(faceapi.euclideanDistance(d, state.idDescriptor));
+              });
+            }).catch(function () {});
           }
 
+          // Eyes: compare to this person's own open-eye level, so slow phones and
+          // different eye shapes still work. Closing for a moment is enough.
           var e = (ear(pts.slice(36, 42)) + ear(pts.slice(42, 48))) / 2;
           if (!live.blinked) {
-            if (e > EAR_OPEN) live.eyesOpenSeen = true;
-            if (live.eyesOpenSeen && e < EAR_CLOSED) live.blinked = true;
-            prompt.textContent = t("Blink your eyes");
+            if (!live.closedSeen) live.openLevel = Math.max(live.openLevel * 0.98, e);
+            if (live.openLevel > 0.18 && e < live.openLevel * EYES_CLOSED) live.closedSeen = true;
+            if (live.closedSeen && e > live.openLevel * EYES_REOPEN) live.blinked = true;
+            prompt.textContent = t(live.closedSeen ? "Now open your eyes" : "Close your eyes for a moment, then open them");
             done("lvBlink", live.blinked);
-            return;
+            return matching;
           }
           done("lvBlink", true);
 
@@ -489,13 +532,13 @@
           if (r > TURN_HIGH) live.sawHigh = true;
           if (!(live.sawLow && live.sawHigh)) {
             prompt.textContent = t(live.sawLow || live.sawHigh ? "Now turn slowly the other way" : "Turn your head slowly to one side");
-            return;
+            return matching;
           }
           done("lvTurn", true);
 
-          if (live.distances.length < 3) {
+          if (live.distances.length < MATCH_SAMPLES) {
             prompt.textContent = t("Look straight at the camera");
-            return;
+            return matching;
           }
 
           var sorted = live.distances.slice().sort(function (a, b) { return a - b; });
@@ -510,7 +553,7 @@
             $("selfieRestart").hidden = false;
           }
         }).catch(function () { /* skip a bad frame */ }).then(function () {
-          if (state.stream) state.loop = setTimeout(tick, 120);
+          if (state.stream) state.loop = setTimeout(tick, 40);
         });
       }
     }
