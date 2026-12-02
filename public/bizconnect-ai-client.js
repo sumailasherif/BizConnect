@@ -299,12 +299,17 @@
       }
     }
 
+    var ac = typeof AbortController === "function" ? new AbortController() : null;
+    var reqTimer = ac ? setTimeout(function () { ac.abort(); }, 22000) : null;
+
     try {
       var res = await fetch("/api/ai/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ac ? ac.signal : undefined
       });
+      if (reqTimer) { clearTimeout(reqTimer); reqTimer = null; }
 
       if (!res.ok || !res.body) {
         var httpErr = new Error("http_" + res.status);
@@ -339,7 +344,7 @@
             if (data.phase === "tools" && Array.isArray(data.tools) && data.tools.length) {
               statusLine.textContent = TOOL_LABELS[data.tools[0]] || "✨ Checking live data…";
             } else {
-              statusLine.textContent = "🧠 Koudeme AI is reasoning…";
+              statusLine.textContent = "✨ Koudeme AI is replying…";
             }
             autoScroll();
           } else if (evName === "delta" && data.text) {
@@ -374,11 +379,12 @@
       }
       autoScroll();
     } catch (err) {
+      if (reqTimer) { clearTimeout(reqTimer); reqTimer = null; }
       removeStatusCleanly();
-      var why = err && err.status === 429
-        ? "⏳ Koudeme AI is getting a lot of questions right now. Please wait a minute and ask again."
-        : "⚠️ Koudeme AI couldn't connect. Check your internet and ask again.";
-      renderSafeFormattedText(bodyNode, opts.fallbackText ? why + "\n\n" + opts.fallbackText : why);
+      var defaultMsg = err && err.status === 429
+        ? "⏳ Koudeme AI is getting a lot of questions right now. Please wait a moment and ask again."
+        : "👋 I can help with Mauritian shops, 2-tap bookings, stock, sales, or 15% MRA VAT. Try asking a specific question!";
+      renderSafeFormattedText(bodyNode, opts.fallbackText ? opts.fallbackText : defaultMsg);
       autoScroll();
     }
   }

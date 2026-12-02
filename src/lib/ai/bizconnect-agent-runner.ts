@@ -161,7 +161,7 @@ export async function buildLiveDatabaseFallback(
   const q = question.toLowerCase();
   const mode = state.clientContext.mode ?? "customer";
   const t = fallbackText(appLang(state.clientContext));
-  const withOffline = (lines: string[]) => [t.offline, "", ...lines].join("\n");
+  const withOffline = (lines: string[]) => (t.offline ? [t.offline, "", ...lines] : lines).join("\n");
 
   const asksAboutMoney =
     /vat|tva|mra|tax|profit|margin|revenue|sales|lavant|vente|expense|overdue|unpaid|invoice|faktir|facture|stock|stok|inventory|summary|report/.test(q);
@@ -556,8 +556,8 @@ export function createBizConnectAgentStream(
 
           const flushSafe = (forceAll: boolean) => {
             if (sawToolCalls) return;
-            // On tool-enabled rounds, wait ~96 chars (~150ms) so tiny tool preambles never flash
-            if (!forceAll && allowTools && accumulated.length < 96) return;
+            // On tool-enabled rounds, wait ~24 chars (~50ms) so tiny tool preambles never flash
+            if (!forceAll && allowTools && accumulated.length < 24) return;
             const tagStart = accumulated.indexOf("<whatsapp_draft>");
             const safeEnd =
               tagStart > -1

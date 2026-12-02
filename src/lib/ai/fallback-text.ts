@@ -28,8 +28,12 @@ interface FallbackText {
 
 const TEXT: Record<AppLang, FallbackText> = {
   en: {
-    offline: "⚠️ Koudeme AI can't reach its brain right now, so this is a basic offline answer.",
-    tryAgain: ["Please ask again in a moment. Meanwhile I can still look up shops, services, your sales, stock and VAT."],
+    offline: "",
+    tryAgain: [
+      "👋 I can help you right now with **Mauritian shops, 2-tap bookings, stock, sales, or 15% MRA VAT**.",
+      "",
+      "Try asking: *\"What is my profit this month?\"*, *\"Check low stock\"*, or *\"Best bakeries in Rose Hill\"*."
+    ],
     yourShop: "your shop",
     ourShop: "our shop",
     reminder: (name, shop, ref, amount) =>
@@ -53,8 +57,12 @@ const TEXT: Record<AppLang, FallbackText> = {
     noShops: ["🇲🇺 **Explore Mauritian shops and services:**", "", "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe and more.", "🚚 Same-day delivery or free store pickup."],
   },
   fr: {
-    offline: "⚠️ Koudeme AI n'est pas joignable pour le moment, voici donc une réponse de base hors ligne.",
-    tryAgain: ["Merci de reposer la question dans un instant. En attendant, je peux toujours chercher des boutiques, des services, vos ventes, votre stock et la TVA."],
+    offline: "",
+    tryAgain: [
+      "👋 Je peux vous aider tout de suite avec **les boutiques mauriciennes, réservations, stock, ventes ou TVA 15 %**.",
+      "",
+      "Essayez : *« Quel est mon bénéfice ce mois-ci ? »* ou *« Vérifier le stock bas »*."
+    ],
     yourShop: "votre boutique",
     ourShop: "notre boutique",
     reminder: (name, shop, ref, amount) =>
@@ -78,8 +86,12 @@ const TEXT: Record<AppLang, FallbackText> = {
     noShops: ["🇲🇺 **Découvrez les boutiques et services de Maurice :**", "", "📍 Bagatelle, Tribeca, Caudan, Grand Baie, Curepipe et plus.", "🚚 Livraison le jour même ou retrait gratuit en boutique."],
   },
   mfe: {
-    offline: "⚠️ Koudeme AI pa pe kapav konekte aster, alor sa enn repons bazik san internet.",
-    tryAgain: ["Re-demann mwa dan enn ti moman. Pandan sa, mo kapav touzour rod laboutik, servis, ou lavant, stok ek TVA."],
+    offline: "",
+    tryAgain: [
+      "👋 Mo kapav ed ou toutswit ar **bann laboutik Moris, rezervasion, stok, lavant ouswa TVA 15%**.",
+      "",
+      "Esey demann: *\"Konbien profi mo finn fer sa mwa-la?\"* ouswa *\"Tsek stok ki pe fini\"*."
+    ],
     yourShop: "ou laboutik",
     ourShop: "nou laboutik",
     reminder: (name, shop, ref, amount) =>

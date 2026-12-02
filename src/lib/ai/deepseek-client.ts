@@ -100,8 +100,12 @@ export function buildReasoningParams(
   if (/^hy3/i.test(model)) {
     return { reasoning_effort: effort === "medium" ? "low" : effort };
   }
-  // Kimi K3.1 Pro, GLM-5.3 family, DeepSeek V4.1 Flash support ["low", "high", "max"]
-  if (/kimi-k3\.1-pro|glm-5\.3|deepseek-v4\.1-flash/i.test(model)) {
+  // GLM-5.3 Flash & DeepSeek V4.1 Flash support "none" for instant real-time responses
+  if (/glm-5\.3|deepseek-v4\.1-flash/i.test(model)) {
+    return { reasoning_effort: effort === "medium" ? "low" : effort };
+  }
+  // Kimi K3.1 Pro supports ["low", "high", "max"]
+  if (/kimi-k3\.1-pro/i.test(model)) {
     return { reasoning_effort: effort === "none" ? "low" : effort === "medium" ? "low" : effort };
   }
   if (/deepseek-v4-pro|kimi-k3$/i.test(model)) {
@@ -131,7 +135,7 @@ export async function callDeepSeekCompletion(options: {
   const controller = new AbortController();
   const timeout = setTimeout(
     () => controller.abort(),
-    options.timeoutMs ?? (options.stream ? 45_000 : 25_000),
+    options.timeoutMs ?? (options.stream ? 20_000 : 15_000),
   );
 
   // Default to `none` on deepseek-v4.1-flash (~1.2s TTFT vs ~15s with hidden CoT).
