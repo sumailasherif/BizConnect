@@ -489,9 +489,57 @@
       return ocrReady;
     }
 
-    // Start downloading the checks while the person reads step 1 (face first: it's needed first).
+    // Download the checks while the person reads step 1, but only into the browser's cache.
+    // Starting them (GPU face models + OCR engine) takes a lot of memory, and phones close a
+    // page that holds that much while the camera or gallery app is open, so the person landed
+    // back on step 1 after taking the photo. They are started after the photo is chosen.
+    var PREFETCH = [
+      "/vendor/face-api-1.7.15/face-api.js",
+      "/vendor/face-api-1.7.15/model/tiny_face_detector_model-weights_manifest.json",
+      "/vendor/face-api-1.7.15/model/tiny_face_detector_model.bin",
+      "/vendor/face-api-1.7.15/model/face_landmark_68_model-weights_manifest.json",
+      "/vendor/face-api-1.7.15/model/face_landmark_68_model.bin",
+      "/vendor/face-api-1.7.15/model/face_recognition_model-weights_manifest.json",
+      "/vendor/face-api-1.7.15/model/face_recognition_model.bin",
+      "/vendor/tesseract-5.1.1/tesseract.min.js",
+      "/vendor/tesseract-5.1.1/worker.min.js",
+      "/vendor/tesseract-5.1.1/core/tesseract-core-simd-lstm.wasm.js",
+      "/vendor/tesseract-5.1.1/lang/eng.traineddata.gz"
+    ];
+    var prefetched = false;
     function preload() {
-      loadFace().catch(function () {}).then(function () { return loadOcr(); }).catch(function () {});
+      if (prefetched) return;
+      prefetched = true;
+      PREFETCH.reduce(function (p, url) {
+        return p.then(function () { return fetch(url, { credentials: "same-origin" }).then(function (r) { return r.blob(); }); }).catch(function () {});
+      }, Promise.resolve());
+    }
+
+    /* ---------- Survive the phone closing the page while the camera is open ---------- */
+    var PROGRESS_KEY = "bazar-verify-progress";
+    function saveProgress(extra) {
+      try {
+        var p = { step: 2, docType: docType(), country: $("docCountry").value, picking: false };
+        for (var k in extra) p[k] = extra[k];
+        sessionStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+      } catch (e) {}
+    }
+    function readProgress() { try { return JSON.parse(sessionStorage.getItem(PROGRESS_KEY) || "null"); } catch (e) { return null; } }
+    function clearProgress() { try { sessionStorage.removeItem(PROGRESS_KEY); } catch (e) {} }
+    var countriesLoaded = null; // set where the country list is fetched
+    function resumeIfReloaded() {
+      var p = readProgress();
+      if (!p || p.step !== 2) return;
+      var radio = document.querySelector('input[name="docType"][value="' + (p.docType === "passport" ? "passport" : "nic") + '"]');
+      if (radio) radio.checked = true;
+      $("vConsent").checked = true; $("vStart").disabled = false;
+      setStep(2);
+      applyDocType();
+      if (p.country) (countriesLoaded || Promise.resolve()).then(function () { $("docCountry").value = p.country; applyDocType(); });
+      if (p.picking) {
+        show($("idMsg"), "Your phone closed this page while the camera or gallery was open, so the photo didn't arrive. Please try again. Closing other apps first can help.", "info");
+        saveProgress({ country: p.country || "" });
+      }
     }
 
     /* ---------- Start: who is this, already verified? ---------- */
@@ -499,6 +547,7 @@
       fetch("/api/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (me) {
         if (me && me.error === "notConfigured") {
           preload();
+          resumeIfReloaded();
           show($("vGlobalMsg"), "Preview mode: accounts aren't connected on this copy of the site, so verification can't be saved.", "info");
           return;
         }
@@ -506,8 +555,9 @@
           location.replace("/auth?next=" + encodeURIComponent("/verify?next=" + encodeURIComponent(next)));
           return;
         }
-        if (!me.resellVerified) preload();
+        if (!me.resellVerified) { preload(); resumeIfReloaded(); }
         if (me.resellVerified) {
+          clearProgress();
           $("verifiedWhen").textContent = t("Verified on") + " " + new Date(me.resellVerifiedAt).toLocaleDateString() + ".";
           $("verifiedGo").href = next;
           setStep("verified");
@@ -521,8 +571,7 @@
     $("vStart").addEventListener("click", function () {
       setStep(2);
       applyDocType();
-      loadFace().catch(function () {}); // warm up in the background
-      loadOcr().catch(function () {});
+      saveProgress();
     });
 
     /* ---------- Step 2: ID card ---------- */
@@ -534,14 +583,26 @@
       }
       return false;
     }
-    $("idPick").addEventListener("click", function () { if (!needCountryFirst()) { $("idFile").value = ""; $("idFile").click(); } });
-    $("idUpload").addEventListener("click", function () { if (!needCountryFirst()) { $("idFileGallery").value = ""; $("idFileGallery").click(); } });
-    $("idRetake").addEventListener("click", function () { if (!needCountryFirst()) { $("idFile").value = ""; $("idFile").click(); } });
+    // Opening the camera or gallery app can make the phone close this page to save memory.
+    // Free what we can first, and remember the step so a reload comes back here, not to step 1.
+    function openPicker(id) {
+      if (needCountryFirst()) return;
+      saveProgress({ picking: true });
+      hide($("idMsg"));
+      $(id).value = "";
+      $(id).click();
+    }
+    $("idPick").addEventListener("click", function () { openPicker("idFile"); });
+    $("idUpload").addEventListener("click", function () { openPicker("idFileGallery"); });
+    $("idRetake").addEventListener("click", function () { openPicker("idFile"); });
     ["idFile", "idFileGallery"].forEach(function (id) {
       $(id).addEventListener("change", function () {
         var file = this.files && this.files[0];
+        saveProgress();
         if (file) readIdCard(file);
       });
+      // Picker closed without a photo (supported browsers): nothing to warn about after a reload.
+      $(id).addEventListener("cancel", function () { saveProgress(); });
     });
 
     // Decode the photo the way the phone shows it (EXIF rotation applied). createImageBitmap is
@@ -986,10 +1047,10 @@
       $("idUpload").textContent = t("🖼️ Upload from gallery");
     }
     document.querySelectorAll('input[name="docType"]').forEach(function (r) {
-      r.addEventListener("change", function () { resetCardStep(); applyDocType(); });
+      r.addEventListener("change", function () { resetCardStep(); applyDocType(); saveProgress(); });
     });
-    $("docCountry").addEventListener("change", function () { applyDocType(); validateIdStep(); });
-    fetch("/data/passport-countries.json").then(function (r) { return r.json(); }).then(function (data) {
+    $("docCountry").addEventListener("change", function () { applyDocType(); validateIdStep(); saveProgress(); });
+    countriesLoaded = fetch("/data/passport-countries.json").then(function (r) { return r.json(); }).then(function (data) {
       var sel = $("docCountry");
       data.groups.forEach(function (g) {
         var og = document.createElement("optgroup"); og.label = g.label;
@@ -1053,6 +1114,7 @@
           $("doneGo").href = next;
           $("doneGo").hidden = false;
           try { sessionStorage.setItem("bazar-resell-verified", "1"); } catch (e) {}
+          clearProgress();
         } else {
           $("doneTitle").textContent = t("Not verified");
           $("doneText").textContent = t(ERRORS[res.error] || "Something went wrong. Please try again.");

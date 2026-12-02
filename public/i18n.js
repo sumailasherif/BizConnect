@@ -163,6 +163,7 @@
   T("🖼️ Upload from gallery", "🖼️ Importer depuis la galerie", "🖼️ Met depi galri");
   T("Choose the country that issued your passport first.", "Choisissez d'abord le pays qui a délivré votre passeport.", "Swazir pei ki finn donn ou paspor avan.");
   T("This photo can't be opened here (some phones save photos as HEIC). Use \"Take photo\", or upload a JPG or PNG, for example a screenshot of the photo.", "Cette photo ne peut pas être ouverte ici (certains téléphones enregistrent en HEIC). Utilisez « Prendre une photo » ou importez un JPG ou PNG, par exemple une capture d'écran de la photo.", "Sa foto-la pa kapav ouver isi (serten telefonn sov foto an HEIC). Servi « Pran foto », ouswa met enn JPG ouswa PNG, par egzanp enn screenshot foto-la.");
+  T("Your phone closed this page while the camera or gallery was open, so the photo didn't arrive. Please try again. Closing other apps first can help.", "Votre téléphone a fermé cette page pendant que l'appareil photo ou la galerie était ouvert, la photo n'est donc pas arrivée. Réessayez. Fermer les autres applications avant peut aider.", "Ou telefonn finn ferm sa paz-la kan kamera ouswa galri ti ouver, alor foto-la pa finn arive. Esey ankor. Ferm lezot aplikasion avan kapav ede.");
   T("Reading the ID number…", "Lecture du numéro…", "Pe lir nimero-la…");
 
   /* ───────────── Resell welcome screen + ID scan (2026-12-02) ───────────── */
