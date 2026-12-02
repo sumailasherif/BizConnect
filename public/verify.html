@@ -66,6 +66,8 @@
     .v-checklist li { display: flex; gap: 8px; align-items: center; font-size: 0.875rem; }
     .v-checklist li::before { content: "○"; width: 18px; text-align: center; color: var(--muted); }
     .v-checklist li.done::before { content: "✓"; color: var(--lime-ink); font-weight: 800; }
+    .v-pick { display: grid; gap: 8px; }
+    @media (min-width: 480px) { .v-pick { grid-template-columns: 1fr 1fr; } }
     .v-doc { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
     .v-doc legend { font-weight: 800; font-size: 0.9375rem; margin-bottom: 8px; color: var(--black); }
     .v-doc-opt { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; }
@@ -149,7 +151,11 @@
       <p id="docInstr">Lay the card flat in good light, fill the frame and avoid glare.</p>
       <div class="v-media v-media--id"><canvas id="idCanvas" aria-label="Document photo preview"></canvas></div>
       <input type="file" id="idFile" accept="image/*" capture="environment" hidden>
-      <button type="button" class="v-btn" id="idPick">📷 Take photo of ID card</button>
+      <input type="file" id="idFileGallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" hidden>
+      <div class="v-pick">
+        <button type="button" class="v-btn" id="idPick">📷 Take photo of ID card</button>
+        <button type="button" class="v-btn v-btn--ghost" id="idUpload">🖼️ Upload from gallery</button>
+      </div>
 
       <div id="idResult" hidden>
         <ul class="v-checklist">
@@ -304,22 +310,30 @@
       return best;
     }
 
-    // OCR often confuses letters and digits; fix the digit-only part (birth date).
+    // Find the 14-character ID card number in the OCR text. Look at each word (and pairs of
+    // neighbouring words, in case the number was split), never at all the text glued together,
+    // which produced false matches. Common OCR swaps are repaired: a digit read in place of the
+    // first letter (5→S, 0→O, 1→I, 8→B, 2→Z, 6→G, 4→A) and letters read inside the 6 digits after it.
+    var FIRST_LETTER = { "5": "S", "0": "O", "1": "I", "8": "B", "2": "Z", "6": "G", "4": "A", "7": "T" };
     function nicCandidates(text) {
-      var flat = String(text).toUpperCase().replace(/[^A-Z0-9]/g, " ");
-      var joined = flat.replace(/\s+/g, "");
-      var out = [];
-      var re = /[A-Z][0-9OIlSBZ]{6}[A-Z0-9]{7}/g, m;
-      [flat.replace(/\s+/g, " "), joined].forEach(function (src) {
-        re.lastIndex = 0;
-        while ((m = re.exec(src))) {
-          var c = m[0];
-          var fixed = c[0] + c.slice(1, 7).replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2") + c.slice(7);
-          if (!checkNic(fixed) && out.indexOf(fixed) < 0) out.push(fixed);
-          re.lastIndex = m.index + 1;
-        }
+      var words = String(text).toUpperCase().replace(/[^A-Z0-9\s]/g, "").split(/\s+/).filter(Boolean);
+      var pieces = [];
+      words.forEach(function (w, i) {
+        pieces.push(w);
+        if (words[i + 1]) pieces.push(w + words[i + 1]);
       });
-      return out;
+      var exact = [], repaired = [];
+      pieces.forEach(function (w) {
+        if (w.length !== 14) return;
+        var c = w;
+        if (/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(c)) { if (exact.indexOf(c) < 0) exact.push(c); return; }
+        var first = /\d/.test(c[0]) ? FIRST_LETTER[c[0]] : c[0];
+        if (!first) return;
+        var mid = c.slice(1, 7).replace(/O/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/G/g, "6");
+        var fixed = first + mid + c.slice(7);
+        if (/^[A-Z]\d{6}[A-Z0-9]{7}$/.test(fixed) && repaired.indexOf(fixed) < 0) repaired.push(fixed);
+      });
+      return exact.concat(repaired.filter(function (r) { return exact.indexOf(r) < 0; }));
     }
     function nearlyEqual(a, b) {
       if (a.length !== b.length) return false;
@@ -414,29 +428,56 @@
     });
 
     /* ---------- Step 2: ID card ---------- */
-    $("idPick").addEventListener("click", function () { $("idFile").click(); });
-    $("idRetake").addEventListener("click", function () { $("idFile").value = ""; $("idFile").click(); });
-    $("idFile").addEventListener("change", function () {
-      var file = this.files && this.files[0];
-      if (!file) return;
-      readIdCard(file);
+    function needCountryFirst() {
+      if (docType() === "passport" && !$("docCountry").value) {
+        show($("idMsg"), "Choose the country that issued your passport first.", "info");
+        $("docCountry").focus();
+        return true;
+      }
+      return false;
+    }
+    $("idPick").addEventListener("click", function () { if (!needCountryFirst()) { $("idFile").value = ""; $("idFile").click(); } });
+    $("idUpload").addEventListener("click", function () { if (!needCountryFirst()) { $("idFileGallery").value = ""; $("idFileGallery").click(); } });
+    $("idRetake").addEventListener("click", function () { if (!needCountryFirst()) { $("idFile").value = ""; $("idFile").click(); } });
+    ["idFile", "idFileGallery"].forEach(function (id) {
+      $(id).addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        if (file) readIdCard(file);
+      });
     });
 
-    function drawToCanvas(file) {
+    // Decode the photo the way the phone shows it (EXIF rotation applied). createImageBitmap is
+    // faster and lighter on memory for 12+ MP camera photos; <img> is the fallback.
+    function decodePhoto(file) {
+      if (window.createImageBitmap) {
+        return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return decodeWithImg(file); });
+      }
+      return decodeWithImg(file);
+    }
+    function decodeWithImg(file) {
       return new Promise(function (res, rej) {
         var url = URL.createObjectURL(file);
         var img = new Image();
-        img.onload = function () {
-          var scale = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
-          var c = $("idCanvas");
-          c.width = Math.round(img.naturalWidth * scale);
-          c.height = Math.round(img.naturalHeight * scale);
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          URL.revokeObjectURL(url);
-          res(c);
-        };
-        img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("image")); };
+        img.onload = function () { URL.revokeObjectURL(url); res(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("unsupported")); };
         img.src = url;
+      });
+    }
+    function sizeOf(src) { return { w: src.naturalWidth || src.width, h: src.naturalHeight || src.height }; }
+    function scaledCanvas(src, max, target) {
+      var d = sizeOf(src), sc = Math.min(1, max / Math.max(d.w, d.h));
+      var c = target || document.createElement("canvas");
+      c.width = Math.round(d.w * sc); c.height = Math.round(d.h * sc);
+      c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+      return c;
+    }
+    function drawToCanvas(file) {
+      return decodePhoto(file).then(function (src) {
+        var preview = scaledCanvas(src, 1024, $("idCanvas"));
+        // A sharper copy for reading small print; the full-size photo is then released.
+        var sharp = scaledCanvas(src, 1800);
+        if (src.close) src.close();
+        return { preview: preview, sharp: sharp };
       });
     }
 
@@ -445,16 +486,19 @@
       $("idResult").hidden = true;
       $("idPick").disabled = true;
       $("idPick").innerHTML = '<span class="v-busy" aria-hidden="true"></span> ' + t(faceReady ? "Checking your card…" : "Getting the checks ready…");
+      $("idUpload").disabled = true;
       state.idAttempts++;
       state.idDescriptor = null;
       state.ocrNics = [];
+      if (state.nicAuto) { $("nicInput").value = ""; state.nicAuto = false; } // drop a number filled from the previous photo
       done("idTextOk", false);
+      var unsupported = false;
 
-      drawToCanvas(file).then(function (canvas) {
+      drawToCanvas(file).catch(function (err) { unsupported = true; throw err; }).then(function (canvases) {
         // The number is read in the background; only the face photo holds up the next step.
-        readNumber(canvas);
+        readNumber(canvases.preview, canvases.sharp);
         return loadFace().then(function () {
-          return faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }))
+          return faceapi.detectSingleFace(canvases.preview, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }))
             .withFaceLandmarks().withFaceDescriptor();
         });
       }).then(function (face) {
@@ -464,28 +508,52 @@
         if (!face) show(msg, "We couldn't find the face photo on your document. Retake the photo closer, flat and without glare.");
         validateIdStep();
       }).catch(function () {
-        show(msg, "Something went wrong reading the photo. Please try again.");
+        show(msg, unsupported
+          ? "This photo can't be opened here (some phones save photos as HEIC). Use \"Take photo\", or upload a JPG or PNG, for example a screenshot of the photo."
+          : "Something went wrong reading the photo. Please try again.");
       }).then(function () {
         $("idPick").disabled = false;
+        $("idUpload").disabled = false;
         $("idPick").textContent = t(pickLabel());
       });
     }
 
-    function readNumber(canvas) {
+    // Bottom part of the photo, enlarged: where a passport's machine-readable lines are.
+    function bottomZoom(src) {
+      var c = document.createElement("canvas"), top = Math.round(src.height * 0.55);
+      var h = src.height - top, sc = Math.min(2, 2000 / src.width);
+      c.width = Math.round(src.width * sc); c.height = Math.round(h * sc);
+      c.getContext("2d").drawImage(src, 0, top, src.width, h, 0, 0, c.width, c.height);
+      return c;
+    }
+    function findNumbers(text) {
+      if (docType() === "passport") { var mrz = parseMrz(text); return { mrz: mrz, list: mrz ? [mrz.number] : [] }; }
+      return { mrz: null, list: nicCandidates(text) };
+    }
+    function readNumber(canvas, sharp) {
       var attempt = state.idAttempts;
       state.ocrPending = true;
       var hint = $("nicInput").nextElementSibling;
       hint.textContent = t("Reading the ID number…");
-      loadOcr().then(function (w) { return w.recognize(canvas); }).then(function (r) { return r.data.text; })
-        .catch(function () { return ""; })
-        .then(function (text) {
+      var ocr = function (c) { return loadOcr().then(function (w) { return w.recognize(c); }).then(function (r) { return r.data.text; }).catch(function () { return ""; }); };
+      // 1) quick pass on the preview; 2) if nothing found, a sharper pass; 3) passports: zoom on the bottom lines.
+      ocr(canvas).then(function (text) {
+        var found = findNumbers(text);
+        if (found.list.length || attempt !== state.idAttempts) return found;
+        return ocr(sharp).then(function (t2) {
+          var f2 = findNumbers(t2);
+          if (f2.list.length || docType() !== "passport" || attempt !== state.idAttempts) return f2;
+          return ocr(bottomZoom(sharp)).then(findNumbers);
+        });
+      })
+        .then(function (found) {
           if (attempt !== state.idAttempts) return; // a newer photo was taken meanwhile
           state.ocrPending = false;
           state.mrz = null;
           if (docType() === "passport") {
-            var mrz = parseMrz(text);
+            var mrz = found.mrz;
             state.mrz = mrz;
-            state.ocrNics = mrz ? [mrz.number] : [];
+            state.ocrNics = found.list;
             // The passport says which country issued it: select it (if it's in our list).
             if (mrz) {
               [mrz.country, mrz.nationality].some(function (code) {
@@ -494,10 +562,10 @@
               });
             }
           } else {
-            state.ocrNics = nicCandidates(text);
+            state.ocrNics = found.list;
           }
           done("idTextOk", state.ocrNics.length > 0);
-          if (state.ocrNics.length && !$("nicInput").value) $("nicInput").value = state.ocrNics[0];
+          if (state.ocrNics.length && !$("nicInput").value) { $("nicInput").value = state.ocrNics[0]; state.nicAuto = true; }
           if (!state.ocrNics.length && state.idDescriptor) {
             show($("idMsg"), docType() === "passport"
               ? (state.idAttempts < 2
@@ -526,7 +594,7 @@
       else if (longEnough && !matchesCard) hint.textContent = t("This doesn't match the number we read on your document.");
       else if (!state.ocrPending) hint.textContent = t(numberHint());
     }
-    $("nicInput").addEventListener("input", validateIdStep);
+    $("nicInput").addEventListener("input", function () { state.nicAuto = false; validateIdStep(); });
     $("idNext").addEventListener("click", function () { setStep(3); startSelfie(); });
 
     /* ---------- Step 3: live selfie ---------- */
@@ -692,8 +760,7 @@
       $("nicInput").placeholder = pass ? "e.g. A12345678" : "e.g. A0101900123456";
       $("nicInput").maxLength = pass ? 14 : 18;
       $("idPick").textContent = t(pickLabel());
-      $("idPick").disabled = pass && !$("docCountry").value;
-      $("idPick").title = $("idPick").disabled ? t("Choose a country first") : "";
+      $("idUpload").textContent = t("🖼️ Upload from gallery");
     }
     document.querySelectorAll('input[name="docType"]').forEach(function (r) {
       r.addEventListener("change", function () { resetCardStep(); applyDocType(); });
@@ -713,7 +780,7 @@
       $("nicInput").value = ""; $("idResult").hidden = true; hide($("idMsg"));
       done("idFaceOk", false); done("idTextOk", false);
       var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
-      $("idFile").value = "";
+      $("idFile").value = ""; $("idFileGallery").value = ""; state.nicAuto = false;
     }
 
     // Back to the ID card step with a clean slate (used after a mismatch or a failed save).
@@ -729,7 +796,7 @@
       state.idDescriptor = null;
       state.ocrNics = [];
       var c = $("idCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height); c.width = c.height = 0;
-      $("idFile").value = "";
+      $("idFile").value = ""; $("idFileGallery").value = "";
       if (state.worker) { state.worker.terminate().catch(function () {}); state.worker = null; ocrReady = null; }
     }
 
