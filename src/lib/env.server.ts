@@ -14,9 +14,10 @@ const serverSchema = z.object({
   AI_MODEL: z.string().min(1).default("glm-5.3-flash"),
   AI_PRO_MODEL: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
-  // Key for the one-way fingerprint of National ID numbers (resell verification).
-  // Falls back to SUPABASE_SECRET_KEY; set it separately so the two can rotate independently.
-  VERIFY_HASH_SECRET: z.string().min(16).optional(),
+  // Key for the one-way fingerprint of ID card / passport numbers (resell verification).
+  // Falls back to SUPABASE_SECRET_KEY. Any length is accepted so a short value can never break
+  // every server route; the verify route logs a warning when it is shorter than 16 characters.
+  VERIFY_HASH_SECRET: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
