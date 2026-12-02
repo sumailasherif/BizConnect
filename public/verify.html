@@ -133,7 +133,7 @@
       <p>Everyone who buys or sells on Resell is checked once, so you always meet a real person. It takes about a minute.</p>
       <ol style="padding-left:18px;margin:8px 0;display:grid;gap:4px;">
         <li>Take a photo of your Mauritian National Identity Card, or your passport's photo page if you're not Mauritian.</li>
-        <li>Take a quick live selfie: close your eyes for a moment, then turn your head.</li>
+        <li>Take a quick live selfie: turn your head slowly to one side, then the other.</li>
         <li>We check the selfie matches the photo on your card.</li>
       </ol>
 
@@ -211,7 +211,6 @@
       </div>
       <ul class="v-checklist">
         <li id="lvFace">One face, looking at the camera</li>
-        <li id="lvBlink">Close your eyes for a moment</li>
         <li id="lvTurn">Turn your head slowly to one side, then the other</li>
         <li id="lvMatch">Selfie matches your document photo</li>
       </ul>
@@ -254,7 +253,6 @@
     var FACE_MODELS = "/vendor/face-api-1.7.15/model";
     var MATCH_MAX_DISTANCE = 0.6;      // face-api's standard same-person cut-off (ID photos are small/printed, so stricter values reject real owners)
     var TURN_LOW = 0.40, TURN_HIGH = 0.60;   // nose position between the jaw sides (0.5 = facing camera)
-    var EYES_CLOSED = 0.72, EYES_REOPEN = 0.86; // eye openness relative to this person's own open-eye level
     var MATCH_SAMPLES = 3;
     var SELFIE_TIMEOUT_MS = 60000;     // counted from the first camera frame, not from page/camera loading
     var HINT_AFTER_MS = 15000;         // show tips if a step hasn't passed after this long
@@ -733,9 +731,6 @@
 
     /* ---------- Step 3: live selfie ---------- */
     function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-    function ear(p) { // eye aspect ratio from 6 eye points
-      return (dist(p[1], p[5]) + dist(p[2], p[4])) / (2 * dist(p[0], p[3]));
-    }
     function stopCamera() {
       if (state.stream && $("selfiePrompt").textContent.indexOf("✓") < 0) $("selfiePrompt").textContent = t("Camera off");
       if (state.loop) { clearTimeout(state.loop); state.loop = null; }
@@ -746,13 +741,14 @@
     function startSelfie() {
       var prompt = $("selfiePrompt"), msg = $("selfieMsg"), video = $("selfieVideo");
       hide(msg); $("selfieRestart").hidden = true;
-      ["lvFace", "lvBlink", "lvTurn", "lvMatch"].forEach(function (id) { done(id, false); });
+      ["lvFace", "lvTurn", "lvMatch"].forEach(function (id) { done(id, false); });
       $("selfieBackToCard").hidden = true; hide($("selfieTip"));
       prompt.textContent = t(faceReady ? "Starting camera…" : "Getting the checks ready…");
 
       // started/stepSince are set on the first processed frame, so slow downloads or the
       // camera-permission prompt never eat into the time limit.
-      var live = { openLevel: 0, closedSeen: false, blinked: false, sawLow: false, sawHigh: false, distances: [], started: 0, stepSince: 0, step: "" };
+      // Liveness = turning the head both ways (a flat photo can't do that) while the face is matched.
+      var live = { sawLow: false, sawHigh: false, distances: [], started: 0, stepSince: 0, step: "" };
       function enterStep(name) { if (live.step !== name) { live.step = name; live.stepSince = Date.now(); hide($("selfieTip")); } }
       function tipIfSlow(text) {
         if (Date.now() - live.stepSince > HINT_AFTER_MS && $("selfieTip").hidden) show($("selfieTip"), text, "info");
@@ -822,20 +818,6 @@
             }).catch(function () {});
           }
 
-          // Eyes: compare to this person's own open-eye level, so slow phones and
-          // different eye shapes still work. Closing for a moment is enough.
-          var e = (ear(pts.slice(36, 42)) + ear(pts.slice(42, 48))) / 2;
-          if (!live.blinked) {
-            enterStep("eyes");
-            tipIfSlow("Tip: close your eyes fully for about one second, then open them. If you wear glasses, try taking them off.");
-            if (!live.closedSeen) live.openLevel = Math.max(live.openLevel * 0.98, e);
-            if (live.openLevel > 0.18 && e < live.openLevel * EYES_CLOSED) live.closedSeen = true;
-            if (live.closedSeen && e > live.openLevel * EYES_REOPEN) live.blinked = true;
-            prompt.textContent = t(live.closedSeen ? "Now open your eyes" : "Close your eyes for a moment, then open them");
-            done("lvBlink", live.blinked);
-            return matching;
-          }
-          done("lvBlink", true);
 
           if (r < TURN_LOW) live.sawLow = true;
           if (r > TURN_HIGH) live.sawHigh = true;

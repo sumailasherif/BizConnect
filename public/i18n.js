@@ -203,6 +203,8 @@
   T("We couldn't find the passport number. Retake the photo with the two lines at the bottom of the photo page sharp and in view.", "Nous n'avons pas trouvé le numéro de passeport. Reprenez la photo avec les deux lignes en bas de la page photo nettes et visibles.", "Nou pa finn trouv nimero paspor. Repran foto-la ar bann de lign anba paz foto kler ek vizib.");
   T("We couldn't find the ID number. Retake the photo closer, flat, in good light and without glare.", "Nous n'avons pas trouvé le numéro d'identité. Reprenez la photo de plus près, à plat, avec une bonne lumière et sans reflet.", "Nou pa finn trouv nimero ID. Repran foto-la pli pre, plat, dan bon limier ek san refle.");
 
+  T("Take a quick live selfie: turn your head slowly to one side, then the other.", "Prenez un selfie en direct : tournez lentement la tête d'un côté, puis de l'autre.", "Pran enn selfie an dirak: tourn ou latet dousman enn kote, apre lot kote.");
+
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");
   T("Back", "Retour", "Retour");
