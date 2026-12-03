@@ -1485,6 +1485,7 @@
   T("💳 MCB Juice & Cash", "💳 MCB Juice et espèces", "💳 MCB Juice ek kas");
   T("All Categories", "Toutes les catégories", "Tou kategori");
   T("📍 Near current location / Hubs", "📍 Près de ma position / Centres", "📍 Pre kot mo ete / Sant");
+  T("📍 Nearby & malls", "📍 À proximité & centres", "📍 Pre kot mwa & mall");
   T("📍 Near current location (≤ 5 km)", "📍 Près de ma position (≤ 5 km)", "📍 Pre kot mo ete (≤ 5 km)");
   T("🧺 Craft Markets", "🧺 Marchés artisanaux", "🧺 Baza artizana");
   T("🎪 Trade Fairs & Pop-Ups", "🎪 Foires et pop-ups", "🎪 Fwar ek pop-up");
