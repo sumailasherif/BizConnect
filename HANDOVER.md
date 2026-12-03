@@ -69,8 +69,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
-- **Passport / ID Auto-Rotation (`0° / 270° / 90° / 180°`) + Manual `↻ Rotate 90°` in `/verify` (`public/verify.html`) (2026-12-03)**:
-  - Fixed sideways/rotated passport & ID photos failing both face detection and MRZ/NIC OCR: `detectFaceWithAutoRotate()` now tests `0°`, `270°`, `90°`, and `180°` (TinyFaceDetector then SSD MobileNet), automatically rotates the preview and sharp canvas upright before running OCR, falls back to rotated OCR (`270°`, `90°`) if needed, and exposes a `↻ Rotate 90°` button to re-scan manually.
+- **Passport / ID Auto-Rotation & Hardened MRZ/NIC OCR in `/verify` (`public/verify.html`) (2026-12-03)**:
+  - Fixed sideways/rotated passport & ID photos failing both face detection and MRZ/NIC OCR: `detectFaceWithAutoRotate()` tests `0°`, `270°`, `90°`, and `180°` (TinyFaceDetector then SSD MobileNet), automatically rotates the preview and sharp canvas upright before running OCR, falls back to rotated OCR (`270°`, `90°`) if needed, and exposes a `↻ Rotate 90°` button to re-scan manually.
+  - Hardened `parseMrz()` (joins split lines, slides up to 28 chars past barcode/edge noise, accepts number check-digit + known 3-letter country code when a date digit glitches), added a tight bottom-32% MRZ strip crop with per-strip contrast boost (`boostStripContrast`) to avoid PDF417 barcodes & dark table borders washing out MRZ text, and added 3-token joins in `nicCandidates()`.
 - **Resell Activity Hub & Listing Tracker (`public/resell.html`) (2026-12-03)**:
   - Added a distinct **Resell Violet/Indigo** accent (`--resell-accent: #6366f1`) to visually separate Resell activity from the lime Normal Shopping dashboard.
   - Added **Resell Orders**, **Resell Messages**, **Resell Notifications**, and **Track My Listings** inside `#profileMenu` with live count badges + unread dot on the profile button.
