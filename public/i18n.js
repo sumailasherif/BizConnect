@@ -1535,6 +1535,29 @@
   T("■ Stop Sim", "■ Arrêter", "■ Arete");
   T("Open Shop ↗", "Ouvrir la boutique ↗", "Ouver boutik ↗");
   T("Claim free →", "Réclamer →", "Reklam gratis →");
+  T("Add to Map", "Ajouter à la carte", "Azoute lor kart");
+  T("📍 Add Yourself to Map", "📍 Ajoutez-vous sur la carte", "📍 Azout ou lor kart");
+  T("✎ Edit Your Map Pin", "✎ Modifier votre épingle", "✎ Modifie ou zepeng lor kart");
+  T("Business or Your Name *", "Nom ou nom du commerce *", "Ou nom ouswa nom biznes *");
+  T("Your Business or Name", "Votre commerce ou nom", "Ou biznes ouswa ou nom");
+  T("Assigned map pin updates by category", "L'épingle s'adapte à la catégorie", "Zepeng kart sanz dapre kategori");
+  T("Category of Business (assigns your map pin) *", "Catégorie d'activité (définit l'épingle) *", "Kategori biznes (swazir ou zepeng kart) *");
+  T("Pin Location in Mauritius *", "Emplacement à Maurice *", "Plasman dan Moris *");
+  T("📡 Use My GPS", "📡 Utiliser mon GPS", "📡 Servi mo GPS");
+  T("📍 Tap on Map", "📍 Toucher la carte", "📍 Tap lor kart");
+  T("Or pick a town / area…", "Ou choisissez une ville / région…", "Ouswa swazir enn lavil / landrwa…");
+  T("Choose GPS, tap on the map, or select a town.", "Utilisez le GPS, touchez la carte ou choisissez une ville.", "Servi GPS, tap lor kart ouswa swazir enn lavil.");
+  T("WhatsApp / Phone (optional)", "WhatsApp / Téléphone (facultatif)", "WhatsApp / Telefonn (opsionel)");
+  T("Short Note / What You Offer (optional)", "Courte note / Ce que vous proposez (facultatif)", "Ti not / Ki ou ofri (opsionel)");
+  T("Place My Pin on Map", "Placer mon épingle", "Met mo zepeng lor kart");
+  T("Save Pin Changes", "Enregistrer les modifications", "Anrezistre sanzman");
+  T("+ Add Yourself Here", "+ M'ajouter ici", "+ Azout mwa isi");
+  T("✎ Edit Pin", "✎ Modifier", "✎ Modifie");
+  T("🗑 Remove", "🗑 Supprimer", "🗑 Tir li");
+  T("★ Added by you", "★ Ajouté par vous", "★ Azoute par ou");
+  T("📍 Tap anywhere on the map to place your pin", "📍 Touchez la carte pour placer votre épingle", "📍 Tap ninport kotsa lor kart pou met ou zepeng");
+  T("🏁 You have arrived", "🏁 Vous êtes arrivé", "🏁 Ou finn arive");
+  T("Done — Enjoy!", "Terminé — Bonne visite !", "Fini — Pas enn bon moman!");
 
   /* ───────────── Landing Page (business.html) ───────────── */
   T("BizKonet: Every Mauritian business, one intelligent app", "BizKonet : Chaque commerce mauricien, une app intelligente", "BizKonet : Sak biznes morisien, enn app entelizan");

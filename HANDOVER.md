@@ -65,10 +65,16 @@
 - `bazar-tour-done-buyer` / `bazar-tour-done-business`: first-visit guided tour finished or skipped (`public/bazar-tour.js`)
 - `bazar-ai-launch-pos`: Saved normalized `{ rx, ry }` screen position for the draggable floating Koudeme AI launcher (`.ai-launch`) across `home.html` and `dashboard.html`
 - `bazar-resell-my-listings-v1`, `bazar-resell-orders-v1`, `bazar-resell-chats-v1`, `bazar-resell-notifs-v1`: Resell Activity Hub state (reseller's listings tracker, meetup orders, private threads, and unread alerts in `public/resell.html`)
+- `bazar-map-user-pins-v1`: Customer/business self-added pins on `public/map.html` (merged with `/api/shops`, assigned category map pins via `public/map-pins.js`)
 
 ---
 
-## 4. Latest Changes Completed (2026-12-03)
+## 4. Latest Changes Completed (2026-12-04)
+- **Kreol Map Voice Guidance + Customer Self-Pinning & Category-Based Map Pins (`public/map.html`, `public/map-pins.js`, `public/i18n.js`) (2026-12-04)**:
+  - Fixed Kreol Morisien (`mfe`) & French (`fr`) map voice guidance and turn-by-turn navigation: `formatManeuver()`, `computeMetroTrainOption()`, `calculateAllModesAndDraw()`, `updateNavBanner()`, and `showArrivalCelebration()` now dynamically render all OSRM turns, roundabouts, Metro Express legs, and arrival confirmations in EN / FR / Kreol Morisien.
+  - Upgraded `speakManeuver()` with `pickSpeechVoice()` (selecting a real French `fr-FR` voice for Kreol Morisien so Kreol words are pronounced naturally instead of falling back to English), `cleanForSpeech()` (stripping emojis and expanding arrows/`km`/`min`), `unlockMapAudio()` on navigation start/unmute, and live re-announcement when switching language via `setLang()`.
+  - Made explicit business category (`cat`) authoritative in `getCategoryPinConfig()` (`public/map-pins.js`) so business names with words like `"Studio"` or `"Fitness"` no longer hijack pins to the wrong category, while keeping smart sub-icons (`coffee`/`utensils`, `sparkles`/`scissors`, `dumbbell`/`cross`, `car`/`wrench`, `store`/`shopping-bag`, `music`/`ticket`, `map-pin`).
+  - Added the **Add to Map** customer flow (`#addToMapTopBtn`, `#addDroppedPinBtn`, `<dialog id="addToMapDialog">`, and `#pickPinBanner` tap-on-map mode) with live category-assigned pin preview, GPS / tap-on-map / Mauritius town location picker, optional WhatsApp & note, `bazar-map-user-pins-v1` persistence merged with `/api/shops`, edit/remove actions for own pins, category-aware share links (`?lat=&lng=&label=&cat=`), and EN/FR/Kreol translations in `public/i18n.js`.
 - **Country+Date-Anchored MRZ Parser & Manual Edit Always Available (`public/verify.html`) (2026-12-04)**:
   - Fixed `parseMrz()` shifting into the date field (e.g. reading `ZGH40309` from `2GHA03092`) when Tesseract drops a `<` padding char: now anchors on the 3-letter country code + birth/expiry date check digits and reads the check digit and 6–9-char passport number backwards (`bestKnown` > `bestUnknown` > `soft`).
   - Made `✏️ None of these? Type the number myself` (`#nicEdit`) visible whenever `showChoices()` appears (and clicking it hides `#numChoices`).

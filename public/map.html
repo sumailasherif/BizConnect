@@ -845,6 +845,123 @@
       border-color: #D9F933;
       box-shadow: 0 14px 32px rgba(17, 17, 17, 0.36), 0 0 0 3px rgba(217, 249, 51, 0.28);
     }
+
+    /* ───── ADD TO MAP FLOW (Top button, Pick-on-Map banner & Dialog) ───── */
+    .add-pin-btn {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 14px; border-radius: 999px;
+      background: var(--card); color: var(--black); border: 1.5px solid var(--black);
+      font-size: 0.8125rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(14, 14, 12, 0.14);
+    }
+    .add-pin-btn:hover { background: var(--lime); color: #111111; }
+    :root[data-theme="dark"] .add-pin-btn {
+      background: #1a1e15; color: #D9F933; border-color: #D9F933;
+    }
+    .pick-pin-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: #111111; color: #FFFFFF; border: 2px solid #D9F933;
+      border-radius: 16px; padding: 10px 14px; pointer-events: auto;
+      box-shadow: 0 12px 28px rgba(14, 14, 12, 0.32); max-width: 520px;
+      font-size: 13px; font-weight: 700;
+    }
+    .pick-pin-banner.show { display: flex; }
+    .pick-pin-banner button {
+      flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .map-main.picking-pin #map,
+    .map-main.picking-pin #map canvas { cursor: crosshair !important; }
+
+    dialog.atm-dialog {
+      position: fixed; inset: 0; margin: auto;
+      width: min(94vw, 460px); max-height: min(90dvh, 720px);
+      overflow-y: auto; padding: 0;
+      border: 1.5px solid #111111; border-radius: 22px;
+      background: var(--card, #FFFFFF); color: var(--black, #111111);
+      box-shadow: 0 24px 60px rgba(17, 17, 17, 0.32);
+    }
+    dialog.atm-dialog::backdrop {
+      background: rgba(17, 17, 17, 0.52); backdrop-filter: blur(4px);
+    }
+    :root[data-theme="dark"] dialog.atm-dialog {
+      border-color: rgba(217, 249, 51, 0.55);
+    }
+    .atm-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 15px 18px; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; background: var(--card); z-index: 2;
+    }
+    .atm-head b { font-size: 1rem; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
+    .atm-close {
+      width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--cream); color: var(--black); cursor: pointer; font-size: 14px;
+      display: grid; place-items: center;
+    }
+    .atm-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .atm-preview {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--cream); border: 1.5px solid var(--line);
+    }
+    .atm-preview-info { flex: 1; min-width: 0; }
+    .atm-preview-name { font-size: 14px; font-weight: 800; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .atm-preview-cat { font-size: 12px; font-weight: 700; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px; }
+    .atm-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .atm-field input, .atm-field select, .atm-field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--black);
+      font: inherit; font-size: 13.5px; font-weight: 600;
+    }
+    .atm-field input:focus, .atm-field select:focus, .atm-field textarea:focus {
+      outline: none; border-color: var(--black);
+    }
+    .atm-cat-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+    .atm-cat-opt {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 12px; text-align: left;
+      background: var(--cream); border: 1.5px solid var(--line);
+      color: var(--black); font: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; min-height: 42px;
+    }
+    .atm-cat-opt.on {
+      background: rgba(217, 249, 51, 0.28); border-color: var(--black);
+      box-shadow: 0 3px 10px rgba(14, 14, 12, 0.08);
+    }
+    :root[data-theme="dark"] .atm-cat-opt.on {
+      background: rgba(217, 249, 51, 0.16); border-color: #D9F933;
+    }
+    .atm-cat-swatch {
+      width: 12px; height: 12px; border-radius: 999px; flex: none;
+      border: 2px solid #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .atm-loc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .atm-loc-btn {
+      min-height: 40px; padding: 0 10px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--cream); color: var(--black);
+      font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .atm-loc-btn:hover { border-color: var(--black); }
+    .atm-coord-pill {
+      font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 10px;
+      background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;
+    }
+    .atm-coord-pill.warn { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .atm-err {
+      display: none; padding: 9px 12px; border-radius: 10px;
+      background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA;
+      font-size: 12px; font-weight: 700;
+    }
+    .atm-err.show { display: block; }
+    .atm-submit-row { display: flex; gap: 8px; margin-top: 2px; }
+    .atm-submit-row .btn { flex: 1; min-height: 44px; justify-content: center; font-weight: 800; }
+    .place-badge--user {
+      background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD;
+    }
   </style>
 </head>
 <body>
@@ -932,10 +1049,18 @@
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
           <span data-text="map.find">Current location</span>
         </button>
+        <button type="button" class="add-pin-btn" id="addToMapTopBtn" onclick="openAddToMapDialog()" aria-label="Add yourself or your business to the map">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><path d="M12 7v6M9 10h6"/></svg>
+          <span>Add to Map</span>
+        </button>
         <button type="button" class="find-btn" id="shareLocTopBtn" onclick="openShareLocation('me')" aria-label="Share my location" title="Share my location with someone" style="background:#D9F933;color:#111111;border:1.5px solid #111111;">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span>Share</span>
         </button>
+      </div>
+      <div class="pick-pin-banner" id="pickPinBanner" role="status" aria-live="polite">
+        <span>📍 Tap anywhere on the map to place your pin</span>
+        <button type="button" onclick="cancelPickOnMap()">Cancel</button>
       </div>
       <div class="map-cats" id="mapCats" role="group" aria-label="Filter map pins by category">
         <button type="button" class="map-cat-btn on" data-cat="all" id="mapAllCount" onclick="filterMapCat('all')">All</button>
@@ -1059,6 +1184,9 @@
           <button type="button" class="btn btn-ghost" id="placeShareBtn" onclick="openShareLocation('selected')" style="flex:0 0 auto;padding:0 11px;display:inline-flex;align-items:center;gap:5px;" title="Share location" aria-label="Share this location">
             <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#111111"/><circle cx="20.5" cy="10.5" r="2.4" fill="#D9F933"/><circle cx="11.2" cy="16" r="2.4" fill="#D9F933"/><circle cx="20.5" cy="21.5" r="2.4" fill="#D9F933"/><path d="M13.3 14.8l5.1-3.1M13.3 17.2l5.1 3.1" stroke="#D9F933" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
+          <button type="button" class="btn btn-lime" id="addDroppedPinBtn" onclick="openAddToMapFromDropped()" style="display:none;flex:1 1 auto;">+ Add Yourself Here</button>
+          <button type="button" class="btn btn-ghost" id="editUserPinBtn" onclick="editSelectedUserPin()" style="display:none;flex:0 0 auto;padding:0 12px;">✎ Edit Pin</button>
+          <button type="button" class="btn btn-ghost" id="deleteUserPinBtn" onclick="deleteSelectedUserPin()" style="display:none;flex:0 0 auto;padding:0 12px;color:#991B1B;border-color:#FECACA;">🗑 Remove</button>
           <a href="/s/chelseas" class="btn btn-lime" id="openShopLink">Open Shop ↗</a>
         </div>
       </section>
@@ -1177,6 +1305,87 @@
     </div>
   </dialog>
 
+  <!-- ADD YOURSELF / BUSINESS TO MAP DIALOG -->
+  <dialog id="addToMapDialog" class="atm-dialog" closedby="any" aria-labelledby="atmTitle">
+    <div class="atm-head">
+      <b id="atmTitle">📍 Add Yourself to Map</b>
+      <button type="button" class="atm-close" onclick="closeAddToMapDialog()" aria-label="Close">✕</button>
+    </div>
+    <form class="atm-body" id="addToMapForm" onsubmit="submitAddToMap(event)">
+      <div class="atm-preview" aria-live="polite">
+        <span id="atmPinPreview"></span>
+        <div class="atm-preview-info">
+          <div class="atm-preview-name" id="atmPreviewName">Your Business or Name</div>
+          <div class="atm-preview-cat" id="atmPreviewCat">Assigned map pin updates by category</div>
+        </div>
+      </div>
+
+      <label class="atm-field">
+        Business or Your Name *
+        <input type="text" id="atmName" required maxlength="60" placeholder="e.g. Ti Laboutik Rose Hill" oninput="updateAtmPinPreview()">
+      </label>
+
+      <div class="atm-field">
+        <span>Category of Business (assigns your map pin) *</span>
+        <input type="hidden" id="atmCat" value="food">
+        <div class="atm-cat-grid" id="atmCatGrid" role="radiogroup" aria-label="Category of business">
+          <button type="button" class="atm-cat-opt on" data-cat="food" onclick="selectAtmCategory('food')"><span class="atm-cat-swatch" style="background:#F97316"></span>Food &amp; Cafes</button>
+          <button type="button" class="atm-cat-opt" data-cat="retail" onclick="selectAtmCategory('retail')"><span class="atm-cat-swatch" style="background:#3B82F6"></span>Retail &amp; Shopping</button>
+          <button type="button" class="atm-cat-opt" data-cat="fashion" onclick="selectAtmCategory('fashion')"><span class="atm-cat-swatch" style="background:#3B82F6"></span>Fashion &amp; Boutiques</button>
+          <button type="button" class="atm-cat-opt" data-cat="phones" onclick="selectAtmCategory('phones')"><span class="atm-cat-swatch" style="background:#3B82F6"></span>Phones &amp; Tech</button>
+          <button type="button" class="atm-cat-opt" data-cat="beauty" onclick="selectAtmCategory('beauty')"><span class="atm-cat-swatch" style="background:#EC4899"></span>Beauty, Spa &amp; Salon</button>
+          <button type="button" class="atm-cat-opt" data-cat="health" onclick="selectAtmCategory('health')"><span class="atm-cat-swatch" style="background:#EF4444"></span>Health &amp; Wellness</button>
+          <button type="button" class="atm-cat-opt" data-cat="services" onclick="selectAtmCategory('services')"><span class="atm-cat-swatch" style="background:#64748B"></span>Home &amp; Repairs</button>
+          <button type="button" class="atm-cat-opt" data-cat="auto" onclick="selectAtmCategory('auto')"><span class="atm-cat-swatch" style="background:#64748B"></span>Auto &amp; Transport</button>
+          <button type="button" class="atm-cat-opt" data-cat="events" onclick="selectAtmCategory('events')"><span class="atm-cat-swatch" style="background:#6366F1"></span>Events &amp; Fun</button>
+          <button type="button" class="atm-cat-opt" data-cat="other" onclick="selectAtmCategory('other')"><span class="atm-cat-swatch" style="background:#14B8A6"></span>Local Business</button>
+        </div>
+      </div>
+
+      <div class="atm-field">
+        <span>Pin Location in Mauritius *</span>
+        <div class="atm-loc-btns">
+          <button type="button" class="atm-loc-btn" onclick="useGpsForAtm()">📡 Use My GPS</button>
+          <button type="button" class="atm-loc-btn" onclick="startPickOnMap()">📍 Tap on Map</button>
+        </div>
+        <select id="atmTown" onchange="onAtmTownSelected(this.value)" aria-label="Choose town or area">
+          <option value="">Or pick a town / area…</option>
+          <option value="port louis">Port Louis</option>
+          <option value="quatre bornes">Quatre Bornes</option>
+          <option value="rose hill">Rose Hill</option>
+          <option value="curepipe">Curepipe</option>
+          <option value="grand baie">Grand Baie</option>
+          <option value="bagatelle">Bagatelle / Moka</option>
+          <option value="tribeca">Tribeca / Trianon</option>
+          <option value="phoenix">Phoenix</option>
+          <option value="vacoas">Vacoas</option>
+          <option value="flic en flac">Flic en Flac</option>
+          <option value="tamarin">Tamarin</option>
+          <option value="flacq">Centre de Flacq</option>
+          <option value="mahebourg">Mahébourg</option>
+        </select>
+        <div class="atm-coord-pill warn" id="atmCoordStatus">Choose GPS, tap on the map, or select a town.</div>
+      </div>
+
+      <label class="atm-field">
+        WhatsApp / Phone (optional)
+        <input type="tel" id="atmPhone" maxlength="20" placeholder="e.g. 5712 3456">
+      </label>
+
+      <label class="atm-field">
+        Short Note / What You Offer (optional)
+        <input type="text" id="atmNote" maxlength="140" placeholder="e.g. Fresh dholl puri, haircuts, home delivery…">
+      </label>
+
+      <div class="atm-err" id="atmErr" role="alert"></div>
+
+      <div class="atm-submit-row">
+        <button type="button" class="btn btn-ghost" onclick="closeAddToMapDialog()">Cancel</button>
+        <button type="submit" class="btn btn-lime" id="atmSubmitBtn">Place My Pin on Map</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- BOTTOM TAB BAR (3 Tabs: Shop, Explore, Sell) -->
   <nav class="tab-bar t-caption" aria-label="Bottom">
     <a href="index.html"><span class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span data-text="tab.home">Shop</span></a>
@@ -1226,6 +1435,56 @@
         lat: s.lat
       });
     });
+
+    var USER_MAP_PINS_KEY = "bazar-map-user-pins-v1";
+    function loadUserMapPins() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(USER_MAP_PINS_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveUserMapPins(list) {
+      try { localStorage.setItem(USER_MAP_PINS_KEY, JSON.stringify(list || [])); } catch (e) {}
+    }
+    function buildUserShopRecord(u) {
+      var catCfg = window.BizMapPins ? window.BizMapPins.getCategoryPinConfig({ cat: u.cat, name: u.name }) : null;
+      var catLabel = (catCfg && catCfg.label) ? catCfg.label : "Local Business";
+      var townPart = u.townLabel ? (" · " + u.townLabel) : " · Mauritius";
+      return enrichShopRecord({
+        id: u.id,
+        slug: u.id,
+        cat: u.cat || "other",
+        categoryName: catLabel,
+        name: u.name,
+        meta: catLabel + townPart,
+        townLabel: u.townLabel || "",
+        note: u.note || "",
+        phone: u.phone || "",
+        mono: (u.name || "B").charAt(0).toUpperCase(),
+        verified: false,
+        userAdded: true,
+        isFeatured: false,
+        hasRecentPost: Boolean(u.note),
+        latestPost: u.note ? { tag: "Community Pin", timeAgo: "Added on map", text: u.note } : null,
+        openNow: true,
+        lng: Number(u.lng),
+        lat: Number(u.lat)
+      });
+    }
+    function mergeUserPinsIntoShops() {
+      shops = shops.filter(function (s) { return !s.userAdded; });
+      var userPins = loadUserMapPins();
+      userPins.forEach(function (u) {
+        if (typeof Number(u.lat) === "number" && typeof Number(u.lng) === "number" && !isNaN(Number(u.lat)) && !isNaN(Number(u.lng))) {
+          shops.unshift(buildUserShopRecord(u));
+        }
+      });
+      var allBtn = document.getElementById("mapAllCount");
+      if (allBtn) allBtn.textContent = "All (" + shops.length + ")";
+    }
+    mergeUserPinsIntoShops();
 
     /* Real Mauritius Metro Express Light-Rail Stations (22 official stations: Port Louis Victoria ↔ Curepipe Central + Rose Hill ↔ Ébène/Réduit) */
     var METRO_STATIONS = [
@@ -1679,10 +1938,9 @@
               lat: s.lat
             });
           });
+          mergeUserPinsIntoShops();
           buildShopPins();
           renderNearby();
-          var allBtn = document.getElementById("mapAllCount");
-          if (allBtn) allBtn.textContent = "All (" + shops.length + ")";
         })
         .catch(function () {});
     }
@@ -1697,7 +1955,12 @@
       renderNearby();
     }
 
+    var pickingMapLocation = false;
     map.on("click", function (e) {
+      if (pickingMapLocation) {
+        finishPickOnMap(e.lngLat.lat, e.lngLat.lng);
+        return;
+      }
       var hit = map.queryRenderedFeatures(e.point, { layers: ["shop-pins", "shop-pin-names", "shop-clusters"] });
       if (hit && hit.length) return;
       // Keep an open shop popup / active live route from closing on accidental map taps
@@ -1815,6 +2078,8 @@
           geometry: { type: "LineString", coordinates: [[origin.lng, origin.lat], [dest.lng, dest.lat]] },
           steps: [{
             icon: "🚶",
+            metroKind: "directWalk",
+            destLabel: destLabel,
             text: "Walk directly to " + destLabel + " (same nearest station)",
             distance: directWalkKm * 1000,
             duration: (directWalkKm / 5.0) * 3600,
@@ -1864,6 +2129,8 @@
         steps: [
           {
             icon: "🚶",
+            metroKind: "walkToStation",
+            stationStart: startSt.station.name,
             text: "Walk to " + startSt.station.name + " Metro station",
             distance: walk1Km * 1000,
             duration: walk1Sec,
@@ -1871,6 +2138,10 @@
           },
           {
             icon: "🚆",
+            metroKind: "rideMetro",
+            stationStart: startSt.station.name,
+            stationEnd: endSt.station.name,
+            stopCount: stopCount,
             text: "Ride Metro Express: " + startSt.station.name + " → " + endSt.station.name + " (" + stopCount + " stop" + (stopCount > 1 ? "s" : "") + ")",
             distance: railKm * 1000,
             duration: railSec,
@@ -1878,6 +2149,9 @@
           },
           {
             icon: "🚶",
+            metroKind: "walkFromStation",
+            stationEnd: endSt.station.name,
+            destLabel: destLabel,
             text: "Walk from " + endSt.station.name + " to " + destLabel,
             distance: walk2Km * 1000,
             duration: walk2Sec,
@@ -1885,6 +2159,8 @@
           },
           {
             icon: "🏁",
+            metroKind: "arriveMetro",
+            destLabel: destLabel,
             text: "Arrive at " + destLabel,
             distance: 0,
             duration: 0,
@@ -1999,9 +2275,11 @@
       var postHtml = p.hasRecentPost
         ? '<span class="place-badge place-badge--social">● Active Post</span>'
         : "";
-      var verHtml = p.verified
-        ? '<span class="place-badge place-badge--verified">✓ Verified</span>'
-        : '<span class="place-badge place-badge--public">Public Directory</span>';
+      var verHtml = p.userAdded
+        ? '<span class="place-badge place-badge--user">★ Added by you</span>'
+        : (p.verified
+            ? '<span class="place-badge place-badge--verified">✓ Verified</span>'
+            : '<span class="place-badge place-badge--public">Public Directory</span>');
       var openHtml = p.openNow !== false
         ? '<span class="place-badge place-badge--open">Open now</span>'
         : '<span class="place-badge place-badge--closed">Closed</span>';
@@ -2064,9 +2342,16 @@
 
       var shopLink = document.getElementById("openShopLink");
       if (shopLink) {
-        shopLink.style.display = p.custom ? "none" : "inline-flex";
-        if (!p.custom) shopLink.href = "/s/" + encodeURIComponent(p.id);
+        var showStore = !p.custom && !p.userAdded && !p.sharedPin;
+        shopLink.style.display = showStore ? "inline-flex" : "none";
+        if (showStore) shopLink.href = "/s/" + encodeURIComponent(p.id);
       }
+      var addDropBtn = document.getElementById("addDroppedPinBtn");
+      if (addDropBtn) addDropBtn.style.display = p.custom ? "inline-flex" : "none";
+      var editUserBtn = document.getElementById("editUserPinBtn");
+      if (editUserBtn) editUserBtn.style.display = p.userAdded ? "inline-flex" : "none";
+      var delUserBtn = document.getElementById("deleteUserPinBtn");
+      if (delUserBtn) delUserBtn.style.display = p.userAdded ? "inline-flex" : "none";
 
       var waBtn = document.getElementById("placeWaBtn");
       var msgBtn = document.getElementById("placeMsgBtn");
@@ -2198,28 +2483,155 @@
       return "↑";
     }
 
+    function getMapLang() {
+      try {
+        var l = localStorage.getItem("bazar-lang");
+        if (l === "fr" || l === "mfe" || l === "en") return l;
+      } catch (e) {}
+      return "en";
+    }
+
+    function translateModifier(mod, lang) {
+      var m = String(mod || "").toLowerCase().trim();
+      var table = {
+        en: {
+          "left": "left",
+          "right": "right",
+          "slight left": "slight left",
+          "slight right": "slight right",
+          "sharp left": "sharp left",
+          "sharp right": "sharp right",
+          "straight": "straight",
+          "uturn": "around"
+        },
+        fr: {
+          "left": "à gauche",
+          "right": "à droite",
+          "slight left": "légèrement à gauche",
+          "slight right": "légèrement à droite",
+          "sharp left": "fortement à gauche",
+          "sharp right": "fortement à droite",
+          "straight": "tout droit",
+          "uturn": "demi-tour"
+        },
+        mfe: {
+          "left": "agos",
+          "right": "adwat",
+          "slight left": "lezer agos",
+          "slight right": "lezer adwat",
+          "sharp left": "for agos",
+          "sharp right": "for adwat",
+          "straight": "tout drwat",
+          "uturn": "demi-tour"
+        }
+      };
+      var dict = table[lang] || table.en;
+      return dict[m] || m;
+    }
+
+    function getStepDisplayText(step, langOverride) {
+      if (!step) return "";
+      var lang = langOverride || getMapLang();
+      if (step.metroKind) {
+        var d = step.destLabel || (lang === "mfe" ? "ou destinasion" : (lang === "fr" ? "votre destination" : "destination"));
+        if (step.metroKind === "directWalk") {
+          if (lang === "mfe") return "Marse direk ziska " + d + " (mem stasion pli pre)";
+          if (lang === "fr") return "Marchez directement jusqu'à " + d + " (même station proche)";
+          return "Walk directly to " + d + " (same nearest station)";
+        }
+        if (step.metroKind === "walkToStation") {
+          if (lang === "mfe") return "Marse ziska stasion Metro " + step.stationStart;
+          if (lang === "fr") return "Marchez jusqu'à la station Métro " + step.stationStart;
+          return "Walk to " + step.stationStart + " Metro station";
+        }
+        if (step.metroKind === "rideMetro") {
+          var sc = step.stopCount || 1;
+          if (lang === "mfe") return "Pran Metro Express depi " + step.stationStart + " ziska " + step.stationEnd + " (" + sc + " lare)";
+          if (lang === "fr") return "Prenez le Metro Express : " + step.stationStart + " vers " + step.stationEnd + " (" + sc + " arrêt" + (sc > 1 ? "s" : "") + ")";
+          return "Ride Metro Express: " + step.stationStart + " → " + step.stationEnd + " (" + sc + " stop" + (sc > 1 ? "s" : "") + ")";
+        }
+        if (step.metroKind === "walkFromStation") {
+          if (lang === "mfe") return "Marse depi " + step.stationEnd + " ziska " + d;
+          if (lang === "fr") return "Marchez de " + step.stationEnd + " jusqu'à " + d;
+          return "Walk from " + step.stationEnd + " to " + d;
+        }
+        if (step.metroKind === "arriveMetro") {
+          if (lang === "mfe") return "Arive kot " + d;
+          if (lang === "fr") return "Arrivée à " + d;
+          return "Arrive at " + d;
+        }
+      }
+      if (step.fallbackKind) {
+        var fd = step.destLabel || (lang === "mfe" ? "ou destinasion" : (lang === "fr" ? "votre destination" : "destination"));
+        if (step.fallbackKind === "walk") {
+          if (lang === "mfe") return "Marse ver " + fd;
+          if (lang === "fr") return "Marchez vers " + fd;
+          return "Walk toward " + fd;
+        }
+        if (lang === "mfe") return "Kondir ver " + fd;
+        if (lang === "fr") return "Conduisez vers " + fd;
+        return "Drive toward " + fd;
+      }
+      if (step.rawType) {
+        var t = step.rawType;
+        var mod = step.rawModifier || "";
+        var modTxt = translateModifier(mod, lang);
+        var roadName = step.rawRoad || "";
+        var onto = roadName ? (lang === "mfe" ? " lor " + roadName : (lang === "fr" ? " sur " + roadName : " onto " + roadName)) : "";
+        var text = "";
+        if (t === "depart") {
+          if (lang === "mfe") text = "Komanse ale " + (modTxt || "tout drwat") + onto;
+          else if (lang === "fr") text = "Partez " + (modTxt || "tout droit") + onto;
+          else text = "Head " + (modTxt || "forward") + onto;
+        } else if (t === "arrive") {
+          if (lang === "mfe") text = "Ou pe ariv ou destinasion";
+          else if (lang === "fr") text = "Vous arrivez à destination";
+          else text = "Arrive at destination";
+        } else if (t === "turn" || t === "end of road" || t === "fork" || t === "off ramp" || t === "on ramp") {
+          if (mod === "uturn") {
+            if (lang === "mfe") text = "Fer demi-tour" + onto;
+            else if (lang === "fr") text = "Faites demi-tour" + onto;
+            else text = "Make a U-turn" + onto;
+          } else {
+            if (lang === "mfe") text = "Vir " + (modTxt || "devan") + onto;
+            else if (lang === "fr") text = "Tournez " + (modTxt || "devant") + onto;
+            else text = "Turn " + (modTxt || "ahead") + onto;
+          }
+        } else if (t === "roundabout" || t === "rotary") {
+          var ex = step.rawExit || 1;
+          if (lang === "mfe") text = "Lor ronpwin, pran sorti " + ex + onto;
+          else if (lang === "fr") text = "Au rond-point, prenez la sortie " + ex + onto;
+          else text = "At roundabout, take exit " + ex + onto;
+        } else if (mod && mod !== "straight") {
+          if (lang === "mfe") text = "Gard " + modTxt + onto;
+          else if (lang === "fr") text = "Serrez " + modTxt + onto;
+          else text = "Keep " + modTxt + onto;
+        } else {
+          if (lang === "mfe") text = "Kontinie tout drwat" + onto;
+          else if (lang === "fr") text = "Continuez tout droit" + onto;
+          else text = "Continue straight" + onto;
+        }
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      }
+      return step.text || "";
+    }
+
     function formatManeuver(step) {
       var m = step.maneuver || {};
       var t = m.type || "continue";
       var mod = m.modifier || "";
-      var road = step.name ? " onto " + step.name : "";
-      var text = "Continue straight" + road;
-      if (t === "depart") text = "Head " + (mod || "forward") + road;
-      else if (t === "arrive") text = "Arrive at destination";
-      else if (t === "turn" || t === "end of road" || t === "fork" || t === "off ramp" || t === "on ramp") {
-        text = "Turn " + (mod || "ahead") + road;
-      } else if (t === "roundabout" || t === "rotary") {
-        text = "At roundabout, take exit " + (m.exit || 1) + road;
-      } else if (mod) {
-        text = "Keep " + mod + road;
-      }
-      return {
+      var obj = {
         icon: maneuverIcon(t, mod),
-        text: text.charAt(0).toUpperCase() + text.slice(1),
+        rawType: t,
+        rawModifier: mod,
+        rawRoad: step.name || "",
+        rawExit: m.exit || 1,
         distance: step.distance || 0,
         duration: step.duration || 0,
         location: m.location || null
       };
+      obj.text = getStepDisplayText(obj, getMapLang());
+      return obj;
     }
 
     function parseOsrmSteps(rt) {
@@ -2233,17 +2645,77 @@
       return out;
     }
 
+    var cachedSpeechVoices = [];
+    var speechPrimed = false;
+    function loadSpeechVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      try {
+        var list = window.speechSynthesis.getVoices() || [];
+        if (list.length) cachedSpeechVoices = list;
+      } catch (e) {}
+      return cachedSpeechVoices;
+    }
+    if ("speechSynthesis" in window) {
+      loadSpeechVoices();
+      try {
+        if (typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", loadSpeechVoices);
+        } else {
+          window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+        }
+      } catch (e) {}
+    }
+
+    function unlockMapAudio() {
+      if (!("speechSynthesis" in window) || speechPrimed) return;
+      try {
+        var u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+        speechPrimed = true;
+      } catch (e) {}
+    }
+
+    function pickSpeechVoice(lang) {
+      var voices = loadSpeechVoices();
+      if (!voices.length) return null;
+      // Kreol Morisien (mfe) has no native OS voice; French phonetics pronounce Kreol clearly & naturally.
+      var wantPrefix = (lang === "fr" || lang === "mfe") ? "fr" : "en";
+      var exact = voices.filter(function (v) {
+        var vl = String(v.lang || "").toLowerCase();
+        return wantPrefix === "fr" ? (vl === "fr-fr" || vl === "fr_fr" || vl === "fr-mu") : (vl === "en-gb" || vl === "en-us");
+      });
+      if (exact.length) return exact[0];
+      var matching = voices.filter(function (v) {
+        return String(v.lang || "").toLowerCase().indexOf(wantPrefix) === 0;
+      });
+      return matching.length ? matching[0] : null;
+    }
+
+    function cleanForSpeech(text, lang) {
+      var out = String(text || "");
+      var arrowWord = lang === "mfe" ? " ziska " : (lang === "fr" ? " vers " : " to ");
+      out = out.replace(/\s*→\s*/g, arrowWord);
+      out = out.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, " ");
+      if (lang === "mfe") {
+        out = out.replace(/\bkm\b/gi, "kilomet").replace(/\bmin\b/gi, "minit");
+      }
+      return out.replace(/\s+/g, " ").trim();
+    }
+
     function speakManeuver(text) {
       if (speechMuted || !text || !("speechSynthesis" in window)) return;
       try {
+        var lang = getMapLang();
+        var spoken = cleanForSpeech(text, lang);
+        if (!spoken) return;
         window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance(text);
-        var lang = "en-US";
-        try {
-          if (localStorage.getItem("bazar-lang") === "fr") lang = "fr-FR";
-        } catch (e) {}
-        utter.lang = lang;
-        utter.rate = 1.04;
+        var utter = new SpeechSynthesisUtterance(spoken);
+        utter.lang = (lang === "fr" || lang === "mfe") ? "fr-FR" : "en-GB";
+        var voice = pickSpeechVoice(lang);
+        if (voice) utter.voice = voice;
+        utter.rate = lang === "mfe" ? 0.96 : 1.02;
+        utter.pitch = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
@@ -2257,6 +2729,13 @@
       }
       if (speechMuted && "speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
+      } else if (!speechMuted) {
+        unlockMapAudio();
+        var chosen = cachedModes[activeTravelMode];
+        if (selected && chosen && chosen.steps && chosen.steps.length) {
+          var idx = Math.max(0, Math.min(currentStepIdx || 0, chosen.steps.length - 1));
+          speakManeuver(getStepDisplayText(chosen.steps[idx]));
+        }
       }
     }
 
@@ -2269,6 +2748,7 @@
         return;
       }
       banner.classList.add("show");
+      var lang = getMapLang();
       var iconEl = document.getElementById("navTurnIcon");
       var distEl = document.getElementById("navTurnDist");
       var textEl = document.getElementById("navTurnText");
@@ -2276,8 +2756,8 @@
 
       if (chosen.mode === "train" && chosen.outOfRange) {
         if (iconEl) iconEl.textContent = "🚆";
-        if (distEl) distEl.textContent = "Metro Express (> 2.5 km away)";
-        if (textEl) textEl.textContent = "No station within 2.5 km — try Walk or Car";
+        if (distEl) distEl.textContent = lang === "mfe" ? "Metro Express (> 2.5 km lwin)" : (lang === "fr" ? "Metro Express (> 2,5 km)" : "Metro Express (> 2.5 km away)");
+        if (textEl) textEl.textContent = lang === "mfe" ? "Pena stasion dan 2.5 km — esey Marse ouswa Loto" : (lang === "fr" ? "Aucune station à moins de 2,5 km — essayez À pied ou Voiture" : "No station within 2.5 km — try Walk or Car");
         if (nextEl) nextEl.textContent = chosen.note || "";
         return;
       }
@@ -2286,7 +2766,7 @@
       if (!steps.length) {
         if (iconEl) iconEl.textContent = activeTravelMode === "walk" ? "🚶" : (activeTravelMode === "train" ? "🚆" : "🚗");
         if (distEl) distEl.textContent = fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
-        if (textEl) textEl.textContent = chosen.note || "Follow route";
+        if (textEl) textEl.textContent = chosen.note || (lang === "mfe" ? "Swiv sime" : (lang === "fr" ? "Suivez l'itinéraire" : "Follow route"));
         if (nextEl) nextEl.textContent = "";
         return;
       }
@@ -2294,19 +2774,25 @@
       var idx = Math.max(0, Math.min(stepIdx || 0, steps.length - 1));
       var cur = steps[idx];
       var nxt = steps[idx + 1];
+      var curText = getStepDisplayText(cur, lang);
+      var nxtText = nxt ? getStepDisplayText(nxt, lang) : "";
       if (iconEl) iconEl.textContent = cur.icon || "↑";
       if (distEl) {
+        var totWord = lang === "mfe" ? "total" : "total";
         distEl.textContent = cur.distance > 0
-          ? fmtKm(cur.distance / 1000) + " · " + fmtMin(chosen.durationSec) + " total"
+          ? fmtKm(cur.distance / 1000) + " · " + fmtMin(chosen.durationSec) + " " + totWord
           : fmtMin(chosen.durationSec) + " · " + fmtKm(chosen.totalKm);
       }
-      if (textEl) textEl.textContent = cur.text;
+      if (textEl) textEl.textContent = curText;
       if (nextEl) {
-        nextEl.textContent = nxt ? ("Next: " + nxt.text) : (liveActive || simActive ? "Final approach" : "Tap Start Live Route or Simulate Trip");
+        var nextPrefix = lang === "mfe" ? "Apre: " : (lang === "fr" ? "Ensuite : " : "Next: ");
+        var finalLabel = lang === "mfe" ? "Preske arive" : (lang === "fr" ? "Approche finale" : "Final approach");
+        var tapLabel = lang === "mfe" ? "Tap Komanse Sime Live ouswa Simile Traze" : (lang === "fr" ? "Appuyez sur Démarrer ou Simuler" : "Tap Start Live Route or Simulate Trip");
+        nextEl.textContent = nxt ? (nextPrefix + nxtText) : (liveActive || simActive ? finalLabel : tapLabel);
       }
       if ((liveActive || simActive) && idx !== lastSpokenStepIdx) {
         lastSpokenStepIdx = idx;
-        speakManeuver(cur.text);
+        speakManeuver(curText);
       }
     }
 
@@ -2527,6 +3013,7 @@
       if (!chosen || !chosen.geometry || !chosen.geometry.coordinates || chosen.geometry.coordinates.length < 2) return;
 
       if (liveActive) stopLiveRouting();
+      unlockMapAudio();
       simActive = true;
       arrivalShownForTrip = false;
       liveFollowPaused = false;
@@ -2756,6 +3243,7 @@
       var destLabel = place.custom ? "Your Destination" : place.name;
 
       // 1. Update top navigation banner to Arrived state
+      var arrLang = getMapLang();
       var banner = document.getElementById("navBanner");
       if (banner) {
         banner.classList.add("show", "arrived");
@@ -2764,9 +3252,11 @@
         var textEl = document.getElementById("navTurnText");
         var nextEl = document.getElementById("navTurnNext");
         if (iconEl) iconEl.textContent = "🏁";
-        if (distEl) distEl.textContent = "Arrived!";
-        if (textEl) textEl.textContent = "You have arrived at " + destLabel;
-        if (nextEl) nextEl.textContent = "Enjoy your visit!";
+        if (distEl) distEl.textContent = arrLang === "mfe" ? "Arive!" : (arrLang === "fr" ? "Arrivé !" : "Arrived!");
+        if (textEl) textEl.textContent = arrLang === "mfe"
+          ? "Ou finn arive kot " + destLabel
+          : (arrLang === "fr" ? "Vous êtes arrivé à " + destLabel : "You have arrived at " + destLabel);
+        if (nextEl) nextEl.textContent = arrLang === "mfe" ? "Pas enn bon moman!" : (arrLang === "fr" ? "Bonne visite !" : "Enjoy your visit!");
       }
 
       // 2. Animate destination pin & smoothly focus map on arrival point
@@ -2838,7 +3328,12 @@
 
       // 4. Play gentle chime + warm voice confirmation
       playArrivalChime();
-      speakManeuver("You have arrived at " + destLabel + ". Enjoy your visit!");
+      var arrivalSpeech = arrLang === "mfe"
+        ? "Ou finn arive kot " + destLabel + ". Pas enn bon moman!"
+        : (arrLang === "fr"
+            ? "Vous êtes arrivé à " + destLabel + ". Bonne visite !"
+            : "You have arrived at " + destLabel + ". Enjoy your visit!");
+      speakManeuver(arrivalSpeech);
     }
 
     function stopLiveRouting() {
@@ -2872,6 +3367,7 @@
       }
       if (!selected) return;
       if (simActive) stopSimulation();
+      unlockMapAudio();
       liveActive = true;
       arrivalShownForTrip = false;
       liveFollowPaused = false;
@@ -2962,7 +3458,7 @@
         durationSec: estCarSec,
         note: "🚗 Driving from " + meLabel + " to " + destLabel + ".",
         geometry: fallbackLine,
-        steps: [{ icon: "🚗", text: "Drive toward " + destLabel, distance: estCarKm * 1000, duration: estCarSec, location: [me.lng, me.lat] }]
+        steps: [{ icon: "🚗", fallbackKind: "drive", destLabel: destLabel, text: "Drive toward " + destLabel, distance: estCarKm * 1000, duration: estCarSec, location: [me.lng, me.lat] }]
       };
       cachedModes.walk = {
         mode: "walk",
@@ -2970,7 +3466,7 @@
         durationSec: estWalkSec,
         note: "🚶 Walking route from " + meLabel + " (" + fmtKm(estWalkKm) + ").",
         geometry: fallbackLine,
-        steps: [{ icon: "🚶", text: "Walk toward " + destLabel, distance: estWalkKm * 1000, duration: estWalkSec, location: [me.lng, me.lat] }]
+        steps: [{ icon: "🚶", fallbackKind: "walk", destLabel: destLabel, text: "Walk toward " + destLabel, distance: estWalkKm * 1000, duration: estWalkSec, location: [me.lng, me.lat] }]
       };
       cachedModes.train = trainOpt;
 
@@ -3132,21 +3628,280 @@
     }
     renderNearby();
 
+    /* ═════════ Add Yourself / Business to Map (Category-Assigned Pins) ═════════ */
+    var atmEditingId = null;
+    var atmCoords = null; // { lat, lng, label }
+
+    function setAtmErr(msg) {
+      var el = document.getElementById("atmErr");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.classList.toggle("show", Boolean(msg));
+    }
+
+    function updateAtmCoordUi() {
+      var st = document.getElementById("atmCoordStatus");
+      if (!st) return;
+      if (atmCoords && typeof atmCoords.lat === "number" && typeof atmCoords.lng === "number") {
+        st.classList.remove("warn");
+        st.textContent = "✓ Pin set: " + (atmCoords.label ? atmCoords.label + " · " : "") +
+          atmCoords.lat.toFixed(4) + ", " + atmCoords.lng.toFixed(4);
+      } else {
+        st.classList.add("warn");
+        st.textContent = "Choose GPS, tap on the map, or select a town.";
+      }
+    }
+
+    function updateAtmPinPreview() {
+      var cat = (document.getElementById("atmCat") && document.getElementById("atmCat").value) || "food";
+      var name = ((document.getElementById("atmName") && document.getElementById("atmName").value) || "").trim();
+      var previewPin = document.getElementById("atmPinPreview");
+      var previewName = document.getElementById("atmPreviewName");
+      var previewCat = document.getElementById("atmPreviewCat");
+      var sample = { cat: cat, name: name || "Your Business", openNow: true };
+      var cfg = window.BizMapPins ? window.BizMapPins.getCategoryPinConfig(sample) : { label: "Local Business", color: "#14B8A6" };
+      if (previewPin && window.BizMapPins) {
+        previewPin.innerHTML = window.BizMapPins.renderPinBadgeHtml(sample, 44);
+      }
+      if (previewName) previewName.textContent = name || "Your Business or Name";
+      if (previewCat) {
+        previewCat.innerHTML =
+          '<span style="width:8px;height:8px;border-radius:999px;background:' + escapePopHtml(cfg.color) + ';display:inline-block;"></span>' +
+          '<span>Assigned pin: ' + escapePopHtml(cfg.label) + '</span>';
+      }
+    }
+
+    function selectAtmCategory(cat) {
+      var inp = document.getElementById("atmCat");
+      if (inp) inp.value = cat;
+      document.querySelectorAll("#atmCatGrid .atm-cat-opt").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-cat") === cat);
+      });
+      updateAtmPinPreview();
+    }
+
+    function openAddToMapDialog(prefill) {
+      var dlg = document.getElementById("addToMapDialog");
+      if (!dlg) return;
+      setAtmErr("");
+      var data = prefill || {};
+      atmEditingId = data.editId || null;
+      var titleEl = document.getElementById("atmTitle");
+      var submitEl = document.getElementById("atmSubmitBtn");
+      if (titleEl) titleEl.textContent = atmEditingId ? "✎ Edit Your Map Pin" : "📍 Add Yourself to Map";
+      if (submitEl) submitEl.textContent = atmEditingId ? "Save Pin Changes" : "Place My Pin on Map";
+
+      var nameEl = document.getElementById("atmName");
+      var phoneEl = document.getElementById("atmPhone");
+      var noteEl = document.getElementById("atmNote");
+      var townEl = document.getElementById("atmTown");
+      if (nameEl) nameEl.value = data.name || "";
+      if (phoneEl) phoneEl.value = data.phone || "";
+      if (noteEl) noteEl.value = data.note || "";
+      if (townEl) townEl.value = data.townKey || "";
+
+      selectAtmCategory(data.cat || "food");
+
+      if (typeof data.lat === "number" && typeof data.lng === "number") {
+        atmCoords = { lat: data.lat, lng: data.lng, label: data.townLabel || "Selected spot" };
+      } else if (me && typeof me.lat === "number" && typeof me.lng === "number") {
+        atmCoords = { lat: me.lat, lng: me.lng, label: meLabel || "Current location" };
+      } else {
+        atmCoords = null;
+      }
+      updateAtmCoordUi();
+      updateAtmPinPreview();
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function closeAddToMapDialog() {
+      var dlg = document.getElementById("addToMapDialog");
+      if (dlg && dlg.open) dlg.close();
+    }
+
+    function openAddToMapFromDropped() {
+      if (!selected) { openAddToMapDialog(); return; }
+      openAddToMapDialog({
+        lat: selected.lat,
+        lng: selected.lng,
+        townLabel: "Pinned spot"
+      });
+    }
+
+    function editSelectedUserPin() {
+      if (!selected || !selected.userAdded) return;
+      openAddToMapDialog({
+        editId: selected.id,
+        name: selected.name,
+        cat: selected.cat || selected.pinCat || "other",
+        lat: selected.lat,
+        lng: selected.lng,
+        townLabel: selected.townLabel || "",
+        phone: selected.phone || "",
+        note: selected.note || ""
+      });
+    }
+
+    function deleteSelectedUserPin() {
+      if (!selected || !selected.userAdded) return;
+      var removeId = selected.id;
+      var list = loadUserMapPins().filter(function (u) { return u.id !== removeId; });
+      saveUserMapPins(list);
+      clearSelection();
+      mergeUserPinsIntoShops();
+      buildShopPins();
+      renderNearby();
+    }
+
+    function useGpsForAtm() {
+      setAtmErr("");
+      var st = document.getElementById("atmCoordStatus");
+      if (!("geolocation" in navigator)) {
+        if (me) {
+          atmCoords = { lat: me.lat, lng: me.lng, label: meLabel || "Current location" };
+          updateAtmCoordUi();
+        } else {
+          setAtmErr("GPS is unavailable on this browser. Tap on the map or pick a town.");
+        }
+        return;
+      }
+      if (st) {
+        st.classList.add("warn");
+        st.textContent = "Locating your GPS position…";
+      }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        atmCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: "My GPS location" };
+        me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        meLabel = "Current location";
+        placeMeMarker();
+        updateAtmCoordUi();
+      }, function () {
+        if (me) {
+          atmCoords = { lat: me.lat, lng: me.lng, label: meLabel || "Current location" };
+          updateAtmCoordUi();
+        } else {
+          setAtmErr("Could not read GPS. Tap on the map or choose a town.");
+        }
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+    }
+
+    function startPickOnMap() {
+      pickingMapLocation = true;
+      closeAddToMapDialog();
+      var main = document.getElementById("mapMain");
+      var banner = document.getElementById("pickPinBanner");
+      if (main) main.classList.add("picking-pin");
+      if (banner) banner.classList.add("show");
+    }
+
+    function cancelPickOnMap() {
+      pickingMapLocation = false;
+      var main = document.getElementById("mapMain");
+      var banner = document.getElementById("pickPinBanner");
+      if (main) main.classList.remove("picking-pin");
+      if (banner) banner.classList.remove("show");
+      var dlg = document.getElementById("addToMapDialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+
+    function finishPickOnMap(lat, lng) {
+      pickingMapLocation = false;
+      var main = document.getElementById("mapMain");
+      var banner = document.getElementById("pickPinBanner");
+      if (main) main.classList.remove("picking-pin");
+      if (banner) banner.classList.remove("show");
+      atmCoords = { lat: lat, lng: lng, label: "Picked on map" };
+      updateAtmCoordUi();
+      var dlg = document.getElementById("addToMapDialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+
+    function onAtmTownSelected(key) {
+      if (!key || !MAP_TOWN_COORDS[key]) return;
+      var t = MAP_TOWN_COORDS[key];
+      atmCoords = { lat: t[0], lng: t[1], label: t[2].replace(/,\s*Mauritius$/i, "") };
+      updateAtmCoordUi();
+    }
+
+    function submitAddToMap(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      setAtmErr("");
+      var name = ((document.getElementById("atmName") && document.getElementById("atmName").value) || "").trim();
+      var cat = ((document.getElementById("atmCat") && document.getElementById("atmCat").value) || "other").trim();
+      var phone = ((document.getElementById("atmPhone") && document.getElementById("atmPhone").value) || "").trim();
+      var note = ((document.getElementById("atmNote") && document.getElementById("atmNote").value) || "").trim();
+      var townSel = document.getElementById("atmTown");
+      var townLabel = (townSel && townSel.value && townSel.options[townSel.selectedIndex])
+        ? townSel.options[townSel.selectedIndex].text
+        : (atmCoords && atmCoords.label ? atmCoords.label : "");
+
+      if (name.length < 2) {
+        setAtmErr("Please enter your name or business name (at least 2 characters).");
+        return;
+      }
+      if (!atmCoords || !Number.isFinite(atmCoords.lat) || !Number.isFinite(atmCoords.lng)) {
+        setAtmErr("Please set your location using GPS, Tap on Map, or choose a town.");
+        return;
+      }
+
+      var list = loadUserMapPins();
+      var record = {
+        id: atmEditingId || ("user-pin-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+        name: name,
+        cat: cat,
+        lat: Number(atmCoords.lat.toFixed(6)),
+        lng: Number(atmCoords.lng.toFixed(6)),
+        townLabel: townLabel,
+        phone: phone,
+        note: note,
+        createdAt: Date.now()
+      };
+
+      if (atmEditingId) {
+        var idx = list.findIndex(function (u) { return u.id === atmEditingId; });
+        if (idx >= 0) list[idx] = record;
+        else list.unshift(record);
+      } else {
+        list.unshift(record);
+      }
+      saveUserMapPins(list);
+      closeAddToMapDialog();
+
+      if (dropMarker) dropMarker.remove();
+      mergeUserPinsIntoShops();
+      if (activeMapCat !== "all" && activeMapCat !== cat) {
+        activeMapCat = "all";
+        document.querySelectorAll("#mapCats .map-cat-btn").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-cat") === "all");
+        });
+      }
+      buildShopPins();
+      renderNearby();
+
+      var added = shops.find(function (s) { return s.id === record.id; });
+      if (added) {
+        map.flyTo({ center: [added.lng, added.lat], zoom: Math.max(map.getZoom(), 14.2) });
+        select(added);
+      }
+    }
+
     /* ═════════ Share Location (Selected Place / My Live Location / Active Route) ═════════ */
     var shareLocMode = "selected";
     function buildShareLocData() {
       var origin = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bizkonet.mu";
       var note = (document.getElementById("shareLocNote") && document.getElementById("shareLocNote").value || "").trim();
       if (shareLocMode === "selected" && selected && typeof selected.lat === "number" && typeof selected.lng === "number") {
-        var isShop = !selected.custom && selected.id;
-        var name = isShop ? selected.name : (selected.label || "Pinned Location in Mauritius");
-        var sub = isShop ? (selected.meta || "Mauritius") : (selected.lat.toFixed(5) + ", " + selected.lng.toFixed(5));
+        var isShop = !selected.custom && !selected.userAdded && selected.id;
+        var name = (isShop || selected.userAdded) ? selected.name : (selected.label || "Pinned Location in Mauritius");
+        var sub = (isShop || selected.userAdded) ? (selected.meta || "Mauritius") : (selected.lat.toFixed(5) + ", " + selected.lng.toFixed(5));
         var url = isShop
           ? (origin + "/map.html?shop=" + encodeURIComponent(selected.id))
-          : (origin + "/map.html?lat=" + selected.lat.toFixed(5) + "&lng=" + selected.lng.toFixed(5) + "&label=" + encodeURIComponent(name));
+          : (origin + "/map.html?lat=" + selected.lat.toFixed(5) + "&lng=" + selected.lng.toFixed(5) + "&label=" + encodeURIComponent(name) +
+              (selected.cat ? "&cat=" + encodeURIComponent(selected.cat) : "") +
+              (selected.phone ? "&phone=" + encodeURIComponent(selected.phone) : ""));
         var etaInfo = "";
         if ((liveActive || simActive) && cachedModes[activeTravelMode]) {
-          etaInfo = " (ETA ~" + fmtMin(cachedModes[activeTravelMode].duration) + " · " + fmtKm(cachedModes[activeTravelMode].distance / 1000) + ")";
+          etaInfo = " (ETA ~" + fmtMin(cachedModes[activeTravelMode].durationSec || cachedModes[activeTravelMode].duration || 0) + " · " + fmtKm(cachedModes[activeTravelMode].totalKm || 0) + ")";
         }
         var text = "📍 " + name + etaInfo + (note ? "\n" + note : "") + "\nOpen on BizKonet Map: " + url;
         return { name: name, sub: sub, url: url, text: text };
@@ -3228,20 +3983,35 @@
       var qLat = parseFloat(sp.get("lat") || "");
       var qLng = parseFloat(sp.get("lng") || "");
       var qLabel = sp.get("label") || "Shared Location";
+      var qCat = sp.get("cat") || "";
+      var qPhone = sp.get("phone") || "";
       if (qShop) {
         var found = shops.find(function (s) { return s.id === qShop; });
         if (found) setTimeout(function () { select(found); }, 180);
       } else if (Number.isFinite(qLat) && Number.isFinite(qLng)) {
         setTimeout(function () {
-          var sharedPin = { custom: true, lat: qLat, lng: qLng, name: qLabel, label: qLabel };
+          var sharedPin = qCat
+            ? enrichShopRecord({
+                id: "shared-" + qLat.toFixed(4) + "-" + qLng.toFixed(4),
+                custom: false,
+                sharedPin: true,
+                cat: qCat,
+                name: qLabel,
+                meta: "Shared pin · Mauritius",
+                phone: qPhone,
+                mono: qLabel.charAt(0).toUpperCase(),
+                lat: qLat,
+                lng: qLng
+              })
+            : { custom: true, lat: qLat, lng: qLng, name: qLabel, label: qLabel };
           if (!dropMarker) {
             var dEl = document.createElement("div"); dEl.className = "drop-pin";
             dropMarker = new maplibregl.Marker({ element: dEl });
           }
           dropMarker.setLngLat([qLng, qLat]).addTo(map);
           select(sharedPin);
-          var titleEl = document.getElementById("placeTitle");
-          if (titleEl && qLabel) titleEl.textContent = qLabel;
+          var nameEl = document.getElementById("placeName");
+          if (nameEl && qLabel) nameEl.textContent = qLabel;
         }, 260);
       }
     } catch (e) {}
@@ -3278,6 +4048,10 @@
       document.getElementById("langMenu").classList.remove("open");
       document.getElementById("langBtn").setAttribute("aria-expanded", "false");
       try { localStorage.setItem("bazar-lang", code); } catch (e) {}
+      if (selected && cachedModes[activeTravelMode]) {
+        if (liveActive || simActive) lastSpokenStepIdx = -1;
+        updateNavBanner(cachedModes[activeTravelMode], currentStepIdx);
+      }
     }
     try { var sl = localStorage.getItem("bazar-lang"); if (sl && flags[sl]) setLang(sl); } catch (e) {}
   </script>

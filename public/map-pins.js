@@ -107,7 +107,8 @@
 
   /**
    * Map a business object (category slug/key + name/meta) to its pin visual bucket,
-   * color, and Lucide icon name.
+   * color, and Lucide icon name. Explicit business category (`cat`) takes priority
+   * so assigning a category always produces the matching category pin.
    */
   function getCategoryPinConfig(shop) {
     if (!shop) {
@@ -119,7 +120,7 @@
       };
     }
 
-    var cat = String(shop.cat || shop.category || shop.categorySlug || "").toLowerCase();
+    var cat = String(shop.cat || shop.category || shop.categorySlug || "").toLowerCase().trim();
     var text = (
       String(shop.name || "") + " " +
       String(shop.meta || "") + " " +
@@ -127,81 +128,38 @@
       String(shop.slug || "")
     ).toLowerCase();
 
-    // 1. Health & Wellness (Medical / Pharmacy / Clinic / Gym / Fitness) -> Red (#EF4444)
-    if (
-      cat === "health" ||
-      /\b(clinic|clinique|doctor|dr\.|dentist|dental|pharmacy|pharmacie|medical|hospital|optician|optic|physio|chiro|vet|veterinar|health|laboratory|labo)\b/.test(text)
-    ) {
-      return {
-        pinCat: "health",
-        label: PIN_CATEGORIES.health.label,
-        color: PIN_CATEGORIES.health.color,
-        icon: "cross"
-      };
-    }
-    if (/\b(gym|fitness|crossfit|pilates|yoga|workout|athletic|sport club|martial|boxing)\b/.test(text)) {
-      return {
-        pinCat: "health",
-        label: PIN_CATEGORIES.health.label,
-        color: PIN_CATEGORIES.health.color,
-        icon: "dumbbell"
-      };
-    }
+    var isCafe = /\b(cafe|café|coffee|espresso|roaster|tea|bakery|patisserie|pâtisserie|cake|pastry|boulangerie)\b/.test(text);
+    var isSpa = /\b(spa|massage|wellness|facial|skincare|esthétique|esthetique|nail|lash|beauty|beauté)\b/.test(text);
+    var isGym = /\b(gym|fitness|crossfit|pilates|yoga|workout|athletic|sport club|martial|boxing)\b/.test(text);
+    var isMusic = /\b(music|dj|nightclub|club|lounge|concert|karaoke|studio|band|record)\b/.test(text);
+    var isStorefront = /\b(mall|market|supermarket|hypermarket|store|hardware|quincaillerie|furniture|home|living|tech|electronic|phone)\b/.test(text);
 
-    // 2. Events & Entertainment -> Indigo (#6366F1)
-    if (
-      cat === "events" ||
-      /\b(music|dj|nightclub|club|lounge|concert|karaoke|studio|band|record)\b/.test(text)
-    ) {
-      return {
-        pinCat: "events",
-        label: PIN_CATEGORIES.events.label,
-        color: PIN_CATEGORIES.events.color,
-        icon: "music"
-      };
-    }
-    if (/\b(event|cinema|theatre|theater|bowling|ticket|tour|excursion|catamaran|boat|diving|kayak|adventure|wedding|party|entertainment|escape room|arcade|museum|gallery)\b/.test(text)) {
-      return {
-        pinCat: "events",
-        label: PIN_CATEGORIES.events.label,
-        color: PIN_CATEGORIES.events.color,
-        icon: "ticket"
-      };
-    }
-
-    // 3. Food, Cafes & Restaurants -> Orange (#F97316)
-    if (
-      cat === "food" ||
-      /\b(restaurant|cafe|café|coffee|bakery|patisserie|pâtisserie|boulangerie|pizza|burger|grill|snack|roti|dholl|briani|biryani|sushi|bistro|cater|traiteur|cake|pastry|tea|gelato|ice cream|kitchen|diner)\b/.test(text)
-    ) {
-      var isCafe = /\b(cafe|café|coffee|espresso|roaster|tea|bakery|patisserie|pâtisserie|cake|pastry|boulangerie)\b/.test(text);
+    // Explicit business category mapping first (authoritative)
+    if (cat === "food" || cat === "restaurant" || cat === "cafe") {
       return {
         pinCat: "food",
         label: PIN_CATEGORIES.food.label,
         color: PIN_CATEGORIES.food.color,
-        icon: isCafe ? "coffee" : "utensils"
+        icon: (cat === "cafe" || isCafe) ? "coffee" : "utensils"
       };
     }
-
-    // 4. Beauty, Spa & Salon -> Pink (#EC4899)
-    if (
-      cat === "salons" || cat === "beauty" ||
-      /\b(salon|hair|coiff|barber|spa|massage|nail|manicure|pedicure|beauty|beauté|esthétique|esthetique|skincare|facial|waxing|lash|brow|makeup)\b/.test(text)
-    ) {
-      var isSpa = /\b(spa|massage|wellness|facial|skincare|esthétique|esthetique|nail|lash|beauty|beauté)\b/.test(text);
+    if (cat === "health" || cat === "wellness" || cat === "pharmacy" || cat === "fitness") {
+      return {
+        pinCat: "health",
+        label: PIN_CATEGORIES.health.label,
+        color: PIN_CATEGORIES.health.color,
+        icon: (cat === "fitness" || isGym) ? "dumbbell" : "cross"
+      };
+    }
+    if (cat === "beauty" || cat === "salons" || cat === "salon" || cat === "spa") {
       return {
         pinCat: "beauty",
         label: PIN_CATEGORIES.beauty.label,
         color: PIN_CATEGORIES.beauty.color,
-        icon: isSpa ? "sparkles" : "scissors"
+        icon: (cat === "spa" || isSpa) ? "sparkles" : "scissors"
       };
     }
-
-    // 5. Auto & Home Services -> Slate (#64748B)
-    if (
-      cat === "auto" ||
-      /\b(auto|car|vehicle|taxi|transfer|garage|mechanic|tyre|tire|panel|carwash|car wash|rental|motors|transport|towing)\b/.test(text)
-    ) {
+    if (cat === "auto" || cat === "transport") {
       return {
         pinCat: "services",
         label: PIN_CATEGORIES.services.label,
@@ -209,34 +167,72 @@
         icon: "car"
       };
     }
-    if (
-      cat === "services" || cat === "repairs" ||
-      /\b(repair|plumb|electr|aircon|handyman|locksmith|clean|pest|cctv|alarm|security|roof|paint|contractor|maintenance|fix|solar|pool|garden|tailor|laundry|pressing|print)\b/.test(text)
-    ) {
+    if (cat === "services" || cat === "repairs") {
       return {
         pinCat: "services",
         label: PIN_CATEGORIES.services.label,
         color: PIN_CATEGORIES.services.color,
-        icon: "wrench"
+        icon: /\b(auto|car|vehicle|taxi|transfer|garage|mechanic|tyre|tire|carwash|transport)\b/.test(text) ? "car" : "wrench"
       };
     }
-
-    // 6. Retail & Shopping -> Blue (#3B82F6)
+    if (cat === "events" || cat === "entertainment") {
+      return {
+        pinCat: "events",
+        label: PIN_CATEGORIES.events.label,
+        color: PIN_CATEGORIES.events.color,
+        icon: isMusic ? "music" : "ticket"
+      };
+    }
     if (
-      cat === "fashion" || cat === "phones" || cat === "home" || cat === "artisan" ||
-      cat === "retail" || cat === "electronics" || cat === "books" || cat === "kids" ||
-      /\b(shop|store|boutique|mall|market|supermarket|hypermarket|fashion|cloth|shoe|bag|jewel|watch|phone|tech|electronic|laptop|furniture|decor|gift|craft|artisan|book|toy|florist|flower|hardware|quincaillerie)\b/.test(text)
+      cat === "retail" || cat === "fashion" || cat === "phones" || cat === "home" ||
+      cat === "artisan" || cat === "electronics" || cat === "books" || cat === "kids"
     ) {
-      var isStorefront = /\b(mall|market|supermarket|hypermarket|store|hardware|quincaillerie|furniture|home|living|tech|electronic)\b/.test(text);
+      var useStore = cat === "phones" || cat === "electronics" || cat === "home" || isStorefront;
       return {
         pinCat: "retail",
         label: PIN_CATEGORIES.retail.label,
         color: PIN_CATEGORIES.retail.color,
-        icon: isStorefront ? "store" : "shopping-bag"
+        icon: useStore ? "store" : "shopping-bag"
+      };
+    }
+    if (cat === "other") {
+      return {
+        pinCat: "other",
+        label: PIN_CATEGORIES.other.label,
+        color: PIN_CATEGORIES.other.color,
+        icon: "map-pin"
       };
     }
 
-    // 7. Default / Other -> Teal (#14B8A6)
+    // Keyword fallback when no explicit category is set
+    if (/\b(clinic|clinique|doctor|dr\.|dentist|dental|pharmacy|pharmacie|medical|hospital|optician|optic|physio|chiro|vet|veterinar|health|laboratory|labo)\b/.test(text)) {
+      return { pinCat: "health", label: PIN_CATEGORIES.health.label, color: PIN_CATEGORIES.health.color, icon: "cross" };
+    }
+    if (isGym) {
+      return { pinCat: "health", label: PIN_CATEGORIES.health.label, color: PIN_CATEGORIES.health.color, icon: "dumbbell" };
+    }
+    if (isMusic) {
+      return { pinCat: "events", label: PIN_CATEGORIES.events.label, color: PIN_CATEGORIES.events.color, icon: "music" };
+    }
+    if (/\b(event|cinema|theatre|theater|bowling|ticket|tour|excursion|catamaran|boat|diving|kayak|adventure|wedding|party|entertainment|escape room|arcade|museum|gallery)\b/.test(text)) {
+      return { pinCat: "events", label: PIN_CATEGORIES.events.label, color: PIN_CATEGORIES.events.color, icon: "ticket" };
+    }
+    if (/\b(restaurant|cafe|café|coffee|bakery|patisserie|pâtisserie|boulangerie|pizza|burger|grill|snack|roti|dholl|briani|biryani|sushi|bistro|cater|traiteur|cake|pastry|tea|gelato|ice cream|kitchen|diner)\b/.test(text)) {
+      return { pinCat: "food", label: PIN_CATEGORIES.food.label, color: PIN_CATEGORIES.food.color, icon: isCafe ? "coffee" : "utensils" };
+    }
+    if (/\b(salon|hair|coiff|barber|spa|massage|nail|manicure|pedicure|beauty|beauté|esthétique|esthetique|skincare|facial|waxing|lash|brow|makeup)\b/.test(text)) {
+      return { pinCat: "beauty", label: PIN_CATEGORIES.beauty.label, color: PIN_CATEGORIES.beauty.color, icon: isSpa ? "sparkles" : "scissors" };
+    }
+    if (/\b(auto|car|vehicle|taxi|transfer|garage|mechanic|tyre|tire|panel|carwash|car wash|rental|motors|transport|towing)\b/.test(text)) {
+      return { pinCat: "services", label: PIN_CATEGORIES.services.label, color: PIN_CATEGORIES.services.color, icon: "car" };
+    }
+    if (/\b(repair|plumb|electr|aircon|handyman|locksmith|clean|pest|cctv|alarm|security|roof|paint|contractor|maintenance|fix|solar|pool|garden|tailor|laundry|pressing|print)\b/.test(text)) {
+      return { pinCat: "services", label: PIN_CATEGORIES.services.label, color: PIN_CATEGORIES.services.color, icon: "wrench" };
+    }
+    if (/\b(shop|store|boutique|mall|market|supermarket|hypermarket|fashion|cloth|shoe|bag|jewel|watch|phone|tech|electronic|laptop|furniture|decor|gift|craft|artisan|book|toy|florist|flower|hardware|quincaillerie)\b/.test(text)) {
+      return { pinCat: "retail", label: PIN_CATEGORIES.retail.label, color: PIN_CATEGORIES.retail.color, icon: isStorefront ? "store" : "shopping-bag" };
+    }
+
     return {
       pinCat: "other",
       label: PIN_CATEGORIES.other.label,
