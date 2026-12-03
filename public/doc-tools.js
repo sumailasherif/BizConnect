@@ -258,7 +258,7 @@
     var W = doc.internal.pageSize.getWidth();
     doc.setFillColor.apply(doc, BLACK); doc.rect(0, 0, W, 30, "F");
     doc.setFillColor.apply(doc, LIME); doc.roundedRect(14, 9, 36, 12, 2, 2, "F");
-    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.text("BizKonet.", 17, 17);
+    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.text("BizKonet", 17, 17);
     doc.setTextColor(251, 248, 241); doc.setFontSize(15); doc.text(title, W - 14, 14, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(207, 199, 180);
     doc.text((biz.name || "") + (biz.place ? "  |  " + biz.place : ""), W - 14, 21, { align: "right" });
@@ -593,7 +593,7 @@
     htmlParts.push(
       '<div style="background:#111111;color:#ffffff;padding:18px 22px;border-radius:10px;margin-bottom:16px;">' +
         '<table style="width:100%;border-collapse:collapse;"><tr>' +
-          '<td style="vertical-align:middle;"><span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;">BizKonet.</span></td>' +
+          '<td style="vertical-align:middle;"><span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;">BizKonet</span></td>' +
           '<td style="text-align:right;vertical-align:middle;">' +
             '<div style="font-size:17px;font-weight:800;letter-spacing:.02em;">OFFICIAL BUSINESS REPORT</div>' +
             '<div style="font-size:12px;color:#d1d5db;margin-top:2px;">' + escHtml(R.biz.name || "My Business") + (R.biz.place ? " · " + escHtml(R.biz.place) : "") + '</div>' +

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "BizKonet.",
-  "short_name": "BizKonet.",
+  "name": "BizKonet",
+  "short_name": "BizKonet",
   "description": "Shop verified Mauritian businesses, resell with confidence, and run your shop with invoices, camera scan and live insights.",
   "lang": "en",
   "dir": "ltr",
@@ -14,16 +14,16 @@
   "theme_color": "#111111",
   "categories": ["shopping", "business", "lifestyle"],
   "icons": [
-    { "src": "/icons/icon-192.png?v=6", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-512.png?v=6", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/maskable-192.png?v=6", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/maskable-512.png?v=6", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/icon.svg?v=6", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/icons/icon-192.png?v=7", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png?v=7", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png?v=7", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png?v=7", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg?v=7", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Shop", "short_name": "Shop", "url": "/index", "icons": [{ "src": "/icons/icon-192.png?v=6", "sizes": "192x192" }] },
-    { "name": "Resell", "short_name": "Resell", "url": "/resell", "icons": [{ "src": "/icons/icon-192.png?v=6", "sizes": "192x192" }] },
-    { "name": "Map", "short_name": "Map", "url": "/map", "icons": [{ "src": "/icons/icon-192.png?v=6", "sizes": "192x192" }] },
-    { "name": "Account", "short_name": "Account", "url": "/account", "icons": [{ "src": "/icons/icon-192.png?v=6", "sizes": "192x192" }] }
+    { "name": "Shop", "short_name": "Shop", "url": "/index", "icons": [{ "src": "/icons/icon-192.png?v=7", "sizes": "192x192" }] },
+    { "name": "Resell", "short_name": "Resell", "url": "/resell", "icons": [{ "src": "/icons/icon-192.png?v=7", "sizes": "192x192" }] },
+    { "name": "Map", "short_name": "Map", "url": "/map", "icons": [{ "src": "/icons/icon-192.png?v=7", "sizes": "192x192" }] },
+    { "name": "Account", "short_name": "Account", "url": "/account", "icons": [{ "src": "/icons/icon-192.png?v=7", "sizes": "192x192" }] }
   ]
 }

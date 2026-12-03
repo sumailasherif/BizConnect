@@ -193,7 +193,7 @@ export default async function PublicShopPage({
       <header className="app-bar">
         <div className="wrap">
           <a href="/" className="logo">
-            BizKonet.
+            BizKonet
           </a>
           {isOwner ? (
             <nav className="top-nav" aria-label="Business">

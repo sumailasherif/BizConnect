@@ -212,7 +212,7 @@ export function StorefrontActions({
   function shareShopLink() {
     const url = `${window.location.origin}/s/${shopSlug}`;
     if (navigator.share) {
-      navigator.share({ title: `${shopName} on BizKonet.`, url }).catch(() => {});
+      navigator.share({ title: `${shopName} on BizKonet`, url }).catch(() => {});
       return;
     }
     if (navigator.clipboard) {
