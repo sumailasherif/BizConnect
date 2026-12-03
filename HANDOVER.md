@@ -69,6 +69,10 @@
 
 ## 4. Latest Changes Completed (2026-12-03)
 
+### Dashboard shows WhatsApp sales + safer WhatsApp SQL (3 Dec 2026)
+- Dashboard merges `GET /api/ledger` into its ledger on load and every 30 s (while visible): new WhatsApp sales appear (💬 badge + "New WhatsApp sale" note), undone ones disappear, product stock refreshes. Typed local entries are untouched.
+- `20261203000100_whatsapp_ledger.sql` now renames an existing table with the same name but a different layout to `<name>_old_<timestamp>` (and its indexes) instead of failing with `42703 column "shop_id" does not exist`. Tested on Postgres 16, runs twice safely.
+
 ### Dashboard: "Link WhatsApp" (WhatsApp Bookkeeper card) (3 Dec 2026)
 - Facebook & WhatsApp tab → WhatsApp Bookkeeper card (also in the ☰ shop menu): gets a 6-digit code, shows "LINK 123456" with Open WhatsApp/Copy and a 15-min countdown, checks every 5 s and shows ✅ when the phone is linked; lists linked phones with Remove. EN/FR/Kreol.
 - Open WhatsApp button appears once `WHATSAPP_DISPLAY_NUMBER` is set.
