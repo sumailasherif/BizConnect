@@ -84,7 +84,11 @@ Dashboard 🎙 / text ─┘      src/lib/sales/stt.ts           └─► draft
 4. Meta → WhatsApp → Configuration: Callback URL `https://<domain>/api/whatsapp/webhook`, Verify token = `WHATSAPP_VERIFY_TOKEN`, subscribe to **messages**.
 5. Dashboard UI for "Link WhatsApp" (calls `/api/whatsapp/link`) and merging `/api/ledger` — still to build.
 
-### 5.6 Open decisions
-- Are shop prices VAT-inclusive? (Currently the 15% VAT-included figure is stored; non-VAT-registered shops can ignore it.)
-- Should very confident drafts (all exact matches, totals agree) auto-save with Undo, instead of asking? Currently always asks.
-- Per-shop learned aliases ("ti kafe" → Iced coffee) after a merchant fixes a match: `buildSaleDraft` already accepts an `aliases` map; a table to store them is the next step.
+### 5.6 Decisions (confirmed by the owner, 3 Dec 2026)
+- **Prices are VAT-inclusive.** Each sale stores its 15% VAT-included amount (total × 15/115).
+- **Clear sales save automatically, with Undo.** If every item is an exact product match and the said total agrees with the items (no warnings at all), the sale is saved at once and the reply carries a ↩️ Undo button (works for 24 h; UNDO/DEFER text works for 30 min). Anything doubtful still asks first.
+- **The bot learns each shop's own words** (table `shop_item_aliases`, migration `20261203000200_shop_item_aliases.sql`):
+  - when the merchant saves a sale where the bot guessed a "close" match, that word is remembered;
+  - the merchant can teach it directly: `ti kafe = iced coffee` (also `vedir` / `veut dire` / `means`);
+  - unknown items on a card show a hint: “Teach me: reply ‘sofa = product name’”.
+  A learned word counts as an exact match, so next time that sale can auto-save.

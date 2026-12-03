@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { type CatalogueItem, type SaleDraft, vatIncluded } from "@/lib/sales/draft";
+import { aliasKey, type CatalogueItem, type SaleDraft, vatIncluded } from "@/lib/sales/draft";
 
 /** Low-stock warning level for products (the products table has no per-item setting yet). */
 export const LOW_STOCK_AT = 5;
@@ -16,6 +16,24 @@ export async function loadCatalogue(db: SupabaseClient, shopId: string): Promise
     stock: p.kind === "service" ? null : (p.stock as number | null),
     lowStockAlert: LOW_STOCK_AT,
   }));
+}
+
+/** The shop's learned words ("ti kafe" → Iced coffee). Empty if the table isn't there yet. */
+export async function loadAliases(db: SupabaseClient, shopId: string): Promise<Record<string, string>> {
+  const { data, error } = await db.from("shop_item_aliases").select("phrase, product_id").eq("shop_id", shopId).limit(1000);
+  if (error) return {};
+  return Object.fromEntries((data ?? []).map((a) => [a.phrase as string, a.product_id as string]));
+}
+
+/** Remembers that this phrase means this product, for this shop only. */
+export async function learnAlias(db: SupabaseClient, shopId: string, phrase: string, productId: string): Promise<boolean> {
+  const p = aliasKey(phrase).slice(0, 80);
+  if (p.length < 2) return false;
+  const { error } = await db
+    .from("shop_item_aliases")
+    .upsert({ shop_id: shopId, phrase: p, product_id: productId, updated_at: new Date().toISOString() }, { onConflict: "shop_id,phrase" });
+  if (error) console.warn("[ledger] alias not saved", error.code);
+  return !error;
 }
 
 function makeRef(): string {
