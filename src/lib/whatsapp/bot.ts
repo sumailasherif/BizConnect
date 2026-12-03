@@ -3,8 +3,8 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getAiParser } from "@/lib/sales/ai-parse";
-import { buildSaleDraft, type SaleDraft } from "@/lib/sales/draft";
-import { commitDraft, loadCatalogue, todayTotals, voidEntry } from "@/lib/sales/ledger";
+import { buildSaleDraft, matchProduct, type SaleDraft } from "@/lib/sales/draft";
+import { commitDraft, learnAlias, loadAliases, loadCatalogue, todayTotals, voidEntry } from "@/lib/sales/ledger";
 import { sttConfigured, transcribe } from "@/lib/sales/stt";
 import { downloadMedia, markRead, sendButtons, sendText } from "@/lib/whatsapp/client";
 
@@ -97,6 +97,26 @@ const T = {
     fr: "Rien à annuler (seulement les ventes des 30 dernières minutes ; les autres depuis le tableau de bord).",
     mfe: "Narien pou defer (zis lavant dan dernie 30 minit; lezot depi dashboard).",
   },
+  autoSaved: {
+    en: (ref: string) => `✅ *Saved automatically* · ${ref}\nEverything matched your products. Wrong? Tap Undo (or reply UNDO).`,
+    fr: (ref: string) => `✅ *Enregistré automatiquement* · ${ref}\nTout correspond à vos produits. Erreur ? Touchez Annuler (ou répondez ANNULER).`,
+    mfe: (ref: string) => `✅ *Anrezistre otomatikman* · ${ref}\nTou finn koresponn ar ou prodwi. Erer? Tap Defer (ouswa reponn DEFER).`,
+  },
+  learned: {
+    en: (w: string, name: string) => `🧠 Got it: “${w}” = ${name}. I'll remember that for your shop.`,
+    fr: (w: string, name: string) => `🧠 Compris : « ${w} » = ${name}. Je m'en souviendrai pour votre boutique.`,
+    mfe: (w: string, name: string) => `🧠 Mo finn konpran: “${w}” = ${name}. Mo pou rapel sa pou ou biznes.`,
+  },
+  teachNotFound: {
+    en: (name: string) => `I can't find “${name}” in your products. Check the name on your dashboard and try again.`,
+    fr: (name: string) => `Je ne trouve pas « ${name} » dans vos produits. Vérifiez le nom sur le tableau de bord.`,
+    mfe: (name: string) => `Mo pa trouv “${name}” dan ou prodwi. Verifie nom-la lor dashboard.`,
+  },
+  teachHint: {
+    en: (w: string) => `💡 Teach me: reply “${w} = product name”`,
+    fr: (w: string) => `💡 Apprenez-moi : répondez « ${w} = nom du produit »`,
+    mfe: (w: string) => `💡 Aprann mwa: reponn “${w} = nom prodwi”`,
+  },
   error: {
     en: "⚠️ Something went wrong on our side and nothing was saved. Please try again in a minute.",
     fr: "⚠️ Un problème de notre côté, rien n'a été enregistré. Réessayez dans une minute.",
@@ -126,14 +146,20 @@ function draftCard(d: SaleDraft, lang: Lang, transcript?: string): string {
     `*Total: ${rs(d.totalMur)}* · ${METHOD[d.method]}`,
     d.totalMur ? `(VAT incl. ${rs(Math.round((d.totalMur * 15) / 115 * 100) / 100)})` : null,
     flags.length ? `⚠️ ${flags.join("; ")}` : null,
+    ...d.lines.filter((l) => l.match === "unknown").slice(0, 1).map((l) => T.teachHint[lang](l.spoken)),
   ].filter(Boolean).join("\n");
 }
 
 const BTN = {
-  en: { yes: "✅ Save", edit: "✏️ Fix", no: "❌ Cancel" },
-  fr: { yes: "✅ Enregistrer", edit: "✏️ Corriger", no: "❌ Annuler" },
-  mfe: { yes: "✅ Anrezistre", edit: "✏️ Koriz", no: "❌ Anile" },
+  en: { yes: "✅ Save", edit: "✏️ Fix", no: "❌ Cancel", undo: "↩️ Undo" },
+  fr: { yes: "✅ Enregistrer", edit: "✏️ Corriger", no: "❌ Annuler", undo: "↩️ Annuler" },
+  mfe: { yes: "✅ Anrezistre", edit: "✏️ Koriz", no: "❌ Anile", undo: "↩️ Defer" },
 };
+
+/** Clear enough to save without asking: every item is one of the shop's products, prices and total agree. */
+function isConfident(d: SaleDraft): boolean {
+  return d.flags.length === 0 && d.totalMur !== null && d.totalMur > 0 && d.lines.length > 0 && d.lines.every((l) => l.match === "exact");
+}
 
 async function langFor(db: SupabaseClient, phone: string, text: string | undefined): Promise<Lang> {
   if (text && text.trim().split(/\s+/).length > 1) return guessLang(text);
@@ -178,7 +204,28 @@ export async function handleIncoming(db: SupabaseClient, msg: IncomingMessage): 
     if (!num) { await say(T.linkFirst[lang]); return; }
     const shopId = num.shop_id as string;
 
-    // 4. Buttons on a draft card
+    // 4a. Undo button under an auto-saved sale
+    const undoBtn = /^undo:([0-9a-f-]{36})$/.exec(msg.buttonId ?? "");
+    if (undoBtn) {
+      const { data: e } = await db.from("ledger_entries").select("id, ref").eq("id", undoBtn[1]).eq("shop_id", shopId)
+        .gt("created_at", new Date(Date.now() - 24 * 3600_000).toISOString()).maybeSingle();
+      if (!e || !(await voidEntry(db, shopId, e.id as string))) { await say(T.nothingToUndo[lang]); return; }
+      await say(T.undone[lang](e.ref as string));
+      return;
+    }
+
+    // 4b. Teaching a word: "ti kafe = iced coffee"
+    const teach = /^(.{2,40}?)\s*(?:=|means|vedir|veut dire)\s*(.{2,80})$/i.exec(text);
+    if (teach && !/\d/.test(teach[1]!)) {
+      const catalogue = await loadCatalogue(db, shopId);
+      const { item, score } = matchProduct(teach[2]!, catalogue);
+      if (!item || score < 0.6) { await say(T.teachNotFound[lang](teach[2]!.trim())); return; }
+      if (!(await learnAlias(db, shopId, teach[1]!, item.id))) throw new Error("alias_save_failed");
+      await say(T.learned[lang](teach[1]!.trim(), item.name));
+      return;
+    }
+
+    // 4c. Buttons on a draft card
     const btn = /^(confirm|edit|cancel):([0-9a-f-]{36})$/.exec(msg.buttonId ?? "");
     const word = text.toLowerCase().replace(/[!.?]/g, "").trim();
     let action: "confirm" | "edit" | "cancel" | null = btn ? (btn[1] as "confirm" | "edit" | "cancel") : null;
@@ -198,6 +245,8 @@ export async function handleIncoming(db: SupabaseClient, msg: IncomingMessage): 
       const { data: claimed } = await db.from("sale_drafts").update({ status: "confirmed" }).eq("id", d.id).eq("status", "pending").select("id").maybeSingle();
       if (!claimed) { await say(T.nothingPending[lang]); return; }
       const draft = d.draft as SaleDraft;
+      // The merchant approved a "close" guess: remember their word for next time.
+      for (const l of draft.lines) if (l.match === "close" && l.productId) await learnAlias(db, shopId, l.spoken, l.productId);
       const entry = await commitDraft(db, { shopId, draft, draftId: d.id as string, phone, source: "whatsapp" });
       await db.from("sale_drafts").update({ ledger_entry_id: entry.id }).eq("id", d.id);
       const low = entry.lowStock.length ? `\n📦 Low stock: ${entry.lowStock.map((p) => `${p.name} (${p.stock} left)`).join(", ")}` : "";
@@ -234,16 +283,28 @@ export async function handleIncoming(db: SupabaseClient, msg: IncomingMessage): 
     if (!saleText) { await say(T.help[lang]); return; }
 
     const catalogue = await loadCatalogue(db, shopId);
-    const draft = await buildSaleDraft(saleText, catalogue, { ai: getAiParser() });
+    const aliases = await loadAliases(db, shopId);
+    const draft = await buildSaleDraft(saleText, catalogue, { aliases, ai: getAiParser() });
     if (!draft.lines.length || draft.totalMur === null) { await say(T.noSale[guessLang(saleText)]); return; }
 
     // a new sale replaces any older pending one from this phone
     await db.from("sale_drafts").update({ status: "expired" }).eq("shop_id", shopId).eq("from_phone", phone).eq("status", "pending");
+    const confident = isConfident(draft);
     const { data: saved, error } = await db.from("sale_drafts")
-      .insert({ shop_id: shopId, source: "whatsapp", from_phone: phone, transcript: saleText.slice(0, 2000), draft })
+      .insert({ shop_id: shopId, source: "whatsapp", from_phone: phone, transcript: saleText.slice(0, 2000), draft, status: confident ? "confirmed" : "pending" })
       .select("id").single();
     if (error || !saved) throw new Error(`draft_insert_failed:${error?.code}`);
     const l = guessLang(saleText);
+
+    if (confident) {
+      // Clear sale: save now, show what was saved, offer Undo.
+      const entry = await commitDraft(db, { shopId, draft, draftId: saved.id as string, phone, source: "whatsapp" });
+      await db.from("sale_drafts").update({ ledger_entry_id: entry.id }).eq("id", saved.id);
+      const card = draftCard(draft, l, transcript).replace(/^.*\*(Is this right\?|C'est bien ça \?|Eski sa korek\?)\*.*$/m, "").replace(/\n{2,}/g, "\n").trim();
+      const low = entry.lowStock.length ? `\n📦 Low stock: ${entry.lowStock.map((p) => `${p.name} (${p.stock} left)`).join(", ")}` : "";
+      await sendButtons(phone, `${T.autoSaved[l](entry.ref)}\n${card}${low}`, [{ id: `undo:${entry.id}`, title: BTN[l].undo }]);
+      return;
+    }
     await sendButtons(phone, draftCard(draft, l, transcript), [
       { id: `confirm:${saved.id}`, title: BTN[l].yes },
       { id: `edit:${saved.id}`, title: BTN[l].edit },

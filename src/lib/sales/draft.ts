@@ -58,7 +58,9 @@ export function similarity(a: string, b: string): number {
   B.forEach((n) => { total += n; });
   return (2 * overlap) / total;
 }
-const key = (s: string) => canonicalWords(s).join(" ");
+/** How a spoken item name is stored as a learned alias ("Ti kafe" → "ti cafe"). */
+export const aliasKey = (s: string) => canonicalWords(s).join(" ");
+const key = aliasKey;
 
 export function matchProduct(spoken: string, catalogue: CatalogueItem[], aliases: Record<string, string> = {}): { item: CatalogueItem | null; score: number } {
   const k = key(spoken);
