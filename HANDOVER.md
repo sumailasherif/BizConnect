@@ -68,6 +68,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Koudeme AI Input Focus Polish (`public/bazar-assist.css`) (2026-12-03)**:
+  - Removed the rectangular `:focus-visible` outline override on `.ai-sheet .ai-input input` and replaced the yellow `:focus-within` border with a soft frosted-glass highlight and subtle ambient glow.
 
 ### Dashboard shows WhatsApp sales + safer WhatsApp SQL (3 Dec 2026)
 - Dashboard merges `GET /api/ledger` into its ledger on load and every 30 s (while visible): new WhatsApp sales appear (💬 badge + "New WhatsApp sale" note), undone ones disappear, product stock refreshes. Typed local entries are untouched.

@@ -211,15 +211,30 @@ dialog.ai-sheet[open]::backdrop {
 .ai-sheet .ai-input {
   flex: none; display: flex; align-items: center; gap: 6px;
   margin: 0 14px calc(14px + env(safe-area-inset-bottom)); padding: 6px 6px 6px 18px;
-  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); border-top: 1px solid rgba(255, 255, 255, 0.28);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 30px rgba(3, 7, 25, 0.35);
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); border-top: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 30px rgba(3, 7, 25, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.ai-sheet .ai-input:focus-within { border-color: rgba(212, 245, 60, 0.7); }
+.ai-sheet .ai-input:focus-within {
+  border-color: rgba(255, 255, 255, 0.52);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 3px rgba(147, 197, 253, 0.22),
+    0 12px 32px rgba(3, 7, 25, 0.42);
+}
 .ai-sheet .ai-input input {
   flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 0;
-  background: transparent; color: #ffffff; font: inherit; font-size: 15px; outline: none;
+  background: transparent; color: #ffffff; font: inherit; font-size: 15px;
+  outline: none !important; box-shadow: none !important;
+}
+.ai-sheet .ai-input input:focus,
+.ai-sheet .ai-input input:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
 }
 .ai-sheet .ai-input input::placeholder { color: rgba(235, 240, 255, 0.72); }
 .ai-sheet .ai-mic.bazar-mic-btn {
