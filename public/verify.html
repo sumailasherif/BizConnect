@@ -1217,10 +1217,11 @@
           $("selfiePrompt").textContent = t("Verified ✓");
           setTimeout(function () { setStep(4); }, 1600);
           $("doneTitle").textContent = t("✓ You're verified");
-          $("doneText").textContent = t("Your photos were never uploaded and have been cleared from this page. Welcome to Resell!");
+          $("doneText").textContent = t("Your photos were never uploaded and have been cleared from this page. Redirecting you to Resell…");
           $("doneGo").href = next;
           $("doneGo").hidden = false;
           try { sessionStorage.setItem("bazar-resell-verified", "1"); } catch (e) {}
+          setTimeout(function () { location.replace(next); }, 3200);
         } else {
           setStep(4);
           $("selfieOval").classList.remove("matched");

@@ -68,6 +68,8 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Resell Verification Auto-Redirect (`public/verify.html`) (2026-12-03)**:
+  - After `/api/verify/resell` confirms verification, `verify.html` now automatically redirects to `next` (Resell) after 3.2s (while keeping `"Go to Resell →"` clickable immediately).
 - **Koudeme AI Input Focus Polish (`public/bazar-assist.css`) (2026-12-03)**:
   - Removed the rectangular `:focus-visible` outline override on `.ai-sheet .ai-input input` and replaced the yellow `:focus-within` border with a soft frosted-glass highlight and subtle ambient glow.
 
