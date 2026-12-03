@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bizkonet-v8";
+const VERSION = "bizkonet-v9";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -17,11 +17,13 @@ const PRECACHE = [
   "/app.css",
   "/i18n.js",
   "/edit-text.js",
-  "/manifest.webmanifest?v=6",
-  "/icons/icon-192.png?v=6",
-  "/icons/icon-512.png?v=6",
-  "/icons/maskable-192.png?v=6",
-  "/icons/maskable-512.png?v=6",
+  "/manifest.webmanifest?v=7",
+  "/icons/icon-192.png?v=7",
+  "/icons/icon-512.png?v=7",
+  "/icons/maskable-192.png?v=7",
+  "/icons/maskable-512.png?v=7",
+  "/icons/bizkonet-logo-dark.png?v=7",
+  "/icons/bizkonet-logo-light.png?v=7",
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
