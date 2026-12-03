@@ -1043,8 +1043,388 @@
       color: #0e0e0c;
     }
 
+    /* ───── RESELL HUB & DISTINCT VIOLET THEME (Differentiates Resell from Normal Shopping) ───── */
+    :root {
+      --resell-accent: #6366f1;
+      --resell-accent-deep: #4f46e5;
+      --resell-accent-soft: #eef2ff;
+      --resell-accent-ink: #3730a3;
+      --resell-accent-border: rgba(99, 102, 241, 0.28);
+    }
+    :root[data-theme="dark"] {
+      --resell-accent: #818cf8;
+      --resell-accent-deep: #6366f1;
+      --resell-accent-soft: rgba(99, 102, 241, 0.18);
+      --resell-accent-ink: #c7d2fe;
+      --resell-accent-border: rgba(129, 140, 248, 0.34);
+    }
+
+    /* Top-bar Track Listings icon button */
+    .resell-track-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--resell-accent-border);
+      background: var(--resell-accent-soft);
+      color: var(--resell-accent-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .resell-track-btn:hover {
+      background: var(--resell-accent);
+      border-color: var(--resell-accent);
+      color: #ffffff;
+    }
+    .resell-track-btn .rt-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--resell-accent-deep);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+    .resell-track-btn:hover .rt-badge {
+      background: #ffffff;
+      color: var(--resell-accent-deep);
+    }
+    .profile-btn { position: relative; }
+    .profile-resell-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--resell-accent-deep);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      border: 2px solid var(--bg);
+      pointer-events: none;
+    }
+    .profile-resell-dot.hidden { display: none; }
+
+    /* Distinct violet Resell Activity section inside #profileMenu */
+    .pm-resell-box {
+      margin: 4px 0 6px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--resell-accent-soft);
+      border: 1px solid var(--resell-accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pm-resell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 8px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--resell-accent-ink);
+    }
+    .pm-resell-item {
+      width: 100%;
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px !important;
+      border-radius: 10px !important;
+      border: 0;
+      background: transparent;
+      color: var(--ink) !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-align: left;
+      cursor: pointer;
+    }
+    .pm-resell-item:hover {
+      background: rgba(99, 102, 241, 0.14) !important;
+    }
+    .pm-resell-item .pm-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pm-resell-item svg {
+      color: var(--resell-accent-deep);
+      flex: none;
+    }
+    :root[data-theme="dark"] .pm-resell-item svg { color: var(--resell-accent); }
+    .pm-pill {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--resell-accent-deep);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+    .pm-pill.zero {
+      background: rgba(99, 102, 241, 0.14);
+      color: var(--resell-accent-ink);
+    }
+
+    /* Native modal scroll containment per modern dialog best practices */
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+    /* Resell Hub Modal (#resellHubDialog) */
+    dialog#resellHubDialog {
+      width: min(95vw, 660px);
+      max-height: 88dvh;
+      padding: 0;
+      border: 1px solid var(--resell-accent-border);
+      border-radius: 24px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.32);
+    }
+    dialog#resellHubDialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .rh-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+    }
+    .rh-head-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rh-head-title span {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e0e7ff;
+    }
+    .rh-head-title h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .rh-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .rh-close:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .rh-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 16px;
+      background: var(--resell-accent-soft);
+      border-bottom: 1px solid var(--resell-accent-border);
+    }
+    .rh-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--resell-accent-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .rh-tab:hover { background: rgba(99, 102, 241, 0.12); }
+    .rh-tab.on {
+      background: var(--resell-accent-deep);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .rh-tab .rh-cnt {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: var(--resell-accent-ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+    .rh-tab.on .rh-cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .rh-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rh-panel.hidden { display: none; }
+    .rh-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .rh-kpi {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--resell-accent-soft);
+      border: 1px solid var(--resell-accent-border);
+    }
+    .rh-kpi small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--resell-accent-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rh-kpi b {
+      display: block;
+      margin-top: 2px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .rh-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rh-bar h2 { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .rh-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--resell-accent-border);
+      background: var(--resell-accent-soft);
+      color: var(--resell-accent-ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rh-btn:hover { background: var(--resell-accent); color: #ffffff; border-color: var(--resell-accent); }
+    .rh-btn--solid {
+      background: var(--resell-accent-deep);
+      color: #ffffff;
+      border-color: var(--resell-accent-deep);
+    }
+    .rh-btn--solid:hover { background: #4338ca; border-color: #4338ca; }
+
+    .rh-list { display: flex; flex-direction: column; gap: 10px; }
+    .rh-card {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rh-card.unread {
+      border-color: var(--resell-accent-border);
+      background: var(--resell-accent-soft);
+    }
+    .rh-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rh-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .rh-info { flex: 1; min-width: 0; }
+    .rh-info b {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rh-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .rh-status {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      flex: none;
+    }
+    .rh-status--active { background: #dcfce7; color: #166534; }
+    .rh-status--reserved { background: #fef3c7; color: #92400e; }
+    .rh-status--sold { background: var(--resell-accent-soft); color: var(--resell-accent-ink); }
+    .rh-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rh-empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+    }
+
     /* ───── MOBILE APP STATIC LAYOUT & PROPER RESIZING (< 768px) ───── */
     @media (max-width: 767px) {
+      .resell-track-btn { padding: 0 9px; height: 34px; }
+      .resell-track-btn .rt-label { display: none; }
+      .rh-tabs { grid-template-columns: repeat(2, 1fr); }
+      .rh-kpis { grid-template-columns: repeat(2, 1fr); }
       .app-bar .wrap { gap: 6px; }
       .app-bar .right { gap: 5px; }
       .app-bar .right .lang-btn { width: 34px; height: 34px; margin-right: 0; }
@@ -1186,15 +1566,44 @@
             <button type="button" data-lang="mfe" onclick="setLang('mfe')"><svg aria-hidden="true" viewBox="0 0 60 60" style="border-radius:999px"><clipPath id="rm-mu"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#rm-mu)"><rect width="60" height="15" fill="#EA2839"/><rect y="15" width="60" height="15" fill="#1A206D"/><rect y="30" width="60" height="15" fill="#FFD500"/><rect y="45" width="60" height="15" fill="#00A551"/></g></svg> Kreol Morisien</button>
           </div>
         </div>
-        <div class="pop-wrap">
+        <!-- Track My Listings Icon Button (Distinct Resell Violet Accent) -->
+        <button type="button" class="resell-track-btn" id="listingsTrackBtn" aria-label="Track my Resell listings" title="My Listings Tracker" onclick="openResellHub('listings')">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" x2="7.01" y1="7" y2="7"/></svg>
+          <span class="rt-label">My Listings</span>
+          <span class="rt-badge" id="listingsTrackBadge">0</span>
+        </button>
+        <div class="pop-wrap" style="position:relative;">
           <button type="button" class="profile-btn" aria-label="Account menu" aria-expanded="false" onclick="togglePop('profileMenu', this)">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </button>
+          <span class="profile-resell-dot hidden" id="profileResellDot" aria-hidden="true">0</span>
           <div class="pop-menu" id="profileMenu">
+            <div class="pm-resell-box" aria-label="Resell Activity">
+              <div class="pm-resell-head">
+                <span>Resell Activity</span>
+                <span>P2P</span>
+              </div>
+              <button type="button" class="pm-resell-item" onclick="openResellHub('orders')">
+                <span class="pm-left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3 13.5 10.5"/><path d="M3 3l7.5 7.5"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>Resell Orders</span>
+                <span class="pm-pill" id="pmResellOrders">1</span>
+              </button>
+              <button type="button" class="pm-resell-item" onclick="openResellHub('messages')">
+                <span class="pm-left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Resell Messages</span>
+                <span class="pm-pill" id="pmResellMsgs">2</span>
+              </button>
+              <button type="button" class="pm-resell-item" onclick="openResellHub('notifications')">
+                <span class="pm-left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Resell Notifications</span>
+                <span class="pm-pill" id="pmResellNotifs">2</span>
+              </button>
+              <button type="button" class="pm-resell-item" onclick="openResellHub('listings')">
+                <span class="pm-left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" x2="7.01" y1="7" y2="7"/></svg>Track My Listings</span>
+                <span class="pm-pill" id="pmResellListings">2</span>
+              </button>
+            </div>
+            <div class="pop-sep"></div>
             <a href="account.html">Account &amp; Settings</a>
             <a href="index.html?filter=saved#pickedProducts">Saved Items</a>
-            <a href="index.html?drawer=orders">My Orders &amp; Cart</a>
-            <button type="button" onclick="document.getElementById('profileMenu').classList.remove('open'); switchView('escrow');">My Resell &amp; Meetups</button>
+            <a href="index.html?drawer=orders">Shop Orders &amp; Cart</a>
             <div class="pop-sep"></div>
             <a href="auth.html">Sign in / Switch Account</a>
           </div>
@@ -1747,6 +2156,68 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
       </button>
     </form>
+  </dialog>
+
+  <!-- RESELL HUB DIALOG (My Listings Tracker · Resell Orders · Messages · Notifications) -->
+  <dialog id="resellHubDialog" closedby="any" aria-labelledby="resellHubTitle">
+    <div class="rh-head">
+      <div class="rh-head-title">
+        <span>BizKonet Resell · Distinct P2P Hub</span>
+        <h1 id="resellHubTitle">Resell Activity</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="rh-close" aria-label="Close Resell Hub">✕</button>
+      </form>
+    </div>
+    <div class="rh-tabs" role="tablist" aria-label="Resell Hub sections">
+      <button type="button" role="tab" class="rh-tab on" id="rh-tab-listings" aria-selected="true" onclick="switchResellHubTab('listings')">Listings <span class="rh-cnt" id="rhCntListings">0</span></button>
+      <button type="button" role="tab" class="rh-tab" id="rh-tab-orders" aria-selected="false" onclick="switchResellHubTab('orders')">Orders <span class="rh-cnt" id="rhCntOrders">0</span></button>
+      <button type="button" role="tab" class="rh-tab" id="rh-tab-messages" aria-selected="false" onclick="switchResellHubTab('messages')">Messages <span class="rh-cnt" id="rhCntMessages">0</span></button>
+      <button type="button" role="tab" class="rh-tab" id="rh-tab-notifications" aria-selected="false" onclick="switchResellHubTab('notifications')">Alerts <span class="rh-cnt" id="rhCntNotifs">0</span></button>
+    </div>
+    <div class="rh-body">
+      <!-- Panel 1: Track My Listings -->
+      <section class="rh-panel" id="rh-panel-listings" role="tabpanel" aria-labelledby="rh-tab-listings">
+        <div class="rh-kpis">
+          <div class="rh-kpi"><small>Active</small><b id="rhKpiActive">0</b></div>
+          <div class="rh-kpi"><small>Views</small><b id="rhKpiViews">0</b></div>
+          <div class="rh-kpi"><small>Offers</small><b id="rhKpiOffers">0</b></div>
+          <div class="rh-kpi"><small>Sold</small><b id="rhKpiSold">0</b></div>
+        </div>
+        <div class="rh-bar">
+          <h2>Your Resell Listings</h2>
+          <button type="button" class="rh-btn rh-btn--solid" onclick="document.getElementById('resellHubDialog').close(); document.getElementById('sellDialog').showModal();">+ New Listing</button>
+        </div>
+        <div class="rh-list" id="rhListingsList"></div>
+      </section>
+
+      <!-- Panel 2: Resell Orders / Meetups -->
+      <section class="rh-panel hidden" id="rh-panel-orders" role="tabpanel" aria-labelledby="rh-tab-orders">
+        <div class="rh-bar">
+          <h2>Resell Orders &amp; Meetups</h2>
+          <span style="font-size:12px;color:var(--muted);">Cash on meetup · Inspect first</span>
+        </div>
+        <div class="rh-list" id="rhOrdersList"></div>
+      </section>
+
+      <!-- Panel 3: Resell Messages -->
+      <section class="rh-panel hidden" id="rh-panel-messages" role="tabpanel" aria-labelledby="rh-tab-messages">
+        <div class="rh-bar">
+          <h2>Resell Messages</h2>
+          <span style="font-size:12px;color:var(--muted);">Private in-app buyer &amp; seller chats</span>
+        </div>
+        <div class="rh-list" id="rhMessagesList"></div>
+      </section>
+
+      <!-- Panel 4: Resell Notifications -->
+      <section class="rh-panel hidden" id="rh-panel-notifications" role="tabpanel" aria-labelledby="rh-tab-notifications">
+        <div class="rh-bar">
+          <h2>Resell Notifications</h2>
+          <button type="button" class="rh-btn" onclick="markAllResellNotifsRead()">Mark all read</button>
+        </div>
+        <div class="rh-list" id="rhNotifsList"></div>
+      </section>
+    </div>
   </dialog>
 
   <!-- BOTTOM TAB BAR (3 Tabs: Shop, Explore, Sell) -->
@@ -3137,7 +3608,13 @@
     }
 
     function buyWithEscrow() {
+      var target = currentAd;
       document.getElementById("detailDialog").close();
+      if (target && typeof window.recordResellOrder === "function") {
+        window.recordResellOrder(target);
+        openResellHub("orders");
+        return;
+      }
       switchView("escrow");
     }
 
@@ -3212,6 +3689,9 @@
         desc: document.getElementById("itemDesc").value.trim()
       };
       ads.unshift(item);
+      if (typeof window.recordMyResellListing === "function") {
+        window.recordMyResellListing(item);
+      }
       document.getElementById("sellDialog").close();
       e.target.reset();
       sellState.photos = [];
@@ -3490,6 +3970,7 @@
       var a = chatAd;
       chats[a.id].push({ who: "me", text: text });
       drawChat();
+      if (typeof window.syncResellThread === "function") window.syncResellThread(a, text, false);
       var t = text.toLowerCase(), reply;
       if (/availab/.test(t)) reply = "Yes, it's still available!";
       else if (/photo|picture|pic/.test(t)) reply = "Sure, I'll send more photos in a minute.";
@@ -3500,6 +3981,7 @@
       setTimeout(function () {
         chats[a.id].push({ who: "them", text: reply });
         if (chatAd === a) drawChat();
+        if (typeof window.syncResellThread === "function") window.syncResellThread(a, reply, true);
       }, 900);
     }
     function sendChat(e) {
@@ -3608,6 +4090,500 @@
         }, { passive: true });
       }
       resetTimer();
+    })();
+
+    /* ───── RESELL HUB: MY LISTINGS TRACKER, RESELL ORDERS, MESSAGES & NOTIFICATIONS ───── */
+    (function initResellHub() {
+      var LS_LISTINGS = "bazar-resell-my-listings-v1";
+      var LS_ORDERS = "bazar-resell-orders-v1";
+      var LS_THREADS = "bazar-resell-chats-v1";
+      var LS_NOTIFS = "bazar-resell-notifs-v1";
+
+      function rhEsc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function loadJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch (e) { return fallback; }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var myListings = loadJson(LS_LISTINGS, null);
+      if (!myListings) {
+        myListings = [
+          {
+            id: 9001,
+            title: "iPhone 13, 128GB (Midnight) — Clean Screen + Box",
+            price: 18500,
+            town: "Quatre Bornes",
+            cat: "phones",
+            cond: "Like New",
+            img: "photos/resell-real-iphone-1.jpg",
+            status: "reserved",
+            views: 64,
+            offers: 3,
+            createdAt: "2 days ago"
+          },
+          {
+            id: 9002,
+            title: "Sony WH-1000XM4 Noise Cancelling Headphones",
+            price: 6800,
+            town: "Bagatelle",
+            cat: "audio",
+            cond: "Gently Used",
+            img: "photos/resell-real-iphone-2.jpg",
+            status: "active",
+            views: 38,
+            offers: 2,
+            createdAt: "Today"
+          }
+        ];
+        saveJson(LS_LISTINGS, myListings);
+      }
+
+      var resellOrders = loadJson(LS_ORDERS, null);
+      if (!resellOrders) {
+        resellOrders = [
+          {
+            id: "RO-1042",
+            adId: 9001,
+            title: "iPhone 13, 128GB (Midnight)",
+            price: 18500,
+            town: "Quatre Bornes",
+            counterparty: "Kevin R. (ID Verified)",
+            img: "photos/resell-real-iphone-1.jpg",
+            status: "handover",
+            updatedAt: "Today · 14:20"
+          }
+        ];
+        saveJson(LS_ORDERS, resellOrders);
+      }
+
+      var resellThreads = loadJson(LS_THREADS, null);
+      if (!resellThreads) {
+        resellThreads = [
+          {
+            adId: 2,
+            title: "iPhone 13 Pro 256GB Sierra Blue",
+            price: 24500,
+            town: "Curepipe",
+            who: "Kevin R.",
+            img: "photos/resell-real-iphone-1.jpg",
+            lastText: "Hi! Can we meet at Quatre Bornes today at 5pm?",
+            unread: true,
+            time: "12m ago"
+          },
+          {
+            adId: 1,
+            title: "Honda Activa 125cc Scooter (2022)",
+            price: 46500,
+            town: "Quatre Bornes",
+            who: "Rohan S.",
+            img: "photos/resell-real-scooter-1.jpg",
+            lastText: "Yes, scooter is still available for a quick test ride.",
+            unread: true,
+            time: "1h ago"
+          }
+        ];
+        saveJson(LS_THREADS, resellThreads);
+      }
+
+      var resellNotifs = loadJson(LS_NOTIFS, null);
+      if (!resellNotifs) {
+        resellNotifs = [
+          {
+            id: "rn-1",
+            title: "New offer on iPhone 13, 128GB",
+            body: "Kevin R. offered Rs 18,500 cash on meetup in Quatre Bornes.",
+            time: "12m ago",
+            unread: true,
+            tab: "orders"
+          },
+          {
+            id: "rn-2",
+            title: "Your listing is getting views",
+            body: "Sony WH-1000XM4 reached 38 views & 2 buyer inquiries today.",
+            time: "1h ago",
+            unread: true,
+            tab: "listings"
+          }
+        ];
+        saveJson(LS_NOTIFS, resellNotifs);
+      }
+
+      var activeHubTab = "listings";
+
+      function pushResellNotif(title, body, tab) {
+        resellNotifs.unshift({
+          id: "rn-" + Date.now(),
+          title: title,
+          body: body,
+          time: "Just now",
+          unread: true,
+          tab: tab || "notifications"
+        });
+        resellNotifs = resellNotifs.slice(0, 30);
+        saveJson(LS_NOTIFS, resellNotifs);
+      }
+
+      function syncBadges() {
+        var activeListings = myListings.filter(function (l) { return l.status !== "sold"; }).length;
+        var activeOrders = resellOrders.filter(function (o) { return o.status !== "completed" && o.status !== "cancelled"; }).length;
+        var unreadMsgs = resellThreads.filter(function (t) { return t.unread; }).length;
+        var unreadNotifs = resellNotifs.filter(function (n) { return n.unread; }).length;
+        var totalProfileUnread = unreadMsgs + unreadNotifs;
+
+        var setPill = function (id, n) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = String(n);
+          el.classList.toggle("zero", n === 0);
+        };
+        setPill("pmResellOrders", activeOrders);
+        setPill("pmResellMsgs", unreadMsgs || resellThreads.length);
+        setPill("pmResellNotifs", unreadNotifs);
+        setPill("pmResellListings", activeListings);
+
+        var trackBadge = document.getElementById("listingsTrackBadge");
+        if (trackBadge) trackBadge.textContent = String(activeListings);
+
+        var profDot = document.getElementById("profileResellDot");
+        if (profDot) {
+          profDot.textContent = totalProfileUnread > 9 ? "9+" : String(totalProfileUnread);
+          profDot.classList.toggle("hidden", totalProfileUnread === 0);
+        }
+
+        var setCnt = function (id, n) { var e = document.getElementById(id); if (e) e.textContent = String(n); };
+        setCnt("rhCntListings", myListings.length);
+        setCnt("rhCntOrders", resellOrders.length);
+        setCnt("rhCntMessages", resellThreads.length);
+        setCnt("rhCntNotifs", unreadNotifs);
+
+        var myAdCount = document.getElementById("myAdCount");
+        if (myAdCount) myAdCount.textContent = String(activeListings);
+        var escrowTabCnt = document.querySelector("#v-escrow .cnt");
+        if (escrowTabCnt) escrowTabCnt.textContent = String(activeOrders);
+      }
+
+      function renderHubListings() {
+        var active = 0, sold = 0, views = 0, offers = 0;
+        myListings.forEach(function (l) {
+          if (l.status === "sold") sold++; else active++;
+          views += Number(l.views) || 0;
+          offers += Number(l.offers) || 0;
+        });
+        document.getElementById("rhKpiActive").textContent = String(active);
+        document.getElementById("rhKpiViews").textContent = String(views);
+        document.getElementById("rhKpiOffers").textContent = String(offers);
+        document.getElementById("rhKpiSold").textContent = String(sold);
+
+        var wrap = document.getElementById("rhListingsList");
+        if (!myListings.length) {
+          wrap.innerHTML = '<div class="rh-empty">You haven\'t posted any Resell listings yet.<br>Tap <b>+ New Listing</b> to list an item in 30 seconds.</div>';
+          return;
+        }
+        wrap.innerHTML = myListings.map(function (l) {
+          var st = l.status || "active";
+          var stLabel = st === "sold" ? "Sold" : st === "reserved" ? "Reserved" : "Active";
+          var nextStatus = st === "active" ? "reserved" : st === "reserved" ? "sold" : "active";
+          var nextLabel = st === "active" ? "Mark Reserved" : st === "reserved" ? "Mark Sold" : "Relist";
+          return (
+            '<div class="rh-card">' +
+              '<div class="rh-row">' +
+                '<img class="rh-thumb" src="' + rhEsc(l.img || "photos/resell-real-iphone-1.jpg") + '" alt="">' +
+                '<div class="rh-info">' +
+                  '<b>' + rhEsc(l.title) + '</b>' +
+                  '<div class="rh-meta">Rs ' + Number(l.price || 0).toLocaleString("en-US") + ' · ' + rhEsc(l.town || "Mauritius") + ' · ' + (l.views || 0) + ' views · ' + (l.offers || 0) + ' offers</div>' +
+                '</div>' +
+                '<span class="rh-status rh-status--' + st + '">' + stLabel + '</span>' +
+              '</div>' +
+              '<div class="rh-actions">' +
+                '<button type="button" class="rh-btn rh-btn--solid" onclick="updateMyListingStatus(' + Number(l.id) + ', \'' + nextStatus + '\')">' + nextLabel + '</button>' +
+                '<button type="button" class="rh-btn" onclick="editMyListingPrice(' + Number(l.id) + ')">Edit Price</button>' +
+                '<button type="button" class="rh-btn" onclick="removeMyListing(' + Number(l.id) + ')">Remove</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderHubOrders() {
+        var wrap = document.getElementById("rhOrdersList");
+        if (!resellOrders.length) {
+          wrap.innerHTML = '<div class="rh-empty">No Resell meetup orders yet. Open any listing and tap <b>Arrange Meetup</b>.</div>';
+          return;
+        }
+        wrap.innerHTML = resellOrders.map(function (o) {
+          var isDone = o.status === "completed";
+          var isCancelled = o.status === "cancelled";
+          var badgeClass = isDone ? "sold" : isCancelled ? "reserved" : "active";
+          var badgeLabel = isDone ? "Paid at Meetup" : isCancelled ? "Cancelled" : "Handover Pending";
+          return (
+            '<div class="rh-card">' +
+              '<div class="rh-row">' +
+                '<img class="rh-thumb" src="' + rhEsc(o.img || "photos/resell-real-iphone-1.jpg") + '" alt="">' +
+                '<div class="rh-info">' +
+                  '<b>' + rhEsc(o.title) + '</b>' +
+                  '<div class="rh-meta">' + rhEsc(o.id) + ' · Rs ' + Number(o.price || 0).toLocaleString("en-US") + ' · ' + rhEsc(o.town) + '</div>' +
+                  '<div class="rh-meta">' + rhEsc(o.counterparty || "Verified member") + ' · ' + rhEsc(o.updatedAt || "Today") + '</div>' +
+                '</div>' +
+                '<span class="rh-status rh-status--' + badgeClass + '">' + badgeLabel + '</span>' +
+              '</div>' +
+              (!isDone && !isCancelled
+                ? '<div class="rh-actions">' +
+                    '<button type="button" class="rh-btn rh-btn--solid" onclick="completeResellOrder(\'' + rhEsc(o.id) + '\')">Confirm Handover ✓</button>' +
+                    '<button type="button" class="rh-btn" onclick="cancelResellOrder(\'' + rhEsc(o.id) + '\')">Cancel</button>' +
+                  '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderHubMessages() {
+        var wrap = document.getElementById("rhMessagesList");
+        if (!resellThreads.length) {
+          wrap.innerHTML = '<div class="rh-empty">No Resell messages yet. Tap <b>Message</b> on any listing to start a private chat.</div>';
+          return;
+        }
+        wrap.innerHTML = resellThreads.map(function (t, idx) {
+          return (
+            '<div class="rh-card' + (t.unread ? ' unread' : '') + '">' +
+              '<div class="rh-row">' +
+                '<img class="rh-thumb" src="' + rhEsc(t.img || "photos/resell-real-iphone-1.jpg") + '" alt="">' +
+                '<div class="rh-info">' +
+                  '<b>' + rhEsc(t.who || "Buyer") + ' · ' + rhEsc(t.title) + '</b>' +
+                  '<div class="rh-meta">' + rhEsc(t.lastText) + '</div>' +
+                  '<div class="rh-meta">Rs ' + Number(t.price || 0).toLocaleString("en-US") + ' · ' + rhEsc(t.town || "Mauritius") + ' · ' + rhEsc(t.time || "Now") + '</div>' +
+                '</div>' +
+                (t.unread ? '<span class="rh-status rh-status--sold">New</span>' : '') +
+              '</div>' +
+              '<div class="rh-actions">' +
+                '<button type="button" class="rh-btn rh-btn--solid" onclick="openResellThread(' + idx + ')">Open Chat →</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderHubNotifs() {
+        var wrap = document.getElementById("rhNotifsList");
+        if (!resellNotifs.length) {
+          wrap.innerHTML = '<div class="rh-empty">You\'re all caught up on Resell notifications.</div>';
+          return;
+        }
+        wrap.innerHTML = resellNotifs.map(function (n) {
+          return (
+            '<div class="rh-card' + (n.unread ? ' unread' : '') + '">' +
+              '<div class="rh-row">' +
+                '<div class="rh-info">' +
+                  '<b>' + rhEsc(n.title) + '</b>' +
+                  '<div class="rh-meta">' + rhEsc(n.body) + '</div>' +
+                  '<div class="rh-meta">' + rhEsc(n.time || "Just now") + '</div>' +
+                '</div>' +
+                (n.unread ? '<span class="rh-status rh-status--sold">Unread</span>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderAllHub() {
+        syncBadges();
+        renderHubListings();
+        renderHubOrders();
+        renderHubMessages();
+        renderHubNotifs();
+      }
+
+      window.switchResellHubTab = function (tab) {
+        activeHubTab = tab;
+        ["listings", "orders", "messages", "notifications"].forEach(function (k) {
+          var b = document.getElementById("rh-tab-" + k);
+          var p = document.getElementById("rh-panel-" + k);
+          var on = k === tab;
+          if (b) { b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }
+          if (p) p.classList.toggle("hidden", !on);
+        });
+        var titles = {
+          listings: "Track My Listings",
+          orders: "Resell Orders & Meetups",
+          messages: "Resell Messages",
+          notifications: "Resell Notifications"
+        };
+        var h = document.getElementById("resellHubTitle");
+        if (h) h.textContent = titles[tab] || "Resell Activity";
+        renderAllHub();
+      };
+
+      window.openResellHub = function (tab) {
+        var pm = document.getElementById("profileMenu");
+        if (pm) pm.classList.remove("open");
+        var pb = document.querySelector(".profile-btn");
+        if (pb) pb.setAttribute("aria-expanded", "false");
+        window.switchResellHubTab(tab || "listings");
+        var dlg = document.getElementById("resellHubDialog");
+        if (dlg && !dlg.open) dlg.showModal();
+      };
+
+      window.recordMyResellListing = function (item) {
+        myListings.unshift({
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          town: item.town,
+          cat: item.cat,
+          cond: item.cond,
+          img: item.img,
+          status: "active",
+          views: 1,
+          offers: 0,
+          createdAt: "Just now"
+        });
+        saveJson(LS_LISTINGS, myListings);
+        pushResellNotif("Listing published", item.title + " (Rs " + Number(item.price || 0).toLocaleString("en-US") + ") is now live in " + item.town + ".", "listings");
+        renderAllHub();
+      };
+
+      window.updateMyListingStatus = function (id, status) {
+        myListings = myListings.map(function (l) { return l.id === id ? Object.assign({}, l, { status: status }) : l; });
+        saveJson(LS_LISTINGS, myListings);
+        var found = myListings.find(function (l) { return l.id === id; });
+        if (found) pushResellNotif("Listing updated", found.title + " marked as " + status + ".", "listings");
+        renderAllHub();
+      };
+
+      window.editMyListingPrice = function (id) {
+        var found = myListings.find(function (l) { return l.id === id; });
+        if (!found) return;
+        var next = window.prompt("New price in MUR for " + found.title + ":", String(found.price));
+        if (!next) return;
+        var num = Number(String(next).replace(/[^\d]/g, ""));
+        if (!num || num <= 0) return;
+        found.price = num;
+        saveJson(LS_LISTINGS, myListings);
+        var adMatch = ads.find(function (a) { return a.id === id; });
+        if (adMatch) { adMatch.price = num; renderAds(); }
+        pushResellNotif("Price updated", found.title + " is now Rs " + num.toLocaleString("en-US") + ".", "listings");
+        renderAllHub();
+      };
+
+      window.removeMyListing = function (id) {
+        myListings = myListings.filter(function (l) { return l.id !== id; });
+        saveJson(LS_LISTINGS, myListings);
+        var idx = ads.findIndex(function (a) { return a.id === id; });
+        if (idx > -1) { ads.splice(idx, 1); renderAds(); }
+        renderAllHub();
+      };
+
+      window.recordResellOrder = function (ad) {
+        var order = {
+          id: "RO-" + String(Date.now()).slice(-4),
+          adId: ad.id,
+          title: ad.title,
+          price: ad.price,
+          town: ad.town || "Mauritius",
+          counterparty: ad.seller || "Verified Seller",
+          img: ad.img,
+          status: "handover",
+          updatedAt: "Just now"
+        };
+        resellOrders.unshift(order);
+        saveJson(LS_ORDERS, resellOrders);
+        pushResellNotif("Meetup arranged", order.title + " — Rs " + Number(order.price || 0).toLocaleString("en-US") + " cash on meetup in " + order.town + ".", "orders");
+        renderAllHub();
+      };
+
+      window.completeResellOrder = function (orderId) {
+        resellOrders = resellOrders.map(function (o) {
+          return o.id === orderId ? Object.assign({}, o, { status: "completed", updatedAt: "Completed just now" }) : o;
+        });
+        saveJson(LS_ORDERS, resellOrders);
+        pushResellNotif("Handover confirmed ✓", "Order " + orderId + " marked as Paid at Meetup.", "orders");
+        renderAllHub();
+      };
+
+      window.cancelResellOrder = function (orderId) {
+        resellOrders = resellOrders.map(function (o) {
+          return o.id === orderId ? Object.assign({}, o, { status: "cancelled", updatedAt: "Cancelled" }) : o;
+        });
+        saveJson(LS_ORDERS, resellOrders);
+        renderAllHub();
+      };
+
+      window.syncResellThread = function (ad, text, isIncoming) {
+        if (!ad) return;
+        var existing = resellThreads.find(function (t) { return t.adId === ad.id; });
+        var who = (ad.seller || "Seller").split(" · ")[0];
+        if (existing) {
+          existing.lastText = text;
+          existing.time = "Just now";
+          if (isIncoming) existing.unread = true;
+        } else {
+          resellThreads.unshift({
+            adId: ad.id,
+            title: ad.title,
+            price: ad.price,
+            town: ad.town,
+            who: who,
+            img: ad.img,
+            lastText: text,
+            unread: Boolean(isIncoming),
+            time: "Just now"
+          });
+        }
+        saveJson(LS_THREADS, resellThreads);
+        if (isIncoming) pushResellNotif("New Resell message from " + who, text, "messages");
+        renderAllHub();
+      };
+
+      window.openResellThread = function (idx) {
+        var t = resellThreads[idx];
+        if (!t) return;
+        t.unread = false;
+        saveJson(LS_THREADS, resellThreads);
+        renderAllHub();
+        var dlg = document.getElementById("resellHubDialog");
+        if (dlg && dlg.open) dlg.close();
+        var ad = ads.find(function (a) { return a.id === t.adId; }) || {
+          id: t.adId,
+          title: t.title,
+          price: t.price,
+          town: t.town,
+          seller: (t.who || "Buyer") + " · Verified",
+          img: t.img
+        };
+        if (!chats[ad.id]) {
+          chats[ad.id] = [
+            { who: "sys", text: "Chats stay inside BizKonet. Pay cash only after you check the item in person." },
+            { who: "them", text: t.lastText }
+          ];
+        }
+        openChat(ad);
+      };
+
+      window.markAllResellNotifsRead = function () {
+        resellNotifs = resellNotifs.map(function (n) { return Object.assign({}, n, { unread: false }); });
+        saveJson(LS_NOTIFS, resellNotifs);
+        renderAllHub();
+      };
+
+      var hubDlg = document.getElementById("resellHubDialog");
+      if (hubDlg) {
+        hubDlg.addEventListener("close", function () { hubDlg.returnValue = ""; });
+      }
+
+      renderAllHub();
     })();
   </script>
   <script src="bizconnect-ai-client.js"></script>

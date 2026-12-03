@@ -64,10 +64,15 @@
 - `bazar-resell-verified` (sessionStorage): set after a successful `/verify`; the real check is always `/api/me` → `resellVerified`
 - `bazar-tour-done-buyer` / `bazar-tour-done-business`: first-visit guided tour finished or skipped (`public/bazar-tour.js`)
 - `bazar-ai-launch-pos`: Saved normalized `{ rx, ry }` screen position for the draggable floating Koudeme AI launcher (`.ai-launch`) across `home.html` and `dashboard.html`
+- `bazar-resell-my-listings-v1`, `bazar-resell-orders-v1`, `bazar-resell-chats-v1`, `bazar-resell-notifs-v1`: Resell Activity Hub state (reseller's listings tracker, meetup orders, private threads, and unread alerts in `public/resell.html`)
 
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Resell Activity Hub & Listing Tracker (`public/resell.html`) (2026-12-03)**:
+  - Added a distinct **Resell Violet/Indigo** accent (`--resell-accent: #6366f1`) to visually separate Resell activity from the lime Normal Shopping dashboard.
+  - Added **Resell Orders**, **Resell Messages**, **Resell Notifications**, and **Track My Listings** inside `#profileMenu` with live count badges + unread dot on the profile button.
+  - Added a dedicated top-bar **My Listings** icon button (`#listingsTrackBtn`) right next to the profile button with a live active-listings badge, opening the native `<dialog id="resellHubDialog">` (4 tabs: Listings tracker with KPIs/status/price edit/remove, Resell Orders with handover confirmation, Messages inbox linked to `#chatDialog`, and Notifications with Mark all read).
 - **Resell Verification Auto-Redirect (`public/verify.html`) (2026-12-03)**:
   - After `/api/verify/resell` confirms verification, `verify.html` now automatically redirects to `next` (Resell) after 3.2s (while keeping `"Go to Resell →"` clickable immediately).
 - **Koudeme AI Input Focus Polish (`public/bazar-assist.css`) (2026-12-03)**:
