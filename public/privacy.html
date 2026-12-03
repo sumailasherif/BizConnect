@@ -75,7 +75,7 @@
     <h2 id="verify">4a. Resell verification (Face Check + National ID)</h2>
     <p>To use Resell, you complete a one-time check: a photo of your Mauritius National Identity Card (or, if you're not Mauritian, your passport's photo page) and a live selfie. <b>This data is used only to verify you and is not kept.</b></p>
     <ul>
-      <li>The card photo and selfie are processed <b>on your own device</b>. They are never uploaded to BizKonet or anyone else, and are cleared from the page when the check ends.</li>
+      <li>The card photo and selfie are processed either <b>on your own device</b> or, when server-side verification is active, sent once over an encrypted HTTPS connection to our self-hosted verification service for instant OCR, liveness, and face matching and <b>deleted immediately after the check</b>. Photos are never stored or shared with third parties.</li>
       <li>Your ID card or passport number (and, for a passport, the issuing country) is sent once over an encrypted connection so we can check it is in a valid format. We do not read your date of birth from it; you confirm you are 18 or older yourself. We turn the number into a one-way code (a keyed hash) so the same document cannot verify several accounts. <b>The number itself is not stored.</b></li>
       <li>We keep only the date you were verified and that one-way code. You can remove both at any time from the verification page or your Account page.</li>
     </ul>

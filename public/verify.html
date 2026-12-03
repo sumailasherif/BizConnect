@@ -282,7 +282,7 @@
     if (!next || !/^\/(?!\/)[\w\-/?=&%.]*$/.test(next)) next = "/resell";
 
     var $ = function (id) { return document.getElementById(id); };
-    var state = { idDescriptor: null, ocrNics: [], ocrPending: false, idAttempts: 0, stream: null, loop: null, worker: null };
+    var state = { idDescriptor: null, ocrNics: [], ocrPending: false, idAttempts: 0, stream: null, loop: null, worker: null, serverVerify: false, selfieBlob: null };
 
     /* ---------- Messages ---------- */
     var ERRORS = {
@@ -296,6 +296,10 @@
       tooManyRequests: "Too many attempts. Please wait a few minutes and try again.",
       badOrigin: "Please open this page directly on BizKonet and try again.",
       saveFailed: "We couldn't save your verification. Please try again.",
+      idUnreadable: "Your ID photo was unreadable or had glare. Please retake a sharp, clear photo.",
+      spoofDetected: "Liveness check failed. Please take a real live selfie in good lighting (not a screen or photo).",
+      faceMismatchServer: "Your selfie did not match the photo on your ID document. Please retake both in good light.",
+      verifyServiceDown: "Our verification server is temporarily busy. Please try again in a moment.",
       serverError: "Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizkonet.mu with the code below."
     };
     function t(s) { return window.bazarT ? window.bazarT(s) : s; }
@@ -579,7 +583,11 @@
           fetch("/api/verify/resell", { credentials: "same-origin", cache: "no-store" }).then(function (r) {
             return r.text().then(function (b) { var j; try { j = JSON.parse(b); } catch (e) { j = { ok: false, error: "serverError", detail: "http-" + r.status }; } j.status = r.status; return j; });
           }).then(function (j) {
-            if (j.ok || j.error === "signInFirst") return;
+            if (j.ok) {
+              state.serverVerify = Boolean(j.serverVerify);
+              return;
+            }
+            if (j.error === "signInFirst") return;
             show($("vGlobalMsg"), (ERRORS[j.error] || ERRORS.serverError) + " " + t("Error code:") + " " + j.error + (j.detail ? "-" + j.detail : "") + " (" + j.status + ")");
             $("vStart").disabled = true; $("vConsent").disabled = true;
           }).catch(function () {});
@@ -1257,12 +1265,21 @@
 
           var sorted = live.distances.slice().sort(function (a, b) { return a - b; });
           var median = sorted[Math.floor(sorted.length / 2)];
+          var selfieShot = null;
+          if (state.serverVerify && video && video.videoWidth > 0 && video.videoHeight > 0) {
+            try {
+              var sc = document.createElement("canvas");
+              sc.width = video.videoWidth; sc.height = video.videoHeight;
+              sc.getContext("2d").drawImage(video, 0, 0);
+              selfieShot = sc;
+            } catch (e) {}
+          }
           stopCamera();
           if (median <= MATCH_MAX_DISTANCE) {
             done("lvMatch", true);
             $("selfieOval").classList.add("matched");
-            prompt.textContent = t("Face matched ✓ Saving…");
-            submit(median);
+            prompt.textContent = t(state.serverVerify ? "Face matched ✓ Verifying securely…" : "Face matched ✓ Saving…");
+            submit(median, selfieShot);
           } else {
             state.matchFails = (state.matchFails || 0) + 1;
             show(msg, state.matchFails < 3
@@ -1388,29 +1405,70 @@
       if (state.worker) { state.worker.terminate().catch(function () {}); state.worker = null; ocrReady = null; }
     }
 
-    function submit(distance) {
+    function canvasToJpegBlob(canvas) {
+      return new Promise(function (resolve) {
+        if (!canvas || !canvas.width || !canvas.height) return resolve(null);
+        try {
+          canvas.toBlob(function (blob) { resolve(blob || null); }, "image/jpeg", 0.9);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function submit(distance, selfieCanvas) {
       var nic = normalizeNic($("nicInput").value);
       var idTextMatched = state.ocrNics.length > 0 && !state.edited;
       var isPassport = docType() === "passport";
-      fetch("/api/verify/resell", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          docType: isPassport ? "passport" : "nic",
-          country: isPassport ? $("docCountry").value : undefined,
-          number: nic,
-          consent: true,
-          checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched,
-                    mrzValid: isPassport ? Boolean(state.mrz) : undefined }
-        })
-      }).then(function (r) {
+      var idSource = state.sharp || $("idCanvas");
+      var reqPromise;
+      if (state.serverVerify && selfieCanvas && idSource && idSource.width > 0) {
+        reqPromise = Promise.all([canvasToJpegBlob(idSource), canvasToJpegBlob(selfieCanvas)]).then(function (blobs) {
+          if (blobs[0] && blobs[1]) {
+            var fd = new FormData();
+            fd.append("idImage", blobs[0], "id.jpg");
+            fd.append("selfieImage", blobs[1], "selfie.jpg");
+            fd.append("docType", isPassport ? "passport" : "nic");
+            if (isPassport) fd.append("country", $("docCountry").value);
+            fd.append("number", nic);
+            fd.append("consent", "true");
+            return fetch("/api/verify/resell", { method: "POST", credentials: "same-origin", body: fd });
+          }
+          return fetch("/api/verify/resell", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              docType: isPassport ? "passport" : "nic",
+              country: isPassport ? $("docCountry").value : undefined,
+              number: nic,
+              consent: true,
+              checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched,
+                        mrzValid: isPassport ? Boolean(state.mrz) : undefined }
+            })
+          });
+        });
+      } else {
+        reqPromise = fetch("/api/verify/resell", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            docType: isPassport ? "passport" : "nic",
+            country: isPassport ? $("docCountry").value : undefined,
+            number: nic,
+            consent: true,
+            checks: { liveness: true, faceMatch: true, faceDistance: Math.round(distance * 1000) / 1000, idTextMatched: idTextMatched,
+                      mrzValid: isPassport ? Boolean(state.mrz) : undefined }
+          })
+        });
+      }
+      reqPromise.then(function (r) {
         // Always get a result we can show, even if the server answered with an error page instead of JSON.
         return r.text().then(function (body) {
           var j; try { j = JSON.parse(body); } catch (e) { j = { ok: false, error: "serverError", detail: "http-" + r.status }; }
           j.status = r.status; return j;
         });
       }).then(function (res) {
+        if (selfieCanvas) { try { selfieCanvas.width = selfieCanvas.height = 0; } catch (e) {} }
         $("nicInput").value = "";
         clearSensitive();
         if (res.ok) {
@@ -1418,7 +1476,9 @@
           $("selfiePrompt").textContent = t("Verified ✓");
           setTimeout(function () { setStep(4); }, 1600);
           $("doneTitle").textContent = t("✓ You're verified");
-          $("doneText").textContent = t("Your photos were never uploaded and have been cleared from this page. Redirecting you to Resell…");
+          $("doneText").textContent = t(state.serverVerify
+            ? "Your photos were verified securely and deleted immediately — never stored. Redirecting you to Resell…"
+            : "Your photos were never uploaded and have been cleared from this page. Redirecting you to Resell…");
           $("doneGo").href = next;
           $("doneGo").hidden = false;
           try { sessionStorage.setItem("bazar-resell-verified", "1"); } catch (e) {}

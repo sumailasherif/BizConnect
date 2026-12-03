@@ -64,8 +64,10 @@ export async function GET() {
   if (!user) return fail(401, "signInFirst");
 
   let data: unknown = null;
+  let serverVerify = false;
   try {
-    getServerEnv(); // throws if the server's secret settings are missing
+    const env = getServerEnv(); // throws if the server's secret settings are missing
+    serverVerify = Boolean(env.VERIFY_SERVICE_URL);
     const res = await createAdminClient().from("profiles").select("resell_verified_at, resell_nic_hash").eq("id", user.id).maybeSingle();
     if (res.error) {
       console.error("[verify/resell] GET failed", res.error.code, res.error.message);
@@ -77,7 +79,107 @@ export async function GET() {
     return fail(500, "serverError", { detail: "config" });
   }
   const verifiedAt = (data as { resell_verified_at: string | null } | null)?.resell_verified_at ?? null;
-  return ok({ verified: Boolean(verifiedAt), verifiedAt });
+  return ok({ verified: Boolean(verifiedAt), verifiedAt, serverVerify });
+}
+
+type PythonVerifyResponse = {
+  verified?: boolean;
+  reason?: string;
+  is_live?: boolean;
+  confidence?: number;
+  distance?: number;
+  extracted_number?: string;
+  country?: string;
+  mrz_valid?: boolean;
+};
+
+async function verifyViaPythonService(request: Request): Promise<
+  | { ok: true; docType: DocType; number: string; country: string; confidence?: number }
+  | { ok: false; response: Response }
+> {
+  let env: ReturnType<typeof getServerEnv>;
+  try {
+    env = getServerEnv();
+  } catch {
+    return { ok: false, response: fail(500, "serverError", { detail: "config" }) };
+  }
+  if (!env.VERIFY_SERVICE_URL) {
+    return { ok: false, response: fail(503, "verifyServiceDown") };
+  }
+
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return { ok: false, response: fail(400, "badRequest") };
+  }
+
+  const consent = String(form.get("consent") ?? "") === "true";
+  const rawDocType = String(form.get("docType") ?? "nic");
+  const docType: DocType = rawDocType === "passport" ? "passport" : "nic";
+  const claimedNumber = String(form.get("number") ?? "").trim();
+  const claimedCountry = String(form.get("country") ?? "").trim().toUpperCase();
+  const idImage = form.get("idImage");
+  const selfieImage = form.get("selfieImage");
+
+  if (!consent || !(idImage instanceof Blob) || !(selfieImage instanceof Blob)) {
+    return { ok: false, response: fail(400, "checksIncomplete") };
+  }
+  if (idImage.size === 0 || selfieImage.size === 0 || idImage.size > 8 * 1024 * 1024 || selfieImage.size > 8 * 1024 * 1024) {
+    return { ok: false, response: fail(400, "badRequest") };
+  }
+
+  const forward = new FormData();
+  forward.append("id_image", idImage, "id.jpg");
+  forward.append("selfie_image", selfieImage, "selfie.jpg");
+  forward.append("doc_type", docType);
+  forward.append("claimed_number", claimedNumber);
+  forward.append("country", claimedCountry);
+
+  const endpoint = `${env.VERIFY_SERVICE_URL.replace(/\/+$/, "")}/verify-identity`;
+  const headers: Record<string, string> = {};
+  if (env.VERIFY_API_SECRET) headers["x-verify-secret"] = env.VERIFY_API_SECRET;
+
+  let pyRes: Response;
+  try {
+    pyRes = await fetch(endpoint, {
+      method: "POST",
+      headers,
+      body: forward,
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch (err) {
+    console.error("[verify/resell] verify-api unreachable", err instanceof Error ? err.message : err);
+    return { ok: false, response: fail(503, "verifyServiceDown") };
+  }
+
+  if (!pyRes.ok) {
+    console.error("[verify/resell] verify-api HTTP error", pyRes.status);
+    return { ok: false, response: fail(503, "verifyServiceDown", { detail: String(pyRes.status) }) };
+  }
+
+  const pyData = (await pyRes.json().catch(() => null)) as PythonVerifyResponse | null;
+  if (!pyData || !pyData.verified || !pyData.is_live) {
+    const reason = String(pyData?.reason ?? "");
+    if (reason === "id_unreadable" || reason === "id_mismatch") {
+      return { ok: false, response: fail(422, "idUnreadable") };
+    }
+    if (reason === "spoof_detected" || reason === "no_face_in_selfie" || reason === "selfie_too_blurry") {
+      return { ok: false, response: fail(422, "spoofDetected") };
+    }
+    if (reason === "face_mismatch" || reason === "face_not_found") {
+      return { ok: false, response: fail(422, "faceMismatchServer") };
+    }
+    return { ok: false, response: fail(422, "checksIncomplete") };
+  }
+
+  return {
+    ok: true,
+    docType,
+    number: pyData.extracted_number || claimedNumber,
+    country: pyData.country || claimedCountry,
+    confidence: pyData.confidence,
+  };
 }
 
 export async function POST(request: Request) {
@@ -88,18 +190,36 @@ export async function POST(request: Request) {
   const user = await getUser();
   if (!user) return fail(401, "signInFirst");
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return fail(400, "badRequest");
-  }
-  const parsed = bodySchema.safeParse(body);
-  if (!parsed.success) return fail(400, "checksIncomplete");
+  let docType: DocType = "nic";
+  let rawNumber = "";
+  let rawCountry: string | undefined;
+  let serverConfidence: number | undefined;
 
-  const d = parsed.data;
-  const docType: DocType = d.docType ?? "nic";
-  const doc = checkDocument(docType, d.number ?? d.nic ?? "", d.country);
+  const contentType = (request.headers.get("content-type") ?? "").toLowerCase();
+  if (contentType.includes("multipart/form-data")) {
+    const py = await verifyViaPythonService(request);
+    if (!py.ok) return py.response;
+    docType = py.docType;
+    rawNumber = py.number;
+    rawCountry = py.country;
+    serverConfidence = py.confidence;
+  } else {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return fail(400, "badRequest");
+    }
+    const parsed = bodySchema.safeParse(body);
+    if (!parsed.success) return fail(400, "checksIncomplete");
+
+    const d = parsed.data;
+    docType = d.docType ?? "nic";
+    rawNumber = d.number ?? d.nic ?? "";
+    rawCountry = d.country;
+  }
+
+  const doc = checkDocument(docType, rawNumber, rawCountry);
   if (!doc.ok) return fail(400, doc.error);
 
   const verifiedAt = new Date().toISOString();
@@ -131,7 +251,7 @@ export async function POST(request: Request) {
     return fail(500, "saveFailed", { detail: error.code || "db" });
   }
 
-  return ok({ verified: true, verifiedAt });
+  return ok({ verified: true, verifiedAt, confidence: serverConfidence });
 }
 
 export async function DELETE(request: Request) {

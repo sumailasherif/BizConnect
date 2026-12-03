@@ -1558,6 +1558,12 @@
   T("📍 Tap anywhere on the map to place your pin", "📍 Touchez la carte pour placer votre épingle", "📍 Tap ninport kotsa lor kart pou met ou zepeng");
   T("🏁 You have arrived", "🏁 Vous êtes arrivé", "🏁 Ou finn arive");
   T("Done — Enjoy!", "Terminé — Bonne visite !", "Fini — Pas enn bon moman!");
+  T("Face matched ✓ Verifying securely…", "Visage reconnu ✓ Vérification sécurisée…", "Figir parey ✓ Pe verifye an sekirite…");
+  T("Your photos were verified securely and deleted immediately — never stored. Redirecting you to Resell…", "Vos photos ont été vérifiées en toute sécurité et supprimées immédiatement. Redirection vers Revendre…", "Ou bann foto finn verifye an sekirite ek efase touswit — zame anrezistre. Pe rediriz ou ver Revann…");
+  T("Your ID photo was unreadable or had glare. Please retake a sharp, clear photo.", "Votre pièce d'identité est illisible ou comporte des reflets. Reprenez une photo nette.", "Foto ou kart pa kler ouswa ena refle. Repran enn foto bien kler.");
+  T("Liveness check failed. Please take a real live selfie in good lighting (not a screen or photo).", "Vérification de présence échouée. Prenez un vrai selfie en direct avec un bon éclairage.", "Verifikasion live pa finn pase. Pran enn vre selfie an direk dan bon lalimier.");
+  T("Your selfie did not match the photo on your ID document. Please retake both in good light.", "Votre selfie ne correspond pas à la photo de votre pièce d'identité. Reprenez les deux avec un bon éclairage.", "Ou selfie pa parey ar foto lor ou kart. Repran toulede dan bon lalimier.");
+  T("Our verification server is temporarily busy. Please try again in a moment.", "Notre serveur de vérification est momentanément occupé. Réessayez dans un instant.", "Nou server verifikasion okipe pou enn ti moman. Resey dan enn ti ler.");
 
   /* ───────────── Landing Page (business.html) ───────────── */
   T("BizKonet: Every Mauritian business, one intelligent app", "BizKonet : Chaque commerce mauricien, une app intelligente", "BizKonet : Sak biznes morisien, enn app entelizan");

@@ -18,6 +18,10 @@ const serverSchema = z.object({
   // Falls back to SUPABASE_SECRET_KEY. Any length is accepted so a short value can never break
   // every server route; the verify route logs a warning when it is shorter than 16 characters.
   VERIFY_HASH_SECRET: z.string().min(1).optional(),
+  // Optional self-hosted Python verification microservice (services/verify-api).
+  // When set, POST /api/verify/resell runs PassportEye/RapidOCR + Anti-Spoof + DeepFace ArcFace server-side.
+  VERIFY_SERVICE_URL: z.url().optional(),
+  VERIFY_API_SECRET: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -31,6 +35,8 @@ export function getServerEnv(): ServerEnv {
     AI_PRO_MODEL: process.env.AI_PRO_MODEL || undefined,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
     VERIFY_HASH_SECRET: process.env.VERIFY_HASH_SECRET || undefined,
+    VERIFY_SERVICE_URL: process.env.VERIFY_SERVICE_URL || undefined,
+    VERIFY_API_SECRET: process.env.VERIFY_API_SECRET || undefined,
   });
   if (!result.success) {
     throw new Error(
