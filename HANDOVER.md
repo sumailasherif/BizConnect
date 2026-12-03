@@ -69,6 +69,10 @@
 
 ## 4. Latest Changes Completed (2026-12-03)
 
+### WhatsApp bookkeeper: auto-save + learned words (3 Dec 2026)
+- Clear sales (all exact matches, no warnings) save straight away with a ↩️ Undo button; doubtful ones still ask. Prices treated as VAT-inclusive.
+- Per-shop learned words in `shop_item_aliases` (run `20261203000200_shop_item_aliases.sql`): learned when a "close" guess is saved, or taught with `ti kafe = iced coffee`. Without the table, sales still work; learning is just skipped.
+
 ### WhatsApp bookkeeper: webhook + shared sale brain (3 Dec 2026)
 - `src/lib/sales/` parses Kreol/French/English sales (rulebook first, optional AI), matches the shop's products, flags doubts; `ledger.ts` saves only CONFIRMED drafts and deducts stock.
 - `POST/GET /api/whatsapp/webhook` (Meta signature checked, work in `after()`), `/api/whatsapp/link` (6-digit LINK code), `GET /api/ledger`.
