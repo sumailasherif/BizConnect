@@ -170,6 +170,33 @@
     .social-quick-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     @media (max-width: 780px) { .social-grid { grid-template-columns: 1fr; } }
 
+    /* WhatsApp Bookkeeper: link a phone, then record sales by message or voice note */
+    .wabk { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--cream); display: grid; gap: 12px; }
+    .wabk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: wabk; }
+    .wabk-steps li { counter-increment: wabk; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 12px; line-height: 1.4; color: var(--black-2); }
+    .wabk-steps li::before { content: counter(wabk); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #25D366; color: #06301a; font-weight: 800; font-size: 11px; margin-right: 6px; }
+    .wabk-steps b { color: var(--black); }
+    .wabk-code { display: grid; gap: 10px; background: var(--card); border: 2px dashed #25D366; border-radius: 16px; padding: 14px; text-align: center; }
+    .wabk-code[hidden] { display: none; }
+    .wabk-code-num { font-size: clamp(24px, 7.4vw, 38px); font-weight: 900; letter-spacing: .1em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--black); }
+    .wabk-code small { color: var(--muted); font-size: 12px; }
+    .wabk-code .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .wabk-list { display: grid; gap: 8px; }
+    .wabk-num { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; font-size: 13px; }
+    .wabk-num b { font-variant-numeric: tabular-nums; }
+    .wabk-num small { display: block; color: var(--muted); font-size: 11px; }
+    .wabk-num button { margin-left: auto; }
+    .wabk-try { display: flex; gap: 6px; flex-wrap: wrap; }
+    .wabk-try code { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; color: var(--black-2); font-family: inherit; }
+    .wabk-msg { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .wabk-msg.err { color: #b91c1c; }
+    :root[data-theme="dark"] .wabk-msg.err { color: #fca5a5; }
+    .wabk-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    @media (max-width: 560px) {
+      .wabk-steps { grid-template-columns: 1fr; }
+      .wabk-actions .pill-btn, .wabk-code .row .pill-btn { flex: 1 1 100%; justify-content: center; }
+    }
+
     .status-pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
       min-height: 30px; padding: 0 11px; border-radius: 999px;
@@ -818,6 +845,10 @@
           </div>
         </div>
         <div class="drawer-row">
+          <div><b>WhatsApp Bookkeeper</b><small>Record sales from WhatsApp</small></div>
+          <button type="button" class="drawer-ask" onclick="openWaBookkeeper()">Link →</button>
+        </div>
+        <div class="drawer-row">
           <div><b>Shop status</b><small id="drawerStoreStatus">Open for orders</small></div>
           <button type="button" class="drawer-ask" onclick="toggleStorefrontOpen()">Change</button>
         </div>
@@ -1323,6 +1354,55 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="pill-btn pill-btn--fb" onclick="openFacebookSetup()">Open my Facebook page ↗</button>
               <button type="button" class="pill-btn pill-btn--outline" onclick="copyShopSocialPost(this)">Copy shop post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHATSAPP BOOKKEEPER: link a phone, then text or voice-note sales into this dashboard -->
+        <div class="wabk" id="waBookkeeper" aria-labelledby="wabkTitle">
+          <div class="social-card-head">
+            <span class="social-logo social-logo--wa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg>
+            </span>
+            <div>
+              <b id="wabkTitle">WhatsApp Bookkeeper</b>
+              <small id="wabkSub">Record sales by text or voice note. Nothing is saved until you confirm.</small>
+            </div>
+            <span class="social-flag" id="wabkFlag">Not linked</span>
+          </div>
+
+          <ol class="wabk-steps">
+            <li id="wabkStep1"><b>Tap “Link WhatsApp”</b> to get a 6-digit code.</li>
+            <li id="wabkStep2"><b>Send “LINK code”</b> from your phone to the BizConnect number.</li>
+            <li id="wabkStep3"><b>Send your sales</b>. They appear here with a reference you can undo.</li>
+          </ol>
+
+          <div class="wabk-code" id="wabkCode" hidden aria-live="polite">
+            <small id="wabkCodeLabel">Send this from the phone you want to link:</small>
+            <div class="wabk-code-num" id="wabkCodeNum">LINK 000000</div>
+            <small id="wabkCodeTo"></small>
+            <div class="row">
+              <a class="pill-btn pill-btn--wa" id="wabkOpenWa" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp ↗</a>
+              <button type="button" class="pill-btn pill-btn--outline" id="wabkCopy" onclick="copyWaLinkCode(this)">Copy</button>
+            </div>
+            <small id="wabkTimer"></small>
+          </div>
+
+          <div class="wabk-list" id="wabkList"></div>
+
+          <div class="wabk-actions">
+            <button type="button" class="pill-btn pill-btn--wa" id="wabkLinkBtn" onclick="startWaLink(this)">Link WhatsApp</button>
+            <span class="wabk-msg" id="wabkMsg" role="status"></span>
+          </div>
+
+          <div>
+            <div class="social-label" id="wabkTryLabel" style="margin-bottom:6px;">Then try sending:</div>
+            <div class="wabk-try">
+              <code>2 kafe 1 panini 380 Juice</code>
+              <code>trwa samoussa kas</code>
+              <code>TODAY</code>
+              <code>UNDO</code>
+              <code>ti kafe = iced coffee</code>
             </div>
           </div>
         </div>
@@ -4755,5 +4835,142 @@
   <script src="edit-text.js"></script>
   <script src="bazar-tour.js"></script>
   <script>window.BazarTour && window.BazarTour.auto("business");</script>
+  <script>
+    /* ═════════ WhatsApp Bookkeeper: link a phone number (POST/GET/DELETE /api/whatsapp/link) ═════════ */
+    (function () {
+      var WABK_TEXT = {
+        en: { linked: "Linked", notLinked: "Not linked", link: "Link WhatsApp", another: "Link another phone", newCode: "New code",
+              sendTo: "to BizConnect on WhatsApp: ", sendToNone: "to the BizConnect WhatsApp number (shown once WhatsApp is switched on).",
+              expires: "Code expires in ", expired: "Code expired. Tap for a new one.", waiting: "Waiting for your message…",
+              done: "✅ Phone linked! Send your first sale on WhatsApp.", remove: "Remove", removeQ: "Stop this phone recording sales?",
+              since: "Linked ", copied: "Copied", signIn: "Sign in to link WhatsApp.", noShop: "Create your shop first.",
+              notSetUp: "WhatsApp bookkeeping isn't switched on yet on this site. Ask the site admin to run the WhatsApp setup.",
+              failed: "Couldn't do that right now. Try again in a minute." },
+        fr: { linked: "Relié", notLinked: "Non relié", link: "Relier WhatsApp", another: "Relier un autre téléphone", newCode: "Nouveau code",
+              sendTo: "à BizConnect sur WhatsApp : ", sendToNone: "au numéro WhatsApp de BizConnect (affiché une fois WhatsApp activé).",
+              expires: "Le code expire dans ", expired: "Code expiré. Touchez pour un nouveau.", waiting: "En attente de votre message…",
+              done: "✅ Téléphone relié ! Envoyez votre première vente sur WhatsApp.", remove: "Retirer", removeQ: "Ce téléphone ne pourra plus enregistrer de ventes. Continuer ?",
+              since: "Relié le ", copied: "Copié", signIn: "Connectez-vous pour relier WhatsApp.", noShop: "Créez d'abord votre boutique.",
+              notSetUp: "La comptabilité WhatsApp n'est pas encore activée sur ce site. Demandez à l'administrateur.",
+              failed: "Impossible pour le moment. Réessayez dans une minute." },
+        mfe: { linked: "Konekte", notLinked: "Pa konekte", link: "Konekte WhatsApp", another: "Konekte enn lot telefonn", newCode: "Nouvo kod",
+              sendTo: "ar BizConnect lor WhatsApp: ", sendToNone: "ar nimero WhatsApp BizConnect (pou paret kan WhatsApp aktive).",
+              expires: "Kod-la expire dan ", expired: "Kod-la finn expire. Tap pou enn nouvo.", waiting: "Pe atann ou mesaz…",
+              done: "✅ Telefonn konekte! Avoy ou premie lavant lor WhatsApp.", remove: "Tire", removeQ: "Sa telefonn-la pa pou kapav anrezistre lavant ankor?",
+              since: "Konekte ", copied: "Kopie", signIn: "Konekte ou kont pou konekte WhatsApp.", noShop: "Kre ou biznes avan.",
+              notSetUp: "WhatsApp bookkeeping pa ankor aktive lor sit-la. Demann admin la.",
+              failed: "Pa kapav fer sa aster. Reesey dan enn minit." }
+      };
+      function L() { var l = "en"; try { l = localStorage.getItem("bazar-lang") || "en"; } catch (e) {} return WABK_TEXT[l] || WABK_TEXT.en; }
+      function $(id) { return document.getElementById(id); }
+      var state = { numbers: [], code: null, expiresAt: 0, bot: null, timer: null, poll: null, loaded: false };
+
+      function msg(text, isErr) { var m = $("wabkMsg"); if (!m) return; m.textContent = text || ""; m.classList.toggle("err", !!isErr); }
+      function errText(code) {
+        var t = L();
+        if (code === "signInFirst") return t.signIn;
+        if (code === "noShop") return t.noShop;
+        if (code === "whatsappNotSetUp" || code === "notConfigured") return t.notSetUp;
+        return t.failed;
+      }
+      function prettyPhone(p) {
+        p = String(p || "");
+        if (p.indexOf("230") === 0 && p.length === 11) return "+230 " + p.slice(3, 7) + " " + p.slice(7);
+        return "+" + p;
+      }
+      function render() {
+        var t = L(), linked = state.numbers.length > 0;
+        var flag = $("wabkFlag"); if (!flag) return;
+        flag.textContent = linked ? t.linked + " · " + state.numbers.length : t.notLinked;
+        flag.classList.toggle("on", linked);
+        var btn = $("wabkLinkBtn");
+        btn.textContent = state.code ? t.newCode : (linked ? t.another : t.link);
+        btn.classList.toggle("pill-btn--wa", !linked || !!state.code);
+        btn.classList.toggle("pill-btn--outline", linked && !state.code);
+        var list = $("wabkList"); list.innerHTML = "";
+        state.numbers.forEach(function (n) {
+          var row = document.createElement("div"); row.className = "wabk-num";
+          var info = document.createElement("div");
+          var b = document.createElement("b"); b.textContent = prettyPhone(n.phone);
+          var sm = document.createElement("small");
+          sm.textContent = t.since + (n.verifiedAt ? new Date(n.verifiedAt).toLocaleDateString() : "");
+          info.appendChild(b); info.appendChild(sm);
+          var rm = document.createElement("button"); rm.type = "button"; rm.className = "mini-pill"; rm.textContent = t.remove;
+          rm.onclick = function () { removeWaNumber(n.phone, rm); };
+          row.appendChild(info); row.appendChild(rm); list.appendChild(row);
+        });
+      }
+      function load(quiet) {
+        return fetch("/api/whatsapp/link", { credentials: "same-origin" })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (!res || !res.ok) { if (!quiet) msg(errText(res && res.error), true); return null; }
+            var before = state.numbers.length;
+            state.numbers = res.numbers || []; state.bot = res.botNumber || state.bot; state.loaded = true;
+            if (state.code && state.numbers.length > before) { stopCode(); msg(L().done); }
+            render();
+            return res;
+          })
+          .catch(function () { if (!quiet) msg(L().failed, true); return null; });
+      }
+      function stopCode() {
+        state.code = null; clearInterval(state.timer); clearInterval(state.poll);
+        $("wabkCode").hidden = true;
+      }
+      function tick() {
+        var left = Math.max(0, Math.round((state.expiresAt - Date.now()) / 1000)), t = L();
+        if (left <= 0) { stopCode(); msg(t.expired, true); render(); return; }
+        $("wabkTimer").textContent = t.expires + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") + " · " + t.waiting;
+      }
+      window.startWaLink = function (btn) {
+        var t = L(); msg(""); btn.disabled = true;
+        fetch("/api/whatsapp/link", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}" })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (!res || !res.ok) { msg(errText(res && res.error), true); return; }
+            state.code = res.code; state.expiresAt = Date.parse(res.expiresAt) || Date.now() + 15 * 60000; state.bot = res.botNumber || state.bot;
+            $("wabkCodeNum").textContent = "LINK " + res.code;
+            $("wabkCodeTo").textContent = state.bot ? t.sendTo + prettyPhone(state.bot) : t.sendToNone;
+            var open = $("wabkOpenWa");
+            if (state.bot) { open.href = "https://wa.me/" + String(state.bot).replace(/\D/g, "") + "?text=" + encodeURIComponent("LINK " + res.code); open.hidden = false; }
+            else open.hidden = true;
+            $("wabkCode").hidden = false;
+            clearInterval(state.timer); clearInterval(state.poll);
+            tick(); state.timer = setInterval(tick, 1000);
+            state.poll = setInterval(function () { if (!document.hidden) load(true); }, 5000);
+            render();
+          })
+          .catch(function () { msg(t.failed, true); })
+          .then(function () { btn.disabled = false; });
+      };
+      window.copyWaLinkCode = function (btn) {
+        if (!state.code) return;
+        var text = "LINK " + state.code, t = L();
+        var done = function () { var o = btn.textContent; btn.textContent = t.copied + " ✓"; setTimeout(function () { btn.textContent = o; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();
+      };
+      function removeWaNumber(phone, btn) {
+        var t = L();
+        if (!confirm(t.removeQ + "\n" + prettyPhone(phone))) return;
+        btn.disabled = true;
+        fetch("/api/whatsapp/link", { method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: phone }) })
+          .then(function (r) { return r.json(); })
+          .then(function (res) { if (!res || !res.ok) msg(errText(res && res.error), true); return load(true); })
+          .catch(function () { msg(t.failed, true); btn.disabled = false; });
+      }
+      window.openWaBookkeeper = function () {
+        if (typeof closeBizDrawer === "function") closeBizDrawer();
+        if (typeof switchDashTab === "function") switchDashTab("social");
+        setTimeout(function () { var el = $("waBookkeeper"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 250);
+      };
+      // Load the linked numbers the first time the Facebook & WhatsApp tab is shown.
+      var social = $("social");
+      if (social && "MutationObserver" in window) {
+        new MutationObserver(function () { if (!social.hidden && !state.loaded) load(false); }).observe(social, { attributes: true, attributeFilter: ["hidden"] });
+      }
+      if (social && !social.hidden) load(false);
+      render();
+    })();
+  </script>
 </body>
 </html>

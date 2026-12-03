@@ -68,6 +68,10 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+
+### Dashboard: "Link WhatsApp" (WhatsApp Bookkeeper card) (3 Dec 2026)
+- Facebook & WhatsApp tab → WhatsApp Bookkeeper card (also in the ☰ shop menu): gets a 6-digit code, shows "LINK 123456" with Open WhatsApp/Copy and a 15-min countdown, checks every 5 s and shows ✅ when the phone is linked; lists linked phones with Remove. EN/FR/Kreol.
+- Open WhatsApp button appears once `WHATSAPP_DISPLAY_NUMBER` is set.
 - **Full Brand & Logo Rebrand: `BizConnect` → `BizKonet` (`public/icons/*`, `public/favicon.ico`, `public/*.html`, `public/*.js`, `public/manifest.webmanifest`, `public/sw.js`, `src/**/*`, `supabase/templates/*`) (2026-12-03)**:
   - Processed the new **BizKonet.** logo (3 Electric Lemon waves + stacked `Biz / Konet.` with magnifying-glass map-pin `o` and lemon dot) into transparent `public/icons/bizkonet-logo-dark.png` and `public/icons/bizkonet-logo-light.png` (removed old `bizconnect-logo-*.png`).
   - Regenerated all Lemon PWA & browser icons (`icon-512.png`, `icon-192.png`, `maskable-512.png`, `maskable-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, `public/favicon.ico`) using the cropped `Biz / Konet.` wordmark, bumped icon/manifest cache-busting to `?v=6`, and bumped `public/sw.js` to `bizkonet-v7`.
