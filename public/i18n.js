@@ -69,6 +69,16 @@
   T("✓ Stock & profit updated", "✓ Stock et bénéfice à jour", "✓ Stok ek profi azour");
   T("Snap a bill, stock updates itself", "Photographiez une facture, le stock se met à jour", "Pran foto enn faktir, stok met li azour tousel");
   T("Point your camera at a supplier bill. Items, prices and VAT go straight into your stock and profit.", "Pointez la caméra sur une facture fournisseur. Articles, prix et TVA vont directement dans votre stock et votre bénéfice.", "Pwint ou kamera lor enn faktir fourniser. Zafer, pri ek TVA al direk dan ou stok ek profi.");
+  T("Print your business breakdown PDF", "Imprimez votre bilan PDF en un clic", "Inprim ou PDF bilan bisnis an enn klik");
+  T("Export a clean monthly PDF with your sales, stock costs, 15% MRA VAT, and real net profit in Rs.", "Exportez un PDF mensuel clair avec vos ventes, coûts de stock, TVA MRA 15% et bénéfice net réel en Rs.", "Export enn PDF sak mwa ar ou lavant, kou stok, TVA MRA 15% ek vre profi net an Rs.");
+  T("Business Breakdown", "Bilan d'activité", "Bilan Bisnis");
+  T("Gross Sales", "Ventes brutes", "Lavant brit");
+  T("Stock & Cost", "Stock & Coûts", "Stok ek Kou");
+  T("Net Profit", "Bénéfice net", "Profi net");
+  T("Bagatelle · Shops near you", "Bagatelle · Boutiques près de vous", "Bagatelle · Laboutik pre kot ou");
+  T("Live Map", "Carte en direct", "Kart an direk");
+  T("350 m · 4 min · Open now", "350 m · 4 min · Ouvert", "350 m · 4 min · Ouver");
+  T("Directions →", "Itinéraire →", "Direksion →");
   T("Bakery", "Boulangerie", "Boulanzri");
   T("Tailor", "Tailleur", "Tayer");
   T("Salon", "Salon", "Salon");

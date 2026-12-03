@@ -862,7 +862,7 @@
     .fx-card h3 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; color: var(--black); margin-top: 6px; }
     .fx-card p { font-size: 13.5px; line-height: 1.55; color: var(--black-2); }
     .fx-stage {
-      position: relative; height: 168px; border-radius: 18px; overflow: hidden;
+      position: relative; height: 228px; border-radius: 18px; overflow: hidden;
       background: #f3f4f6; display: grid; place-items: center;
     }
     :root[data-theme="dark"] .fx-stage { background: #22271e; }
@@ -870,59 +870,235 @@
     .fx-card .fx-stage * { animation-play-state: paused; }
     .fx-card.in-view .fx-stage * { animation-play-state: running; }
     html[data-motion="reduce"] .fx-stage * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-card.in-view .fx-stage * { animation: none !important; }
+    }
 
-    /* Box 1: camera scan */
-    .fx-scan { grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
-    .fx-receipt {
-      position: relative; background: #fff; border-radius: 10px; padding: 12px; height: 124px;
-      box-shadow: 0 6px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 9px; overflow: hidden;
-      outline: 2px solid #111; outline-offset: 4px;
+    /* Box 1: Real Print PDF of Business Breakdown (inspired by ondira.winebald.tech) */
+    .fx-pdf-printer {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 12px 14px 0;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
     }
-    .fx-receipt b { font-size: 11px; font-weight: 800; color: #111; }
-    .fx-receipt i { display: block; height: 6px; border-radius: 3px; background: #e5e7eb; }
-    .fx-receipt i.short { width: 55%; }
-    .fx-laser {
-      position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--lime);
-      box-shadow: 0 0 12px var(--lime), 0 0 4px var(--lime); animation: fxLaser 2.6s ease-in-out infinite;
+    :root[data-theme="dark"] .fx-pdf-printer {
+      background: linear-gradient(180deg, #22271e 0%, #181c15 100%);
     }
-    @keyframes fxLaser { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(118px); } }
-    .fx-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .fx-found li {
-      display: flex; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 700; color: #111;
-      background: #fff; border-radius: 8px; padding: 6px 8px; opacity: 0; transform: translateX(8px);
-      animation: fxRow 5.2s ease infinite;
+    .fx-printer-head {
+      position: relative; z-index: 3; width: 100%; max-width: 248px;
+      border-radius: 14px; padding: 9px 11px 7px;
+      background: linear-gradient(180deg, #fef9c3 0%, #D9F933 34%, #c6e619 100%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(17, 24, 39, 0.14),
+        0 8px 18px rgba(15, 23, 42, 0.14);
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .fx-found li:nth-child(2) { animation-delay: .45s; }
-    .fx-found li:nth-child(3) { animation-delay: .9s; }
-    .fx-found li.ok { background: var(--lime); justify-content: center; }
-    @keyframes fxRow { 0%, 22% { opacity: 0; transform: translateX(8px); } 32%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-    html[data-motion="reduce"] .fx-found li { opacity: 1; transform: none; }
+    .fx-printer-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .fx-printer-left { display: flex; flex-direction: column; gap: 4px; }
+    .fx-printer-brand {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em; color: #111827; line-height: 1;
+    }
+    .fx-printer-dots { display: flex; gap: 4px; }
+    .fx-printer-dots i {
+      display: block; width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .fx-printer-ctrl { display: flex; align-items: center; gap: 6px; }
+    .fx-tear-btn {
+      border: 0; border-radius: 999px; padding: 3px 9px;
+      background: #111827; color: #D9F933;
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+    .fx-tear-btn:hover { transform: scale(1.04); }
+    .fx-tear-btn:active { transform: scale(0.96); }
+    .fx-printer-led {
+      width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 8px #ef4444;
+      animation: fxLedPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes fxLedPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .fx-printer-slot {
+      width: 100%; height: 6px; border-radius: 999px; background: #111827;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+    .fx-paper-well {
+      position: relative; z-index: 2; width: 100%; max-width: 214px;
+      height: 158px; margin-top: -5px; overflow: hidden; padding: 0 6px 10px;
+    }
+    .fx-paper-sheet {
+      background: #ffffff; color: #111827; border-radius: 0 0 10px 10px;
+      padding: 11px 12px 10px;
+      box-shadow:
+        inset 0 8px 10px -8px rgba(15, 23, 42, 0.35),
+        0 8px 18px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e5e7eb; border-top: 0;
+      transform: translateY(-92%); opacity: 0;
+      animation: fxPdfPrint 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes fxPdfPrint {
+      0%, 5% { transform: translateY(-92%); opacity: 0; }
+      10% { transform: translateY(-78%); opacity: 1; }
+      28%, 78% { transform: translateY(0%); opacity: 1; }
+      88% { transform: translateY(14%); opacity: 0; }
+      92%, 100% { transform: translateY(-92%); opacity: 0; }
+    }
+    html[data-motion="reduce"] .fx-paper-sheet { transform: translateY(0); opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-paper-sheet { transform: translateY(0); opacity: 1; }
+    }
+    .fx-paper-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding-bottom: 6px; border-bottom: 1.5px dashed #d1d5db;
+    }
+    .fx-paper-logo { display: flex; align-items: center; gap: 5px; }
+    .fx-paper-badge {
+      width: 18px; height: 18px; border-radius: 5px; background: #D9F933; color: #111827;
+      font-size: 9px; font-weight: 900; display: grid; place-items: center;
+      border: 1px solid rgba(17, 24, 39, 0.15);
+    }
+    .fx-paper-logo b { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: #111827; }
+    .fx-paper-type {
+      font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      background: #dc2626; color: #ffffff; padding: 2px 5px; border-radius: 4px;
+    }
+    .fx-paper-hero {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 6px 0; border-bottom: 1.5px dashed #d1d5db;
+    }
+    .fx-paper-hero small { font-size: 8.5px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fx-paper-hero b { font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; color: #111827; font-variant-numeric: tabular-nums; }
+    .fx-paper-rows {
+      list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3.5px;
+    }
+    .fx-paper-rows li {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; color: #4b5563; font-weight: 600;
+    }
+    .fx-paper-rows li b { color: #111827; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .fx-paper-rows li.net {
+      margin-top: 2px; padding: 3px 6px; border-radius: 5px;
+      background: #ecfccb; color: #365314; font-weight: 800;
+    }
+    .fx-paper-rows li.net b { color: #1a2e05; }
 
-    /* Box 2: discover nearby (radar scan) */
-    .fx-rings { position: relative; width: 140px; height: 140px; }
-    .fx-rings span { position: absolute; inset: 0; border: 1.5px solid rgba(17,17,17,.14); border-radius: 50%; }
-    .fx-rings span:nth-child(2) { inset: 22px; }
-    .fx-rings span:nth-child(3) { inset: 44px; }
-    :root[data-theme="dark"] .fx-rings span { border-color: rgba(255,255,255,.16); }
-    .fx-sweep {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(217,249,51,.75), rgba(217,249,51,0) 70deg, transparent 360deg);
-      animation: fxSpin 3s linear infinite;
+    /* Box 2: BizKonet Mauritius Vector Map Animation (Pinterest UI layout + BizKonet map-pins colors) */
+    .fx-map {
+      position: relative; padding: 0; overflow: hidden;
+      background: #eef2f6;
     }
-    @keyframes fxSpin { to { transform: rotate(360deg); } }
-    .fx-you { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #111; box-shadow: 0 0 0 4px #fff; }
-    .fx-pin {
-      position: absolute; font-size: 10.5px; font-weight: 600; color: #111; background: #fff; border-radius: 999px;
-      padding: 4px 9px 4px 7px; box-shadow: 0 4px 12px rgba(0,0,0,.1); white-space: nowrap;
-      opacity: 0; transform: scale(.6); animation: fxPop 6s ease infinite;
+    :root[data-theme="dark"] .fx-map { background: #1a2017; }
+    .fx-map-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
     }
-    .fx-pin b { font-weight: 800; }
-    .fx-pin::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
-    .fx-pin.p1 { top: 22px; right: 12%; animation-delay: .4s; } .fx-pin.p1::before { background: #F97316; }
-    .fx-pin.p2 { bottom: 26px; left: 9%; animation-delay: 1.4s; } .fx-pin.p2::before { background: #3B82F6; }
-    .fx-pin.p3 { bottom: 18px; right: 9%; animation-delay: 2.4s; } .fx-pin.p3::before { background: #EC4899; }
-    @keyframes fxPop { 0%, 8% { opacity: 0; transform: scale(.6); } 16%, 86% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.9); } }
-    html[data-motion="reduce"] .fx-pin { opacity: 1; transform: none; }
+    .fx-map-park { fill: #d9f99d; opacity: 0.6; }
+    :root[data-theme="dark"] .fx-map-park { fill: #2b3a1e; opacity: 0.8; }
+    .fx-map-road { fill: none; stroke: #ffffff; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+    .fx-map-road--sm { stroke-width: 2.5; opacity: 0.85; }
+    :root[data-theme="dark"] .fx-map-road { stroke: #2b3226; }
+    .fx-map-metro { fill: none; stroke: #0ea5e9; stroke-width: 2.2; stroke-dasharray: 4 3; opacity: 0.75; }
+    .fx-map-route {
+      fill: none; stroke: #111827; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 140; stroke-dashoffset: 140;
+      animation: fxRouteDraw 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    :root[data-theme="dark"] .fx-map-route { stroke: #D9F933; }
+    @keyframes fxRouteDraw {
+      0%, 10% { stroke-dashoffset: 140; opacity: 0.2; }
+      32%, 82% { stroke-dashoffset: 0; opacity: 1; }
+      94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    html[data-motion="reduce"] .fx-map-route { stroke-dashoffset: 0; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-map-route { stroke-dashoffset: 0; opacity: 1; }
+    }
+    .fx-map-search {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 999px; padding: 5px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      font-size: 10px; font-weight: 700; color: #111827;
+    }
+    :root[data-theme="dark"] .fx-map-search {
+      background: rgba(24, 28, 21, 0.94); border-color: rgba(255, 255, 255, 0.12); color: #f8faf3;
+    }
+    .fx-map-search-l { display: flex; align-items: center; gap: 5px; }
+    .fx-map-search-dot { width: 7px; height: 7px; border-radius: 50%; background: #D9F933; border: 1.5px solid #111827; }
+    .fx-map-search small {
+      font-size: 8.5px; font-weight: 800; color: #365314; background: #ecfccb;
+      padding: 1.5px 6px; border-radius: 999px;
+    }
+    .fx-map-you {
+      position: absolute; left: 26%; top: 54%; width: 12px; height: 12px; margin: -6px;
+      border-radius: 50%; background: #111827; border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 249, 51, 0.85), 0 3px 8px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+    .fx-map-you::after {
+      content: ""; position: absolute; inset: -8px; border-radius: 50%;
+      border: 2px solid #D9F933; opacity: 0;
+      animation: fxGpsPulse 2.4s ease-out infinite;
+    }
+    @keyframes fxGpsPulse { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+    .fx-cat-pin {
+      position: absolute; z-index: 2; width: 26px; height: 26px; margin: -13px;
+      border-radius: 50%; border: 2.5px solid #ffffff; color: #ffffff;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+      transform: scale(0.6); opacity: 0;
+      animation: fxPinDrop 6.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+    .fx-cat-pin svg { width: 12px; height: 12px; }
+    .fx-cat-pin.food { left: 69%; top: 36%; background: #F97316; animation-delay: 0.2s; box-shadow: 0 0 0 4px rgba(217, 249, 51, 0.85), 0 5px 12px rgba(15, 23, 42, 0.25); }
+    .fx-cat-pin.retail { left: 46%; top: 32%; background: #3B82F6; animation-delay: 0.55s; }
+    .fx-cat-pin.beauty { left: 78%; top: 61%; background: #EC4899; animation-delay: 0.85s; }
+    @keyframes fxPinDrop {
+      0%, 6% { transform: scale(0.5) translateY(-8px); opacity: 0; }
+      18%, 84% { transform: scale(1) translateY(0); opacity: 1; }
+      94%, 100% { transform: scale(0.8); opacity: 0; }
+    }
+    html[data-motion="reduce"] .fx-cat-pin { transform: scale(1); opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-cat-pin { transform: scale(1); opacity: 1; }
+    }
+    .fx-map-sheet {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
+      background: rgba(255, 255, 255, 0.97); border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 13px; padding: 7px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      transform: translateY(115%); opacity: 0;
+      animation: fxSheetUp 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    :root[data-theme="dark"] .fx-map-sheet {
+      background: rgba(24, 28, 21, 0.96); border-color: rgba(255, 255, 255, 0.12);
+    }
+    @keyframes fxSheetUp {
+      0%, 24% { transform: translateY(115%); opacity: 0; }
+      38%, 84% { transform: translateY(0); opacity: 1; }
+      94%, 100% { transform: translateY(115%); opacity: 0; }
+    }
+    html[data-motion="reduce"] .fx-map-sheet { transform: translateY(0); opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-map-sheet { transform: translateY(0); opacity: 1; }
+    }
+    .fx-map-sheet-info { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .fx-map-sheet-dot { width: 9px; height: 9px; border-radius: 50%; background: #F97316; flex: none; }
+    .fx-map-sheet-info b { display: block; font-size: 10.5px; font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :root[data-theme="dark"] .fx-map-sheet-info b { color: #f8faf3; }
+    .fx-map-sheet-info span { display: block; font-size: 9px; font-weight: 600; color: #4b5563; }
+    :root[data-theme="dark"] .fx-map-sheet-info span { color: #9ca3af; }
+    .fx-map-go {
+      flex: none; background: #D9F933; color: #111827; font-size: 9.5px; font-weight: 800;
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+    }
 
     /* Box 3: post once, share everywhere */
     .fx-post { grid-template-rows: auto auto; gap: 14px; align-content: center; }
@@ -1759,35 +1935,95 @@
       </div>
     </section>
 
-    <!-- 3. THREE LIVE FEATURES: camera scan · discover nearby · post everywhere -->
+    <!-- 3. THREE LIVE FEATURES: real PDF business breakdown · live map · post everywhere -->
     <section class="sec-block" id="features" aria-labelledby="featTitle">
       <div class="section-head">
         <h2 class="t-h1" id="featTitle">Built for how Mauritius buys and sells</h2>
       </div>
       <div class="fx-grid">
         <article class="fx-card reveal" data-reveal>
-          <div class="fx-stage fx-scan" aria-hidden="true">
-            <div class="fx-receipt">
-              <b>Supplier bill</b>
-              <i></i><i></i><i></i><i class="short"></i>
-              <span class="fx-laser"></span>
+          <div class="fx-stage fx-pdf-printer">
+            <div class="fx-printer-head">
+              <div class="fx-printer-top">
+                <div class="fx-printer-left">
+                  <span class="fx-printer-brand">BIZKONET</span>
+                  <span class="fx-printer-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="fx-printer-ctrl">
+                  <button type="button" class="fx-tear-btn" id="fxReplayPdfBtn" aria-label="Replay PDF print animation">PRINT PDF</button>
+                  <span class="fx-printer-led" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="fx-printer-slot" aria-hidden="true"></div>
             </div>
-            <ul class="fx-found">
-              <li><span>Flour 25 kg</span><b>Rs 1,250</b></li>
-              <li><span>Butter ×12</span><b>Rs 1,980</b></li>
-              <li class="ok">✓ Stock &amp; profit updated</li>
-            </ul>
+            <div class="fx-paper-well" aria-hidden="true">
+              <div class="fx-paper-sheet" id="fxPaperSheet">
+                <div class="fx-paper-head">
+                  <div class="fx-paper-logo">
+                    <span class="fx-paper-badge">B</span>
+                    <b>BIZKONET</b>
+                  </div>
+                  <span class="fx-paper-type">PDF</span>
+                </div>
+                <div class="fx-paper-hero">
+                  <small>Business Breakdown</small>
+                  <b>Rs 142,800</b>
+                </div>
+                <ul class="fx-paper-rows">
+                  <li><span>Gross Sales</span><b>Rs 142,800</b></li>
+                  <li><span>Stock &amp; Cost</span><b>Rs 78,400</b></li>
+                  <li><span>15% MRA VAT</span><b>Rs 18,626</b></li>
+                  <li class="net"><span>Net Profit</span><b>Rs 45,774</b></li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <h3>Snap a bill, stock updates itself</h3>
-          <p>Point your camera at a supplier bill. Items, prices and VAT go straight into your stock and profit.</p>
+          <h3>Print your business breakdown PDF</h3>
+          <p>Export a clean monthly PDF with your sales, stock costs, 15% MRA VAT, and real net profit in Rs.</p>
         </article>
 
         <article class="fx-card reveal reveal-d1" data-reveal>
-          <div class="fx-stage fx-radar" aria-hidden="true">
-            <div class="fx-rings"><span></span><span></span><span></span><i class="fx-sweep"></i><em class="fx-you"></em></div>
-            <span class="fx-pin p1"><b>Bakery</b> 350 m</span>
-            <span class="fx-pin p2"><b>Tailor</b> 800 m</span>
-            <span class="fx-pin p3"><b>Salon</b> 1.2 km</span>
+          <div class="fx-stage fx-map" aria-hidden="true">
+            <svg class="fx-map-svg" viewBox="0 0 320 228" preserveAspectRatio="xMidYMid slice">
+              <!-- Clean vector parks -->
+              <rect class="fx-map-park" x="14" y="18" width="66" height="44" rx="10"/>
+              <rect class="fx-map-park" x="218" y="112" width="84" height="58" rx="12"/>
+              <rect class="fx-map-park" x="28" y="142" width="54" height="42" rx="10"/>
+              <!-- Local street grid -->
+              <path class="fx-map-road fx-map-road--sm" d="M0 54 H320 M0 118 H320 M0 176 H320 M96 0 V228 M194 0 V228 M268 0 V228"/>
+              <!-- Main arterial roads -->
+              <path class="fx-map-road" d="M-10 158 Q90 124 146 98 T330 48"/>
+              <path class="fx-map-road" d="M74 -8 Q106 88 156 138 T248 236"/>
+              <!-- Metro Express line -->
+              <path class="fx-map-metro" d="M10 210 Q112 152 178 108 T310 14"/>
+              <!-- Animated route from user GPS (26%, 54% -> 83, 123) to featured Food pin (69%, 36% -> 221, 82) -->
+              <path class="fx-map-route" d="M83 123 Q126 108 148 98 T221 82"/>
+            </svg>
+            <div class="fx-map-search">
+              <span class="fx-map-search-l"><i class="fx-map-search-dot"></i> Bagatelle · Shops near you</span>
+              <small>Live Map</small>
+            </div>
+            <span class="fx-map-you"></span>
+            <!-- Category pins matching public/map-pins.js colors -->
+            <span class="fx-cat-pin retail" title="Retail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span class="fx-cat-pin food" title="Food & Cafes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </span>
+            <span class="fx-cat-pin beauty" title="Beauty & Salon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+            </span>
+            <div class="fx-map-sheet">
+              <div class="fx-map-sheet-info">
+                <span class="fx-map-sheet-dot"></span>
+                <div>
+                  <b>Artisan Coffee · Bagatelle</b>
+                  <span>350 m · 4 min · Open now</span>
+                </div>
+              </div>
+              <span class="fx-map-go">Directions →</span>
+            </div>
           </div>
           <h3>Discover shops around you</h3>
           <p>One scan of your area shows verified local shops and services nearby, with directions inside the app.</p>
@@ -2278,6 +2514,18 @@
         row.addEventListener("focus", function () { if (!locked) show(row); });
         row.addEventListener("blur", function () { if (!locked) show(null); });
         row.addEventListener("click", function () { locked = locked === row ? null : row; show(locked); });
+      });
+    })();
+
+    /* Interactive PDF Printer Replay Button */
+    (function () {
+      var btn = document.getElementById("fxReplayPdfBtn");
+      var sheet = document.getElementById("fxPaperSheet");
+      if (!btn || !sheet) return;
+      btn.addEventListener("click", function () {
+        sheet.style.animation = "none";
+        void sheet.offsetWidth;
+        sheet.style.animation = "";
       });
     })();
   </script>
