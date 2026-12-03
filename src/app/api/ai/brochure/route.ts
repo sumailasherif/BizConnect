@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
   const langLabel = LANG_NAMES[lang];
 
   const systemPrompt = [
-    "You are BizConnect Mauritius's AI catalog extractor for local Mauritian shops.",
+    "You are BizKonet Mauritius's AI catalog extractor for local Mauritian shops.",
     `Keep product names natural (preserve English/French/Kreol names from the brochure or menu, or use ${langLabel} if translating generic labels).`,
     "Extract EVERY distinct sellable product or menu item visible in the brochure, flyer, catalogue page, or handwritten/printed hardcopy price list.",
     "Ignore headers, phone numbers, addresses, totals, or decorative text.",

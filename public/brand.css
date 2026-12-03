@@ -1,4 +1,4 @@
-/* BizConnect. brand. Colours, font, screen sizes, accessible light/dark themes, and shared motion.
+/* BizKonet. brand. Colours, font, screen sizes, accessible light/dark themes, and shared motion.
    Every screen links this file. */
 
 /* Display: Plus Jakarta Sans (800), Body: Inter (400/600/700), Prices & Codes: JetBrains Mono */
@@ -16,7 +16,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Light-mode Brand Tokens (BizConnect. Electric Lemon + Obsidian Black + Pure Canvas + Warm Chalk) */
+  /* Light-mode Brand Tokens (BizKonet. Electric Lemon + Obsidian Black + Pure Canvas + Warm Chalk) */
   --lime: #D9F933;          /* Electric Lemon — ALWAYS paired with --on-lime (#111111) */
   --on-lime: #111111;       /* Obsidian Black on Electric Lemon (16.8:1 AAA contrast) */
   --lime-ink: #354b00;      /* crisp high-contrast green text on light surfaces (8.2:1) */
@@ -525,7 +525,7 @@ button:active:not(:disabled) { transform: scale(0.97); }
 }
 .profile-btn:has(img) { padding: 0; overflow: hidden; }
 
-/* "Install the BizConnect. app" prompt (PWA). Brand black card in every theme. */
+/* "Install the BizKonet. app" prompt (PWA). Brand black card in every theme. */
 .install-banner {
   position: fixed; z-index: 95;
   left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));

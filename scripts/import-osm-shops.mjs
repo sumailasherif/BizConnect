@@ -340,7 +340,7 @@ function buildCleanDataset() {
       continue;
     }
 
-    // 4. Map OSM tags -> 8 BizConnect categories
+    // 4. Map OSM tags -> 8 BizKonet categories
     const cat = classifyFeature(p);
     if (!cat) {
       stats.unclassified++;

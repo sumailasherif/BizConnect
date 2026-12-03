@@ -7,15 +7,15 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
-  <link rel="manifest" href="/manifest.webmanifest?v=5">
-  <link rel="icon" href="/icons/icon.svg?v=5" type="image/svg+xml">
-  <link rel="icon" href="/icons/favicon-32.png?v=5" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/manifest.webmanifest?v=6">
+  <link rel="icon" href="/icons/icon.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=6" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="BizConnect">
+  <meta name="apple-mobile-web-app-title" content="BizKonet">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BizConnect — Account</title>
+  <title>BizKonet — Account</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <style>
@@ -264,7 +264,7 @@
   <!-- APP BAR -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizKonet.</a>
       <nav class="top-nav" aria-label="Primary">
         <a href="index.html">Shop</a>
         <a href="map.html">Explore</a>
@@ -301,7 +301,7 @@
 
     <!-- Shown when not signed in (or the backend isn't connected yet) -->
     <div class="notice" id="previewNotice" role="status">
-      <p><b>You're not signed in.</b> Your theme, language and photo still save on this device. Sign in to save your profile to your BizConnect account.</p>
+      <p><b>You're not signed in.</b> Your theme, language and photo still save on this device. Sign in to save your profile to your BizKonet account.</p>
       <a class="btn btn-black btn-sm" href="auth.html?next=/account">Sign in</a>
     </div>
 
@@ -312,7 +312,7 @@
           <div class="hero-top">
             <div class="avatar" id="avatarBox" aria-hidden="true">B</div>
             <div style="min-width:0;">
-              <h2 class="hero-name" id="heroName">BizConnect guest</h2>
+              <h2 class="hero-name" id="heroName">BizKonet guest</h2>
               <p class="hero-mail" id="heroMail">Not signed in</p>
               <span class="hero-role" id="heroRole">Buyer</span>
             </div>
@@ -332,7 +332,7 @@
           <div class="card-head">
             <div>
               <h2 id="detailsTitle">Profile details</h2>
-              <p class="sub">How you appear to shops and sellers on BizConnect.</p>
+              <p class="sub">How you appear to shops and sellers on BizKonet.</p>
             </div>
           </div>
           <form id="detailsForm" onsubmit="saveDetails(event)" novalidate>
@@ -368,7 +368,7 @@
           </div>
 
           <div class="pref-block">
-            <div class="pref-label"><b id="themeLabel">Theme</b><span>Four BizConnect looks</span></div>
+            <div class="pref-label"><b id="themeLabel">Theme</b><span>Four BizKonet looks</span></div>
             <fieldset class="themes" aria-labelledby="themeLabel">
               <label class="theme-opt">
                 <input type="radio" name="theme" value="cream">
@@ -448,7 +448,7 @@
             </form>
             <div class="row-item">
               <div>
-                <b id="shopTitle">Sell on BizConnect</b>
+                <b id="shopTitle">Sell on BizKonet</b>
                 <span class="s" id="shopSub">Open a free shop and reach buyers across Mauritius.</span>
               </div>
               <a class="go" id="shopLink" href="onboarding.html">Open a shop</a>
@@ -462,8 +462,8 @@
             </div>
             <div class="row-item" id="installRow" hidden>
               <div>
-                <b>Install the BizConnect app</b>
-                <span class="s" id="installSub">Add BizConnect to your home screen. Opens full screen.</span>
+                <b>Install the BizKonet app</b>
+                <span class="s" id="installSub">Add BizKonet to your home screen. Opens full screen.</span>
               </div>
               <button type="button" class="go" id="installBtn" onclick="installApp()">Install</button>
             </div>
@@ -478,7 +478,7 @@
             <div class="row-item">
               <div>
                 <b>App tour</b>
-                <span class="s">See the quick guide to BizConnect again.</span>
+                <span class="s">See the quick guide to BizKonet again.</span>
               </div>
               <a class="go" id="tourLink" href="/index?tour=1">Replay</a>
             </div>
@@ -532,7 +532,7 @@
 
   <script>
     /* ───── Account screen ─────
-       Signed in  → profile, photo and language are saved to your BizConnect account.
+       Signed in  → profile, photo and language are saved to your BizKonet account.
        Signed out → theme, language and photo are kept on this device only. */
     var state = { signedIn: false, me: null };
 
@@ -610,7 +610,7 @@
       var p = me.profile || {};
       var email = (me.user && me.user.email) || "";
       var name = p.full_name || (me.user && me.user.name) || (me.shop && me.shop.name) ||
-        (state.signedIn ? (email.split("@")[0] || "My account") : "BizConnect guest");
+        (state.signedIn ? (email.split("@")[0] || "My account") : "BizKonet guest");
       $("heroName").textContent = name;
       $("heroMail").textContent = state.signedIn ? email : t("Not signed in");
       $("heroRole").textContent = t(me.shop ? "Seller · " + me.shop.name : (p.role === "merchant" ? "Seller" : "Buyer"));
@@ -624,7 +624,7 @@
         img.src = url;
         box.appendChild(img);
       } else {
-        box.textContent = initials(state.signedIn ? name : "BizConnect");
+        box.textContent = initials(state.signedIn ? name : "BizKonet");
       }
       $("removePhotoBtn").hidden = !url;
       $("photoBtnText").textContent = t(url ? "Change photo" : "Add photo");
@@ -766,7 +766,7 @@
     }
     function installApp() {
       window.BazarShell.promptInstall().then(function (ok) {
-        if (ok) toast("BizConnect installed");
+        if (ok) toast("BizKonet installed");
         syncInstall();
       });
     }

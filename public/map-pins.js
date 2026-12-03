@@ -1,4 +1,4 @@
-/* Reusable Dynamic Category-Based Map Pin System for BizConnect Mauritius
+/* Reusable Dynamic Category-Based Map Pin System for BizKonet Mauritius
  *
  * Maps every business to a distinct colored circular pin (36x36px, white border,
  * subtle drop shadow) with a centered white Lucide icon, plus dynamic discovery states:

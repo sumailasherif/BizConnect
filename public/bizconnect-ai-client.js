@@ -1,4 +1,4 @@
-/* BizConnect Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bizconnect-ai-client.js`)
+/* BizKonet Mauritius — Shared Intelligent AI Client, Voice Transcription & Brand Icons (`bizconnect-ai-client.js`)
  * Connects Koudeme AI UI panels (`business.html`, `home.html`, `dashboard.html`, `insights.html`)
  * to `/api/ai/agent` (SSE streaming) with simple, human-friendly formatting, voice input, and colored icons.
  */

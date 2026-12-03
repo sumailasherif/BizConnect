@@ -7,15 +7,15 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
-  <link rel="manifest" href="/manifest.webmanifest?v=5">
-  <link rel="icon" href="/icons/icon.svg?v=5" type="image/svg+xml">
-  <link rel="icon" href="/icons/favicon-32.png?v=5" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/manifest.webmanifest?v=6">
+  <link rel="icon" href="/icons/icon.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=6" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="BizConnect">
+  <meta name="apple-mobile-web-app-title" content="BizKonet">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BizConnect — Home</title>
+  <title>BizKonet — Home</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="bazar-assist.css">
@@ -521,7 +521,7 @@
       to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Scroll-Reveal Stagger Animation (Active on Phones, Tablets & Desktops unless BizConnect motion is explicitly reduced) */
+    /* Scroll-Reveal Stagger Animation (Active on Phones, Tablets & Desktops unless BizKonet motion is explicitly reduced) */
     .reveal-up {
       opacity: 0; transform: translateY(22px) scale(0.985);
       transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1128,7 +1128,7 @@
   <!-- APP BAR (Customer View: Shop, Explore, Sell, Orders + Messages, Language, Profile Dropdown) -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizKonet.</a>
       <nav class="top-nav" aria-label="Primary">
         <a href="index.html" class="on" aria-current="page" data-text="nav.home">Shop</a>
         <a href="map.html" data-text="nav.map">Explore</a>
@@ -1184,7 +1184,7 @@
     <div class="home-greet" data-bazar-greeting aria-live="polite"></div>
 
     <!-- 1. TOP SMILING CUSTOMER HERO PICTURE -->
-    <section class="home-hero-banner" aria-label="Welcome to BizConnect Mauritius">
+    <section class="home-hero-banner" aria-label="Welcome to BizKonet Mauritius">
       <img class="hero-bg" src="photos/home-smiling-customer.jpg" alt="Smiling Mauritian shopper at courtyard mall" fetchpriority="high">
       <div class="home-hero-content">
         <span class="home-hero-kicker">🇲🇺 Local Mauritian Businesses</span>
@@ -1406,7 +1406,7 @@
       <a href="business.html" class="biz">
         <div>
           <b data-text="biz.title">Own a business?</b>
-          <p class="t-body" data-text="biz.text">Open your shop on BizConnect with smart invoicing, camera scan &amp; live insights. Free to start.</p>
+          <p class="t-body" data-text="biz.text">Open your shop on BizKonet with smart invoicing, camera scan &amp; live insights. Free to start.</p>
         </div>
         <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
@@ -2446,7 +2446,7 @@
         var cleanPhone = s.phone ? s.phone.replace(/\D/g, "") : "";
         var waNum = cleanPhone ? (cleanPhone.indexOf("230") === 0 ? cleanPhone : "230" + cleanPhone) : "";
         var waBtnHtml = waNum
-          ? '<a href="https://wa.me/' + waNum + '?text=' + encodeURIComponent("Bonzour " + s.name + "! Found you on BizConnect Mauritius.") + '" target="_blank" rel="noopener noreferrer" title="WhatsApp ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</a>'
+          ? '<a href="https://wa.me/' + waNum + '?text=' + encodeURIComponent("Bonzour " + s.name + "! Found you on BizKonet Mauritius.") + '" target="_blank" rel="noopener noreferrer" title="WhatsApp ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</a>'
           : '<button type="button" title="Message ' + s.name.replace(/"/g, "&quot;") + '" onclick="openMessages(\'' + safeName + '\', \'' + s.img + '\', \'' + s.meta.replace(/'/g, "\\'") + '\')" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.whatsapp + '</button>';
         var callBtnHtml = waNum
           ? '<a href="tel:+' + waNum + '" title="Call ' + s.name.replace(/"/g, "&quot;") + '" style="width:32px;height:32px;border-radius:999px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;">' + HOME_ICONS.call + '</a>'
@@ -2458,7 +2458,7 @@
         var badgeClass = isUnclaimed ? "badge badge--directory" : "badge badge--verified";
         var taglineText = isUnclaimed
           ? "Public listing • Prices & stock pending owner verification."
-          : (s.tagline || "Verified Mauritian business on BizConnect.");
+          : (s.tagline || "Verified Mauritian business on BizKonet.");
         var cleanMeta = String(s.meta || "").replace(/\b(port_louis|plaines_wilhems|riviere_du_rempart|black_river|grand_port|pamplemousses|moka|flacq|savanne)\b/gi, function (m) {
           return formatDistrictName(m);
         });
@@ -2881,7 +2881,7 @@
           ts: ts,
           unread: ts > readAt,
           kind: "order",
-          title: "Order #" + (o.order_no || o.id) + " · " + (o.shop_name || "BizConnect"),
+          title: "Order #" + (o.order_no || o.id) + " · " + (o.shop_name || "BizKonet"),
           body: (statusMap[o.status] || "Order update") + " · Rs " + Number(o.total_mur || o.total || 0).toLocaleString("en-US"),
           when: formatRelativeTime(ts)
         });
@@ -3534,7 +3534,7 @@
               id: "local-" + Date.now(),
               order_no: "BZR-" + String(Date.now()).slice(-6),
               shop_slug: payload.items[0].shopSlug || "bazar",
-              shop_name: payload.items[0].shop || "BizConnect Shop",
+              shop_name: payload.items[0].shop || "BizKonet Shop",
               buyer_name: payload.buyerName,
               buyer_phone: payload.buyerPhone,
               buyer_email: payload.buyerEmail || null,
@@ -3644,7 +3644,7 @@
             id: m.dbId || m.id || ("local-" + (m.createdAt || "")),
             order_no: m.id || m.order_no || "BZR",
             shop_slug: m.shopSlug || m.shop_slug || "bazar",
-            shop_name: m.shopName || m.shop_name || "BizConnect Shop",
+            shop_name: m.shopName || m.shop_name || "BizKonet Shop",
             buyer_name: m.customer || m.buyer_name || "",
             buyer_phone: m.phone || m.buyer_phone || "",
             status: st,
@@ -3766,7 +3766,7 @@
         }
 
         var waLines =
-          "Bonzour " + (o.shop_name || "BizConnect") + "! Order #" + o.order_no + ":\n" +
+          "Bonzour " + (o.shop_name || "BizKonet") + "! Order #" + o.order_no + ":\n" +
           (o.items || []).map(function (it) { return "• " + it.qty + "× " + (it.title_snapshot || it.title); }).join("\n") +
           "\nTotal: Rs " + Number(o.total_mur || 0).toLocaleString("en-US") + " (" + payLabel + ")" +
           "\nCustomer: " + o.buyer_name + " (" + o.buyer_phone + ")" +
@@ -4257,7 +4257,7 @@
         list.unshift({ id: id, customer: cname, phone: cphone, service: selSrv, shop: selShop, day: selDay, time: selTime, duration: 45, price: Number(String(selPrice).replace(/[^\d]/g, "")) || 0, status: "pending" });
         localStorage.setItem("bazar-bookings", JSON.stringify(list));
       } catch (e) {}
-      var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on BizConnect Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
+      var waMsg = "Bonzour " + selShop + "! I booked #" + id + " on BizKonet Mauritius: " + selSrv + " on " + selDay + " at " + selTime + " (" + cname + ").";
       var box = document.getElementById("bookOk");
       box.innerHTML = "✓ Confirmed <b>#" + id + "</b> for " + selDay + " at " + selTime + "! <a href=\"https://wa.me/?text=" + encodeURIComponent(waMsg) + "\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Send booking\" title=\"Send booking\" style=\"display:inline-grid;place-items:center;margin-top:8px;width:38px;height:38px;border-radius:999px;background:#ffffff;border:1px solid #84cc16;\">" + HOME_ICONS.whatsapp + "</a>";
       box.classList.add("show");

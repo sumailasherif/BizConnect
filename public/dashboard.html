@@ -7,15 +7,15 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
-  <link rel="manifest" href="/manifest.webmanifest?v=5">
-  <link rel="icon" href="/icons/icon.svg?v=5" type="image/svg+xml">
-  <link rel="icon" href="/icons/favicon-32.png?v=5" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/manifest.webmanifest?v=6">
+  <link rel="icon" href="/icons/icon.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=6" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="BizConnect">
+  <meta name="apple-mobile-web-app-title" content="BizKonet">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BizConnect — Business Dashboard</title>
+  <title>BizKonet — Business Dashboard</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="bazar-assist.css">
@@ -736,7 +736,7 @@
   <!-- CLEAN TOP APP BAR -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizKonet.</a>
       <nav class="top-nav">
         <a href="dashboard.html" class="on">Dashboard</a>
         <a href="#catalog" id="navCatalogLink" onclick="switchDashTab('catalog'); return false;">Products</a>
@@ -1394,12 +1394,12 @@
             <button type="button" class="pill-btn pill-btn--outline" onclick="toggleShopQrBox()">Show QR Code</button>
           </div>
           <div class="qr-preview-wrap" id="shopQrBox" hidden>
-            <img id="shopQrImg" src="" alt="QR code for your BizConnect storefront" loading="lazy">
+            <img id="shopQrImg" src="" alt="QR code for your BizKonet storefront" loading="lazy">
             <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
               <b>Counter &amp; Flyer QR Code</b>
               <span style="color:var(--muted);">Customers scan to view live Rs prices, book services, or order on WhatsApp.</span>
               <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
-                <a id="shopQrDownload" href="#" download="bizconnect-shop-qr.png" class="mini-pill" style="text-decoration:none;">Download QR PNG</a>
+                <a id="shopQrDownload" href="#" download="bizkonet-shop-qr.png" class="mini-pill" style="text-decoration:none;">Download QR PNG</a>
               </div>
             </div>
           </div>
@@ -3319,7 +3319,7 @@
         .map(function (i) { return i.getAttribute("data-pay"); }).join(", ") || "MCB Juice, Cash on Delivery";
       var lines = [
         "✨ " + (BUSINESS.name || "Our shop") + " — " + (BUSINESS.categoryLabel || "local shop") + " in " + (BUSINESS.place || "Mauritius"),
-        "🛍️ Browse and order on BizConnect: " + shopUrl
+        "🛍️ Browse and order on BizKonet: " + shopUrl
       ];
       if (socialWaOk(s.wa)) lines.push("📲 WhatsApp: +230 " + s.wa.slice(0, 4) + " " + s.wa.slice(4));
       lines.push("💳 Payment: " + pays);
@@ -3722,7 +3722,7 @@
         "📈 Net Profit (excl. VAT): " + R(r.profit) + "\n" +
         "🧾 Net MRA VAT Due (15%): " + R(r.vatDue) + "\n" +
         "📦 Transactions: " + r.count + " (" + r.sales + " sales)\n" +
-        "Generated via BizConnect Mauritius";
+        "Generated via BizKonet Mauritius";
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
 
@@ -4025,7 +4025,7 @@
     }
 
     function signOut() {
-      if (!confirm("Sign out of BizConnect?")) return;
+      if (!confirm("Sign out of BizKonet?")) return;
       fetch("/api/auth/sign-out", { method: "POST" }).finally(function () { location.href = "/auth"; });
     }
 
@@ -4170,8 +4170,8 @@
 
     function shareUnifiedTo(channel, btn) {
       var url = getUnifiedShopUrl();
-      var shopName = (typeof BUSINESS !== "undefined" && BUSINESS.name) ? BUSINESS.name : "Our BizConnect Shop";
-      var caption = "🇲🇺 Order directly from " + shopName + " on BizConnect! Live Rs prices, MCB Juice & fast delivery: " + url;
+      var shopName = (typeof BUSINESS !== "undefined" && BUSINESS.name) ? BUSINESS.name : "Our BizKonet Shop";
+      var caption = "🇲🇺 Order directly from " + shopName + " on BizKonet! Live Rs prices, MCB Juice & fast delivery: " + url;
       if (channel === "whatsapp") {
         window.open("https://wa.me/?text=" + encodeURIComponent(caption), "_blank", "noopener");
         return;

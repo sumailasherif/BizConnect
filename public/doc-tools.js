@@ -1,4 +1,4 @@
-/* BizConnect document tools — shared by dashboard.html and resell.html.
+/* BizKonet document tools — shared by dashboard.html and resell.html.
  *
  *   BazarDocs.openCamera({ title })      live camera, returns a JPEG data URL (or null)
  *   BazarDocs.pickFiles({ accept, multiple, capture })   file picker, returns File[]
@@ -258,7 +258,7 @@
     var W = doc.internal.pageSize.getWidth();
     doc.setFillColor.apply(doc, BLACK); doc.rect(0, 0, W, 30, "F");
     doc.setFillColor.apply(doc, LIME); doc.roundedRect(14, 9, 36, 12, 2, 2, "F");
-    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.text("BizConnect.", 17, 17);
+    doc.setTextColor.apply(doc, BLACK); doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.text("BizKonet.", 17, 17);
     doc.setTextColor(251, 248, 241); doc.setFontSize(15); doc.text(title, W - 14, 14, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(207, 199, 180);
     doc.text((biz.name || "") + (biz.place ? "  |  " + biz.place : ""), W - 14, 21, { align: "right" });
@@ -268,7 +268,7 @@
     for (var i = 1; i <= n; i++) {
       doc.setPage(i);
       doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED);
-      doc.text("Generated with BizConnect" + (biz.brn ? "  |  BRN " + biz.brn : "") + (biz.vatNo ? "  |  VAT " + biz.vatNo : ""), 14, H - 8);
+      doc.text("Generated with BizKonet" + (biz.brn ? "  |  BRN " + biz.brn : "") + (biz.vatNo ? "  |  VAT " + biz.vatNo : ""), 14, H - 8);
       doc.text("Page " + i + " of " + n, W - 14, H - 8, { align: "right" });
     }
   }
@@ -332,10 +332,10 @@
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
   }
   function reportFileBase(st) {
-    var slug = String((st.business && st.business.name) || "BizConnect")
+    var slug = String((st.business && st.business.name) || "BizKonet")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "bizconnect";
+      .replace(/^-|-$/g, "") || "bizkonet";
     return slug + "-official-report-" + st.from + "-to-" + st.to;
   }
 
@@ -508,7 +508,7 @@
   function statementCSV(st) {
     var R = buildReportData(st);
     var rows = [];
-    rows.push(["OFFICIAL BUSINESS REPORT — BIZCONNECT MAURITIUS"]);
+    rows.push(["OFFICIAL BUSINESS REPORT — BIZKONET MAURITIUS"]);
     rows.push(["Business", R.biz.name || "My Shop", "Location", R.biz.place || "Mauritius"]);
     if (R.biz.brn || R.biz.vatNo) rows.push(["BRN", R.biz.brn || "-", "VAT No", R.biz.vatNo || "-"]);
     rows.push(["Reporting Period", R.from + " to " + R.to, "Generated On", R.generatedOn]);
@@ -593,7 +593,7 @@
     htmlParts.push(
       '<div style="background:#111111;color:#ffffff;padding:18px 22px;border-radius:10px;margin-bottom:16px;">' +
         '<table style="width:100%;border-collapse:collapse;"><tr>' +
-          '<td style="vertical-align:middle;"><span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;">BizConnect.</span></td>' +
+          '<td style="vertical-align:middle;"><span style="display:inline-block;background:#D9F933;color:#111111;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;">BizKonet.</span></td>' +
           '<td style="text-align:right;vertical-align:middle;">' +
             '<div style="font-size:17px;font-weight:800;letter-spacing:.02em;">OFFICIAL BUSINESS REPORT</div>' +
             '<div style="font-size:12px;color:#d1d5db;margin-top:2px;">' + escHtml(R.biz.name || "My Business") + (R.biz.place ? " · " + escHtml(R.biz.place) : "") + '</div>' +
@@ -657,7 +657,7 @@
 
     htmlParts.push(
       '<div style="margin-top:24px;padding-top:12px;border-top:1px solid #d1d5db;font-size:11px;color:#6b7280;">' +
-        'Official business breakdown generated via <strong>BizConnect Mauritius</strong>' +
+        'Official business breakdown generated via <strong>BizKonet Mauritius</strong>' +
         (R.biz.brn ? ' · BRN ' + escHtml(R.biz.brn) : '') +
         (R.biz.vatNo ? ' · VAT ' + escHtml(R.biz.vatNo) : '') +
         ' · All monetary figures in Mauritian Rupees (MUR).' +
@@ -669,7 +669,7 @@
       : ' xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"';
 
     return '<!DOCTYPE html><html' + xmlns + '><head><meta charset="utf-8"><title>Official Business Report — ' +
-      escHtml(R.biz.name || "BizConnect") +
+      escHtml(R.biz.name || "BizKonet") +
       '</title><style>body{font-family:Calibri,Arial,sans-serif;color:#111111;margin:24px;line-height:1.45;}@media print{body{margin:10mm;}}</style></head><body>' +
       htmlParts.join("") + "</body></html>";
   }

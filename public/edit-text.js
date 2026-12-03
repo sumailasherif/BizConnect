@@ -266,7 +266,7 @@
           extra += '<a href="/dashboard">My Shop Dashboard</a>';
           extra += '<a href="/s/' + encodeURIComponent(me.shop.slug) + '">View Public Shop ↗</a>';
         } else {
-          extra += '<a href="/onboarding">Open a Shop on BizConnect.</a>';
+          extra += '<a href="/onboarding">Open a Shop on BizKonet.</a>';
         }
         profileMenu.innerHTML =
           // The header is a real link: tap your name to manage your account.
@@ -349,9 +349,9 @@
       : tr("Faster shopping, works on a weak connection, opens full screen.");
     el.innerHTML =
       '<div class="install-brand-row">' +
-        '<img class="install-wordmark" src="/icons/bizconnect-logo-dark.png?v=2" alt="BizConnect.">' +
+        '<img class="install-wordmark" src="/icons/bizkonet-logo-dark.png?v=6" alt="BizKonet.">' +
       '</div>' +
-      '<span class="install-copy"><b id="installTitle">' + tr("Install the BizConnect app") + '</b><span>' + body + '</span></span>' +
+      '<span class="install-copy"><b id="installTitle">' + tr("Install the BizKonet app") + '</b><span>' + body + '</span></span>' +
       '<span class="install-actions">' +
         (mode === "ios"
           ? '<button type="button" class="install-yes" data-act="ok">' + tr("Got it") + '</button>'
@@ -419,7 +419,7 @@
     syncCartBadge: syncSharedCartBadge
   };
 
-  /* ───── Official BizConnect. Brand Lockup across every .logo / .auth-logo ───── */
+  /* ───── Official BizKonet. Brand Lockup across every .logo / .auth-logo ───── */
   function hasDarkSurface(el) {
     try {
       var bg = window.getComputedStyle(el).backgroundColor || "";
@@ -435,16 +435,16 @@
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     document.querySelectorAll('a.logo, .auth-logo, [data-text="bar.logo"]').forEach(function (el) {
       el.removeAttribute("data-text");
-      el.setAttribute("aria-label", "BizConnect Home");
+      el.setAttribute("aria-label", "BizKonet Home");
       var useDarkLogo = isDark || hasDarkSurface(el);
-      var src = useDarkLogo ? "/icons/bizconnect-logo-dark.png?v=2" : "/icons/bizconnect-logo-light.png";
+      var src = useDarkLogo ? "/icons/bizkonet-logo-dark.png?v=6" : "/icons/bizkonet-logo-light.png";
       var h = el.classList.contains("auth-logo") ? "40px" : "34px";
       var img = el.querySelector("img");
       if (img) {
         if (img.getAttribute("src") !== src) img.setAttribute("src", src);
         img.style.height = h;
       } else {
-        el.innerHTML = '<img src="' + src + '" alt="BizConnect." style="height:' + h + ';width:auto;display:block;">';
+        el.innerHTML = '<img src="' + src + '" alt="BizKonet." style="height:' + h + ';width:auto;display:block;">';
       }
     });
   }

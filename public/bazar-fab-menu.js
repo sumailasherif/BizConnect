@@ -1,4 +1,4 @@
-/* BizConnect Mauritius — Round ☰ quick menu (`bazar-fab-menu.js`, styles in `bazar-assist.css`)
+/* BizKonet Mauritius — Round ☰ quick menu (`bazar-fab-menu.js`, styles in `bazar-assist.css`)
  *
  * Keeps secondary actions out of the page until the person asks for them.
  *

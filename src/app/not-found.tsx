@@ -16,7 +16,7 @@ export default function NotFound() {
         className="logo"
         style={{ fontSize: "1.1rem", marginBottom: 4 }}
       >
-        BizConnect.
+        BizKonet.
       </span>
       <h1 className="t-h1">This page or shop link wasn&apos;t found</h1>
       <p style={{ color: "var(--muted)", maxWidth: "44ch" }}>

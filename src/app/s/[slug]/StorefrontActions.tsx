@@ -201,7 +201,7 @@ export function StorefrontActions({
     } catch {
       // ignore storage errors
     }
-    const waText = `Bonzour ${shopName}! I just booked #${id} on BizConnect Mauritius:\n• Service: ${record.service}${record.price > 0 ? ` (Rs ${record.price.toLocaleString()})` : ""}\n• Date: ${record.day} at ${record.time}\n• Name: ${record.customer} (${record.phone})${record.note ? `\n• Details: ${record.note}` : ""}`;
+    const waText = `Bonzour ${shopName}! I just booked #${id} on BizKonet Mauritius:\n• Service: ${record.service}${record.price > 0 ? ` (Rs ${record.price.toLocaleString()})` : ""}\n• Date: ${record.day} at ${record.time}\n• Name: ${record.customer} (${record.phone})${record.note ? `\n• Details: ${record.note}` : ""}`;
     setBookingConfirmed({
       id,
       waText,
@@ -212,7 +212,7 @@ export function StorefrontActions({
   function shareShopLink() {
     const url = `${window.location.origin}/s/${shopSlug}`;
     if (navigator.share) {
-      navigator.share({ title: `${shopName} on BizConnect.`, url }).catch(() => {});
+      navigator.share({ title: `${shopName} on BizKonet.`, url }).catch(() => {});
       return;
     }
     if (navigator.clipboard) {
@@ -230,7 +230,7 @@ export function StorefrontActions({
       : `230${cleanDigits}`
     : "";
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    `Bonzour ${shopName}! I found your business on BizConnect Mauritius (/s/${shopSlug}) and would like to enquire.`,
+    `Bonzour ${shopName}! I found your business on BizKonet Mauritius (/s/${shopSlug}) and would like to enquire.`,
   )}`;
   const telHref = cleanDigits ? `tel:+${waNumber}` : null;
 

@@ -15,7 +15,7 @@ body {
   background: var(--card); border-bottom: 1px solid var(--line);
 }
 .legal-logo img { display: block; height: 32px; width: auto; }
-:root[data-theme="dark"] .legal-logo img { content: url("/icons/bizconnect-logo-dark.png"); }
+:root[data-theme="dark"] .legal-logo img { content: url("/icons/bizkonet-logo-dark.png"); }
 .legal-back { font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-decoration: none; }
 .legal-back:hover { color: var(--black); text-decoration: underline; }
 

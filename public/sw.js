@@ -7,7 +7,7 @@
  *
  * Changing VERSION throws away old saved copies on the next visit.
  */
-const VERSION = "bizconnect-v6";
+const VERSION = "bizkonet-v7";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -17,20 +17,20 @@ const PRECACHE = [
   "/app.css",
   "/i18n.js",
   "/edit-text.js",
-  "/manifest.webmanifest?v=5",
-  "/icons/icon-192.png?v=5",
-  "/icons/icon-512.png?v=5",
-  "/icons/maskable-192.png?v=5",
-  "/icons/maskable-512.png?v=5",
+  "/manifest.webmanifest?v=6",
+  "/icons/icon-192.png?v=6",
+  "/icons/icon-512.png?v=6",
+  "/icons/maskable-192.png?v=6",
+  "/icons/maskable-512.png?v=6",
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>BizConnect — Offline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>BizKonet — Offline</title>
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111111;color:#FFFFFF;
 font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}b{background:#D9F933;color:#111111;
 padding:4px 10px;border-radius:8px;font-size:1.25rem}h1{font-size:1.5rem;margin:20px 0 8px}p{color:#cbc5b5;margin:0 0 20px}
 button{background:#D9F933;color:#111111;border:0;border-radius:999px;padding:14px 24px;font:700 1rem Inter,system-ui,sans-serif}</style>
-</head><body><main><b>BizConnect.</b><h1>You're offline</h1><p>Check your connection, then try again.</p>
+</head><body><main><b>BizKonet.</b><h1>You're offline</h1><p>Check your connection, then try again.</p>
 <button onclick="location.reload()">Try again</button></main></body></html>`;
 
 self.addEventListener("install", (event) => {

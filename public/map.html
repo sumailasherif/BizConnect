@@ -7,15 +7,15 @@
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
   <meta name="theme-color" content="#f4f0e6">
-  <link rel="manifest" href="/manifest.webmanifest?v=5">
-  <link rel="icon" href="/icons/icon.svg?v=5" type="image/svg+xml">
-  <link rel="icon" href="/icons/favicon-32.png?v=5" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/manifest.webmanifest?v=6">
+  <link rel="icon" href="/icons/icon.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=6" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="BizConnect">
+  <meta name="apple-mobile-web-app-title" content="BizKonet">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BizConnect — Map</title>
+  <title>BizKonet — Map</title>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="app.css">
   <!-- Map engine: MapLibre GL (open source). Map tiles: OpenFreeMap. No API key needed. -->
@@ -852,7 +852,7 @@
   <!-- APP BAR (same as Home) -->
   <header class="app-bar">
     <div class="wrap">
-      <a href="business.html" class="logo" data-text="bar.logo">BizConnect.</a>
+      <a href="business.html" class="logo" data-text="bar.logo">BizKonet.</a>
       <nav class="top-nav" aria-label="Primary">
         <a href="index.html" data-text="nav.home">Shop</a>
         <a href="map.html" class="on" aria-current="page" data-text="nav.map">Explore</a>
@@ -1149,7 +1149,7 @@
 
       <div style="padding:12px 14px;border-radius:14px;background:var(--cream,#f7f8f5);border:1px solid var(--line,#e5e7eb);">
         <div id="shareLocName" style="font-weight:800;font-size:14px;color:var(--black,#111111);">Mauritius</div>
-        <div id="shareLocSub" style="font-size:12px;color:var(--muted,#6b7280);margin-top:2px;">Coordinates &amp; BizConnect Map link</div>
+        <div id="shareLocSub" style="font-size:12px;color:var(--muted,#6b7280);margin-top:2px;">Coordinates &amp; BizKonet Map link</div>
         <div id="shareLocLinkPreview" style="font-size:11px;color:#3f6212;margin-top:6px;word-break:break-all;font-family:var(--font-mono,monospace);"></div>
       </div>
 
@@ -1964,7 +1964,7 @@
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     }
 
-    // Initialize current location from saved BizConnect location (or Port Louis center) + trigger live GPS check
+    // Initialize current location from saved BizKonet location (or Port Louis center) + trigger live GPS check
     (function initStartingLocation() {
       try {
         var saved = JSON.parse(localStorage.getItem("bazar-location") || "null");
@@ -2076,7 +2076,7 @@
       if (waBtn) {
         if (!p.custom) {
           waBtn.style.display = "inline-flex";
-          waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizConnect Mauritius.");
+          waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizKonet Mauritius.");
         } else {
           waBtn.style.display = "none";
         }
@@ -2084,7 +2084,7 @@
       if (msgBtn) {
         if (!p.custom && waNum) {
           msgBtn.style.display = "inline-flex";
-          msgBtn.href = "sms:+" + waNum + "?body=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizConnect Mauritius.");
+          msgBtn.href = "sms:+" + waNum + "?body=" + encodeURIComponent("Bonzour " + p.name + "! Heading your way via BizKonet Mauritius.");
         } else {
           msgBtn.style.display = "none";
         }
@@ -2824,7 +2824,7 @@
           var waNum = cleanDigits ? (cleanDigits.indexOf("230") === 0 ? cleanDigits : "230" + cleanDigits) : "";
           if (!place.custom && waNum) {
             waBtn.style.display = "inline-flex";
-            waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + place.name + "! I just arrived via BizConnect Mauritius.");
+            waBtn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Bonzour " + place.name + "! I just arrived via BizKonet Mauritius.");
           } else {
             waBtn.style.display = "none";
           }
@@ -3148,14 +3148,14 @@
         if ((liveActive || simActive) && cachedModes[activeTravelMode]) {
           etaInfo = " (ETA ~" + fmtMin(cachedModes[activeTravelMode].duration) + " · " + fmtKm(cachedModes[activeTravelMode].distance / 1000) + ")";
         }
-        var text = "📍 " + name + etaInfo + (note ? "\n" + note : "") + "\nOpen on BizConnect Map: " + url;
+        var text = "📍 " + name + etaInfo + (note ? "\n" + note : "") + "\nOpen on BizKonet Map: " + url;
         return { name: name, sub: sub, url: url, text: text };
       }
       var cur = me || { lng: 57.5012, lat: -20.1609 };
       var myName = me ? (meLabel || "My Current Location") : "Mauritius (Tap GPS for exact location)";
       var myUrl = origin + "/map.html?lat=" + cur.lat.toFixed(5) + "&lng=" + cur.lng.toFixed(5) + "&label=" + encodeURIComponent(me ? myName : "Shared Location");
       var myText = "📡 " + (me ? ("My live location: " + myName) : "My location in Mauritius") +
-        (note ? "\n" + note : "") + "\nOpen on BizConnect Map: " + myUrl;
+        (note ? "\n" + note : "") + "\nOpen on BizKonet Map: " + myUrl;
       return { name: myName, sub: cur.lat.toFixed(5) + ", " + cur.lng.toFixed(5) + " · Mauritius", url: myUrl, text: myText };
     }
     function refreshShareLocPreview() {
@@ -3208,7 +3208,7 @@
         return;
       }
       if (channel === "native" && navigator.share) {
-        navigator.share({ title: d.name + " · BizConnect Map", text: d.text, url: d.url }).catch(function () {});
+        navigator.share({ title: d.name + " · BizKonet Map", text: d.text, url: d.url }).catch(function () {});
         return;
       }
       var copyBtn = document.getElementById("shareLocCopyBtn");

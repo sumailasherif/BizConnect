@@ -1,4 +1,4 @@
-/* BizConnect — first-visit guided tour (`window.BazarTour`)
+/* BizKonet — first-visit guided tour (`window.BazarTour`)
  *
  * One short spotlight tour per role, shown once:
  *   - customers on home.html     → localStorage "bazar-tour-done-buyer"
@@ -13,7 +13,7 @@
 
   var STEPS = {
     buyer: [
-      { sel: null, title: "Welcome to BizConnect 🇲🇺", text: "A 30-second tour of how to find shops, book services and order. You can skip at any time." },
+      { sel: null, title: "Welcome to BizKonet 🇲🇺", text: "A 30-second tour of how to find shops, book services and order. You can skip at any time." },
       { sel: ".search-filter-card", title: "Search near you", text: "Set your town or a mall, then search shops, products and services close to you." },
       { sel: "#featuredCatsRow", title: "Browse by category", text: "Tap a category to see real Mauritian businesses: food, fashion, beauty, gifts, tech and home." },
       { sel: "#services", title: "Book a service in 2 taps", text: "Pick a day and time with a salon, tailor, repair or taxi. The shop confirms on WhatsApp." },

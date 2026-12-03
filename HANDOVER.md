@@ -68,6 +68,10 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Full Brand & Logo Rebrand: `BizConnect` → `BizKonet` (`public/icons/*`, `public/favicon.ico`, `public/*.html`, `public/*.js`, `public/manifest.webmanifest`, `public/sw.js`, `src/**/*`, `supabase/templates/*`) (2026-12-03)**:
+  - Processed the new **BizKonet.** logo (3 Electric Lemon waves + stacked `Biz / Konet.` with magnifying-glass map-pin `o` and lemon dot) into transparent `public/icons/bizkonet-logo-dark.png` and `public/icons/bizkonet-logo-light.png` (removed old `bizconnect-logo-*.png`).
+  - Regenerated all Lemon PWA & browser icons (`icon-512.png`, `icon-192.png`, `maskable-512.png`, `maskable-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, `public/favicon.ico`) using the cropped `Biz / Konet.` wordmark, bumped icon/manifest cache-busting to `?v=6`, and bumped `public/sw.js` to `bizkonet-v7`.
+  - Replaced all user-facing `BizConnect` / `BIZCONNECT` brand strings with `BizKonet` / `BIZKONET` across all 39 app, i18n, AI prompt, email, and legal files while preserving internal JS/TS identifiers, `admin@bizconnect.mu` / `bizconnect.mu`, and `bizconnect-nic-v1:` / `bizconnect-passport-v1:` DB hash prefixes.
 
 ### WhatsApp bookkeeper: auto-save + learned words (3 Dec 2026)
 - Clear sales (all exact matches, no warnings) save straight away with a ↩️ Undo button; doubtful ones still ask. Prices treated as VAT-inclusive.
