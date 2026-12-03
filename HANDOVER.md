@@ -69,6 +69,9 @@
 ---
 
 ## 4. Latest Changes Completed (2026-12-03)
+- **Country+Date-Anchored MRZ Parser & Manual Edit Always Available (`public/verify.html`) (2026-12-04)**:
+  - Fixed `parseMrz()` shifting into the date field (e.g. reading `ZGH40309` from `2GHA03092`) when Tesseract drops a `<` padding char: now anchors on the 3-letter country code + birth/expiry date check digits and reads the check digit and 6–9-char passport number backwards (`bestKnown` > `bestUnknown` > `soft`).
+  - Made `✏️ None of these? Type the number myself` (`#nicEdit`) visible whenever `showChoices()` appears (and clicking it hides `#numChoices`).
 - **Dot-Free `BizKonet` Logo & Icon Refresh (`public/icons/*`, `public/favicon.ico`, `public/*.html`, `public/edit-text.js`, `public/doc-tools.js`, `public/manifest.webmanifest`, `public/sw.js`, `src/**/*`) (2026-12-03)**:
   - Regenerated transparent `bizkonet-logo-dark.png`, `bizkonet-logo-light.png`, `icon-512.png`, `icon-192.png`, `maskable-512.png`, `maskable-192.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`, and `public/favicon.ico` from the updated dot-free `BizKonet` artwork.
   - Removed the trailing full stop from all `BizKonet.` text logos, `alt` labels, manifest names, PDF/email badges, and storefront headers, bumped icon/logo cache-busting to `?v=7`, and bumped `public/sw.js` (including install app icon precache entries) to `bizkonet-v9`.
