@@ -169,6 +169,18 @@
     .social-save-bar > div { display: flex; gap: 8px; flex-wrap: wrap; }
     .social-quick-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     @media (max-width: 780px) { .social-grid { grid-template-columns: 1fr; } }
+    .wa-sale-toast {
+      position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 9990;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+      max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 14px;
+      background: #0e0e0c; color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      border-left: 4px solid #25D366; overflow-wrap: anywhere;
+    }
+    .wa-sale-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 520px) {
+      .wa-sale-toast { left: 16px; right: 92px; max-width: none; transform: translateY(20px); }
+      .wa-sale-toast.show { transform: none; }
+    }
 
     /* WhatsApp Bookkeeper: link a phone, then record sales by message or voice note */
     .wabk { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--cream); display: grid; gap: 12px; }
@@ -2136,6 +2148,77 @@
       };
     }
 
+    /* ═════════ WhatsApp sales → ledger (GET /api/ledger) ═════════
+       Sales confirmed on WhatsApp live on the server. Every 30 s (while the page is open and
+       visible) they are merged into this ledger by server id: new ones appear, undone (void)
+       ones disappear, and product stock is refreshed because WhatsApp sales deduct it. */
+    var SERVER_METHOD_LABEL = { cash: "Cash", mcb_juice: "MCB Juice", card: "Card", blink: "Blink", bank_transfer: "Bank transfer", unpaid: "Credit" };
+    var serverLedgerTimer = null, serverLedgerSeen = null;
+    function mapServerLedgerEntry(e) {
+      var d = new Date(e.date);
+      return {
+        serverId: e.id, source: e.source || "whatsapp",
+        date: isNaN(d) ? iso(new Date()) : iso(d), time: isNaN(d) ? "" : d.toTimeString().slice(0, 5),
+        ref: e.ref, type: e.type || "sale", party: e.party || (e.source === "whatsapp" ? "WhatsApp sale" : "Sale"),
+        category: e.category || "Sales", item: e.item, qty: Number(e.qty) || 1,
+        amount: Number(e.amount) || 0, vat: Number(e.vat) || 0,
+        method: SERVER_METHOD_LABEL[e.method] || e.method || "Cash", status: e.status === "unpaid" ? "unpaid" : "paid"
+      };
+    }
+    function refreshStockFromApi() {
+      fetch("/api/products").then(function (r) { return r.json(); }).then(function (data) {
+        if (!data || !data.ok || !Array.isArray(data.products)) return;
+        var byId = {};
+        data.products.forEach(function (p) { byId[p.id] = p; });
+        PRODUCTS.forEach(function (p) { if (p.dbId && byId[p.dbId]) p.stock = byId[p.dbId].stock == null ? 0 : Number(byId[p.dbId].stock); });
+        if (typeof renderCatalog === "function") renderCatalog();
+        refreshDashboardMetrics();
+      }).catch(function () {});
+    }
+    function syncServerLedger() {
+      if (!LIVE_SHOP) return;
+      var since = new Date(Date.now() - 120 * 86400000).toISOString();
+      fetch("/api/ledger?since=" + encodeURIComponent(since), { credentials: "same-origin" })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok || !Array.isArray(res.entries)) return;
+          var live = res.entries.filter(function (e) { return e.status !== "void"; }).map(mapServerLedgerEntry);
+          var ids = live.map(function (e) { return e.serverId; }).sort().join(",");
+          if (serverLedgerSeen === ids) return; // nothing changed
+          var first = serverLedgerSeen === null, before = serverLedgerSeen ? serverLedgerSeen.split(",") : [];
+          serverLedgerSeen = ids;
+          // replace the server rows, keep everything typed on this device
+          ledger = ledger.filter(function (e) { return !e.serverId; }).concat(live);
+          ledger.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+          persistLedger();
+          renderInvoicesList();
+          refreshDashboardMetrics();
+          if (!first) {
+            refreshStockFromApi();
+            var fresh = live.filter(function (e) { return before.indexOf(e.serverId) === -1; });
+            if (fresh.length) notifyWhatsAppSale(fresh[fresh.length - 1], fresh.length);
+          }
+        })
+        .catch(function () {});
+    }
+    function notifyWhatsAppSale(e, n) {
+      var t = document.getElementById("waSaleToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "waSaleToast"; t.className = "wa-sale-toast"; t.setAttribute("role", "status");
+        document.body.appendChild(t);
+      }
+      t.textContent = "💬 " + (n > 1 ? n + " new WhatsApp sales · latest " : "New WhatsApp sale · ") + (e.ref || "") + " · Rs " + Math.round(e.amount).toLocaleString("en-US");
+      t.classList.add("show");
+      clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 5000);
+    }
+    function startServerLedgerSync() {
+      syncServerLedger();
+      clearInterval(serverLedgerTimer);
+      serverLedgerTimer = setInterval(function () { if (!document.hidden) syncServerLedger(); }, 30000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) syncServerLedger(); });
+    }
+
     function loadMerchantOrdersFromApi() {
       if (!LIVE_SHOP || isServiceBusiness) return;
       fetch("/api/orders?scope=merchant")
@@ -2388,8 +2471,8 @@
         var paid = e.type === "sale" && e.status === "paid";
         var row = document.createElement("div");
         row.className = "inv-row";
-        var label = "#" + (e.ref || "INV") + " · " + (e.type === "expense" ? "Supplier Bill" : (paid ? "Paid" : "Unpaid"));
-        var sub = [e.party, e.method || e.category, e.date].filter(Boolean).join(" · ");
+        var label = (e.source === "whatsapp" ? "💬 " : "") + "#" + (e.ref || "INV") + " · " + (e.type === "expense" ? "Supplier Bill" : (paid ? "Paid" : "Unpaid"));
+        var sub = [e.source === "whatsapp" && e.item ? e.item : e.party, e.method || e.category, e.date + (e.time ? " " + e.time : "")].filter(Boolean).join(" · ");
         row.innerHTML =
           '<span class="inv-ico' + (paid ? ' inv-ico--lime' : '') + '">' + (e.type === "expense" ? "📄" : (paid ? "✓" : "⏱")) + '</span>' +
           '<div class="inv-info"><b></b><span></span></div>' +
@@ -4081,6 +4164,7 @@
       renderCatalog();
       syncDashTabCounts();
       loadMerchantOrdersFromApi();
+      startServerLedgerSync();
     }
 
     function demoNotice() {
