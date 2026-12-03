@@ -519,13 +519,24 @@
       return ocrReady;
     }
 
-    // Start downloading the checks while the person reads step 1 (face first: it's needed first).
+    // Keep memory light on mobile: do not preload heavy Tesseract WASM on Step 1 before the camera opens.
     function preload() {
-      loadFace().catch(function () {}).then(function () { return loadOcr(); }).catch(function () {});
+      loadFace().catch(function () {});
+    }
+
+    function syncStartBtn() {
+      var c = $("vConsent"), b = $("vStart");
+      if (c && b && !c.disabled) b.disabled = !c.checked;
     }
 
     /* ---------- Start: who is this, already verified? ---------- */
     function start() {
+      try {
+        if (sessionStorage.getItem("bazar-verify-consent") === "1" && $("vConsent")) {
+          $("vConsent").checked = true;
+        }
+      } catch (e) {}
+      syncStartBtn();
       fetch("/api/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (me) {
         if (me && me.error === "notConfigured") {
           preload();
@@ -557,12 +568,14 @@
       });
     }
 
-    $("vConsent").addEventListener("change", function () { $("vStart").disabled = !this.checked; });
+    $("vConsent").addEventListener("change", syncStartBtn);
+    $("vConsent").addEventListener("input", syncStartBtn);
+    window.addEventListener("pageshow", syncStartBtn);
     $("vStart").addEventListener("click", function () {
+      try { sessionStorage.setItem("bazar-verify-consent", "1"); } catch (e) {}
       setStep(2);
       applyDocType();
-      loadFace().catch(function () {}); // warm up in the background
-      loadOcr().catch(function () {});
+      loadFace().catch(function () {});
     });
 
     /* ---------- Step 2: ID card ---------- */
@@ -660,12 +673,18 @@
     }
     function drawToCanvas(file) {
       return decodePhoto(file).then(function (src) {
-        var preview = scaledCanvas(src, 1024, $("idCanvas"));
-        // A sharper copy for reading small print; the full-size photo is then released.
-        var sharp = scaledCanvas(src, 1800);
+        var preview = scaledCanvas(src, 960, $("idCanvas"));
+        // Keep OCR copy sharp at 1400px (40% less RAM than 1800px to avoid mobile browser OOM reloads).
+        var sharp = scaledCanvas(src, 1400);
         if (src.close) src.close();
         return { preview: preview, sharp: sharp };
       });
+    }
+
+    function releaseCanvas(c) {
+      if (c && c !== $("idCanvas") && c !== state.previewBase && c !== state.sharp) {
+        c.width = 0; c.height = 0;
+      }
     }
 
     function rotateCanvas(src, deg, target) {
@@ -683,28 +702,40 @@
       return c;
     }
 
+    // Run face auto-rotation on a lightweight 900px copy and free each temporary canvas immediately
+    // so mobile browsers never OOM-reload the tab during scanning.
     function detectFaceWithAutoRotate(sharp) {
-      var angles = [0, 270, 90, 180];
-      function tryAngle(idx, useSsd) {
+      var probe = scaledCanvas(sharp, 900);
+      function tryAngles(angles, useSsd, idx) {
         if (idx >= angles.length) return Promise.resolve(null);
         var deg = angles[idx];
-        var img = deg === 0 ? sharp : rotateCanvas(sharp, deg);
+        var img = deg === 0 ? probe : rotateCanvas(probe, deg);
         var opts = useSsd
           ? new faceapi.SsdMobilenetv1Options({ minConfidence: 0.3 })
-          : new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.25 });
+          : new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.25 });
         return faceapi.detectSingleFace(img, opts).withFaceLandmarks().withFaceDescriptor()
           .then(function (face) {
-            if (face) return { face: face, deg: deg, rotatedSharp: img };
-            return tryAngle(idx + 1, useSsd);
+            if (img !== probe) { img.width = 0; img.height = 0; }
+            if (face) return { face: face, deg: deg };
+            return tryAngles(angles, useSsd, idx + 1);
           })
-          .catch(function () { return tryAngle(idx + 1, useSsd); });
+          .catch(function () {
+            if (img !== probe) { img.width = 0; img.height = 0; }
+            return tryAngles(angles, useSsd, idx + 1);
+          });
       }
-      return tryAngle(0, false).then(function (hit) {
+      return tryAngles([0, 270, 90, 180], false, 0).then(function (hit) {
         if (hit) return hit;
         var net = faceapi.nets.ssdMobilenetv1;
         return (net.isLoaded ? Promise.resolve() : net.loadFromUri(FACE_MODELS))
-          .then(function () { return tryAngle(0, true); })
+          .then(function () { return tryAngles([0, 270, 90], true, 0); })
           .catch(function () { return null; });
+      }).then(function (hit) {
+        probe.width = 0; probe.height = 0;
+        if (hit && hit.deg !== 0) {
+          hit.rotatedSharp = rotateCanvas(sharp, hit.deg);
+        }
+        return hit;
       });
     }
 
@@ -950,15 +981,21 @@
             // First try a tight bottom 32% MRZ strip (skips barcodes/labels above), then the wider bottom 45% strip.
             var zTight = bottomZoom(big, 0.68), zTightMap = function (x, y) { return fromSharp(x / zTight._sc, y / zTight._sc + zTight._top); };
             return ocrRead(zTight, zTightMap, "6").then(function (rt) {
+              releaseCanvas(zTight);
               var ft = findNumbers(rt);
               if (ft.list.length || ft.choices) return ft;
               var z = bottomZoom(big, 0.55), zmap = function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); };
               return ocrRead(z, zmap, "6").then(function (r3) {
                 var f3 = findNumbers(r3);
-                return f3.list.length || f3.choices ? f3 : ocrRead(z, zmap).then(findNumbers);
+                if (f3.list.length || f3.choices) { releaseCanvas(z); return f3; }
+                return ocrRead(z, zmap).then(function (r4) { releaseCanvas(z); return findNumbers(r4); });
               });
             });
           });
+        }).then(function (res) {
+          releaseCanvas(small);
+          releaseCanvas(big);
+          return res;
         });
       }
 
@@ -968,7 +1005,7 @@
         var pC = deg === 0 ? canvas : rotateCanvas(canvas, deg);
         var sC = deg === 0 ? sharp : rotateCanvas(sharp, deg);
         return runOcrOnOrientation(pC, sC).then(function (found) {
-          if (attempt !== state.idAttempts) return found;
+          if (attempt !== state.idAttempts) { releaseCanvas(pC); releaseCanvas(sC); return found; }
           if (found.list.length || (found.choices && found.choices.length)) {
             if (deg !== 0) {
               var uprightPrev = rotateCanvas(state.previewBase, deg, $("idCanvas"));
@@ -977,9 +1014,12 @@
               uprightBase.getContext("2d").drawImage(uprightPrev, 0, 0);
               state.previewBase = uprightBase;
               state.sharp = sC;
+              releaseCanvas(pC);
             }
             return found;
           }
+          releaseCanvas(pC);
+          releaseCanvas(sC);
           if (idx + 1 < rotAngles.length) return tryOcrIdx(idx + 1);
           return found;
         });
