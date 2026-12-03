@@ -194,6 +194,7 @@
       <div class="v-pick">
         <button type="button" class="v-btn" id="idPick">📷 Take photo of ID card</button>
         <button type="button" class="v-btn v-btn--ghost" id="idUpload">🖼️ Upload from gallery</button>
+        <button type="button" class="v-btn v-btn--ghost" id="idRotate" hidden>↻ Rotate 90°</button>
       </div>
 
       <div id="idResult" hidden>
@@ -650,56 +651,125 @@
       });
     }
 
+    function rotateCanvas(src, deg, target) {
+      var d = ((deg % 360) + 360) % 360;
+      var c = target || document.createElement("canvas");
+      if (d === 90 || d === 270) { c.width = src.height; c.height = src.width; }
+      else { c.width = src.width; c.height = src.height; }
+      var ctx = c.getContext("2d");
+      ctx.save();
+      if (d === 90) { ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); }
+      else if (d === 180) { ctx.translate(c.width, c.height); ctx.rotate(Math.PI); }
+      else if (d === 270) { ctx.translate(0, c.height); ctx.rotate(-Math.PI / 2); }
+      ctx.drawImage(src, 0, 0);
+      ctx.restore();
+      return c;
+    }
+
+    function detectFaceWithAutoRotate(sharp) {
+      var angles = [0, 270, 90, 180];
+      function tryAngle(idx, useSsd) {
+        if (idx >= angles.length) return Promise.resolve(null);
+        var deg = angles[idx];
+        var img = deg === 0 ? sharp : rotateCanvas(sharp, deg);
+        var opts = useSsd
+          ? new faceapi.SsdMobilenetv1Options({ minConfidence: 0.3 })
+          : new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.25 });
+        return faceapi.detectSingleFace(img, opts).withFaceLandmarks().withFaceDescriptor()
+          .then(function (face) {
+            if (face) return { face: face, deg: deg, rotatedSharp: img };
+            return tryAngle(idx + 1, useSsd);
+          })
+          .catch(function () { return tryAngle(idx + 1, useSsd); });
+      }
+      return tryAngle(0, false).then(function (hit) {
+        if (hit) return hit;
+        var net = faceapi.nets.ssdMobilenetv1;
+        return (net.isLoaded ? Promise.resolve() : net.loadFromUri(FACE_MODELS))
+          .then(function () { return tryAngle(0, true); })
+          .catch(function () { return null; });
+      });
+    }
+
+    function runDocumentChecks(preview, sharp) {
+      var msg = $("idMsg"); hide(msg);
+      $("idResult").hidden = true;
+      $("idPick").disabled = true;
+      $("idPick").innerHTML = '<span class="v-busy" aria-hidden="true"></span> ' + t(faceReady ? "Checking your card…" : "Getting the checks ready…");
+      $("idUpload").disabled = true;
+      $("idRotate").disabled = true;
+      state.idAttempts++;
+      state.idDescriptor = null;
+      state.ocrNics = [];
+      if (state.nicAuto) { $("nicInput").value = ""; state.nicAuto = false; }
+      $("nicInput").readOnly = true; $("nicInput").classList.remove("v-auto"); $("nicEdit").hidden = true; state.edited = false;
+      $("idFound").hidden = true; $("numChoices").hidden = true;
+      done("idTextOk", false);
+
+      var base = document.createElement("canvas"); base.width = preview.width; base.height = preview.height;
+      base.getContext("2d").drawImage(preview, 0, 0);
+      state.previewBase = base; state.sharp = sharp;
+      $("idRotate").hidden = false;
+
+      return loadFace().then(function () {
+        return detectFaceWithAutoRotate(sharp);
+      }).then(function (hit) {
+        if (hit && hit.deg !== 0) {
+          // Photo was sideways or upside-down (e.g. vertical phone photo of a passport): auto-rotate upright!
+          var uprightPreview = rotateCanvas(state.previewBase, hit.deg, $("idCanvas"));
+          var uprightBase = document.createElement("canvas");
+          uprightBase.width = uprightPreview.width; uprightBase.height = uprightPreview.height;
+          uprightBase.getContext("2d").drawImage(uprightPreview, 0, 0);
+          state.previewBase = uprightBase;
+          state.sharp = hit.rotatedSharp;
+          preview = uprightPreview;
+          sharp = hit.rotatedSharp;
+        }
+        var face = hit ? hit.face : null;
+        done("idFaceOk", !!face);
+        if (face) state.idDescriptor = face.descriptor;
+        $("idResult").hidden = false;
+        if (!face) show(msg, "We couldn't find the face photo on your document. Try tapping \"↻ Rotate 90°\" or retake the photo closer, flat and without glare.");
+        validateIdStep();
+        readNumber(preview, sharp, !face);
+      }).catch(function () {
+        show(msg, "Something went wrong reading the photo. Please try again.");
+      }).then(function () {
+        $("idPick").disabled = false;
+        $("idUpload").disabled = false;
+        $("idRotate").disabled = false;
+        $("idPick").textContent = t(pickLabel());
+      });
+    }
+
     function readIdCard(file) {
       var msg = $("idMsg"); hide(msg);
       $("idResult").hidden = true;
       $("idPick").disabled = true;
       $("idPick").innerHTML = '<span class="v-busy" aria-hidden="true"></span> ' + t(faceReady ? "Checking your card…" : "Getting the checks ready…");
       $("idUpload").disabled = true;
-      state.idAttempts++;
-      state.idDescriptor = null;
-      state.ocrNics = [];
-      if (state.nicAuto) { $("nicInput").value = ""; state.nicAuto = false; } // drop a number filled from the previous photo
-      $("nicInput").readOnly = true; $("nicInput").classList.remove("v-auto"); $("nicEdit").hidden = true; state.edited = false;
-      $("idFound").hidden = true; $("numChoices").hidden = true;
-      done("idTextOk", false);
+      $("idRotate").hidden = true;
       var unsupported = false;
 
       drawToCanvas(file).catch(function (err) { unsupported = true; throw err; }).then(function (canvases) {
-        // The number is read in the background; only the face photo holds up the next step.
-        var base = document.createElement("canvas"); base.width = canvases.preview.width; base.height = canvases.preview.height;
-        base.getContext("2d").drawImage(canvases.preview, 0, 0);
-        state.previewBase = base; state.sharp = canvases.sharp;
-        readNumber(canvases.preview, canvases.sharp);
-        return loadFace().then(function () {
-          // Document photos are small: look at the sharper copy (finds far more faces than the preview).
-          return faceapi.detectSingleFace(canvases.sharp, new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.25 }))
-            .withFaceLandmarks().withFaceDescriptor();
-        }).then(function (face) {
-          if (face) return face;
-          // Fallback: the stronger (5 MB) detector, downloaded only when needed.
-          var net = faceapi.nets.ssdMobilenetv1;
-          return (net.isLoaded ? Promise.resolve() : net.loadFromUri(FACE_MODELS)).then(function () {
-            return faceapi.detectSingleFace(canvases.sharp, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.3 }))
-              .withFaceLandmarks().withFaceDescriptor();
-          }).catch(function () { return null; });
-        });
-      }).then(function (face) {
-        done("idFaceOk", !!face);
-        if (face) state.idDescriptor = face.descriptor;
-        $("idResult").hidden = false;
-        if (!face) show(msg, "We couldn't find the face photo on your document. Retake the photo closer, flat and without glare.");
-        validateIdStep();
+        return runDocumentChecks(canvases.preview, canvases.sharp);
       }).catch(function () {
         show(msg, unsupported
           ? "This photo can't be opened here (some phones save photos as HEIC). Use \"Take photo\", or upload a JPG or PNG, for example a screenshot of the photo."
           : "Something went wrong reading the photo. Please try again.");
-      }).then(function () {
         $("idPick").disabled = false;
         $("idUpload").disabled = false;
+        $("idRotate").disabled = false;
         $("idPick").textContent = t(pickLabel());
       });
     }
+
+    $("idRotate").addEventListener("click", function () {
+      if (!state.previewBase || !state.sharp) return;
+      var nextPrev = rotateCanvas(state.previewBase, 90, $("idCanvas"));
+      var nextSharp = rotateCanvas(state.sharp, 90);
+      runDocumentChecks(nextPrev, nextSharp);
+    });
 
     // Bottom part of the photo, enlarged: where a passport's machine-readable lines are.
     function bottomZoom(src) {
@@ -819,41 +889,63 @@
       validateIdStep();
     });
 
-    function readNumber(canvas, sharp) {
+    function readNumber(canvas, sharp, tryRotatedOcr) {
       var attempt = state.idAttempts;
       state.ocrPending = true;
       var hint = $("nicInput").nextElementSibling;
       hint.textContent = t("Reading the ID number…");
       startScan();
-      var kPrev = canvas.width / sharp.width;
-      // Straighten the tilt first (phones are rarely held perfectly level) and clean the image up.
-      var tilt = estimateTilt(canvas);
-      var small = straighten(sharp, tilt, canvas.width / sharp.width), big = straighten(sharp, tilt, 1);
-      var same = function (x, y) { var s0 = small._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
-      var fromSharp = function (x, y) { var s0 = big._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
-      canvas = small; sharp = big;
-      // 1) quick pass on the preview; 2) if nothing found, a sharper pass; 3) passports: zoom on the bottom lines.
-      ocrRead(canvas, same).then(function (r1) {
-        var found = findNumbers(r1);
-        if (found.list.length || attempt !== state.idAttempts) return found;
-        return ocrRead(sharp, fromSharp).then(function (r2) {
-          var f2 = findNumbers(r2);
-          if (!f2.list.length && found.choices) {
-            // The sharper pass may have read the printed number: use it to settle the look-alikes.
-            var p2 = pickMrzReading(found.mrz, r2.words, r2.text);
-            if (p2) { found.mrz.number = p2; found.mrz.docField = (p2 + "<<<<<<<<<").slice(0, 9); found.list = [p2]; found.choices = null; found.box = locate(r2.words, p2, found.mrz) || found.box; return found; }
-            if (!f2.choices) f2 = found;
-          }
-          // Found but ambiguous: the MRZ zoom can't settle look-alikes (the printed number isn't in it), so stop here.
-          if (f2.list.length || f2.choices || docType() !== "passport" || attempt !== state.idAttempts) return f2;
-          var z = bottomZoom(sharp), zmap = function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); };
-          // The two machine-readable lines are a neat block of text: read them as a block first.
-          return ocrRead(z, zmap, "6").then(function (r3) {
-            var f3 = findNumbers(r3);
-            return f3.list.length || f3.choices ? f3 : ocrRead(z, zmap).then(findNumbers);
+
+      function runOcrOnOrientation(prevCanvas, sharpCanvas) {
+        var kPrev = prevCanvas.width / sharpCanvas.width;
+        var tilt = estimateTilt(prevCanvas);
+        var small = straighten(sharpCanvas, tilt, prevCanvas.width / sharpCanvas.width), big = straighten(sharpCanvas, tilt, 1);
+        var same = function (x, y) { var s0 = small._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
+        var fromSharp = function (x, y) { var s0 = big._toSource(x, y); return [s0[0] * kPrev, s0[1] * kPrev]; };
+        return ocrRead(small, same).then(function (r1) {
+          var found = findNumbers(r1);
+          if (found.list.length || attempt !== state.idAttempts) return found;
+          return ocrRead(big, fromSharp).then(function (r2) {
+            var f2 = findNumbers(r2);
+            if (!f2.list.length && found.choices) {
+              var p2 = pickMrzReading(found.mrz, r2.words, r2.text);
+              if (p2) { found.mrz.number = p2; found.mrz.docField = (p2 + "<<<<<<<<<").slice(0, 9); found.list = [p2]; found.choices = null; found.box = locate(r2.words, p2, found.mrz) || found.box; return found; }
+              if (!f2.choices) f2 = found;
+            }
+            if (f2.list.length || f2.choices || docType() !== "passport" || attempt !== state.idAttempts) return f2;
+            var z = bottomZoom(big), zmap = function (x, y) { return fromSharp(x / z._sc, y / z._sc + z._top); };
+            return ocrRead(z, zmap, "6").then(function (r3) {
+              var f3 = findNumbers(r3);
+              return f3.list.length || f3.choices ? f3 : ocrRead(z, zmap).then(findNumbers);
+            });
           });
         });
-      })
+      }
+
+      var rotAngles = tryRotatedOcr ? [0, 270, 90] : [0];
+      function tryOcrIdx(idx) {
+        var deg = rotAngles[idx];
+        var pC = deg === 0 ? canvas : rotateCanvas(canvas, deg);
+        var sC = deg === 0 ? sharp : rotateCanvas(sharp, deg);
+        return runOcrOnOrientation(pC, sC).then(function (found) {
+          if (attempt !== state.idAttempts) return found;
+          if (found.list.length || (found.choices && found.choices.length)) {
+            if (deg !== 0) {
+              var uprightPrev = rotateCanvas(state.previewBase, deg, $("idCanvas"));
+              var uprightBase = document.createElement("canvas");
+              uprightBase.width = uprightPrev.width; uprightBase.height = uprightPrev.height;
+              uprightBase.getContext("2d").drawImage(uprightPrev, 0, 0);
+              state.previewBase = uprightBase;
+              state.sharp = sC;
+            }
+            return found;
+          }
+          if (idx + 1 < rotAngles.length) return tryOcrIdx(idx + 1);
+          return found;
+        });
+      }
+
+      tryOcrIdx(0)
         .then(function (found) {
           if (attempt !== state.idAttempts) return; // a newer photo was taken meanwhile
           stopScan();
