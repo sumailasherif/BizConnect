@@ -66,7 +66,7 @@ export function getDeepSeekConfig(): DeepSeekConfig | null {
 /**
  * Builds documented headers for DeepSeek / OpenCode Go requests.
  * Per https://opencode.ai/v2/docs/console/go/#where-can-i-use-it:
- * - Self-identifies honestly as `bizconnect-mauritius-agent/1.0`
+ * - Self-identifies honestly as `bizkonet-mauritius-agent/1.0`
  * - Passes a stable per-conversation `x-opencode-session` ID for routing & prompt caching
  */
 export function buildDeepSeekHeaders(
@@ -81,7 +81,7 @@ export function buildDeepSeekHeaders(
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${apiKey}`,
-    "User-Agent": "bizconnect-mauritius-agent/1.0",
+    "User-Agent": "bizkonet-mauritius-agent/1.0",
     "x-opencode-session": cleanSession,
   };
 }

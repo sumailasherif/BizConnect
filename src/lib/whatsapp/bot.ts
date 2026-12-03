@@ -33,9 +33,9 @@ function guessLang(t: string): Lang {
 
 const T = {
   linkFirst: {
-    en: "👋 This number isn't linked to a BizConnect shop yet.\nOpen your dashboard → Settings → WhatsApp bookkeeping, tap “Link WhatsApp”, then send the code here like: LINK 123456",
-    fr: "👋 Ce numéro n'est pas encore relié à une boutique BizConnect.\nOuvrez votre tableau de bord → Réglages → Comptabilité WhatsApp, touchez « Relier WhatsApp », puis envoyez ici : LINK 123456",
-    mfe: "👋 Sa nimero-la pa ankor konekte avek enn biznes BizConnect.\nAl lor ou dashboard → Settings → WhatsApp bookkeeping, tap “Link WhatsApp”, apre avoy kod-la isi, kouma: LINK 123456",
+    en: "👋 This number isn't linked to a BizKonet shop yet.\nOpen your dashboard → Settings → WhatsApp bookkeeping, tap “Link WhatsApp”, then send the code here like: LINK 123456",
+    fr: "👋 Ce numéro n'est pas encore relié à une boutique BizKonet.\nOuvrez votre tableau de bord → Réglages → Comptabilité WhatsApp, touchez « Relier WhatsApp », puis envoyez ici : LINK 123456",
+    mfe: "👋 Sa nimero-la pa ankor konekte avek enn biznes BizKonet.\nAl lor ou dashboard → Settings → WhatsApp bookkeeping, tap “Link WhatsApp”, apre avoy kod-la isi, kouma: LINK 123456",
   },
   linked: {
     en: (shop: string) => `✅ Linked to ${shop}. Send a sale like “2 iced coffee 1 panini Rs 380 Juice” (text or voice). I'll show it to you before saving. Send HELP any time.`,
@@ -48,9 +48,9 @@ const T = {
     mfe: "Sa kod-la pa bon ouswa li finn expire. Fer enn nouvo lor ou dashboard (li dir 15 minit).",
   },
   help: {
-    en: "🧾 *BizConnect bookkeeper*\n• Send a sale: “3 samoussa 1 dholl puri cash” or a voice note\n• *TODAY* – today's sales\n• *UNDO* – cancel the last sale you saved\n• Unpaid? add “credit” / “pa ankor peye”\nNothing is saved until you tap ✅.",
-    fr: "🧾 *Comptable BizConnect*\n• Envoyez une vente : « 3 samoussas 1 dholl puri espèces » ou un vocal\n• *AUJOURD'HUI* – ventes du jour\n• *ANNULER* – annule la dernière vente enregistrée\n• Pas payé ? ajoutez « crédit »\nRien n'est enregistré avant que vous touchiez ✅.",
-    mfe: "🧾 *Kontab BizConnect*\n• Avoy enn lavant: “trwa samoussa enn dholl puri kas” ouswa enn vokal\n• *JODI* – lavant zordi\n• *DEFER* – anil dernie lavant\n• Pa ankor peye? azout “kredi”\nNarien pa anrezistre avan ou tap ✅.",
+    en: "🧾 *BizKonet bookkeeper*\n• Send a sale: “3 samoussa 1 dholl puri cash” or a voice note\n• *TODAY* – today's sales\n• *UNDO* – cancel the last sale you saved\n• Unpaid? add “credit” / “pa ankor peye”\nNothing is saved until you tap ✅.",
+    fr: "🧾 *Comptable BizKonet*\n• Envoyez une vente : « 3 samoussas 1 dholl puri espèces » ou un vocal\n• *AUJOURD'HUI* – ventes du jour\n• *ANNULER* – annule la dernière vente enregistrée\n• Pas payé ? ajoutez « crédit »\nRien n'est enregistré avant que vous touchiez ✅.",
+    mfe: "🧾 *Kontab BizKonet*\n• Avoy enn lavant: “trwa samoussa enn dholl puri kas” ouswa enn vokal\n• *JODI* – lavant zordi\n• *DEFER* – anil dernie lavant\n• Pa ankor peye? azout “kredi”\nNarien pa anrezistre avan ou tap ✅.",
   },
   voiceSoon: {
     en: "🎙 Voice notes will work soon. For now, please type the sale, e.g. “2 kafe 1 panini 380 Juice”.",

@@ -158,7 +158,7 @@
           <span class="err" id="e-name" hidden></span>
         </label>
         <label>Your shop link
-          <span class="link-box"><span>bizconnect.mu/s/</span><input id="slug" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="rosies-cakes" oninput="slugTyped()"></span>
+          <span class="link-box"><span>bizkonet.mu/s/</span><input id="slug" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="rosies-cakes" oninput="slugTyped()"></span>
           <span class="hint" id="slugStatus">Letters, numbers and dashes. You can change it.</span>
         </label>
         <div class="actions"><button type="button" class="btn btn-black" onclick="goStep(2)">Next</button></div>
@@ -280,13 +280,13 @@
       if (!s) { out.className = "hint"; out.textContent = "Letters, numbers and dashes. You can change it."; return; }
       out.className = "hint"; out.textContent = "Checking…";
       slugTimer = setTimeout(function () {
-        if (!state.configured) { out.className = "hint"; out.textContent = "bizconnect.mu/s/" + s; state.slugOk = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/.test(s); return; }
+        if (!state.configured) { out.className = "hint"; out.textContent = "bizkonet.mu/s/" + s; state.slugOk = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/.test(s); return; }
         fetch("/api/shops/slug-check?slug=" + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (res) {
           if (document.getElementById("slug").value !== s) return;
           if (!res.ok) { out.className = "err"; out.textContent = ERRORS[res.error] || ERRORS.slugFormat; return; }
           state.slugOk = res.available;
           out.className = res.available ? "ok-tag" : "err";
-          out.textContent = res.available ? "✓ bizconnect.mu/s/" + res.slug + " is free" : ERRORS.slugTaken;
+          out.textContent = res.available ? "✓ bizkonet.mu/s/" + res.slug + " is free" : ERRORS.slugTaken;
         }).catch(function () { out.className = "err"; out.textContent = ERRORS.network; });
       }, 350);
     }

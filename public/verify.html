@@ -249,7 +249,7 @@
         <a class="v-btn" id="doneGo" href="/resell" hidden>Go to Resell →</a>
         <button type="button" class="v-btn" id="doneRetry" hidden>Start again</button>
       </div>
-      <p class="v-hint" id="doneHelp" hidden>Still stuck? Email <a href="mailto:admin@bizconnect.mu">admin@bizconnect.mu</a> and we'll help.</p>
+      <p class="v-hint" id="doneHelp" hidden>Still stuck? Email <a href="mailto:admin@bizkonet.mu">admin@bizkonet.mu</a> and we'll help.</p>
     </section>
 
     <!-- Already verified -->
@@ -289,13 +289,13 @@
       nicFormat: "That ID card number doesn't look right. It has 14 characters and starts with a letter.",
       passportFormat: "That passport number doesn't look right. Type it exactly as printed on the photo page (letters and numbers, no spaces).",
       countryMissing: "Choose the country that issued your passport.",
-      idInUse: "This ID card or passport has already verified another BizKonet account. If that wasn't you, email admin@bizconnect.mu.",
+      idInUse: "This ID card or passport has already verified another BizKonet account. If that wasn't you, email admin@bizkonet.mu.",
       checksIncomplete: "Some checks didn't finish. Please try again.",
       verifyNotSetUp: "Verification isn't switched on yet on this site. Please try again later.",
       tooManyRequests: "Too many attempts. Please wait a few minutes and try again.",
       badOrigin: "Please open this page directly on BizKonet and try again.",
       saveFailed: "We couldn't save your verification. Please try again.",
-      serverError: "Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizconnect.mu with the code below."
+      serverError: "Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizkonet.mu with the code below."
     };
     function t(s) { return window.bazarT ? window.bazarT(s) : s; }
     function show(el, text, kind) { el.textContent = t(text); el.className = "v-msg " + (kind || "err"); el.hidden = false; }
@@ -1066,7 +1066,7 @@
             state.matchFails = (state.matchFails || 0) + 1;
             show(msg, state.matchFails < 3
               ? "Your selfie doesn't match the photo on your ID card or passport. A blurry document photo is the usual cause: retake it close up, or try the selfie again in good light."
-              : "We still can't match your selfie to your document. Email admin@bizconnect.mu and we'll help you verify.");
+              : "We still can't match your selfie to your document. Email admin@bizkonet.mu and we'll help you verify.");
             $("selfieRestart").hidden = false;
             $("selfieBackToCard").hidden = false;
           }

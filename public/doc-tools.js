@@ -717,5 +717,5 @@
     rs: rs, fmtDate: fmtDate
   };
   window.BazarDocs = api;
-  window.BizConnectDocs = api;
+  window.BizKonetDocs = api;
 })();

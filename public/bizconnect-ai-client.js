@@ -48,7 +48,7 @@
       '</svg>'
   };
 
-  window.BizConnectIcons = ICONS;
+  window.BizKonetIcons = ICONS;
 
   var histories = { customer: [], business: [] };
 
@@ -389,7 +389,7 @@
     }
   }
 
-  /* ═════════ Shared Voice Recording & Live Transcription Tool (`window.BizConnectVoice`) ═════════ */
+  /* ═════════ Shared Voice Recording & Live Transcription Tool (`window.BizKonetVoice`) ═════════ */
   var activeVoiceSession = null;
 
   function ensureVoiceStyles() {
@@ -763,12 +763,12 @@
     initDraggableAiLaunchers();
   }
 
-  window.BizConnectVoice = {
+  window.BizKonetVoice = {
     toggle: toggleVoiceTranscription,
     stop: stopActiveVoice
   };
 
-  window.BizConnectAI = {
+  window.BizKonetAI = {
     streamAsk: streamAsk,
     renderFormatted: renderSafeFormattedText,
     initDraggableLaunchers: initDraggableAiLaunchers,

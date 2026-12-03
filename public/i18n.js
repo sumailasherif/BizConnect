@@ -220,7 +220,7 @@
   T("Your photos were never uploaded and have been cleared from this page. Welcome to Resell!", "Vos photos n'ont jamais été envoyées et ont été effacées de cette page. Bienvenue sur Resell !", "Ou bann foto zame finn avoye ek inn efase lor sa paz-la. Byenveni lor Resell!");
   T("Not verified", "Non vérifié", "Pa verifie");
   T("Error code:", "Code d'erreur :", "Kod erer:");
-  T("Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizconnect.mu with the code below.", "La vérification ne peut pas être enregistrée pour le moment à cause d'un problème de notre côté. Réessayez plus tard ou écrivez à admin@bizconnect.mu avec le code ci-dessous.", "Verifikasion-la pa kapav sove aster akoz enn problem kot nou. Reesey pli tar, ouswa ekrir admin@bizconnect.mu ar kod anba.");
+  T("Verification can't be saved right now because of a problem on our side. Please try again later, or email admin@bizkonet.mu with the code below.", "La vérification ne peut pas être enregistrée pour le moment à cause d'un problème de notre côté. Réessayez plus tard ou écrivez à admin@bizkonet.mu avec le code ci-dessous.", "Verifikasion-la pa kapav sove aster akoz enn problem kot nou. Reesey pli tar, ouswa ekrir admin@bizkonet.mu ar kod anba.");
 
   /* ───────────── First-visit guided tour (bazar-tour.js) ───────────── */
   T("Skip", "Passer", "Sote");

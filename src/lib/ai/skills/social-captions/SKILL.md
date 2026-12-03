@@ -1,5 +1,5 @@
 ---
-name: bizconnect-social-captions
+name: bizkonet-social-captions
 description: Writes catchy, honest Facebook and WhatsApp selling posts for Mauritian sellers. Loaded by the BizKonet agent and /api/ai/caption.
 ---
 

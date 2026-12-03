@@ -561,8 +561,8 @@
       var b = document.createElement("div"); b.className = "bubble bubble--bot"; b.textContent = "Analysing…";
       log.appendChild(u); log.appendChild(b); log.scrollTop = log.scrollHeight;
       var ovList = overdue.map(function (e) { return { ref: e.ref, party: e.party, amount: Number(e.amount) || 0 }; });
-      if (window.BizConnectAI) {
-        window.BizConnectAI.streamAsk({
+      if (window.BizKonetAI) {
+        window.BizKonetAI.streamAsk({
           message: q,
           mode: "business",
           bubbleEl: b,

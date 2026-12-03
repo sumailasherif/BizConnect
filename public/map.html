@@ -923,7 +923,7 @@
             <option value="Centre de Flacq, Mauritius"></option>
             <option value="Mahébourg, Mauritius"></option>
           </datalist>
-          <button type="button" class="bazar-mic-btn" style="width:32px;height:32px;" title="Speak your location or shop name" aria-label="Voice input on map" onclick="window.BizConnectVoice && window.BizConnectVoice.toggle(this, 'locStatusInput', function(v){ onMapVoiceOrSearch(v); })">
+          <button type="button" class="bazar-mic-btn" style="width:32px;height:32px;" title="Speak your location or shop name" aria-label="Voice input on map" onclick="window.BizKonetVoice && window.BizKonetVoice.toggle(this, 'locStatusInput', function(v){ onMapVoiceOrSearch(v); })">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           </button>
         </div>
@@ -3135,7 +3135,7 @@
     /* ═════════ Share Location (Selected Place / My Live Location / Active Route) ═════════ */
     var shareLocMode = "selected";
     function buildShareLocData() {
-      var origin = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bizconnect.mu";
+      var origin = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bizkonet.mu";
       var note = (document.getElementById("shareLocNote") && document.getElementById("shareLocNote").value || "").trim();
       if (shareLocMode === "selected" && selected && typeof selected.lat === "number" && typeof selected.lng === "number") {
         var isShop = !selected.custom && selected.id;

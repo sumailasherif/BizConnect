@@ -6,7 +6,7 @@ import { extractMessages, handleIncoming } from "@/lib/whatsapp/bot";
 import { getWhatsAppConfig, validSignature } from "@/lib/whatsapp/client";
 
 /**
- * WhatsApp Cloud API webhook (Meta → BizConnect).
+ * WhatsApp Cloud API webhook (Meta → BizKonet).
  *
  * GET  — Meta's one-time check when you save the webhook URL (hub.verify_token must match
  *        WHATSAPP_VERIFY_TOKEN; we echo hub.challenge).
